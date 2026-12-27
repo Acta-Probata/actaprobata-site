@@ -1,0 +1,155 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const path = '/specs/ap-m15/';
+const title = 'AP-M15 · Dry-Labbing, Undisclosed PDF Redactions & Unaccredited Lab Claims | Acta Probata';
+const description =
+  'AP-M15 covers laboratory reports issued without a measurement, the verification of ISO/IEC 17025 scope through ILAC-MRA signatories, and PDF modifications that are not disclosed.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Taxonomy', href: '/taxonomy/' },
+  { name: 'AP-M15', href: '/specs/ap-m15/' },
+];
+
+const articleNode = {
+  '@type': 'TechArticle',
+  '@id': 'https://actaprobata.org/specs/ap-m15/#article',
+  headline: 'AP-M15 · Dry-Labbing, Undisclosed PDF Redactions & Unaccredited Lab Claims',
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-27',
+  dateModified: '2026-12-27',
+  author: { '@id': 'https://actaprobata.org/#organization' },
+  publisher: { '@id': 'https://actaprobata.org/#organization' },
+  mainEntityOfPage: 'https://actaprobata.org/specs/ap-m15/',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  isPartOf: { '@id': 'https://actaprobata.org/pillars/coa-analytics/#collection' },
+};
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={[articleNode]}>
+  <p class="kicker">AP-M15 · Pillar P2 · v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
+  <h1>AP-M15 · Dry-Labbing, Undisclosed PDF Redactions &amp; Unaccredited Lab Claims</h1>
+  <p class="lede">
+    A laboratory report is verifiable only when the certificate number and its accredited scope can be checked with
+    the accrediting body, and when the published PDF shows no undisclosed modification. Redaction of a contractor
+    name is legitimate when it is declared.
+  </p>
+
+  <section id="definition">
+    <h2>01 · Technical Definition</h2>
+    <p>
+      Dry-labbing is the issuance of an analytical result that no measurement produced. Unaccredited laboratory
+      claims are statements of accreditation that the laboratory cannot document: a certificate number that does not
+      resolve in the directory of the accrediting body, or an accredited scope that does not cover the matrix and the
+      method printed on the report. Undisclosed redaction is a modification of the published PDF that the document
+      does not record.
+    </p>
+  </section>
+
+  <section id="mechanism">
+    <h2>02 · Arithmetic or Regulatory Mechanism</h2>
+    <p>
+      ISO/IEC 17025 accreditation attaches to a laboratory and to a listed scope of methods and matrices, not to the
+      commercial claim of the certificate holder. Each of the three signals has a verification step that uses a
+      public register or the file itself.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Signal</th>
+            <th>Verification step</th>
+            <th>Public source</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Certificate number printed on the report</td><td>Resolve the number in the directory of the accrediting body</td><td>ILAC-MRA signatory registers (COFRAC, DAkkS, UKAS, ANAB, A2LA and others)</td></tr>
+          <tr><td>Method coverage</td><td>Match the method and matrix printed on the report against the accredited scope</td><td>Scope PDF published by the accreditor</td></tr>
+          <tr><td>Subcontracted test</td><td>Verify that subcontracting is disclosed in the report</td><td>Report body; ISO/IEC 17025</td></tr>
+          <tr><td>PDF modification</td><td>Compare Creator, Producer, CreationDate and ModDate; detect editing tools</td><td><a href="/coa-check/">COA PDF Inspector</a></td></tr>
+          <tr><td>Redaction</td><td>Check whether the document states that material was withheld</td><td>Report text or metadata</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Dry-labbing leaves traces that are statistical rather than declarative: an identical result reported to the
+      same decimal across several different lots, an analysis date preceding the manufacture date, or a report that
+      carries a result with no method and no limit of quantification. Each trace is a reason to request the original
+      from the laboratory.
+    </p>
+
+    <p>
+      A complete report carries its report number, the date of receipt of the sample, the sample description, the
+      method with its reference, the result with its unit, the reviewer signature and the accreditation statement with
+      its number. The absence of one of these fields is observable on the PDF, and the
+      <a href="/coa-check/">COA PDF Inspector</a> lists them as signals.
+    </p>
+    <p>
+      A certificate number that resolves in an accreditation register while the scope excludes the matrix or the
+      method printed on the report is a distinct and common finding: the laboratory is accredited, the specific test
+      is not. It is read on the scope document, not inferred from the report header.
+    </p>
+  </section>
+
+  <section id="signals">
+    <h2>03 · Objective Verification Signals</h2>
+    <p>
+      Five items can be verified without contacting the brand: the certificate number, the method, the dates, the
+      metadata trace and the redaction statement.
+    </p>
+    <ul>
+      <li>The certificate number and its scope line for the matrix and the method.</li>
+      <li>The method and LOQ printed beside each result.</li>
+      <li>The analysis date against the manufacture date and the sale date.</li>
+      <li>The metadata trace of the PDF: an editing tool in Creator or Producer, or a modification timestamp more than 24 hours after creation.</li>
+      <li>The redaction statement: a PDF that carries a blank overlay without disclosing it.</li>
+    </ul>
+  </section>
+
+  <section id="exceptions">
+    <h2>04 · Legitimate Exceptions &amp; Boundaries</h2>
+    <p>
+      Redaction of a contract manufacturer name is legitimate, is common, and is not evidence of falsification. The
+      neutral question is whether the redaction is disclosed in the document or its metadata, and whether the report
+      reference can be confirmed with the laboratory. Under ISO/IEC 17025 a laboratory may subcontract analyses
+      provided the subcontracting is disclosed in the report.
+    </p>
+    <p>
+      The specification records a missing scope check or an undeclared modification as an incomplete verification
+      signal. It does not convert metadata into a verdict on the product.
+    </p>
+
+    <p>
+      No inference of misconduct follows from an undisclosed redaction or from a missing field. The specification
+      records what could not be verified and the step that would verify it: the scope line, the laboratory
+      confirmation, the original file.
+    </p>
+
+    <p>
+      Two reports from the same laboratory on the same day can differ in one field only: the sample identification.
+      Comparing dates and identifiers is the cheapest step, and it is done before any judgement on the values.
+    </p>
+
+    <p>
+      The report number, the date of receipt and the reviewer signature are the fields that make a laboratory
+      confirmation possible; a PDF that omits them cannot be traced back to a laboratory record.
+    </p>
+  </section>
+
+  <section id="references">
+    <h2>05 · Primary References</h2>
+    <ul>
+      <li><a href="https://www.iso.org/standard/66912.html">ISO/IEC 17025:2017</a> — general requirements for the competence of testing and calibration laboratories.</li>
+      <li><a href="https://ilac.org/">ILAC</a> — International Laboratory Accreditation Cooperation, mutual recognition arrangement.</li>
+      <li><a href="https://european-accreditation.org/">European co-operation for Accreditation</a> — national accreditation bodies.</li>
+      <li><a href="https://eur-lex.europa.eu/eli/reg/2023/915/oj">Commission Regulation (EU) 2023/915</a> — maximum levels for certain contaminants in food.</li>
+    </ul>
+    <p class="note">
+      Pillar: <a href="/pillars/coa-analytics/">P2 · Analytical &amp; Supply-Chain Integrity</a> · Neighbouring
+      specifications: <a href="/specs/ap-m11/">AP-M11</a>, <a href="/specs/ap-m04/">AP-M04</a>,
+      <a href="/specs/ap-m12/">AP-M12</a> · Tool: <a href="/coa-check/">COA PDF Inspector</a>.
+    </p>
+  </section>
+</BaseLayout>

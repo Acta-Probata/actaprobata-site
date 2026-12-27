@@ -1,0 +1,119 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const path = '/pillars/coa-analytics/';
+const title = 'P2 · Analytical & Supply-Chain Integrity | Pillars | Acta Probata';
+const description =
+  'Pillar P2 covers what a certificate of analysis measures, the method behind a result, contaminant speciation, botanical identity and the supply-chain traceability of a lot.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Taxonomy', href: '/taxonomy/' },
+  { name: 'P2 · Analytical & Supply-Chain Integrity', href: '/pillars/coa-analytics/' },
+];
+
+const collectionNode = {
+  '@type': 'CollectionPage',
+  '@id': 'https://actaprobata.org/pillars/coa-analytics/#collection',
+  url: 'https://actaprobata.org/pillars/coa-analytics/',
+  name: 'P2 · Analytical & Supply-Chain Integrity',
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-27',
+  dateModified: '2026-12-27',
+  isPartOf: { '@id': 'https://actaprobata.org/#website' },
+  publisher: { '@id': 'https://actaprobata.org/#organization' },
+  hasPart: ['ap-m04', 'ap-m05', 'ap-m11', 'ap-m12', 'ap-m13', 'ap-m14', 'ap-m15', 'ap-m16', 'ap-m17'].map((slug) => ({
+    '@type': 'TechArticle',
+    '@id': `https://actaprobata.org/specs/${slug}/#article`,
+    url: `https://actaprobata.org/specs/${slug}/`,
+  })),
+};
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={[collectionNode]}>
+  <p class="kicker">Pillar P2 · v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
+  <h1>P2 · Analytical &amp; Supply-Chain Integrity</h1>
+  <p class="lede">
+    Pillar P2 covers what a certificate of analysis measures, the method behind a result, the contaminant classes a
+    report can omit, and the traceability of a lot from raw material to the capsule sold.
+  </p>
+
+  <h2>Scope of the pillar</h2>
+  <p>
+    The pillar starts with the document class: a finished-lot assay, a contaminant-only report and a by-input
+    confirmation are three different evidence classes (AP-M04, AP-M11). It continues with the measurement itself:
+    a non-separative UV-Vis reading sums every chromophore in the band (AP-M12), a high limit of quantification makes
+    compliance unprovable whatever the number says (AP-M05), and a missing speciation or a missing mineral oil
+    result leaves the contaminant statement open (AP-M13).
+  </p>
+  <p>
+    Supply-chain integrity sits in the same pillar. White-label catalogue formulas resold as proprietary research
+    (AP-M14), laboratory reports whose certificate number or scope cannot be checked (AP-M15), botanical substitution
+    of plant part or spent marc where a DNA test cannot resolve it (AP-M16), and nitrogen inflation of protein
+    values or starch dilution in myceliated grain (AP-M17) are all documentary signals: each is observable on the
+    label, the certificate or the public register.
+  </p>
+
+
+  <p>
+    Three questions run through the nine specifications of the pillar: does the document cover the finished lot; does
+    the method separate the analyte and quantify it at a limit low enough to support the claim; and can the
+    laboratory, the method and the file be traced to a public register. A certificate that answers all three is
+    complete; a certificate that answers one of three is partial.
+  </p>
+  <p>
+    Two practical boundaries keep the reading neutral. A report can be accurate for the stage it covers without
+    proving the finished batch, and a missing field is recorded as a missing verification signal rather than a finding
+    on the product. The legitimate exceptions stay visible in every specification: raw-material testing under
+    21 CFR Part 111, compendial identity ratios, disclosed redactions and contract manufacturing on a buyer
+    specification are all admissible.
+  </p>
+
+
+  <p>
+    Certificates are read in the order in which they are built: scope and sample identification, then method and
+    limit, then value. A report whose sample line does not match the pack is not rejected; it is recorded with the
+    scope it declares, and the comparison stops at that line.
+  </p>
+  <h2>Specifications in this pillar</h2>
+  <p>Nine specifications are published in version 1.0; the pillar is complete and no identifier is scheduled.</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Title</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="mono"><a href="/specs/ap-m04/">AP-M04</a></td><td>Assay Omission &amp; Unverified By-Input Certificates of Analysis</td><td><span class="badge badge-pass">Published · v1.0</span></td></tr>
+        <tr><td class="mono"><a href="/specs/ap-m05/">AP-M05</a></td><td>Insensitive Contaminant LOQ Thresholds (Unprovable Heavy-Metal Compliance)</td><td><span class="badge badge-pass">Published · v1.0</span></td></tr>
+        <tr><td class="mono"><a href="/specs/ap-m11/">AP-M11</a></td><td>Raw-Material Supplier COAs Presented as Finished-Batch Testing</td><td><span class="badge badge-pass">Published · v1.0</span></td></tr>
+        <tr><td class="mono"><a href="/specs/ap-m12/">AP-M12</a></td><td>UV-Vis Spectrophotometry Inflation vs. HPLC/UPLC Assay</td><td><span class="badge badge-pass">Published · v1.0</span></td></tr>
+        <tr><td class="mono"><a href="/specs/ap-m13/">AP-M13</a></td><td>Missing Contaminant Speciation, MOAH Omissions &amp; Expired Certificates (&gt;18 Months)</td><td><span class="badge badge-pass">Published · v1.0</span></td></tr>
+        <tr><td class="mono"><a href="/specs/ap-m14/">AP-M14</a></td><td>White-Label Contract Catalogs Marketed as Proprietary R&amp;D</td><td><span class="badge badge-pass">Published · v1.0</span></td></tr>
+        <tr><td class="mono"><a href="/specs/ap-m15/">AP-M15</a></td><td>Dry-Labbing, Undisclosed PDF Redactions &amp; Unaccredited Lab Claims</td><td><span class="badge badge-pass">Published · v1.0</span></td></tr>
+        <tr><td class="mono"><a href="/specs/ap-m16/">AP-M16</a></td><td>Botanical Adulteration (Wrong Plant Part, Spent Marc &amp; DNA Barcoding vs. HPTLC)</td><td><span class="badge badge-pass">Published · v1.0</span></td></tr>
+        <tr><td class="mono"><a href="/specs/ap-m17/">AP-M17</a></td><td>Protein Amino Spiking, "Mycelium on Grain" Starch Dilution &amp; Hidden Adulterants</td><td><span class="badge badge-pass">Published · v1.0</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>What the pillar does not cover</h2>
+  <p>
+    Dose arithmetic and stoichiometry belong to <a href="/pillars/dosing/">P1 · Dosing &amp; Stoichiometry</a>.
+    Study design and citation analysis belong to <a href="/pillars/clinical-evidence/">P3</a>. Packaging and
+    regulatory adaptation belong to <a href="/pillars/formulation-physics/">P4</a> and
+    <a href="/pillars/regulatory/">P5</a>. The pillar does not assign a verdict on a product: every finding is a
+    property of a document.
+  </p>
+
+  <h2>Tools</h2>
+  <ul>
+    <li><a href="/coa-check/">COA PDF Inspector</a> — six families of signals on a PDF certificate.</li>
+    <li><a href="/standards/opencoa/#validator">OpenCOA v1.0 validator</a> — checks scope, assay and LOQ fields.</li>
+    <li><a href="/taxonomy/">Forensic Taxonomy</a> — the six pillars and the 42 canonical identifiers.</li>
+  </ul>
+</BaseLayout>

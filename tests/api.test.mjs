@@ -30,22 +30,31 @@ test('api index manifest: version, license, openapi link and endpoint list', () 
   assert.equal(index.updated_at, '2026-12-27');
   const paths = index.endpoints.map((entry) => entry.path).sort();
   assert.deepEqual(paths, [
+    '/.well-known/api-catalog.json',
+    '/api/v1/api-catalog.json',
     '/api/v1/index.json',
     '/api/v1/openapi.json',
     '/api/v1/registry.json',
     '/api/v1/standards/opencoa.json',
     '/api/v1/taxonomy.json',
+    '/data/croissant.json',
+    '/llms-full.txt',
   ]);
 });
 
-test('api taxonomy export: six pillars, six specifications with signals, exceptions, references', () => {
+test('api taxonomy export: six pillars, 17 published specifications with signals, exceptions, references', () => {
   const taxonomy = readApi('taxonomy.json');
   assert.equal(taxonomy.pillars.length, 6);
-  assert.equal(taxonomy.specifications.length, 6);
+  assert.equal(taxonomy.specifications.length, 17);
   assert.deepEqual(
     taxonomy.specifications.map((spec) => spec.id),
-    ['AP-M01', 'AP-M02', 'AP-M03', 'AP-M04', 'AP-M05', 'AP-M06'],
+    Array.from({ length: 17 }, (_, index) => `AP-M${String(index + 1).padStart(2, '0')}`),
   );
+  for (const pillar of taxonomy.pillars) {
+    assert.ok(pillar.url.startsWith('https://actaprobata.org/pillars/'));
+    assert.ok(Array.isArray(pillar.published) && Array.isArray(pillar.scheduled));
+    assert.ok(pillar.published.length + pillar.scheduled.length > 0);
+  }
   for (const spec of taxonomy.specifications) {
     assert.ok(spec.canonical_url.startsWith('https://actaprobata.org/specs/'));
     assert.ok(spec.verification_signals.length >= 3);
@@ -55,6 +64,36 @@ test('api taxonomy export: six pillars, six specifications with signals, excepti
     assert.equal(spec.status, 'published');
     assert.equal(spec.version, '1.0.0');
   }
+});
+
+test('api taxonomy map: 42 canonical identifiers, 17 published and 25 scheduled', () => {
+  const taxonomy = readApi('taxonomy.json');
+  assert.equal(taxonomy.map.length, 42);
+  assert.deepEqual(
+    taxonomy.map.map((entry) => entry.id),
+    Array.from({ length: 42 }, (_, index) => `AP-M${String(index + 1).padStart(2, '0')}`),
+  );
+  const published = taxonomy.map.filter((entry) => entry.status === 'published');
+  const scheduled = taxonomy.map.filter((entry) => entry.status === 'scheduled');
+  assert.equal(published.length, 17);
+  assert.equal(scheduled.length, 25);
+  for (const entry of published) {
+    assert.ok(entry.url.startsWith('https://actaprobata.org/specs/'));
+    assert.ok(typeof entry.title === 'string' && entry.title.length > 0);
+  }
+  for (const entry of scheduled) {
+    assert.equal(entry.url, null);
+    assert.equal(entry.title, null);
+  }
+  const pillarOf = Object.fromEntries(taxonomy.map.map((entry) => [entry.id, entry.pillar]));
+  assert.equal(pillarOf['AP-M07'], 'P1');
+  assert.equal(pillarOf['AP-M10'], 'P1');
+  assert.equal(pillarOf['AP-M11'], 'P2');
+  assert.equal(pillarOf['AP-M17'], 'P2');
+  assert.equal(pillarOf['AP-M18'], 'P3');
+  assert.equal(pillarOf['AP-M25'], 'P4');
+  assert.equal(pillarOf['AP-M33'], 'P5');
+  assert.equal(pillarOf['AP-M42'], 'P6');
 });
 
 test('api OpenCOA standard metadata: schema links and normative rules', () => {

@@ -1,0 +1,127 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const path = '/pillars/formulation-physics/';
+const title = 'P4 · Formulation & Packaging Physics | Pillars | Acta Probata';
+const description =
+  'Pillar P4 covers the measurable physics of a finished container: water vapour and oxygen transmission, photostability, moisture and the PPWR packaging framework.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Taxonomy', href: '/taxonomy/' },
+  { name: 'P4 · Formulation & Packaging Physics', href: '/pillars/formulation-physics/' },
+];
+
+const collectionNode = {
+  '@type': 'CollectionPage',
+  '@id': 'https://actaprobata.org/pillars/formulation-physics/#collection',
+  url: 'https://actaprobata.org/pillars/formulation-physics/',
+  name: 'P4 · Formulation & Packaging Physics',
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-27',
+  dateModified: '2026-12-27',
+  isPartOf: { '@id': 'https://actaprobata.org/#website' },
+  publisher: { '@id': 'https://actaprobata.org/#organization' },
+  hasPart: [],
+};
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={[collectionNode]}>
+  <p class="kicker">Pillar P4 · v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
+  <h1>P4 · Formulation &amp; Packaging Physics</h1>
+  <p class="lede">
+    Pillar P4 covers the measurable physics of a finished container: water vapour and oxygen transmission,
+    photostability, moisture and the packaging rules of the PPWR framework.
+  </p>
+
+  <h2>Scope of the pillar</h2>
+  <p>
+    Packaging claims are testable quantities. Water vapour transmission rate (WVTR) is expressed in grams per square
+    metre per day; oxygen transmission rate (OTR) in cubic centimetres per square metre per day at a stated
+    temperature and relative humidity. A blister film, a high-density polyethylene bottle and a desiccant cartridge
+    differ by orders of magnitude on these two figures, and the difference sets the shelf life of hygroscopic
+    actives.
+  </p>
+  <p>
+    The pillar holds the specifications that compare a packaging claim with a measured transmission rate, a
+    photostability result (ICH Q1B light exposure) and the moisture or water activity of the finished blend. It also
+    covers the packaging and packaging waste framework (PPWR): recyclability design, recycled content and
+    recyclate quality are physical parameters, not marketing descriptors.
+  </p>
+  <p>
+    Identifiers AP-M25 to AP-M32 are reserved and scheduled. They are listed below with no page: a specification is
+    published only when its text, table and references are complete.
+  </p>
+
+
+  <p>
+    Three quantities organise the pillar. WVTR states how much water vapour crosses the barrier per unit area and
+    day; OTR states the same for oxygen at a stated temperature and relative humidity; the water activity of the
+    finished powder states how much water is available to react. A hygroscopic active in a container with a high
+    transmission rate hydrolyses faster than the same blend sealed in a foil blister, whatever the label says about
+    stability.
+  </p>
+  <p>
+    Photostability is measured, not asserted: under ICH Q1B a sample is placed under defined light doses and the
+    degradation is compared with a dark control. A claim that an amber bottle protects a light-sensitive compound is
+    a statement that can be tested against the transmission spectrum of the container.
+  </p>
+  <p>
+    The packaging framework adds a regulatory layer that is still physics. The packaging and packaging waste
+    regulation defines recyclability and recycled-content requirements in terms a converter can measure, and the
+    pillar follows the measurable part: material, barrier, closure, recyclate.
+  </p>
+
+
+  <p>
+    Barrier measurements are reported under stated conditions, because transmission depends on temperature and
+    relative humidity. A figure printed without those conditions cannot be compared with a second figure. The pillar
+    treats the stated condition as part of the number.
+  </p>
+
+  <p>
+    A container claim is testable without opening the product: the material, the wall thickness and the closure are
+    readable, and the transmission figures of the material are published by the converter. The pillar compares the two
+    numbers under the stated test conditions; where the conditions differ, the comparison stops.
+  </p>
+  <h2>Specifications in this pillar</h2>
+  <p>No specification is published in version 1.0; eight identifiers are scheduled.</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Title</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="mono">AP-M25</td><td>Scheduled — identifier reserved</td><td><span class="badge badge-neutral">Scheduled</span></td></tr>
+        <tr><td class="mono">AP-M26</td><td>Scheduled — identifier reserved</td><td><span class="badge badge-neutral">Scheduled</span></td></tr>
+        <tr><td class="mono">AP-M27</td><td>Scheduled — identifier reserved</td><td><span class="badge badge-neutral">Scheduled</span></td></tr>
+        <tr><td class="mono">AP-M28</td><td>Scheduled — identifier reserved</td><td><span class="badge badge-neutral">Scheduled</span></td></tr>
+        <tr><td class="mono">AP-M29</td><td>Scheduled — identifier reserved</td><td><span class="badge badge-neutral">Scheduled</span></td></tr>
+        <tr><td class="mono">AP-M30</td><td>Scheduled — identifier reserved</td><td><span class="badge badge-neutral">Scheduled</span></td></tr>
+        <tr><td class="mono">AP-M31</td><td>Scheduled — identifier reserved</td><td><span class="badge badge-neutral">Scheduled</span></td></tr>
+        <tr><td class="mono">AP-M32</td><td>Scheduled — identifier reserved</td><td><span class="badge badge-neutral">Scheduled</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>What the pillar does not cover</h2>
+  <p>
+    The barrier pillar is deliberately physical. It does not judge label wording (pillar
+    <a href="/pillars/regulatory/">P5</a>), nor the arithmetic of declared amounts (pillar
+    <a href="/pillars/dosing/">P1</a>), nor the analytical certificate (pillar <a href="/pillars/coa-analytics/">P2</a>).
+    A claim that a container protects an active is a statement about transmission and light, and it is compared with
+    a measured transmission rate, not with an adjective.
+  </p>
+
+  <h2>Tools</h2>
+  <ul>
+    <li><a href="/standards/opencoa/#validator">OpenCOA v1.0 validator</a>.</li>
+    <li><a href="/coa-check/">COA PDF Inspector</a>.</li>
+    <li><a href="/taxonomy/">Forensic Taxonomy</a> — the six pillars and the 42 canonical identifiers.</li>
+  </ul>
+</BaseLayout>

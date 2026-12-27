@@ -1,0 +1,121 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const path = '/pillars/dosing/';
+const title = 'P1 · Dosing & Stoichiometry | Pillars | Acta Probata';
+const description =
+  'Pillar P1 covers the arithmetic of declared amounts: blend bounds, capsule fill volume, stoichiometry, extraction ratios, salt weight and the evidence borrowed from trials.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Taxonomy', href: '/taxonomy/' },
+  { name: 'P1 · Dosing & Stoichiometry', href: '/pillars/dosing/' },
+];
+
+const collectionNode = {
+  '@type': 'CollectionPage',
+  '@id': 'https://actaprobata.org/pillars/dosing/#collection',
+  url: 'https://actaprobata.org/pillars/dosing/',
+  name: 'P1 · Dosing & Stoichiometry',
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-27',
+  dateModified: '2026-12-27',
+  isPartOf: { '@id': 'https://actaprobata.org/#website' },
+  publisher: { '@id': 'https://actaprobata.org/#organization' },
+  hasPart: ['ap-m01', 'ap-m02', 'ap-m03', 'ap-m07', 'ap-m08', 'ap-m09', 'ap-m10'].map((slug) => ({
+    '@type': 'TechArticle',
+    '@id': `https://actaprobata.org/specs/${slug}/#article`,
+    url: `https://actaprobata.org/specs/${slug}/`,
+  })),
+};
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={[collectionNode]}>
+  <p class="kicker">Pillar P1 · v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
+  <h1>P1 · Dosing &amp; Stoichiometry</h1>
+  <p class="lede">
+    Pillar P1 covers the arithmetic of declared amounts: what a milligram quantity on a label can say about a dose,
+    a stoichiometry, an extraction ratio or a salt weight, and what it cannot say without a measurement.
+  </p>
+
+  <h2>Scope of the pillar</h2>
+  <p>
+    A declared quantity is a statement that can be tested on paper. P1 gathers the specifications that do that
+    testing: from the blend whose individual quantities are hidden (AP-M01) to the capsule whose internal volume
+    limits the powder it can hold (AP-M02), from the elemental share of a named mineral salt (AP-M03, AP-M08) to
+    the extraction ratio that records a manufacturing input without fixing a marker content (AP-M07).
+  </p>
+  <p>
+    Two specifications close the pillar on the evidence side. AP-M09 compares the dose and specification of an
+    ingredient with the trial that is cited for it; AP-M10 separates botanical origin from chemical purity, where a
+    claim about naturalness is checked against the metal and solvent rules that actually apply.
+  </p>
+  <p>
+    The methods are arithmetic on the label and the certificate: mass balance, capsule volume times tapped density,
+    molar mass ratios, marker titre, dose ratio. None of them requires a laboratory of the reader.
+  </p>
+
+
+  <p>
+    Each specification in the pillar follows the same five-section template: a technical definition, the arithmetic
+    or regulatory mechanism, the signals that can be verified from public documents, the legitimate exceptions that
+    bound the finding, and the primary references. The template lets a reader check a conclusion without the author,
+    because the arithmetic is stated in a form that can be reproduced on a label.
+  </p>
+  <p>
+    The pillar also sets a limit on itself: a quantity that cannot be tested on paper is not part of P1. Claims about
+    laboratory competence are read in P2, claims about study design in P3. A declaration that defies the arithmetic
+    of the label is recorded as a finding on the document, never as a statement about intent.
+  </p>
+
+
+  <p>
+    Where a specification in the pillar cites a study, the comparison is written as a ratio: declared dose against
+    studied dose, declared chemical form against the form used. Where the label omits the data needed for the
+    comparison, the record says so: a ratio cannot be computed from a quantity whose titre is not printed.
+  </p>
+
+  <p>
+    The published pages of the pillar are stable documents: a coefficient, a formula or a threshold once printed
+    keeps its value and its source, and a correction keeps the URL and states its date.
+  </p>
+  <h2>Specifications in this pillar</h2>
+  <p>Seven specifications are published in version 1.0; the pillar is complete and no identifier is scheduled.</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Title</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="mono"><a href="/specs/ap-m01/">AP-M01</a></td><td>Opaque Proprietary Blends &amp; Minimum-Bound Concentration</td><td><span class="badge badge-pass">Published · v1.0</span></td></tr>
+        <tr><td class="mono"><a href="/specs/ap-m02/">AP-M02</a></td><td>Sub-Clinical Dosing &amp; Capsule Fill-Volume Physics</td><td><span class="badge badge-pass">Published · v1.0</span></td></tr>
+        <tr><td class="mono"><a href="/specs/ap-m03/">AP-M03</a></td><td>Buffered &amp; Oxide-Spiked Chelated Minerals (Stoichiometric Inflation)</td><td><span class="badge badge-pass">Published · v1.0</span></td></tr>
+        <tr><td class="mono"><a href="/specs/ap-m07/">AP-M07</a></td><td>Unstandardized Extraction Ratios ("10:1 / 20:1") &amp; Carrier Excipient Dilution</td><td><span class="badge badge-pass">Published · v1.0</span></td></tr>
+        <tr><td class="mono"><a href="/specs/ap-m08/">AP-M08</a></td><td>Compound Salt Weight vs. Elemental Labeling &amp; Stereoisomer Dilution</td><td><span class="badge badge-pass">Published · v1.0</span></td></tr>
+        <tr><td class="mono"><a href="/specs/ap-m09/">AP-M09</a></td><td>Borrowed Ingredient Science (Generic Substitutions Citing Patented Trials)</td><td><span class="badge badge-pass">Published · v1.0</span></td></tr>
+        <tr><td class="mono"><a href="/specs/ap-m10/">AP-M10</a></td><td>The "100% Natural / Organic" Purity Fallacy</td><td><span class="badge badge-pass">Published · v1.0</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>What the pillar does not cover</h2>
+  <p>
+    Laboratory method questions belong to pillar <a href="/pillars/coa-analytics/">P2 · Analytical &amp;
+    Supply-Chain Integrity</a>: whether a certificate measures the finished lot, whether the method separates the
+    analyte, and what a limit of quantification allows. Study design and authority claims belong to
+    <a href="/pillars/clinical-evidence/">P3</a>. Packaging physics and regulatory adaptation sit in
+    <a href="/pillars/formulation-physics/">P4</a> and <a href="/pillars/regulatory/">P5</a>.
+  </p>
+
+  <h2>Tools</h2>
+  <ul>
+    <li><a href="/coa-check/">COA PDF Inspector</a> — reads a certificate and reports the assay, LOQ and batch signals.</li>
+    <li><a href="/standards/opencoa/#validator">OpenCOA v1.0 validator</a> — checks a structured certificate against six rules.</li>
+    <li><a href="/taxonomy/">Forensic Taxonomy</a> — the six pillars and the 42 canonical identifiers.</li>
+  </ul>
+</BaseLayout>

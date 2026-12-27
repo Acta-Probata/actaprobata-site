@@ -1,0 +1,125 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const path = '/pillars/regulatory/';
+const title = 'P5 · Regulatory & Cross-Border Safety | Pillars | Acta Probata';
+const description =
+  'Pillar P5 covers jurisdictional labelling adaptation, novel food status and the cross-border marketing of ingredients and claims that are not authorised in the destination market.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Taxonomy', href: '/taxonomy/' },
+  { name: 'P5 · Regulatory & Cross-Border Safety', href: '/pillars/regulatory/' },
+];
+
+const collectionNode = {
+  '@type': 'CollectionPage',
+  '@id': 'https://actaprobata.org/pillars/regulatory/#collection',
+  url: 'https://actaprobata.org/pillars/regulatory/',
+  name: 'P5 · Regulatory & Cross-Border Safety',
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-27',
+  dateModified: '2026-12-27',
+  isPartOf: { '@id': 'https://actaprobata.org/#website' },
+  publisher: { '@id': 'https://actaprobata.org/#organization' },
+  hasPart: [],
+};
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={[collectionNode]}>
+  <p class="kicker">Pillar P5 · v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
+  <h1>P5 · Regulatory &amp; Cross-Border Safety</h1>
+  <p class="lede">
+    Pillar P5 covers jurisdictional labelling adaptation, novel food status and the cross-border marketing of
+    ingredients and claims that are not authorised in the destination market.
+  </p>
+
+  <h2>Scope of the pillar</h2>
+  <p>
+    A lawful label in one jurisdiction can be an unlawful claim in another. Pillar P5 holds the specifications that
+    separate a legitimate adaptation of labelling from an unauthorised claim: the EU list of permitted nutrition
+    and health claims under Regulation (EC) No 1924/2006, the food supplement directive 2002/46/EC with its Annex I
+    and Annex II, and the United States regime of structure and function statements with the disclaimer required
+    by DSHEA and 21 CFR 101.93.
+  </p>
+  <p>
+    The pillar also addresses novel food status. An ingredient with no significant history of consumption in the
+    Union before 15 May 1997 falls under Regulation (EU) 2015/2283 and requires an authorisation before it is placed
+    on the market; the Union list of novel foods records the authorised substances, the conditions and the
+    specifications, including purity criteria such as those set for synthetic beta-NMN by Regulation (EU) 2026/2732
+    or for L-ergothioneine by (EU) 2017/1281.
+  </p>
+  <p>
+    Five specifications, AP-M33 to AP-M37, are reserved and scheduled. They are listed below without a page: a
+    specification is published only when its text, tables and primary references are complete.
+  </p>
+
+
+  <p>
+    Three questions structure the pillar. Which claims are permitted in the destination market, and in what
+    wording; whether the ingredient has the status of a food, a food supplement ingredient, a novel food or an
+    unauthorised substance; and whether the label adaptation consists in translating a wording or in importing a claim
+    with no authorised equivalent.
+  </p>
+  <p>
+    Novel food status is the narrowest filter. A substance without a significant history of consumption in the Union
+    before 15 May 1997 requires an authorisation under Regulation (EU) 2015/2283, and the Union list records the
+    specification, including purity and manufacturing conditions. A substance outside the list, or sold outside the
+    conditions attached to an authorisation, cannot be regularised by a label.
+  </p>
+  <p>
+    The pillar keeps the third charter guardrail in view: legal adaptation between jurisdictions, such as rendering a
+    United States structure and function statement within an authorised European claim, is a legitimate practice and
+    not a finding.
+  </p>
+
+
+  <p>
+    The Union list of novel foods is a public register: each entry gives the substance, the conditions of use and the
+    specification it must meet. A claim that an ingredient is authorised is therefore checkable in one place, and the
+    specification, not the label, is the reference document.
+  </p>
+
+  <p>
+    Enforcement notices and border rejections are public and dated: an ingredient that is the subject of a rapid
+    alert is a matter of record, not a matter of opinion, and the pillar treats the record as the reference.
+  </p>
+  <h2>Specifications in this pillar</h2>
+  <p>No specification is published in version 1.0; five identifiers are scheduled.</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Title</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="mono">AP-M33</td><td>Scheduled — identifier reserved</td><td><span class="badge badge-neutral">Scheduled</span></td></tr>
+        <tr><td class="mono">AP-M34</td><td>Scheduled — identifier reserved</td><td><span class="badge badge-neutral">Scheduled</span></td></tr>
+        <tr><td class="mono">AP-M35</td><td>Scheduled — identifier reserved</td><td><span class="badge badge-neutral">Scheduled</span></td></tr>
+        <tr><td class="mono">AP-M36</td><td>Scheduled — identifier reserved</td><td><span class="badge badge-neutral">Scheduled</span></td></tr>
+        <tr><td class="mono">AP-M37</td><td>Scheduled — identifier reserved</td><td><span class="badge badge-neutral">Scheduled</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>What the pillar does not cover</h2>
+  <p>
+    The pillar does not treat jurisdictional differences as defects. A structure and function statement allowed in
+    the United States that is reformulated for Europe within an authorised claim is a legitimate adaptation, not a
+    finding. What the pillar records is a claim that no regime authorises, or an ingredient sold across borders
+    that is not permitted in the destination market. Dosing arithmetic belongs to
+    <a href="/pillars/dosing/">P1</a>, laboratory evidence to <a href="/pillars/coa-analytics/">P2</a>, study
+    design to <a href="/pillars/clinical-evidence/">P3</a>.
+  </p>
+
+  <h2>Tools</h2>
+  <ul>
+    <li><a href="/standards/opencoa/#validator">OpenCOA v1.0 validator</a>.</li>
+    <li><a href="/coa-check/">COA PDF Inspector</a>.</li>
+    <li><a href="/taxonomy/">Forensic Taxonomy</a> — the six pillars and the 42 canonical identifiers.</li>
+  </ul>
+</BaseLayout>

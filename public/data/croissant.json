@@ -1,0 +1,59 @@
+{
+  "@context": {
+    "@vocab": "https://schema.org/",
+    "cr": "http://mlcommons.org/croissant/",
+    "dct": "http://purl.org/dc/terms/",
+    "sc": "https://schema.org/"
+  },
+  "@type": "sc:Dataset",
+  "name": "Acta Probata — AP-M forensic taxonomy and OpenCOA v1.0 schema",
+  "description": "Machine-readable distribution of the Acta Probata forensic taxonomy (six pillars, 42 canonical identifiers, 17 published AP-M specifications) and of the OpenCOA v1.0 JSON Schema for dietary supplement certificates of analysis.",
+  "url": "https://actaprobata.org/taxonomy/",
+  "version": "1.0.0",
+  "datePublished": "2026-12-27",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "dct:conformsTo": "http://mlcommons.org/croissant/1.0",
+  "citeAs": "Acta Probata (2026). OpenCOA: Open JSON Schema and Verification Standard for Dietary Supplement Certificates of Analysis. Version 1.0.0. Zenodo. https://doi.org/10.5281/zenodo.25690121",
+  "creator": {
+    "@type": "Organization",
+    "name": "Acta Probata",
+    "url": "https://actaprobata.org"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Acta Probata",
+    "url": "https://actaprobata.org"
+  },
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "https://actaprobata.org/schemas/opencoa-v1.0.schema.json",
+      "name": "opencoa-v1.0.schema.json",
+      "description": "OpenCOA v1.0 certificate-of-analysis JSON Schema, Draft 2020-12.",
+      "contentUrl": "https://actaprobata.org/schemas/opencoa-v1.0.schema.json",
+      "encodingFormat": "application/schema+json",
+      "sha256": "66d9a1d0406bf4aa51736656a8d1d2c3324f7f287b553adc62a310b5bc98df7d",
+      "contentSize": "5390"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "https://actaprobata.org/data/ap-taxonomy-v1.0.json",
+      "name": "ap-taxonomy-v1.0.json",
+      "description": "AP-M taxonomy index: six pillars and the published specifications.",
+      "contentUrl": "https://actaprobata.org/data/ap-taxonomy-v1.0.json",
+      "encodingFormat": "application/json",
+      "sha256": "df7714cae7dfaee878b59fe5ccf3fc2da85a5de4fb59b9d5c94bf1349d00f57e",
+      "contentSize": "3040"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "https://actaprobata.org/api/v1/taxonomy.json",
+      "name": "taxonomy.json",
+      "description": "Static API export of the AP-M taxonomy with verification signals, legitimate exceptions and primary references.",
+      "contentUrl": "https://actaprobata.org/api/v1/taxonomy.json",
+      "encodingFormat": "application/json",
+      "sha256": "57c3354188315bdb0cbc2e197b24a130149d9017363479eebf863957ccb81b2d",
+      "contentSize": "39663"
+    }
+  ]
+}

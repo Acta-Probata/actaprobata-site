@@ -1,22 +1,26 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { PILLARS, SPECIFICATIONS, buildTaxonomyMap } from '../data/api-source.mjs';
 
 const path = '/taxonomy/';
 const title = 'Forensic Taxonomy (AP-M Series) | Acta Probata';
 const description =
-  'Six structural pillars and six published AP-M specifications for the forensic documentation audit of dietary supplements.';
+  'The AP-M taxonomy: six structural pillars, 42 canonical identifiers (AP-M01 to AP-M42) and 17 published specifications for the forensic documentation audit of dietary supplements.';
 
 const crumbs = [
   { name: 'Home', href: '/' },
   { name: 'Taxonomy', href: '/taxonomy/' },
 ];
 
+const map = buildTaxonomyMap();
+const scheduledCount = map.filter((entry) => entry.status === 'scheduled').length;
+
 const datasetNode = {
   '@type': 'Dataset',
   '@id': 'https://actaprobata.org/data/ap-taxonomy-v1.0.json#dataset',
   name: 'AP-M Forensic Taxonomy v1.0',
   description:
-    'Machine-readable index of the AP-M specification series: identifiers, pillars, one-sentence summaries and routes.',
+    'Machine-readable index of the AP-M specification series: six pillars, 42 canonical identifiers and the published specifications.',
   license: 'https://creativecommons.org/licenses/by/4.0/',
   creator: { '@id': 'https://actaprobata.org/#organization' },
   datePublished: '2026-12-27',
@@ -25,6 +29,11 @@ const datasetNode = {
       '@type': 'DataDownload',
       encodingFormat: 'application/json',
       contentUrl: 'https://actaprobata.org/data/ap-taxonomy-v1.0.json',
+    },
+    {
+      '@type': 'DataDownload',
+      encodingFormat: 'application/json',
+      contentUrl: 'https://actaprobata.org/api/v1/taxonomy.json',
     },
   ],
 };
@@ -46,17 +55,18 @@ const webPageNode = {
   <p class="kicker">Taxonomy · v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
   <h1>Forensic Taxonomy (AP-M Series)</h1>
   <p class="lede">
-    The AP-M series is a taxonomy of measurable information asymmetries in dietary supplement documentation. Each entry
-    defines one mechanism, the arithmetic or regulatory rule that governs it, the signals that can be verified from
-    public documents, and the legitimate exceptions that bound the finding.
+    The AP-M series is a taxonomy of measurable information asymmetries in dietary supplement documentation. Six
+    structural pillars hold 42 canonical identifiers, AP-M01 to AP-M42; 17 of them are published with a full page and
+    the others are scheduled.
   </p>
   <p>
-    The machine-readable index of the series is published as JSON: <a href="/data/ap-taxonomy-v1.0.json">/data/ap-taxonomy-v1.0.json</a>
+    Machine-readable copies: <a href="/api/v1/taxonomy.json">/api/v1/taxonomy.json</a> (pillars, published
+    specifications, 42-identifier map) and <a href="/data/ap-taxonomy-v1.0.json">/data/ap-taxonomy-v1.0.json</a>
     (CC BY 4.0).
   </p>
 
   <h2>Six structural pillars</h2>
-  <p>The taxonomy groups its specifications under six structural pillars, from dosing arithmetic to commercial patterns.</p>
+  <p>Each pillar has its own page listing its published and scheduled specifications.</p>
   <div class="table-wrap">
     <table>
       <thead>
@@ -64,105 +74,105 @@ const webPageNode = {
           <th>Pillar</th>
           <th>Name</th>
           <th>Scope</th>
-          <th>Published specifications</th>
+          <th>Published</th>
+          <th>Scheduled</th>
         </tr>
       </thead>
       <tbody>
-        <tr>
-          <td>P1</td>
-          <td>Dosing &amp; Stoichiometry</td>
-          <td>Mass balance of declared amounts, capsule fill volume, elemental share of named compounds</td>
-          <td>AP-M01 · AP-M02 · AP-M03</td>
-        </tr>
-        <tr>
-          <td>P2</td>
-          <td>Analytical &amp; COA Integrity</td>
-          <td>What a certificate of analysis measures, and the limit of quantification behind a result</td>
-          <td>AP-M04 · AP-M05</td>
-        </tr>
-        <tr>
-          <td>P3</td>
-          <td>Clinical Citation Integrity</td>
-          <td>Design, dose and chemical form of the studies cited in support of a formula</td>
-          <td>AP-M06</td>
-        </tr>
-        <tr>
-          <td>P4</td>
-          <td>Formulation &amp; Packaging Physics</td>
-          <td>WVTR, OTR, photostability and the PPWR framework</td>
-          <td>Queued</td>
-        </tr>
-        <tr>
-          <td>P5</td>
-          <td>Regulatory &amp; Cross-Border Claims</td>
-          <td>Jurisdictional labelling adaptation against unauthorised claims and ingredients</td>
-          <td>Queued</td>
-        </tr>
-        <tr>
-          <td>P6</td>
-          <td>Commercial &amp; Subscription Patterns</td>
-          <td>Commitment and cancellation practices around recurring supply</td>
-          <td>Queued</td>
-        </tr>
+        {
+          PILLARS.map((pillar) => (
+            <tr>
+              <td class="mono">{pillar.id}</td>
+              <td>
+                <a href={pillar.route}>{pillar.name}</a>
+              </td>
+              <td>{pillar.scope}</td>
+              <td class="mono">{pillar.published.length}</td>
+              <td class="mono">{pillar.scheduled.length}</td>
+            </tr>
+          ))
+        }
       </tbody>
     </table>
   </div>
 
-  <h2>Published specifications</h2>
-  <p>Six specifications are published in version 1.0; each links to a full page with five numbered sections.</p>
+  <h2>Published specifications ({SPECIFICATIONS.length})</h2>
+  <p>Each specification links to a full page with five numbered sections and its pillar.</p>
   <div class="table-wrap">
     <table>
       <thead>
         <tr>
           <th>ID</th>
           <th>Pillar</th>
-          <th>Summary</th>
+          <th>Title</th>
           <th>Status</th>
         </tr>
       </thead>
       <tbody>
+        {
+          SPECIFICATIONS.map((spec) => {
+            const pillar = PILLARS.find((entry) => entry.id === spec.pillar);
+            return (
+              <tr>
+                <td class="mono">
+                  <a href={spec.canonical_url.replace('https://actaprobata.org', '')}>{spec.id}</a>
+                </td>
+                <td class="mono">
+                  <a href={pillar.route}>{pillar.id}</a>
+                </td>
+                <td>{spec.title}</td>
+                <td>
+                  <span class="badge badge-pass">Published · v1.0</span>
+                </td>
+              </tr>
+            );
+          })
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Canonical identifier map (AP-M01 to AP-M42)</h2>
+  <p>
+    All 42 identifiers are fixed. {SPECIFICATIONS.length} are published and {scheduledCount} are scheduled: a
+    scheduled identifier is reserved but carries no page until its text is complete.
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead>
         <tr>
-          <td><a class="mono" href="/specs/ap-m01/">AP-M01</a></td>
-          <td>P1</td>
-          <td>A blend of total weight W and N ingredients listed in descending order bounds the k-th ingredient at W/k and leaves no positive lower bound.</td>
-          <td><span class="badge badge-pass">Published · v1.0</span></td>
+          <th>ID</th>
+          <th>Pillar</th>
+          <th>Status</th>
         </tr>
-        <tr>
-          <td><a class="mono" href="/specs/ap-m02/">AP-M02</a></td>
-          <td>P1</td>
-          <td>Capsule volume times tapped density sets the maximum powder mass per capsule; the declared dose is compared with the dose used in published human trials.</td>
-          <td><span class="badge badge-pass">Published · v1.0</span></td>
-        </tr>
-        <tr>
-          <td><a class="mono" href="/specs/ap-m03/">AP-M03</a></td>
-          <td>P1</td>
-          <td>The elemental share implied by a claimed chelate mass cannot exceed the theoretical share of the named compound (14.10% for anhydrous magnesium bisglycinate).</td>
-          <td><span class="badge badge-pass">Published · v1.0</span></td>
-        </tr>
-        <tr>
-          <td><a class="mono" href="/specs/ap-m04/">AP-M04</a></td>
-          <td>P2</td>
-          <td>A finished-lot analytical assay, a contaminant-only report and a by-input confirmation are three distinct evidence classes with different identifiers.</td>
-          <td><span class="badge badge-pass">Published · v1.0</span></td>
-        </tr>
-        <tr>
-          <td><a class="mono" href="/specs/ap-m05/">AP-M05</a></td>
-          <td>P2</td>
-          <td>A limit of quantification converts into a maximum possible daily intake: concentration in mg/kg times serving in g/day, compared with the applicable exposure limit.</td>
-          <td><span class="badge badge-pass">Published · v1.0</span></td>
-        </tr>
-        <tr>
-          <td><a class="mono" href="/specs/ap-m06/">AP-M06</a></td>
-          <td>P3</td>
-          <td>A citation is classified by design, dose and chemical form; a dose ratio below one shows a borrowed claim that the finished product does not test.</td>
-          <td><span class="badge badge-pass">Published · v1.0</span></td>
-        </tr>
+      </thead>
+      <tbody>
+        {
+          map.map((entry) => (
+            <tr>
+              <td class="mono">
+                {entry.url ? (
+                  <a href={entry.url.replace('https://actaprobata.org', '')}>{entry.id}</a>
+                ) : (
+                  entry.id
+                )}
+              </td>
+              <td class="mono">{entry.pillar}</td>
+              <td>
+                {entry.status === 'published' ? (
+                  <span class="badge badge-pass">Published · v1.0</span>
+                ) : (
+                  <span class="badge badge-neutral">Scheduled</span>
+                )}
+              </td>
+            </tr>
+          ))
+        }
       </tbody>
     </table>
   </div>
 
   <p class="note">
-    Further AP-M specifications are published in verified batches. A specification is listed here only once its page is
-    complete; no placeholder entry is created in advance.
+    A specification is listed here only once its page is complete; scheduled identifiers carry no placeholder page.
   </p>
 </BaseLayout>

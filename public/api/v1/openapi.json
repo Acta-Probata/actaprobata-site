@@ -241,14 +241,60 @@
                 "name": {
                   "type": "string"
                 },
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "route": {
+                  "type": "string"
+                },
                 "scope": {
                   "type": "string"
                 },
-                "specifications": {
+                "published": {
                   "type": "array",
                   "items": {
                     "type": "string"
                   }
+                },
+                "scheduled": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "map": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "pillar": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "published",
+                    "scheduled"
+                  ]
+                },
+                "title": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "url": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
                 }
               }
             }

@@ -1,0 +1,158 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const path = '/specs/ap-m09/';
+const title = 'AP-M09 · Borrowed Ingredient Science (Generic Substitutions Citing Patented Trials) | Acta Probata';
+const description =
+  'AP-M09 defines the dose ratio and specification mismatch that separate a trial-tested extract from the generic ingredient or fraction dose placed on a label.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Taxonomy', href: '/taxonomy/' },
+  { name: 'AP-M09', href: '/specs/ap-m09/' },
+];
+
+const articleNode = {
+  '@type': 'TechArticle',
+  '@id': 'https://actaprobata.org/specs/ap-m09/#article',
+  headline: 'AP-M09 · Borrowed Ingredient Science (Generic Substitutions Citing Patented Trials)',
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-27',
+  dateModified: '2026-12-27',
+  author: { '@id': 'https://actaprobata.org/#organization' },
+  publisher: { '@id': 'https://actaprobata.org/#organization' },
+  mainEntityOfPage: 'https://actaprobata.org/specs/ap-m09/',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  isPartOf: { '@id': 'https://actaprobata.org/pillars/dosing/#collection' },
+};
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={[articleNode]}>
+  <p class="kicker">AP-M09 · Pillar P1 · v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
+  <h1>AP-M09 · Borrowed Ingredient Science (Generic Substitutions Citing Patented Trials)</h1>
+  <p class="lede">
+    Borrowed ingredient science is the citation of clinical trials on a characterised or patented extract while the
+    formula contains an uncharacterised generic, or 20 to 50 percent of the studied dose. The dose ratio and the
+    specification mismatch can be computed from the label and the paper alone.
+  </p>
+
+  <section id="definition">
+    <h2>01 · Technical Definition</h2>
+    <p>
+      Ingredient science is a trial conducted on a defined ingredient: a named species and plant part, an extraction
+      solvent, a quantified marker titre and a stated daily dose. Borrowing that science means citing the trial
+      while the finished formula contains an ingredient that differs from the studied one in specification, or a
+      dose below the studied one.
+    </p>
+    <p>
+      Two substitutions are possible and combine. The specification substitution keeps the ingredient name and
+      changes its composition (same plant, lower marker titre, different solvent or part). The dose substitution
+      keeps the ingredient and multiplies the studied dose by a factor lower than one. A claim can be built on both
+      at once, which is why the specification examines them separately.
+    </p>
+  </section>
+
+  <section id="mechanism">
+    <h2>02 · Arithmetic or Regulatory Mechanism</h2>
+    <p>
+      The dose ratio is R = declared daily dose / studied dose of the cited trial. A ratio below one states the
+      fraction of the studied dose the label delivers. The specification substitution is assessed on the marker:
+      the marker amount per serving equals extract mass × titre, and the comparable ratio is the marker dose against
+      the marker dose of the studied extract.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Studied dose and extract</th>
+            <th>Label dose and extract</th>
+            <th>Ratio R on dose</th>
+            <th>Ratio on marker</th>
+            <th>Reading</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">300 mg at 10% marker</td><td class="mono">300 mg at 10% marker</td><td class="mono">1.00</td><td class="mono">1.00</td><td>Aligned</td></tr>
+          <tr><td class="mono">300 mg at 10% marker</td><td class="mono">300 mg at 2% marker</td><td class="mono">1.00</td><td class="mono">0.20</td><td>Same mass, one fifth of the marker</td></tr>
+          <tr><td class="mono">300 mg at 10% marker</td><td class="mono">60 mg at 10% marker</td><td class="mono">0.20</td><td class="mono">0.20</td><td>One fifth of the studied dose</td></tr>
+          <tr><td class="mono">300 mg at 10% marker</td><td class="mono">300 mg, titre not declared</td><td class="mono">1.00</td><td class="mono">not computable</td><td>Specification unverified</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      The last row is the common case: the label gives the same milligram quantity without a titre, so the
+      comparison stops at the mass and the marker comparison is recorded as not computable. When the label does
+      print the marker, the arithmetic of the third column reduces the claim to its real fraction.
+    </p>
+  </section>
+
+  <section id="signals">
+    <h2>03 · Objective Verification Signals</h2>
+    <p>
+      Five elements of the citation can be checked against the label: identifier, species and part, solvent, titre,
+      and dose.
+    </p>
+    <ul>
+      <li>A study identifier (DOI or PubMed) whose abstract states species, plant part, extraction solvent and marker titre.</li>
+      <li>The extract specification printed on the label: ratio where present, marker titre, solvent.</li>
+      <li>The dose ratio R and, where a titre is printed, the marker ratio.</li>
+      <li>The product tested by the study: ingredient, combination, or the finished branded product.</li>
+      <li>The form of the claim: ingredient evidence stated as such, or presented as finished-product evidence.</li>
+    </ul>
+
+    <p>
+      A citation list that names the trial, the species, the plant part and the extract titre can be checked in
+      minutes against the abstract; a list of author names and years cannot. The presence of the specification in the
+      label text is itself a verification signal.
+    </p>
+  </section>
+
+  <section id="exceptions">
+    <h2>04 · Legitimate Exceptions &amp; Boundaries</h2>
+    <p>
+      Using a licensed or otherwise characterised ingredient at the exact grade, the exact specification and the
+      exact dose of the published human trials is scientifically receivable. It is presented transparently as
+      ingredient-level evidence: the study tested that ingredient, at that dose, in that population.
+    </p>
+    <p>
+      The specification does not require a finished-product trial for every formula. It records whether the evidence
+      cited matches the ingredient in the bottle, and whether the text says so. A matched ingredient citation and a
+      borrowed one are distinguished by the two ratios of section 02 and by the declared specification.
+    </p>
+
+    <p>
+      A worked comparison shows the arithmetic. A trial of 300 mg of an extract titrated at 10% marker delivers
+      30 mg of marker per day. A label declaring 300 mg of a 2% extract delivers 6 mg: the ratio on mass is 1.00
+      while the ratio on marker is 0.20. Both lines print the same milligram quantity.
+    </p>
+
+    <p>
+      A matched ingredient citation is a legitimate evidentiary unit. The study tested a defined extract at a
+      defined dose in a defined population; the label declares the same extract at the same dose; the text states
+      that the evidence is ingredient-level. Nothing in this specification asks a brand to run a trial on the
+      finished product: it asks the claim to stay within what the cited study measured.
+    </p>
+    <p>
+      Two questions settle the boundary in practice: is the extract specification printed in the paper reproducible
+      from the label wording, and is the daily dose at least equal to the studied dose? Where both answers are yes,
+      the citation is recorded as matched. Where either answer is no, the difference is recorded as the two ratios of
+      section 02, without an inference about intent.
+    </p>
+  </section>
+
+  <section id="references">
+    <h2>05 · Primary References</h2>
+    <ul>
+      <li><a href="https://eur-lex.europa.eu/eli/reg/1924/2006/oj">Regulation (EC) No 1924/2006</a> on nutrition and health claims made on foods.</li>
+      <li><a href="https://www.equator-network.org/reporting-guidelines/consort/">CONSORT 2010 statement</a> — reporting standard for randomised trials.</li>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/">PubMed</a> — bibliographic index for the cited trials.</li>
+      <li><a href="https://www.efsa.europa.eu/en/topics/topic/health-claims">EFSA — health claims</a>.</li>
+    </ul>
+    <p class="note">
+      Pillar: <a href="/pillars/dosing/">P1 · Dosing &amp; Stoichiometry</a> · Neighbouring specifications:
+      <a href="/specs/ap-m06/">AP-M06</a>, <a href="/specs/ap-m08/">AP-M08</a>,
+      <a href="/specs/ap-m14/">AP-M14</a> · Tool: <a href="/coa-check/">COA PDF Inspector</a>.
+    </p>
+  </section>
+</BaseLayout>

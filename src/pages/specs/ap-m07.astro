@@ -1,0 +1,177 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const path = '/specs/ap-m07/';
+const title = 'AP-M07 · Unstandardized Extraction Ratios ("10:1 / 20:1") & Carrier Excipient Dilution | Acta Probata';
+const description =
+  'AP-M07 defines why an extraction ratio such as 10:1 or 20:1 states no marker content, and how carrier excipients dilute the declared extract mass.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Taxonomy', href: '/taxonomy/' },
+  { name: 'AP-M07', href: '/specs/ap-m07/' },
+];
+
+const articleNode = {
+  '@type': 'TechArticle',
+  '@id': 'https://actaprobata.org/specs/ap-m07/#article',
+  headline: 'AP-M07 · Unstandardized Extraction Ratios ("10:1 / 20:1") & Carrier Excipient Dilution',
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-27',
+  dateModified: '2026-12-27',
+  author: { '@id': 'https://actaprobata.org/#organization' },
+  publisher: { '@id': 'https://actaprobata.org/#organization' },
+  mainEntityOfPage: 'https://actaprobata.org/specs/ap-m07/',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  isPartOf: { '@id': 'https://actaprobata.org/pillars/dosing/#collection' },
+};
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={[articleNode]}>
+  <p class="kicker">AP-M07 · Pillar P1 · v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
+  <h1>AP-M07 · Unstandardized Extraction Ratios ("10:1 / 20:1") &amp; Carrier Excipient Dilution</h1>
+  <p class="lede">
+    An extract ratio such as 10:1 expresses only the mass of dried plant used per mass of extract. It does not
+    state the content of any marker compound. Without a quantified titre by a chromatographic method, a declared
+    500 mg of extract cannot be converted into a dose of active constituents.
+  </p>
+
+  <section id="definition">
+    <h2>01 · Technical Definition</h2>
+    <p>
+      An extraction ratio is a mass ratio between the dried starting material and the resulting extract: a 10:1
+      extract is produced from ten grams of dried plant for one gram of extract, and a 20:1 extract from twenty grams
+      for one gram. The ratio is an input-to-output record of an extraction step, not an analytical result. It says
+      nothing about the concentration of any molecule inside the extract.
+    </p>
+    <p>
+      A standardised extract states something different: the titre of a named marker compound measured by a
+      chromatographic method on the extract, for example 4% rosmarinic acid by HPLC, and the extraction solvent used
+      to obtain it. The ratio and the titre are independent variables. The same plant produces different marker
+      content at the same ratio when the solvent changes (water, ethanol, hydroethanolic mixture, supercritical CO2),
+      when temperature changes, or when a different plant part is extracted.
+    </p>
+    <p>
+      Carrier excipient dilution is the second part of the definition. A declared quantity of extract may include
+      carriers such as maltodextrin, starch or silicon dioxide. Those masses count inside the declared extract weight
+      while contributing no marker compound, so the dry-herb equivalence printed on the label overstates the quantity
+      of extract actually present.
+    </p>
+  </section>
+
+  <section id="mechanism">
+    <h2>02 · Arithmetic or Regulatory Mechanism</h2>
+    <p>
+      Let R be the extraction ratio and f the native marker fraction of the dried herb (mass of marker per mass of
+      herb). Mass conservation bounds the marker content of the extract: the extract cannot contain more marker than
+      the herb it came from, so the theoretical maximum titre is f × R, and the realised titre is lower by the losses
+      of the extraction. The ratio alone never fixes the titre.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Declared extract ratio</th>
+            <th>Dry-herb equivalent of 500 mg</th>
+            <th>Maximum titre if the herb carries 1% marker</th>
+            <th>Maximum marker in 500 mg</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">10:1</td><td class="mono">5,000 mg</td><td class="mono">10%</td><td class="mono">50 mg</td></tr>
+          <tr><td class="mono">20:1</td><td class="mono">10,000 mg</td><td class="mono">20%</td><td class="mono">100 mg</td></tr>
+          <tr><td class="mono">50:1</td><td class="mono">25,000 mg</td><td class="mono">50%</td><td class="mono">250 mg</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      The same arithmetic runs in the other direction. A 500 mg quantity whose measured titre is 0.5% delivers
+      2.5 mg of marker, whether it is labelled 10:1 or 50:1. The ratio cannot be converted into a dose; only
+      mass times titre gives the dose.
+    </p>
+    <p>
+      Carrier content transforms the dry-herb equivalence. If 500 mg labelled "10:1 extract" contains 50%, 80% or
+      100% carrier, the extract fraction and the actual dry-herb equivalent fall accordingly.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Declared "500 mg of 10:1 extract"</th>
+            <th>Extract fraction</th>
+            <th>Actual extract mass</th>
+            <th>Actual dry-herb equivalent</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Carrier absent</td><td class="mono">100%</td><td class="mono">500 mg</td><td class="mono">5,000 mg</td></tr>
+          <tr><td>Half carrier</td><td class="mono">50%</td><td class="mono">250 mg</td><td class="mono">2,500 mg</td></tr>
+          <tr><td>Heavy carrier</td><td class="mono">20%</td><td class="mono">100 mg</td><td class="mono">1,000 mg</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="signals">
+    <h2>03 · Objective Verification Signals</h2>
+    <p>
+      Four elements on the label and the certificate decide whether the extract content is verifiable: the marker
+      name with its titre, the analytical method, the extraction solvent, and the carrier declaration.
+    </p>
+    <ul>
+      <li>A quantified marker with unit and method, for example "standardised to 4% rosmarinic acid by HPLC".</li>
+      <li>The extraction solvent named (water, ethanol, hydroethanolic, supercritical CO2).</li>
+      <li>The ratio printed as a secondary attribute, not as a dose equivalence.</li>
+      <li>The excipient list and the carrier mass inside the declared extract quantity.</li>
+      <li>A certificate of analysis with a chromatographic titre per batch, not a by-input value.</li>
+    </ul>
+    <p>
+      The common label phrase "500 mg of 10:1 extract, equivalent to 5,000 mg of dried herb" without a titre is
+      recorded as unverifiable for content: the equivalence is arithmetic on the ratio, not a measurement.
+    </p>
+  </section>
+
+  <section id="exceptions">
+    <h2>04 · Legitimate Exceptions &amp; Boundaries</h2>
+    <p>
+      Two configurations are legitimate and are not captured by this specification. First, a standardised extract
+      that declares both the native ratio and a quantified analytical titre is fully informative; the ratio then
+      describes the manufacturing route and the titre carries the dose. Second, technological carriers are a normal
+      part of solid dosage forms: preblends at 0.1 to 1% are required for content uniformity of vitamins dosed in
+      micrograms (D3, K2, B9, B12), and micro-encapsulation matrices protect carotenoids and lipophiles against
+      oxidation.
+    </p>
+    <p>
+      A carrier is legitimate when it is declared. The specification concerns the case where a carrier mass is
+      presented as extract mass, or where an unstandardised ratio is presented as a dose equivalence. The finding is
+      about the documentation, not about the plant material.
+    </p>
+  </section>
+
+  <section id="references">
+    <h2>05 · Primary References</h2>
+    <ul>
+      <li>
+        <a href="https://www.edqm.eu/en/european-pharmacopoeia">European Pharmacopoeia (EDQM)</a> — general methods and
+        monographs for herbal drugs and herbal drug preparations.
+      </li>
+      <li>
+        <a href="https://www.ema.europa.eu/en/human-regulatory-overview/herbal-medicinal-products"
+          >EMA — herbal medicinal products</a
+        >.
+      </li>
+      <li><a href="https://eur-lex.europa.eu/eli/reg/2011/1169/oj">Regulation (EU) No 1169/2011</a> — food information to consumers.</li>
+      <li>
+        <a href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-C/section-101.36"
+          >21 CFR 101.36 — Nutrition labeling of dietary supplements</a
+        >.
+      </li>
+    </ul>
+    <p class="note">
+      Pillar: <a href="/pillars/dosing/">P1 · Dosing &amp; Stoichiometry</a> · Neighbouring specifications:
+      <a href="/specs/ap-m01/">AP-M01</a>, <a href="/specs/ap-m08/">AP-M08</a>,
+      <a href="/specs/ap-m16/">AP-M16</a> · Tool: <a href="/coa-check/">COA PDF Inspector</a>.
+    </p>
+  </section>
+</BaseLayout>

@@ -1,0 +1,156 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const path = '/specs/ap-m12/';
+const title = 'AP-M12 · UV-Vis Spectrophotometry Inflation vs. HPLC/UPLC Assay | Acta Probata';
+const description =
+  'AP-M12 explains why a non-separative UV-Vis reading sums every chromophore in the band, how much apparent content it can inflate, and why HPLC or LC-MS/MS is required to separate degradation products and isomers.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Taxonomy', href: '/taxonomy/' },
+  { name: 'AP-M12', href: '/specs/ap-m12/' },
+];
+
+const articleNode = {
+  '@type': 'TechArticle',
+  '@id': 'https://actaprobata.org/specs/ap-m12/#article',
+  headline: 'AP-M12 · UV-Vis Spectrophotometry Inflation vs. HPLC/UPLC Assay',
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-27',
+  dateModified: '2026-12-27',
+  author: { '@id': 'https://actaprobata.org/#organization' },
+  publisher: { '@id': 'https://actaprobata.org/#organization' },
+  mainEntityOfPage: 'https://actaprobata.org/specs/ap-m12/',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  isPartOf: { '@id': 'https://actaprobata.org/pillars/coa-analytics/#collection' },
+};
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={[articleNode]}>
+  <p class="kicker">AP-M12 · Pillar P2 · v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
+  <h1>AP-M12 · UV-Vis Spectrophotometry Inflation vs. HPLC/UPLC Assay</h1>
+  <p class="lede">
+    UV-Vis spectrophotometry measures every chromophore absorbing in the same band, so it inflates the apparent
+    content of a single compound. A chromatographic separation is required to isolate the molecule from its
+    degradation products and from its isomers.
+  </p>
+
+  <section id="definition">
+    <h2>01 · Technical Definition</h2>
+    <p>
+      A UV-Vis reading applies the Beer-Lambert law to the total absorbance of a sample at a given wavelength. Every
+      species in the cuvette that absorbs at that wavelength contributes additively, whether or not it is the
+      declared compound. A chromatographic assay first separates the mixture on a column and then quantifies the
+      resolved peak: only what elutes at the retention time of the standard counts.
+    </p>
+    <p>
+      Spectrophotometric inflation is the difference between the two results when a non-separative reading is
+      reported as the content of a single substance. The reading can exceed the true content because co-absorbing
+      molecules are counted in the same number.
+    </p>
+  </section>
+
+  <section id="mechanism">
+    <h2>02 · Arithmetic or Regulatory Mechanism</h2>
+    <p>
+      The reading is a sum over species: absorbance = path length × Σ (molar absorptivity × concentration) for every
+      absorber at the wavelength chosen. Where matrix components share the band, the reported concentration rises in
+      proportion to their contribution, commonly from 20% to 300% above the separated value on botanical matrices.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Analyte class</th>
+            <th>Non-separative reading</th>
+            <th>Species counted in the same band</th>
+            <th>Separative method required</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Proanthocyanidins and polyphenols</td><td>Colorimetric or UV at 280 nm</td><td>Reducing sugars, proteins, non-phenolic reductants</td><td>HPLC-UV or LC-MS/MS with a named standard</td></tr>
+          <tr><td>Anthocyanins</td><td>pH-differential visible reading</td><td>Other pigments in the extract</td><td>HPLC-DAD at the anthocyanin wavelengths</td></tr>
+          <tr><td>Curcuminoids</td><td>Visible reading near 420 nm</td><td>Other yellow pigments and co-extractives</td><td>HPLC-UV with the three curcuminoid peaks resolved</td></tr>
+          <tr><td>Beta-NMN around 260 nm</td><td>Single-wavelength UV reading</td><td>Nicotinamide from hydrolysis, alpha-anomer of NMN</td><td>HPLC-DAD or LC-MS/MS (and specific optical rotation on raw material)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      The beta-NMN case is instructive because the degradation products share the chromophore. Hydrolysis of NMN
+      gives nicotinamide, and the alpha-anomer differs only by linkage: both absorb near 260 nm, so a single
+      reading cannot distinguish the intact molecule from either. Separation is what makes the distinction. The
+      European authorisation of synthetic beta-NMN, (EU) 2026/2732, specifies chromatographic purity and, on the raw
+      material, a specific optical rotation of −49° to −51° to confirm anomeric identity.
+    </p>
+  </section>
+
+  <section id="signals">
+    <h2>03 · Objective Verification Signals</h2>
+    <p>
+      Four fields of a certificate expose the method: the method name, the wavelength, the sample preparation and
+      the treatment of degradation products.
+    </p>
+    <ul>
+      <li>The method column: UV-Vis against HPLC-UV, HPLC-DAD, UPLC or LC-MS/MS.</li>
+      <li>The wavelength or the colorimetric reagent named, which identifies a non-separative reading.</li>
+      <li>Separate reporting of degradation products and isomers (alpha-anomer, nicotinamide) with their own limits.</li>
+      <li>The standard used to quantify the peak: a named reference substance with a specified purity.</li>
+    </ul>
+  </section>
+
+  <section id="exceptions">
+    <h2>04 · Legitimate Exceptions &amp; Boundaries</h2>
+    <p>
+      UV-Vis remains a legitimate compendial control of identity when it is used as a secondary check next to a
+      chromatographic assay. The specification for the disodium salt of pyrroloquinoline quinone under (EU) 2018/1122
+      includes an absorbance ratio A322/A259 of 0.56 ± 0.03, an identity parameter; it complements an HPLC assay and
+      does not replace it.
+    </p>
+    <p>
+      The finding concerns the substitution of a non-separative result for a quantitative assay of a single
+      molecule. An identity ratio used as an identity ratio, and a chromatographic assay used as an assay, fall
+      outside the mechanism.
+    </p>
+
+    <p>
+      An assay that separates the analyte states its column, mobile phase, wavelength, retention time and system
+      suitability acceptance criteria. When a certificate prints a single wavelength and no chromatographic condition,
+      the reading is non-separative by construction; when it prints an assay by HPLC with a reference substance, the
+      content claim rests on a separation.
+    </p>
+    <p>
+      The order of magnitude explains why the distinction matters. A 20% inflation shifts the label comparison; a
+      300% inflation can turn a sub-clinical product into an apparently standardised one. Both effects disappear when
+      the method separates the molecule from the rest of the mixture that absorbs in the same band.
+    </p>
+
+    <p>
+      A certificate that reports an assay value without naming the method cannot be placed in either column. The
+      neutral treatment is to record the value as method-unverified and to request the analytical procedure; the
+      comparison with the label claim then waits on a document.
+    </p>
+
+    <p>
+      A label claim in milligrams and a spectrophotometric reading in absorbance units are not the same quantity: the
+      conversion goes through a calibration curve of a single standard and assumes that only that standard absorbs in
+      the band. The assumption is the part that a chromatographic separation tests.
+    </p>
+  </section>
+
+  <section id="references">
+    <h2>05 · Primary References</h2>
+    <ul>
+      <li><a href="https://eur-lex.europa.eu/eli/reg_impl/2018/1122/oj">Commission Implementing Regulation (EU) 2018/1122</a> — PQQ disodium salt specification (absorbance ratio).</li>
+      <li><a href="https://eur-lex.europa.eu/eli/reg_impl/2026/2732/oj">Commission Implementing Regulation (EU) 2026/2732</a> — beta-NMN specification (purity, specific optical rotation).</li>
+      <li><a href="https://www.edqm.eu/en/european-pharmacopoeia">European Pharmacopoeia (EDQM)</a> — spectrophotometric and chromatographic general methods.</li>
+      <li><a href="https://eur-lex.europa.eu/eli/reg/2011/1169/oj">Regulation (EU) No 1169/2011</a> — food information to consumers.</li>
+    </ul>
+    <p class="note">
+      Pillar: <a href="/pillars/coa-analytics/">P2 · Analytical &amp; Supply-Chain Integrity</a> · Neighbouring
+      specifications: <a href="/specs/ap-m04/">AP-M04</a>, <a href="/specs/ap-m05/">AP-M05</a>,
+      <a href="/specs/ap-m15/">AP-M15</a> · Tool: <a href="/coa-check/">COA PDF Inspector</a>.
+    </p>
+  </section>
+</BaseLayout>

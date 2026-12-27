@@ -1,0 +1,165 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const path = '/specs/ap-m13/';
+const title = 'AP-M13 · Missing Contaminant Speciation, MOAH Omissions & Expired Certificates (>18 Months) | Acta Probata';
+const description =
+  'AP-M13 covers USP <2232> speciation thresholds in µg/day, the MOAH limits of Regulation (EU) 2026/2695 applicable from 1 January 2027, and certificates older than eighteen months.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Taxonomy', href: '/taxonomy/' },
+  { name: 'AP-M13', href: '/specs/ap-m13/' },
+];
+
+const articleNode = {
+  '@type': 'TechArticle',
+  '@id': 'https://actaprobata.org/specs/ap-m13/#article',
+  headline: 'AP-M13 · Missing Contaminant Speciation, MOAH Omissions & Expired Certificates (>18 Months)',
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-27',
+  dateModified: '2026-12-27',
+  author: { '@id': 'https://actaprobata.org/#organization' },
+  publisher: { '@id': 'https://actaprobata.org/#organization' },
+  mainEntityOfPage: 'https://actaprobata.org/specs/ap-m13/',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  isPartOf: { '@id': 'https://actaprobata.org/pillars/coa-analytics/#collection' },
+};
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={[articleNode]}>
+  <p class="kicker">AP-M13 · Pillar P2 · v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
+  <h1>AP-M13 · Missing Contaminant Speciation, MOAH Omissions &amp; Expired Certificates (&gt;18 Months)</h1>
+  <p class="lede">
+    A contaminant certificate is complete only when the chemical form of arsenic and mercury is established where
+    the total exceeds the toxic-form limit, when mineral oil aromatic hydrocarbons are reported against the 2027
+    European limits, and when the document is attached to the batch actually sold.
+  </p>
+
+  <section id="definition">
+    <h2>01 · Technical Definition</h2>
+    <p>
+      Speciation is the measurement of a chemical form rather than a total element: inorganic arsenic against
+      organic arsenobetaïne, methylmercury against total mercury. A total result can be compliant while the toxic
+      form, if it were the whole total, would not be. Mineral oil aromatic hydrocarbons (MOAH, from C10 to C50) are
+      a contaminant class of petroleum origin that a metals-only report never measures. The age of a certificate is
+      a third dimension: a report eighteen months old describes a lot that has since been sold out.
+    </p>
+  </section>
+
+  <section id="mechanism">
+    <h2>02 · Arithmetic or Regulatory Mechanism</h2>
+    <p>
+      USP &lt;2232&gt; sets permitted daily exposures in micrograms per day. The total measurement is sufficient while
+      it stays below the limit attached to the toxic form; speciation by HPLC-ICP-MS becomes necessary above it.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Element</th>
+            <th>USP &lt;2232&gt; permitted daily exposure</th>
+            <th>When speciation is required</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Inorganic arsenic</td><td class="mono">15 µg/day</td><td>Total arsenic above 15 µg/day (marine and algal matrices rich in arsenobetaïne)</td></tr>
+          <tr><td>Cadmium</td><td class="mono">5 µg/day</td><td>Not applicable: the element is measured as such</td></tr>
+          <tr><td>Lead</td><td class="mono">5 µg/day</td><td>Not applicable: the element is measured as such</td></tr>
+          <tr><td>Total mercury</td><td class="mono">15 µg/day</td><td>Total mercury above 2 µg/day for methylmercury speciation</td></tr>
+          <tr><td>Methylmercury</td><td class="mono">2 µg/day</td><td>Reference limit for the speciated form</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Commission Regulation (EU) 2026/2695, adopted on 8 December 2026 and published on 9 December 2026, amends
+      Regulation (EU) 2023/915 and applies from 1 January 2027. It sets the first European caps for MOAH in food
+      supplements and in marine or algal oils. The analytical method is fixed by Commission Regulation
+      (EU) 2026/2696 and a monitoring recommendation for MOSH and MOAH, (EU) 2026/2698, accompanies the transition.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Application date</th>
+            <th>MOAH limit (C10 to C50)</th>
+            <th>Scope</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">1 January 2027</td><td class="mono">10.0 mg/kg</td><td>Food supplements; marine and algal oils</td></tr>
+          <tr><td class="mono">1 January 2030</td><td class="mono">5.0 mg/kg</td><td>Food supplements; marine and algal oils</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      The age rule is arithmetic: a certificate is compared with the current lot. A report dated more than eighteen
+      months before the sale, or not carrying the batch number printed on the pack, cannot be attached to the lot
+      under review. The <a href="/coa-check/">COA PDF Inspector</a> returns a WARN when the analysis date exceeds
+      eighteen months.
+    </p>
+  </section>
+
+  <section id="signals">
+    <h2>03 · Objective Verification Signals</h2>
+    <p>
+      Five fields decide the three gaps: a speciation column, the MOAH line, the analytical method, the certificate
+      date and the batch identifier.
+    </p>
+    <ul>
+      <li>A speciation marker (for example <code>speciation_performed</code> in OpenCOA v1.0) and the HPLC-ICP-MS method named for arsenic and mercury.</li>
+      <li>A MOAH result with its method, against the 10.0 mg/kg limit applicable from 1 January 2027.</li>
+      <li>The analysis date and the batch number, compared with the pack.</li>
+      <li>The laboratory certificate number, to confirm that the method is inside the accredited scope.</li>
+    </ul>
+  </section>
+
+  <section id="exceptions">
+    <h2>04 · Legitimate Exceptions &amp; Boundaries</h2>
+    <p>
+      When the total arsenic or mercury result sits below the limit attached to the toxic form, speciation is not
+      required: the total measurement already answers the question. Before 1 January 2027 the MOAH cap is not yet
+      applicable, and the monitoring recommendation (EU) 2026/2698 is the applicable instrument.
+    </p>
+    <p>
+      The specification reports the absence of a field as a missing verification signal, not as a finding on the
+      product. A certificate without a MOAH line for a marine oil sold after 1 January 2027 leaves the compliance
+      statement unproven; it does not by itself establish a concentration.
+    </p>
+
+    <p>
+      An exposure calculation makes the speciation rule concrete. A total arsenic result of 0.5 mg/kg with a 1 g
+      daily serving gives 0.5 µg/day, far below 15 µg/day: the total suffices. A result of 20 mg/kg on the same
+      serving gives 20 µg/day, above the threshold, and the inorganic fraction must be measured by HPLC-ICP-MS before
+      the comparison with 15 µg/day is made. The same arithmetic applies to mercury against the 2 µg/day
+      methylmercury limit.
+    </p>
+    <p>
+      The applicability date is part of the finding. A certificate issued before 2027 for a marine oil and printed
+      without a MOAH line does not fail a legal limit that did not yet apply; it is a document whose contaminant
+      statement will be incomplete after 1 January 2027.
+    </p>
+
+    <p>
+      The three gaps share one remedy, which is a complete certificate: a method line, a speciation result where the
+      threshold is crossed, a MOAH line for oils, and a date and batch number that match the pack.
+    </p>
+  </section>
+
+  <section id="references">
+    <h2>05 · Primary References</h2>
+    <ul>
+      <li><a href="https://doi.usp.org/USPNF/USPNF_M5291_02_01.html">USP &lt;2232&gt; Elemental Contaminants in Dietary Supplements</a>.</li>
+      <li><a href="https://eur-lex.europa.eu/eli/reg/2023/915/oj">Commission Regulation (EU) 2023/915</a>.</li>
+      <li><a href="https://eur-lex.europa.eu/eli/reg/2026/2695/oj">Commission Regulation (EU) 2026/2695</a> — MOAH limits from 1 January 2027.</li>
+      <li><a href="https://eur-lex.europa.eu/eli/reg/2026/2696/oj">Commission Regulation (EU) 2026/2696</a> — analytical method for mineral oil hydrocarbons.</li>
+      <li>Commission Recommendation (EU) 2026/2698 — monitoring of MOSH and MOAH.</li>
+    </ul>
+    <p class="note">
+      Pillar: <a href="/pillars/coa-analytics/">P2 · Analytical &amp; Supply-Chain Integrity</a> · Neighbouring
+      specifications: <a href="/specs/ap-m05/">AP-M05</a>, <a href="/specs/ap-m10/">AP-M10</a>,
+      <a href="/specs/ap-m16/">AP-M16</a> · Tool: <a href="/coa-check/">COA PDF Inspector</a>.
+    </p>
+  </section>
+</BaseLayout>

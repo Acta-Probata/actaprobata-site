@@ -1,0 +1,162 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const path = '/specs/ap-m14/';
+const title = 'AP-M14 · White-Label Contract Catalogs Marketed as Proprietary R&D | Acta Probata';
+const description =
+  'AP-M14 documents white-label contract catalogue formulas sold under several brands at identical milligram amounts, and separates them from a proprietary formula produced by a contract manufacturer on buyer specifications.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Taxonomy', href: '/taxonomy/' },
+  { name: 'AP-M14', href: '/specs/ap-m14/' },
+];
+
+const articleNode = {
+  '@type': 'TechArticle',
+  '@id': 'https://actaprobata.org/specs/ap-m14/#article',
+  headline: 'AP-M14 · White-Label Contract Catalogs Marketed as Proprietary R&D',
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-27',
+  dateModified: '2026-12-27',
+  author: { '@id': 'https://actaprobata.org/#organization' },
+  publisher: { '@id': 'https://actaprobata.org/#organization' },
+  mainEntityOfPage: 'https://actaprobata.org/specs/ap-m14/',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  isPartOf: { '@id': 'https://actaprobata.org/pillars/coa-analytics/#collection' },
+};
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={[articleNode]}>
+  <p class="kicker">AP-M14 · Pillar P2 · v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
+  <h1>AP-M14 · White-Label Contract Catalogs Marketed as Proprietary R&amp;D</h1>
+  <p class="lede">
+    An identical catalogue formula sold under several brands at the same milligram amounts and a price multiple of
+    three to eight is a supply arrangement, not a research programme. The specification separates that case from a
+    proprietary formula produced by a contract manufacturer on the buyer specifications.
+  </p>
+
+  <section id="definition">
+    <h2>01 · Technical Definition</h2>
+    <p>
+      A white-label catalogue formula is a finished product specification held by a contract manufacturer and sold to
+      several brand owners. The formula, the excipient list and the dosages are fixed by the manufacturer; the buyer
+      applies its own label. Proprietary research and development, by contrast, means that the buyer wrote the
+      specification: the actives, their grades, the assay limits and the release criteria.
+    </p>
+    <p>
+      The observable difference is in the documents: a catalogue formula reproduces the same milligram panel across
+      unrelated brands; a proprietary specification appears in the buyer's quality agreement and in the certificate
+      of analysis acceptance criteria, and cannot be changed without the buyer.
+    </p>
+
+    <p>
+      Contract manufacturing is a normal industry arrangement. The distinction this specification draws is
+      documentary: whether the buyer holds a specification of its own, or selects a finished formula from a catalogue
+      and applies a label.
+    </p>
+  </section>
+
+  <section id="mechanism">
+    <h2>02 · Arithmetic or Regulatory Mechanism</h2>
+    <p>
+      Two measurements make the case checkable: the panel identity and the price per daily dose. The panel identity
+      compares ingredient names and quantities across products; the price per daily dose divides the pack price by
+      the number of days at the label dose.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Observable</th>
+            <th>Catalogue formula resold</th>
+            <th>Proprietary specification</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Ingredient panel</td><td>Identical to the milligram across brands</td><td>Differs in actives, grades or amounts</td></tr>
+          <tr><td>Excipient list</td><td>Identical order and quantities</td><td>Set by the buyer specification</td></tr>
+          <tr><td>Certificate template</td><td>Same laboratory and same template across brands</td><td>Buyer acceptance criteria in the report</td></tr>
+          <tr><td>Price per daily dose</td><td>Multiples of three to eight for the same panel</td><td>Price follows the specification cost</td></tr>
+          <tr><td>Clinical evidence</td><td>Ingredient citations only, no finished-product trial</td><td>May include finished-product testing</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      The price multiple is not a finding in itself. It becomes a verification signal when the same formula is sold
+      under a different brand at a multiple of the first price and the more expensive label claims proprietary
+      research.
+    </p>
+
+    <p>
+      A price comparison is arithmetic: divide the pack price by the number of days at the label dose. Two brands
+      on the same panel with a three to eight multiple differ in label, distribution and claim. The comparison becomes
+      a signal when the higher-priced label asserts proprietary research on a formula already on sale under another
+      brand.
+    </p>
+  </section>
+
+  <section id="signals">
+    <h2>03 · Objective Verification Signals</h2>
+    <p>
+      Five items can be checked from public labels: panel, excipients, manufacturer identification, trademark
+      ownership and trial basis.
+    </p>
+    <ul>
+      <li>The ingredient panel and quantities, compared across brands.</li>
+      <li>The excipient list and its order.</li>
+      <li>The manufacturer identifier printed on the pack or declared in the certificate.</li>
+      <li>The owner of the formula trademark, when the brand claims exclusive research.</li>
+      <li>The trial basis: ingredient citations, or testing on the finished product.</li>
+    </ul>
+  </section>
+
+  <section id="exceptions">
+    <h2>04 · Legitimate Exceptions &amp; Boundaries</h2>
+    <p>
+      Contract manufacturing is legitimate and standard. A contract manufacturer accredited to GMP or ISO that
+      produces a proprietary formula on the buyer specification — with the active specifications, the quality control
+      and the lot release controlled by the buyer — is a different object from the resale of a standard catalogue
+      formula.
+    </p>
+    <p>
+      The specification compares documentation, not manufacturing arrangements. A brand that discloses the shared
+      supply and prices it as a commodity is outside the mechanism; a brand that presents a shared catalogue panel as
+      proprietary research is inside it.
+    </p>
+
+    <p>
+      The evidence basis can be checked in the same way: a catalogue formula is generally supported by ingredient
+      citations, while a proprietary specification may add testing on the finished product. The presence or absence of
+      such testing is a fact of the dossier, not an inference from the price.
+    </p>
+
+    <p>
+      The catalogue structure also leaves traces in the certificate: identical laboratory, identical report
+      template and identical batch-prefix patterns appear across brands that present themselves as separate
+      developers. These are public documents and can be compared without access to the brands.
+    </p>
+
+    <p>
+      Comparable formulas can be found from public listings without any confidential source: the panel, the order of
+      the excipients and the manufacturer code are printed on the pack under labelling rules. The comparison requires
+      care with dosage units, which are read in milligrams per serving and then multiplied by the daily serving count.
+    </p>
+  </section>
+
+  <section id="references">
+    <h2>05 · Primary References</h2>
+    <ul>
+      <li><a href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-111">21 CFR Part 111</a> — current good manufacturing practice for dietary supplements.</li>
+      <li><a href="https://www.iso.org/standard/65464.html">ISO 22000:2018</a> — food safety management systems.</li>
+      <li><a href="https://eur-lex.europa.eu/eli/reg/2011/1169/oj">Regulation (EU) No 1169/2011</a> — food information to consumers.</li>
+      <li><a href="https://www.iso.org/standard/66912.html">ISO/IEC 17025:2017</a> — testing laboratory competence.</li>
+    </ul>
+    <p class="note">
+      Pillar: <a href="/pillars/coa-analytics/">P2 · Analytical &amp; Supply-Chain Integrity</a> · Neighbouring
+      specifications: <a href="/specs/ap-m09/">AP-M09</a>, <a href="/specs/ap-m11/">AP-M11</a>,
+      <a href="/specs/ap-m15/">AP-M15</a> · Tool: <a href="/coa-check/">COA PDF Inspector</a>.
+    </p>
+  </section>
+</BaseLayout>

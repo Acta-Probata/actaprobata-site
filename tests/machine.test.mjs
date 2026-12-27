@@ -1,0 +1,133 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync } from 'node:fs';
+import { PILLARS, SPECIFICATIONS } from '../src/data/api-source.mjs';
+
+const ROOT = new URL('..', import.meta.url);
+const readBuffer = (relative) => readFileSync(new URL(relative, ROOT));
+const readText = (relative) => readBuffer(relative).toString('utf8');
+const readJson = (relative) => JSON.parse(readText(relative));
+
+test('api-catalog: RFC 9727 linkset identical at the three locations and no A2A agent card', () => {
+  const wellKnown = readJson('public/.well-known/api-catalog.json');
+  const wellKnownNoExt = readJson('public/.well-known/api-catalog');
+  const apiCopy = readJson('public/api/v1/api-catalog.json');
+  assert.deepEqual(wellKnown, wellKnownNoExt);
+  assert.deepEqual(wellKnown, apiCopy);
+  const link = wellKnown.linkset[0];
+  assert.equal(link.anchor, 'https://actaprobata.org/api/v1/');
+  assert.equal(link['service-desc'][0].href, 'https://actaprobata.org/api/v1/openapi.json');
+  assert.equal(link['service-desc'][0].type, 'application/vnd.oai.openapi+json;version=3.1');
+  assert.equal(link['service-doc'][0].href, 'https://actaprobata.org/tools/');
+  for (const url of [
+    'https://actaprobata.org/api/v1/index.json',
+    'https://actaprobata.org/llms-full.txt',
+    'https://actaprobata.org/data/croissant.json',
+  ]) {
+    assert.ok(link['service-meta'].some((entry) => entry.href === url), `service-meta missing ${url}`);
+  }
+  assert.equal(link['agent-card'], undefined);
+});
+
+test('croissant.json: Croissant 1.0 conformsTo, DOI citation, distribution sha256 and contentSize', () => {
+  const croissant = readJson('public/data/croissant.json');
+  assert.equal(croissant['@context']['@vocab'], 'https://schema.org/');
+  assert.equal(croissant['@context'].cr, 'http://mlcommons.org/croissant/');
+  assert.equal(croissant['@context'].dct, 'http://purl.org/dc/terms/');
+  assert.equal(croissant['@context'].sc, 'https://schema.org/');
+  assert.equal(croissant['dct:conformsTo'], 'http://mlcommons.org/croissant/1.0');
+  assert.equal(croissant.license, 'https://creativecommons.org/licenses/by/4.0/');
+  assert.match(croissant.citeAs, /10\.5281\/zenodo\.25690121/);
+
+  const files = croissant.distribution;
+  assert.equal(files.length, 3);
+  for (const relative of [
+    'schemas/opencoa-v1.0.schema.json',
+    'data/ap-taxonomy-v1.0.json',
+    'api/v1/taxonomy.json',
+  ]) {
+    const entry = files.find((item) => item.contentUrl === `https://actaprobata.org/${relative}`);
+    assert.ok(entry, `distribution missing ${relative}`);
+    assert.equal(entry['@type'], 'cr:FileObject');
+    const buffer = readBuffer(`public/${relative}`);
+    assert.equal(entry.sha256, createHash('sha256').update(buffer).digest('hex'), `sha256 mismatch for ${relative}`);
+    assert.equal(entry.contentSize, String(buffer.length), `contentSize mismatch for ${relative}`);
+  }
+});
+
+test('llms-full.txt: 17 AP-M codes, Zenodo DOI and the five numbered sections', () => {
+  const text = readText('public/llms-full.txt');
+  for (let index = 1; index <= 17; index += 1) {
+    const code = `AP-M${String(index).padStart(2, '0')}`;
+    assert.ok(text.includes(code), `llms-full missing ${code}`);
+    assert.ok(text.includes(`# ${code} · `), `llms-full missing the ${code} section heading`);
+  }
+  assert.ok(text.includes('10.5281/zenodo.25690121'));
+  assert.ok(text.includes('10.5281/zenodo.25690120'));
+  for (const heading of [
+    '01 · Technical Definition',
+    '02 · Arithmetic or Regulatory Mechanism',
+    '03 · Objective Verification Signals',
+    '04 · Legitimate Exceptions & Boundaries',
+    '05 · Primary References',
+  ]) {
+    assert.ok(text.includes(heading), `llms-full missing heading ${heading}`);
+  }
+  assert.ok(text.includes('Charter & Editorial Governance'));
+  for (const pillar of PILLARS) {
+    assert.ok(text.includes(`${pillar.id} · ${pillar.name}`), `llms-full missing pillar ${pillar.id}`);
+  }
+});
+
+test('AP-M17: K-YBGL and McCleary & Draga present; AOAC 995.16 not presented as a fungal method', () => {
+  const source = readText('src/pages/specs/ap-m17.astro');
+  assert.match(source, /K-YBGL/);
+  assert.match(source, /McCleary/);
+  assert.match(source, /AOAC 995\.16 is not a fungal method/i);
+  const llms = readText('public/llms-full.txt');
+  assert.match(llms, /K-YBGL/);
+  assert.match(llms, /McCleary/);
+});
+
+test('six pillar pages exist with CollectionPage JSON-LD and published specification links', () => {
+  const expected = {
+    'pillars/dosing': ['ap-m01', 'ap-m02', 'ap-m03', 'ap-m07', 'ap-m08', 'ap-m09', 'ap-m10'],
+    'pillars/coa-analytics': ['ap-m04', 'ap-m05', 'ap-m11', 'ap-m12', 'ap-m13', 'ap-m14', 'ap-m15', 'ap-m16', 'ap-m17'],
+    'pillars/clinical-evidence': ['ap-m06'],
+    'pillars/formulation-physics': [],
+    'pillars/regulatory': [],
+    'pillars/commercial-patterns': [],
+  };
+  for (const [route, specs] of Object.entries(expected)) {
+    const file = `src/pages/${route}.astro`;
+    assert.ok(existsSync(new URL(file, ROOT)), `missing ${file}`);
+    const source = readText(file);
+    assert.match(source, /'@type': 'CollectionPage'/);
+    for (const slug of specs) {
+      assert.ok(source.includes(`href="/specs/${slug}/"`), `${route} missing link to ${slug}`);
+    }
+    assert.ok(!/href="\/specs\/ap-m(1[89]|2[0-9]|3[0-9]|4[0-2])\/"/.test(source), `${route} links a scheduled identifier`);
+  }
+});
+
+test('17 published specification pages exist, with a chunk-ready lede and five numbered headings', () => {
+  for (const spec of SPECIFICATIONS) {
+    const slug = spec.canonical_url.replace('https://actaprobata.org/specs/', '').replace(/\/$/, '');
+    const file = `src/pages/specs/${slug}.astro`;
+    assert.ok(existsSync(new URL(file, ROOT)), `missing ${file}`);
+    const source = readText(file);
+    assert.match(source, /<p class="lede">/);
+    for (const heading of [
+      '01 · Technical Definition',
+      '02 · Arithmetic or Regulatory Mechanism',
+      '03 · Objective Verification Signals',
+      '04 · Legitimate Exceptions &amp; Boundaries',
+      '05 · Primary References',
+    ]) {
+      assert.ok(source.includes(heading), `${slug} missing heading ${heading}`);
+    }
+    assert.ok(source.includes('<table>'), `${slug} has no table`);
+    assert.ok(source.includes(`href="/pillars/`), `${slug} has no pillar link`);
+  }
+});

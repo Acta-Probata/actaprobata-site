@@ -2,7 +2,8 @@
  * Generates the static, machine-readable API under public/api/v1/ from the single source
  * of truth in src/data/api-source.mjs. Run automatically before every build (prebuild).
  */
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -14,6 +15,7 @@ import {
   SITE,
   SPECIFICATIONS,
   UPDATED_AT,
+  buildTaxonomyMap,
 } from '../src/data/api-source.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -57,6 +59,30 @@ const endpoints = [
     description: 'OpenAPI 3.1.0 description of every read-only endpoint on this site.',
     updated_at: UPDATED_AT,
   },
+  {
+    path: '/llms-full.txt',
+    url: `${SITE}/llms-full.txt`,
+    description: 'Single-document Markdown digest: Charter, OpenCOA v1.0, six pillars and the published AP-M specifications.',
+    updated_at: UPDATED_AT,
+  },
+  {
+    path: '/data/croissant.json',
+    url: `${SITE}/data/croissant.json`,
+    description: 'MLCommons Croissant 1.0 dataset description with SHA-256 and content size of each distribution file.',
+    updated_at: UPDATED_AT,
+  },
+  {
+    path: '/api/v1/api-catalog.json',
+    url: `${SITE}/api/v1/api-catalog.json`,
+    description: 'RFC 9727 / RFC 9264 linkset pointing to the OpenAPI description, documentation and metadata.',
+    updated_at: UPDATED_AT,
+  },
+  {
+    path: '/.well-known/api-catalog.json',
+    url: `${SITE}/.well-known/api-catalog.json`,
+    description: 'Well-known location of the RFC 9727 linkset (identical to /api/v1/api-catalog.json).',
+    updated_at: UPDATED_AT,
+  },
 ];
 
 writeFile('index.json', {
@@ -71,6 +97,9 @@ writeFile('index.json', {
   concept_doi: OPENCOA_STANDARD.concept_doi,
   zenodo_url: OPENCOA_STANDARD.zenodo_url,
   repository_url: OPENCOA_STANDARD.repository_url,
+  llms_full_url: `${SITE}/llms-full.txt`,
+  croissant_url: `${SITE}/data/croissant.json`,
+  api_catalog_url: `${SITE}/api/v1/api-catalog.json`,
   updated_at: UPDATED_AT,
   endpoints,
 });
@@ -82,6 +111,7 @@ writeFile('taxonomy.json', {
   source: `${SITE}/taxonomy/`,
   pillars: PILLARS,
   specifications: SPECIFICATIONS,
+  map: buildTaxonomyMap(),
 });
 
 writeFile('standards/opencoa.json', {
@@ -231,8 +261,24 @@ const openapi = {
               properties: {
                 id: { type: 'string' },
                 name: { type: 'string' },
+                url: { type: 'string', format: 'uri' },
+                route: { type: 'string' },
                 scope: { type: 'string' },
-                specifications: { type: 'array', items: { type: 'string' } },
+                published: { type: 'array', items: { type: 'string' } },
+                scheduled: { type: 'array', items: { type: 'string' } },
+              },
+            },
+          },
+          map: {
+            type: 'array',
+            items: {
+              type: 'object',
+              properties: {
+                id: { type: 'string' },
+                pillar: { type: 'string' },
+                status: { type: 'string', enum: ['published', 'scheduled'] },
+                title: { type: ['string', 'null'] },
+                url: { type: ['string', 'null'] },
               },
             },
           },
@@ -315,4 +361,89 @@ const openapi = {
 
 writeFile('openapi.json', openapi);
 
-console.log(`API generated in ${OUT}: ${['index.json', 'taxonomy.json', 'standards/opencoa.json', 'registry.json', 'openapi.json'].join(', ')}`);
+// ---------------------------------------------------------------------------
+// MLCommons Croissant 1.0 dataset description (hashes computed on the files)
+// ---------------------------------------------------------------------------
+function fileObject(relativePath, { name, description, encodingFormat }) {
+  const absolute = join(ROOT, 'public', relativePath);
+  const buffer = readFileSync(absolute);
+  return {
+    '@type': 'cr:FileObject',
+    '@id': `${SITE}/${relativePath}`,
+    name,
+    description,
+    contentUrl: `${SITE}/${relativePath}`,
+    encodingFormat,
+    sha256: createHash('sha256').update(buffer).digest('hex'),
+    contentSize: String(buffer.length),
+  };
+}
+
+const croissant = {
+  '@context': {
+    '@vocab': 'https://schema.org/',
+    cr: 'http://mlcommons.org/croissant/',
+    dct: 'http://purl.org/dc/terms/',
+    sc: 'https://schema.org/',
+  },
+  '@type': 'sc:Dataset',
+  name: 'Acta Probata — AP-M forensic taxonomy and OpenCOA v1.0 schema',
+  description:
+    'Machine-readable distribution of the Acta Probata forensic taxonomy (six pillars, 42 canonical identifiers, 17 published AP-M specifications) and of the OpenCOA v1.0 JSON Schema for dietary supplement certificates of analysis.',
+  url: `${SITE}/taxonomy/`,
+  version: '1.0.0',
+  datePublished: UPDATED_AT,
+  license: LICENSE_URL,
+  'dct:conformsTo': 'http://mlcommons.org/croissant/1.0',
+  citeAs:
+    'Acta Probata (2026). OpenCOA: Open JSON Schema and Verification Standard for Dietary Supplement Certificates of Analysis. Version 1.0.0. Zenodo. https://doi.org/10.5281/zenodo.25690121',
+  creator: { '@type': 'Organization', name: 'Acta Probata', url: SITE },
+  publisher: { '@type': 'Organization', name: 'Acta Probata', url: SITE },
+  distribution: [
+    fileObject('schemas/opencoa-v1.0.schema.json', {
+      name: 'opencoa-v1.0.schema.json',
+      description: 'OpenCOA v1.0 certificate-of-analysis JSON Schema, Draft 2020-12.',
+      encodingFormat: 'application/schema+json',
+    }),
+    fileObject('data/ap-taxonomy-v1.0.json', {
+      name: 'ap-taxonomy-v1.0.json',
+      description: 'AP-M taxonomy index: six pillars and the published specifications.',
+      encodingFormat: 'application/json',
+    }),
+    fileObject('api/v1/taxonomy.json', {
+      name: 'taxonomy.json',
+      description: 'Static API export of the AP-M taxonomy with verification signals, legitimate exceptions and primary references.',
+      encodingFormat: 'application/json',
+    }),
+  ],
+};
+
+writeFile('../../data/croissant.json', croissant);
+
+// ---------------------------------------------------------------------------
+// RFC 9727 api-catalog (RFC 9264 linkset), written to three identical locations
+// ---------------------------------------------------------------------------
+const apiCatalog = {
+  linkset: [
+    {
+      anchor: `${SITE}/api/v1/`,
+      'service-desc': [
+        { href: `${SITE}/api/v1/openapi.json`, type: 'application/vnd.oai.openapi+json;version=3.1' },
+      ],
+      'service-doc': [{ href: `${SITE}/tools/`, type: 'text/html' }],
+      'service-meta': [
+        { href: `${SITE}/api/v1/index.json`, type: 'application/json' },
+        { href: `${SITE}/llms-full.txt`, type: 'text/markdown' },
+        { href: `${SITE}/data/croissant.json`, type: 'application/json' },
+      ],
+    },
+  ],
+};
+
+writeFile('api-catalog.json', apiCatalog);
+writeFile('../../.well-known/api-catalog.json', apiCatalog);
+writeFile('../../.well-known/api-catalog', apiCatalog);
+
+console.log(
+  `API generated in ${OUT}: ${['index.json', 'taxonomy.json', 'standards/opencoa.json', 'registry.json', 'openapi.json', 'api-catalog.json'].join(', ')} + public/data/croissant.json + public/.well-known/api-catalog(.json)`,
+);

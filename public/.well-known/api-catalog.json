@@ -1,0 +1,33 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://actaprobata.org/api/v1/",
+      "service-desc": [
+        {
+          "href": "https://actaprobata.org/api/v1/openapi.json",
+          "type": "application/vnd.oai.openapi+json;version=3.1"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://actaprobata.org/tools/",
+          "type": "text/html"
+        }
+      ],
+      "service-meta": [
+        {
+          "href": "https://actaprobata.org/api/v1/index.json",
+          "type": "application/json"
+        },
+        {
+          "href": "https://actaprobata.org/llms-full.txt",
+          "type": "text/markdown"
+        },
+        {
+          "href": "https://actaprobata.org/data/croissant.json",
+          "type": "application/json"
+        }
+      ]
+    }
+  ]
+}

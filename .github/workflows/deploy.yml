@@ -31,10 +31,17 @@ jobs:
         run: npm run build
       - name: Configure Pages
         uses: actions/configure-pages@v5
+      - name: Build Pages artifact archive (includes .well-known)
+        run: |
+          tar --dereference --hard-dereference -cvf artifact.tar -C dist .
+          tar -tf artifact.tar | grep -q '\.well-known/api-catalog.json'
+          echo "artifact.tar built, .well-known/api-catalog.json present"
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
-          path: ./dist
+          name: github-pages
+          path: artifact.tar
+          retention-days: 1
 
   deploy:
     needs: build

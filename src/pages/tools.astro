@@ -78,17 +78,28 @@ const webPageNode = {
           <td class="mono">/scan</td>
           <td>Label &amp; Stoichiometry Scanner</td>
           <td>Applies the AP-M01, AP-M02 and AP-M03 arithmetic to a label entered by hand: blend bounds, capsule capacity, elemental share of a named chelate.</td>
-          <td><span class="badge badge-neutral">Planned · Sprint 1</span></td>
+          <td><span class="badge badge-neutral">Scheduled · Sprint 2</span></td>
         </tr>
         <tr>
           <td class="mono">/audit</td>
           <td>Multi-Bottle Stack Auditor</td>
           <td>Aggregates declared intakes across several products and compares the total with published upper intake levels and exposure limits.</td>
-          <td><span class="badge badge-neutral">Planned · Sprint 1</span></td>
+          <td><span class="badge badge-neutral">Scheduled · Sprint 2</span></td>
         </tr>
       </tbody>
     </table>
   </div>
+
+  <h2>Six structural pillars</h2>
+  <p>Every published specification belongs to one of the six pillars of the AP-M taxonomy.</p>
+  <ul>
+    <li><a href="/pillars/dosing/">P1 · Dosing &amp; Stoichiometry</a> — 7 published specifications</li>
+    <li><a href="/pillars/coa-analytics/">P2 · Analytical &amp; Supply-Chain Integrity</a> — 9 published specifications</li>
+    <li><a href="/pillars/clinical-evidence/">P3 · Clinical Evidence &amp; Scientific Authority</a> — 1 published, 7 scheduled</li>
+    <li><a href="/pillars/formulation-physics/">P4 · Formulation &amp; Packaging Physics</a> — 8 scheduled</li>
+    <li><a href="/pillars/regulatory/">P5 · Regulatory &amp; Cross-Border Safety</a> — 5 scheduled</li>
+    <li><a href="/pillars/commercial-patterns/">P6 · Commercial &amp; Authority Patterns</a> — 5 scheduled</li>
+  </ul>
 
   <h2>Machine-Readable API &amp; AI Integration</h2>
   <p>
@@ -124,6 +135,26 @@ const webPageNode = {
         <tr>
           <td class="mono"><a href="/api/v1/registry.json">/api/v1/registry.json</a></td>
           <td>Pre-launch schema of the Public Evidence Ledger (entries empty by design).</td>
+        </tr>
+        <tr>
+          <td class="mono"><a href="/api/v1/api-catalog.json">/api/v1/api-catalog.json</a></td>
+          <td>RFC 9727 / RFC 9264 linkset pointing to the OpenAPI description, the documentation and the metadata.</td>
+        </tr>
+        <tr>
+          <td class="mono"><a href="/.well-known/api-catalog.json">/.well-known/api-catalog.json</a></td>
+          <td>Well-known location of the same linkset.</td>
+        </tr>
+        <tr>
+          <td class="mono"><a href="/data/croissant.json">/data/croissant.json</a></td>
+          <td>MLCommons Croissant 1.0 dataset description with SHA-256 and content size of each distribution file.</td>
+        </tr>
+        <tr>
+          <td class="mono"><a href="/llms.txt">/llms.txt</a></td>
+          <td>Concise index of the site for agents and retrieval pipelines.</td>
+        </tr>
+        <tr>
+          <td class="mono"><a href="/llms-full.txt">/llms-full.txt</a></td>
+          <td>Single-document Markdown digest: Charter, OpenCOA v1.0, six pillars and the published specifications.</td>
         </tr>
       </tbody>
     </table>

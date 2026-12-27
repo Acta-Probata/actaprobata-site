@@ -62,6 +62,40 @@ mot pour mot.
    d'engagement dissimulé ou de résiliation entravée, jamais sur un cycle 30 ou 90 jours transparent
    et résiliable librement.
 
+## Taxonomie maître AP-M — schéma figé (6 piliers, 42 identifiants)
+
+Source unique : `src/data/api-source.mjs` (`PILLARS`, `SPECIFICATIONS`, `buildTaxonomyMap()`), qui alimente
+`/taxonomy`, `/pillars/*`, `/specs/*` et `/api/v1/taxonomy.json`. Les identifiants et URLs `AP-M01` à
+`AP-M06` sont inchangés. Un identifiant programmé n'a jamais de page ni de lien : il n'apparaît que
+comme ligne `Scheduled` sans lien mort.
+
+| Pilier | Page | Publiés | Programmés |
+| --- | --- | --- | --- |
+| P1 · Dosing & Stoichiometry | `/pillars/dosing/` | AP-M01–AP-M03, AP-M07–AP-M10 (7) | — |
+| P2 · Analytical & Supply-Chain Integrity | `/pillars/coa-analytics/` | AP-M04–AP-M05, AP-M11–AP-M17 (9) | — |
+| P3 · Clinical Evidence & Scientific Authority | `/pillars/clinical-evidence/` | AP-M06 (1) | AP-M18–AP-M24 (7) |
+| P4 · Formulation & Packaging Physics | `/pillars/formulation-physics/` | — | AP-M25–AP-M32 (8) |
+| P5 · Regulatory & Cross-Border Safety | `/pillars/regulatory/` | — | AP-M33–AP-M37 (5) |
+| P6 · Commercial & Authority Patterns | `/pillars/commercial-patterns/` | — | AP-M38–AP-M42 (5) |
+
+Maillage obligatoire : chaque fiche AP-M pointe vers son pilier parent, 2 à 3 fiches voisines et l'outil
+pertinent (`/coa-check` ou `/standards/opencoa`). Gabarit de fiche : 800–1 000 mots, bloc *chunk-ready*
+de ~50 mots sous le H1, cinq sections numérotées (`01 · Technical Definition`, `02 · Arithmetic or
+Regulatory Mechanism`, `03 · Objective Verification Signals`, `04 · Legitimate Exceptions & Boundaries`,
+`05 · Primary References`), au moins un tableau `<table>` chiffré, zéro nom de marque.
+
+## Couche machine (générée au build, jamais écrite à la main)
+
+- `/api/v1/*.json`, `/data/croissant.json`, `/api/v1/api-catalog.json` et `/.well-known/api-catalog(.json)` :
+  `scripts/gen-api.mjs` (hooks `prebuild` et `pretest`).
+- `/llms-full.txt` : `scripts/gen-llms-full.mjs` (concatène Charter, OpenCOA, 6 piliers et les 17 fiches).
+- Croissant 1.0 : `sha256` et `contentSize` calculés sur les fichiers réellement générés.
+- `api-catalog` = Linkset RFC 9264 / RFC 9727 (`service-desc` OpenAPI 3.1, `service-doc`, `service-meta`) ;
+  pas de fausse Agent Card A2A tant qu'aucun serveur A2A n'existe.
+- `.github/workflows/deploy.yml` archive `dist` avec `tar --dereference --hard-dereference` pour inclure
+  `./.well-known/` (contournement de actions/upload-pages-artifact#129) et vérifie l'archive par une
+  assertion bloquante avant `upload-artifact@v4` + `deploy-pages@v4`.
+
 ## Passerelles autorisées vers `xix.maison` (strictement plafonnées)
 
 1. **Transparence du financement** : `/charter` (section 02), footer de toutes les pages, nœud JSON-LD
@@ -76,9 +110,15 @@ aucun lien vers les pages produit de `xix.maison`.
 
 - **Sprint 0 — livré** : socle Astro, `DOCTRINE.md`, Charter, OpenCOA v1.0 (spécification + schéma +
   validateur), taxonomie AP-M01 à AP-M06, tests automatisés, déploiement GitHub Pages.
-- **Sprint 1** : `/coa-check` (PDF COA metadata et structure), `/scan` (étiquettes et stœchiométrie),
-  `/audit` (audit multi-flacons), extension de la série AP-M.
-- **Sprint 2** : études primaires anonymisées + DOI Zenodo.
+- **Sprint 1 — livré** : `/coa-check` (inspecteur PDF 100 % navigateur), couche machine `/api/v1/`
+  (index, taxonomy, standards/opencoa, registry, openapi 3.1.0), OpenCOA v1.0.0 archivé sur Zenodo
+  (DOI 10.5281/zenodo.25690121, concept 10.5281/zenodo.25690120).
+- **Sprint 2 — en cours** :
+  - Lot 1A-1 — livré : 6 pages piliers, 11 fiches `AP-M07`–`AP-M17`, `llms-full.txt`, Croissant 1.0,
+    `api-catalog` RFC 9727, correctif CI `.well-known`.
+  - Lot 1A-2 — à venir : `/scan` (avec OCR local auto-hébergé) et `/audit`. Sur `/tools`, `/scan`
+    reste `Scheduled — Sprint 2`.
+  - Études primaires anonymisées + DOI Zenodo.
 - **Sprint 3** : registre d'audits, en commençant par des marques européennes transparentes ;
   validation humaine obligatoire et notification préalable de 7 jours ouvrés (Charter 05).
 

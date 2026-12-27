@@ -1,0 +1,158 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const path = '/specs/ap-m11/';
+const title = 'AP-M11 · Raw-Material Supplier COAs Presented as Finished-Batch Testing | Acta Probata';
+const description =
+  'AP-M11 explains what a raw-material supplier certificate does not establish about the finished batch, and the identifiers that separate the two scopes in OpenCOA v1.0.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Taxonomy', href: '/taxonomy/' },
+  { name: 'AP-M11', href: '/specs/ap-m11/' },
+];
+
+const articleNode = {
+  '@type': 'TechArticle',
+  '@id': 'https://actaprobata.org/specs/ap-m11/#article',
+  headline: 'AP-M11 · Raw-Material Supplier COAs Presented as Finished-Batch Testing',
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-27',
+  dateModified: '2026-12-27',
+  author: { '@id': 'https://actaprobata.org/#organization' },
+  publisher: { '@id': 'https://actaprobata.org/#organization' },
+  mainEntityOfPage: 'https://actaprobata.org/specs/ap-m11/',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  isPartOf: { '@id': 'https://actaprobata.org/pillars/coa-analytics/#collection' },
+};
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={[articleNode]}>
+  <p class="kicker">AP-M11 · Pillar P2 · v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
+  <h1>AP-M11 · Raw-Material Supplier COAs Presented as Finished-Batch Testing</h1>
+  <p class="lede">
+    A supplier certificate of analysis documents an input lot. It cannot show whether the blend was homogeneous,
+    whether each capsule carries the declared dose, or whether the finished batch stayed within contaminant and
+    microbiological limits after mixing and encapsulation.
+  </p>
+
+  <section id="definition">
+    <h2>01 · Technical Definition</h2>
+    <p>
+      A certificate of analysis has a scope: the material and the stage of production it covers. A raw-material
+      supplier certificate covers an input lot held before blending. A finished-batch certificate covers the lot as
+      assembled, mixed, encapsulated or compressed, and placed on the market. The two answer different questions and
+      carry different sample identifications.
+    </p>
+    <p>
+      OpenCOA v1.0 names the distinction in the field <code>scope</code>: the value <code>finished_product</code>
+      covers the assembled lot, and <code>raw_material</code> covers an input material only. When a supplier
+      certificate is published as if it were finished-lot testing, the document class is misstated even when every
+      value on it is accurate for the input.
+    </p>
+  </section>
+
+  <section id="mechanism">
+    <h2>02 · Arithmetic or Regulatory Mechanism</h2>
+    <p>
+      Three operations happen between the input lot and the finished batch: blending, dosage forming and packaging.
+      Each creates failure modes that no input certificate can observe.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Failure mode after the input stage</th>
+            <th>Why a raw-material certificate cannot address it</th>
+            <th>Test that addresses it</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Blend segregation and content uniformity</td><td>The certificate describes the input, not the mix</td><td>Blend uniformity sampling and finished-lot assay</td></tr>
+          <tr><td>Per-capsule or per-tablet potency</td><td>Dosing weight and powder flow are not measured on inputs</td><td>Finished-lot assay by unit or by batch</td></tr>
+          <tr><td>Cross-contamination between runs</td><td>Line cleaning and carry-over belong to the finished process</td><td>Finished-lot contaminants and microbiology</td></tr>
+          <tr><td>Degradation during processing</td><td>Heat, moisture and compression act on the blend</td><td>Finished-lot assay of the declared actives</td></tr>
+          <tr><td>Final microbiological load</td><td>Water activity and handling change after the input stage</td><td>Finished-lot microbiology (TAMC, TYMC, pathogens)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Content uniformity is a mass-fraction problem. A 1 mg active in a 500 mg capsule is 0.2% by mass; with
+      twenty ingredients of similar low mass, the mixing step decides whether each unit receives 0.8 mg or 1.2 mg.
+      That variance is invisible in an input certificate and appears only in finished-lot sampling.
+    </p>
+  </section>
+
+  <section id="signals">
+    <h2>03 · Objective Verification Signals</h2>
+    <p>
+      Four identifiers separate the document classes: sample identification, dates, the declared scope and the
+      presence of a finished-lot assay.
+    </p>
+    <ul>
+      <li>The sample identification on the report equals the batch number printed on the pack.</li>
+      <li>The analysis date is later than the manufacture date, not the date of the input lot.</li>
+      <li>In an OpenCOA v1.0 document, <code>scope</code> is <code>finished_product</code>; the <a href="/standards/opencoa/#validator">validator</a> returns WARN for <code>raw_material</code>.</li>
+      <li>At least one measured assay on the finished lot, plus contaminants and microbiology of that lot.</li>
+    </ul>
+    <p>
+      The <a href="/coa-check/">COA PDF Inspector</a> applies the same reading to a PDF certificate: sample
+      identification, analysis date, assay method and the presence of a by-input qualifier.
+    </p>
+  </section>
+
+  <section id="exceptions">
+    <h2>04 · Legitimate Exceptions &amp; Boundaries</h2>
+    <p>
+      A raw-material certificate is a legitimate document at its own stage: 21 CFR Part 111 requires identity
+      testing of dietary ingredients, and supplier documentation is part of incoming quality control. It becomes
+      sufficient for a market claim only when it is combined with finished-lot testing of at least one active, the
+      elemental contaminants and the microbiological load.
+    </p>
+    <p>
+      For botanical inputs, identity testing (macroscopic, microscopic or chromatographic) belongs to the raw
+      material stage and is not replaced by finished-lot testing. The specification separates the two scopes; it
+      does not treat one as a substitute for the other.
+    </p>
+
+    <p>
+      Finished-lot testing has its own limits and they are stated in the same neutral terms. Sampling one unit from
+      a batch does not prove every unit; a certificate covers the lot sampled, at the date printed, and does not
+      replace blend validation records or stability data. The specification compares two document classes, not two
+      laboratories.
+    </p>
+    <p>
+      In practice the comparison is made on identifiers before any value. If the batch number on the report matches
+      the pack and the analysis date follows the manufacture date, the document class can be established; if not, the
+      report is recorded for the scope it declares and the finished-lot question stays open.
+    </p>
+
+    <p>
+      Two documents can come from the same laboratory on the same day: one for the input lot, one for the finished
+      lot. The scope line and the sample identification separate them, and the reading is the same for both: the
+      report covers what it sampled.
+    </p>
+
+    <p>
+      Where a manufacturer buys a blended premix and encapsulates it, two input certificates may exist for one
+      finished lot. Neither replaces the finished-lot certificate: the scope test applies to the report that names
+      the batch printed on the pack.
+    </p>
+  </section>
+
+  <section id="references">
+    <h2>05 · Primary References</h2>
+    <ul>
+      <li><a href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-111">21 CFR Part 111</a> — current good manufacturing practice for dietary supplements.</li>
+      <li><a href="https://www.iso.org/standard/66912.html">ISO/IEC 17025:2017</a> — competence of testing and calibration laboratories.</li>
+      <li><a href="https://doi.usp.org/USPNF/USPNF_M5291_02_01.html">USP &lt;2232&gt; Elemental Contaminants in Dietary Supplements</a>.</li>
+      <li><a href="https://eur-lex.europa.eu/eli/reg/2023/915/oj">Commission Regulation (EU) 2023/915</a> — maximum levels for certain contaminants in food.</li>
+    </ul>
+    <p class="note">
+      Pillar: <a href="/pillars/coa-analytics/">P2 · Analytical &amp; Supply-Chain Integrity</a> · Neighbouring
+      specifications: <a href="/specs/ap-m04/">AP-M04</a>, <a href="/specs/ap-m14/">AP-M14</a>,
+      <a href="/specs/ap-m15/">AP-M15</a> · Tool: <a href="/coa-check/">COA PDF Inspector</a>.
+    </p>
+  </section>
+</BaseLayout>

@@ -1,0 +1,157 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const path = '/specs/ap-m08/';
+const title = 'AP-M08 · Compound Salt Weight vs. Elemental Labeling & Stereoisomer Dilution | Acta Probata';
+const description =
+  'AP-M08 gives the theoretical elemental share of twelve mineral salts, the arithmetic of compound weight against elemental labelling, and the stereoisomer cases of vitamins K2 and E.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Taxonomy', href: '/taxonomy/' },
+  { name: 'AP-M08', href: '/specs/ap-m08/' },
+];
+
+const articleNode = {
+  '@type': 'TechArticle',
+  '@id': 'https://actaprobata.org/specs/ap-m08/#article',
+  headline: 'AP-M08 · Compound Salt Weight vs. Elemental Labeling & Stereoisomer Dilution',
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-27',
+  dateModified: '2026-12-27',
+  author: { '@id': 'https://actaprobata.org/#organization' },
+  publisher: { '@id': 'https://actaprobata.org/#organization' },
+  mainEntityOfPage: 'https://actaprobata.org/specs/ap-m08/',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  isPartOf: { '@id': 'https://actaprobata.org/pillars/dosing/#collection' },
+};
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={[articleNode]}>
+  <p class="kicker">AP-M08 · Pillar P1 · v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
+  <h1>AP-M08 · Compound Salt Weight vs. Elemental Labeling &amp; Stereoisomer Dilution</h1>
+  <p class="lede">
+    The elemental share of a mineral salt follows from its formula, molar mass and hydration state. A declared
+    elemental amount above the theoretical share of the named compound cannot come from that compound alone. The
+    same arithmetic applies to stereoisomers, where inactive forms can fill a declared milligram weight.
+  </p>
+
+  <section id="definition">
+    <h2>01 · Technical Definition</h2>
+    <p>
+      A mineral label can express the amount as the compound mass (magnesium bisglycinate 1,000 mg) or as the
+      elemental mass (magnesium 100 mg). The two are linked by the elemental share of the compound, a fixed number
+      derived from its formula and from standard atomic weights. The share changes with the hydration state: a
+      hydrated salt carries water in its molar mass and therefore a lower elemental share per gram.
+    </p>
+    <p>
+      Stereoisomer dilution is the same arithmetic applied to spatial isomers. A milligram weight may contain the
+      active isomer only, or a mixture of active and inactive isomers. Vitamin K2 as menaquinone-7 has an all-trans
+      form and cis isomers that are chromatographically separable and not interchangeable; all-rac-alpha-tocopherol
+      contains eight stereoisomers including 2S forms that the alpha-TTP transport protein retains less than the RRR
+      form.
+    </p>
+  </section>
+
+  <section id="mechanism">
+    <h2>02 · Arithmetic or Regulatory Mechanism</h2>
+    <p>
+      The elemental share is the molar mass of the element divided by the molar mass of the compound, multiplied by
+      one hundred. The table states the theoretical share of each named salt, with the hydration state in the last
+      column; any declared pair (elemental amount, compound mass) is tested against these ceilings.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Compound</th>
+            <th>Formula</th>
+            <th>Molar mass (g/mol)</th>
+            <th>Elemental share</th>
+            <th>Hydration state and notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Magnesium bisglycinate</td><td class="mono">C4H8MgN2O4</td><td class="mono">172.42</td><td class="mono">14.10%</td><td>Anhydrous; theoretical maximum. Commercial grades typically 10 to 14%.</td></tr>
+          <tr><td>Magnesium oxide</td><td class="mono">MgO</td><td class="mono">40.30</td><td class="mono">60.30%</td><td>Anhydrous.</td></tr>
+          <tr><td>Trimagnesium dicitrate (3:2)</td><td class="mono">Mg3(C6H5O7)2</td><td class="mono">451.11</td><td class="mono">16.16%</td><td>Anhydrous; nonahydrate (613.25 g/mol): 11.89%.</td></tr>
+          <tr><td>Magnesium hydrogen citrate (1:1)</td><td class="mono">MgC6H6O7</td><td class="mono">214.41</td><td class="mono">11.34%</td><td>Anhydrous.</td></tr>
+          <tr><td>Monomagnesium malate (1:1)</td><td class="mono">C4H4MgO5</td><td class="mono">156.38</td><td class="mono">15.54%</td><td>Anhydrous; trihydrate (210.42 g/mol): 11.55%.</td></tr>
+          <tr><td>Zinc bisglycinate</td><td class="mono">C4H8N2O4Zn</td><td class="mono">213.50</td><td class="mono">30.62%</td><td>Anhydrous; monohydrate (231.51 g/mol): 28.24%. Commercial grades 20 to 28%.</td></tr>
+          <tr><td>Zinc gluconate</td><td class="mono">C12H22O14Zn</td><td class="mono">455.67</td><td class="mono">14.35%</td><td>Anhydrous; trihydrate (509.72 g/mol): 12.83%.</td></tr>
+          <tr><td>Zinc picolinate</td><td class="mono">C12H8N2O4Zn</td><td class="mono">309.59</td><td class="mono">21.12%</td><td>Anhydrous.</td></tr>
+          <tr><td>Zinc oxide</td><td class="mono">ZnO</td><td class="mono">81.38</td><td class="mono">80.34%</td><td>Anhydrous.</td></tr>
+          <tr><td>Calcium carbonate</td><td class="mono">CaCO3</td><td class="mono">100.09</td><td class="mono">40.04%</td><td>Anhydrous.</td></tr>
+          <tr><td>Tricalcium dicitrate</td><td class="mono">Ca3(C6H5O7)2</td><td class="mono">—</td><td class="mono">24.12%</td><td>Anhydrous; tetrahydrate USP (570.49 g/mol): 21.08%.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Di-magnesium malate (CAS 671197-50-5), assessed by EFSA as Mg2(OH)2C4H4O5, is a distinct complex specified at
+      20% elemental magnesium or more (analytical mean about 22.05%). It must not be confused with the 1:1
+      monomagnesium malate row above: the two carry different elemental shares and different formulas.
+    </p>
+    <p>
+      The verification is one division: elemental share implied = declared elemental amount / declared compound mass
+      × 100. For example, "magnesium 200 mg from magnesium bisglycinate 1,000 mg" implies 20.0%, which exceeds the
+      14.10% ceiling of the anhydrous salt. Pure bisglycinate at 1,000 mg delivers at most 141 mg; the remainder
+      requires a compound with a higher share, or a label that mixes the salt with magnesium oxide (60.30%).
+    </p>
+    <p>
+      For stereoisomers the reading is chromatographic. An all-trans menaquinone-7 content of 95% on a 100 mg K2
+      declaration leaves 5 mg of cis isomers; an all-rac-alpha-tocopherol declaration of 100 mg IU-equivalent covers
+      eight stereoisomers of which half are 2S forms with lower retention by alpha-TTP. The declared mass is a
+      mixture unless the isomer ratio is stated.
+    </p>
+  </section>
+
+  <section id="signals">
+    <h2>03 · Objective Verification Signals</h2>
+    <p>
+      Four label elements decide the calculation: the compound name, the hydration state, the isomer specification,
+      and the analytical method cited beside the amount.
+    </p>
+    <ul>
+      <li>The compound as named on the label, with its hydration state where printed (anhydrous, dihydrate, nonahydrate, trihydrate, monohydrate, tetrahydrate).</li>
+      <li>The elemental amount and the compound mass on the same line, both in milligrams.</li>
+      <li>For vitamins K2 and E, the isomer wording: "all-trans MK-7" against "MK-7", and "RRR-alpha-tocopherol" against "all-rac-alpha-tocopherol".</li>
+      <li>A chromatographic isomeric ratio (HPLC) in the certificate of analysis, not a by-input value.</li>
+    </ul>
+  </section>
+
+  <section id="exceptions">
+    <h2>04 · Legitimate Exceptions &amp; Boundaries</h2>
+    <p>
+      Hydrated salts, disclosed mixtures and stable synthetic forms are legitimate and are not findings. A hydrated
+      grade (nonahydrate citrate, trihydrate malate, monohydrate zinc bisglycinate) is fully admissible when the
+      hydration state is named. A buffered mixture that prints each compound and its mass can be checked against
+      each share separately.
+    </p>
+    <p>
+      Stable synthetic forms such as folic acid or cyanocobalamin are regulatory validated and biologically active;
+      the specification does not describe them as ineffective. It requires that they be identified by their exact
+      chemical form, because the milligram weight of a synthetic form and the weight of a natural isomer are not
+      interchangeable quantities.
+    </p>
+  </section>
+
+  <section id="references">
+    <h2>05 · Primary References</h2>
+    <ul>
+      <li><a href="https://www.ciaaw.org/atomic-weights.htm">CIAAW — Standard atomic weights</a>.</li>
+      <li><a href="https://pubchem.ncbi.nlm.nih.gov/">PubChem</a> — formulas, molar masses and CAS identifiers.</li>
+      <li><a href="https://eur-lex.europa.eu/eli/reg/2011/1169/oj">Regulation (EU) No 1169/2011</a> — Annex XIII nutrient reference values.</li>
+      <li>
+        <a href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-C/section-101.36"
+          >21 CFR 101.36 — Nutrition labeling of dietary supplements</a
+        >.
+      </li>
+    </ul>
+    <p class="note">
+      Pillar: <a href="/pillars/dosing/">P1 · Dosing &amp; Stoichiometry</a> · Neighbouring specifications:
+      <a href="/specs/ap-m03/">AP-M03</a>, <a href="/specs/ap-m07/">AP-M07</a>,
+      <a href="/specs/ap-m12/">AP-M12</a> · Tool: <a href="/standards/opencoa/">OpenCOA v1.0</a>.
+    </p>
+  </section>
+</BaseLayout>

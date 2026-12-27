@@ -1,0 +1,129 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const path = '/pillars/clinical-evidence/';
+const title = 'P3 · Clinical Evidence & Scientific Authority | Pillars | Acta Probata';
+const description =
+  'Pillar P3 covers the design, dose, chemical form and provenance of the studies and authorities cited in support of a supplement formula.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Taxonomy', href: '/taxonomy/' },
+  { name: 'P3 · Clinical Evidence & Scientific Authority', href: '/pillars/clinical-evidence/' },
+];
+
+const collectionNode = {
+  '@type': 'CollectionPage',
+  '@id': 'https://actaprobata.org/pillars/clinical-evidence/#collection',
+  url: 'https://actaprobata.org/pillars/clinical-evidence/',
+  name: 'P3 · Clinical Evidence & Scientific Authority',
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-27',
+  dateModified: '2026-12-27',
+  isPartOf: { '@id': 'https://actaprobata.org/#website' },
+  publisher: { '@id': 'https://actaprobata.org/#organization' },
+  hasPart: ['ap-m06'].map((slug) => ({
+    '@type': 'TechArticle',
+    '@id': `https://actaprobata.org/specs/${slug}/#article`,
+    url: `https://actaprobata.org/specs/${slug}/`,
+  })),
+};
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={[collectionNode]}>
+  <p class="kicker">Pillar P3 · v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
+  <h1>P3 · Clinical Evidence &amp; Scientific Authority</h1>
+  <p class="lede">
+    Pillar P3 covers the design, dose, chemical form and provenance of the studies and authorities cited in support
+    of a supplement formula: what a citation can support, and what it only borrows.
+  </p>
+
+  <h2>Scope of the pillar</h2>
+  <p>
+    A trial supports a statement only for the material, dose and population it studied. The pillar fixes the
+    arithmetic that compares a label with a citation: the dose ratio between the declared amount and the studied
+    amount, the chemical form or botanical grade tested, and the design class of the study (in vitro, animal,
+    uncontrolled questionnaire, randomised trial on an ingredient, randomised trial on the finished product).
+  </p>
+  <p>
+    The first specification, AP-M06, classifies citations by design, dose and chemical form. Its neighbour on the
+    dosing side, AP-M09 in pillar <a href="/pillars/dosing/">P1</a>, treats the commercial variant: citing trials of
+    a characterised or patented extract while formulating with an uncharacterised generic or a fraction of the dose.
+  </p>
+  <p>
+    Identifiers AP-M18 to AP-M24 are reserved for the remaining classes of the pillar: study quality, population and
+    duration, authority and expert-endorsement claims, and the citation practices built on them. They are
+    scheduled and carry no page until the text is complete.
+  </p>
+
+
+  <p>
+    The method of the pillar is bibliographic. A citation is opened, the design is read from the abstract, the dose
+    and chemical form are extracted, and the comparison with the label is written as a ratio. Where the paper is not
+    accessible, the record states what could not be verified rather than assuming a value.
+  </p>
+  <p>
+    The pillar also guards against two symmetric errors: treating a published trial as proof for every product that
+    shares an ingredient name, and treating a formula without its own randomised trial as invalid. The first is the
+    mechanism of AP-M06 and AP-M09; the second is excluded by the second charter guardrail, which admits transparent
+    ingredient-level evidence when species, grade, form and dose match.
+  </p>
+  <p>
+    Seven identifiers remain scheduled. They will cover the remaining classes of the pillar: study quality,
+    population and duration, authority claims and endorsement practices. Until each text is complete, the identifier
+    carries no page and no link.
+  </p>
+
+
+  <p>
+    A ratio is the smallest readable unit of the pillar: one number for the dose, one for the form. Where the study,
+    the label and the ratio are printed together, the reader needs no trust in the brand: the arithmetic exposes the
+    gap between the claim and the paper it cites.
+  </p>
+
+  <p>
+    A citation list is read as a list of claims about a paper, not as a paper. Each line is opened, classified and
+    compared with the label; the pillar publishes ratios and classifications, not verdicts on a brand. Where the
+    design is unclear in the abstract, the record marks the design as not established and states that the paper was
+    not accessible in full.
+  </p>
+  <h2>Specifications in this pillar</h2>
+  <p>One specification is published in version 1.0; seven identifiers are scheduled.</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Title</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="mono"><a href="/specs/ap-m06/">AP-M06</a></td><td>Citation Laundering (Preclinical Inflation &amp; Borrowed Ingredient Claims)</td><td><span class="badge badge-pass">Published · v1.0</span></td></tr>
+        <tr><td class="mono">AP-M18</td><td>Scheduled — identifier reserved</td><td><span class="badge badge-neutral">Scheduled</span></td></tr>
+        <tr><td class="mono">AP-M19</td><td>Scheduled — identifier reserved</td><td><span class="badge badge-neutral">Scheduled</span></td></tr>
+        <tr><td class="mono">AP-M20</td><td>Scheduled — identifier reserved</td><td><span class="badge badge-neutral">Scheduled</span></td></tr>
+        <tr><td class="mono">AP-M21</td><td>Scheduled — identifier reserved</td><td><span class="badge badge-neutral">Scheduled</span></td></tr>
+        <tr><td class="mono">AP-M22</td><td>Scheduled — identifier reserved</td><td><span class="badge badge-neutral">Scheduled</span></td></tr>
+        <tr><td class="mono">AP-M23</td><td>Scheduled — identifier reserved</td><td><span class="badge badge-neutral">Scheduled</span></td></tr>
+        <tr><td class="mono">AP-M24</td><td>Scheduled — identifier reserved</td><td><span class="badge badge-neutral">Scheduled</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>What the pillar does not cover</h2>
+  <p>
+    The laboratory question belongs to <a href="/pillars/coa-analytics/">P2</a>: whether the certificate measures
+    the finished lot and with which method. The dose arithmetic of a blend or a capsule belongs to
+    <a href="/pillars/dosing/">P1</a>. The pillar does not judge a product; it records whether the evidence cited
+    matches the ingredient, dose and form declared.
+  </p>
+
+  <h2>Tools</h2>
+  <ul>
+    <li><a href="/standards/opencoa/#validator">OpenCOA v1.0 validator</a> — checks a structured certificate.</li>
+    <li><a href="/coa-check/">COA PDF Inspector</a> — reads a PDF certificate.</li>
+    <li><a href="/taxonomy/">Forensic Taxonomy</a> — the six pillars and the 42 canonical identifiers.</li>
+  </ul>
+</BaseLayout>

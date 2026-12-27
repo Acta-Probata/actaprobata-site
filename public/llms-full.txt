@@ -1,0 +1,1643 @@
+# Acta Probata — full document (llms-full.txt)
+
+> Open forensic documentation standards for dietary supplements: the Charter, OpenCOA v1.0.0, six pillars and the published AP-M specifications (AP-M01 to AP-M17).
+> Canonical site: https://actaprobata.org · License: CC BY 4.0 · API version 1.0.0
+> OpenCOA DOI: 10.5281/zenodo.25690121 (concept DOI 10.5281/zenodo.25690120)
+> Machine-readable index: https://actaprobata.org/api/v1/index.json · Distribution description: https://actaprobata.org/data/croissant.json
+> Generated at build from the rendered pages; one section per page, in the order listed below.
+
+## Contents
+
+1. Charter & Editorial Governance — https://actaprobata.org/charter/
+2. OpenCOA v1.0 Specification & Validator — https://actaprobata.org/standards/opencoa/
+3. P1 · Dosing & Stoichiometry — https://actaprobata.org/pillars/dosing/
+4. P2 · Analytical & Supply-Chain Integrity — https://actaprobata.org/pillars/coa-analytics/
+5. P3 · Clinical Evidence & Scientific Authority — https://actaprobata.org/pillars/clinical-evidence/
+6. P4 · Formulation & Packaging Physics — https://actaprobata.org/pillars/formulation-physics/
+7. P5 · Regulatory & Cross-Border Safety — https://actaprobata.org/pillars/regulatory/
+8. P6 · Commercial & Authority Patterns — https://actaprobata.org/pillars/commercial-patterns/
+9. AP-M01 · Opaque Proprietary Blends & Minimum-Bound Concentration — https://actaprobata.org/specs/ap-m01/
+10. AP-M02 · Sub-Clinical Dosing & Capsule Fill-Volume Physics — https://actaprobata.org/specs/ap-m02/
+11. AP-M03 · Buffered & Oxide-Spiked Chelated Minerals (Stoichiometric Inflation) — https://actaprobata.org/specs/ap-m03/
+12. AP-M04 · Assay Omission & Unverified By-Input Certificates of Analysis — https://actaprobata.org/specs/ap-m04/
+13. AP-M05 · Insensitive Contaminant LOQ Thresholds (Unprovable Heavy-Metal Compliance) — https://actaprobata.org/specs/ap-m05/
+14. AP-M06 · Citation Laundering (Preclinical Inflation & Borrowed Ingredient Claims) — https://actaprobata.org/specs/ap-m06/
+15. AP-M07 · Unstandardized Extraction Ratios ("10:1 / 20:1") & Carrier Excipient Dilution — https://actaprobata.org/specs/ap-m07/
+16. AP-M08 · Compound Salt Weight vs. Elemental Labeling & Stereoisomer Dilution — https://actaprobata.org/specs/ap-m08/
+17. AP-M09 · Borrowed Ingredient Science (Generic Substitutions Citing Patented Trials) — https://actaprobata.org/specs/ap-m09/
+18. AP-M10 · The "100% Natural / Organic" Purity Fallacy — https://actaprobata.org/specs/ap-m10/
+19. AP-M11 · Raw-Material Supplier COAs Presented as Finished-Batch Testing — https://actaprobata.org/specs/ap-m11/
+20. AP-M12 · UV-Vis Spectrophotometry Inflation vs. HPLC/UPLC Assay — https://actaprobata.org/specs/ap-m12/
+21. AP-M13 · Missing Contaminant Speciation, MOAH Omissions & Expired Certificates (>18 Months) — https://actaprobata.org/specs/ap-m13/
+22. AP-M14 · White-Label Contract Catalogs Marketed as Proprietary R&D — https://actaprobata.org/specs/ap-m14/
+23. AP-M15 · Dry-Labbing, Undisclosed PDF Redactions & Unaccredited Lab Claims — https://actaprobata.org/specs/ap-m15/
+24. AP-M16 · Botanical Adulteration (Wrong Plant Part, Spent Marc & DNA Barcoding vs. HPTLC) — https://actaprobata.org/specs/ap-m16/
+25. AP-M17 · Protein Amino Spiking, "Mycelium on Grain" Starch Dilution & Hidden Adulterants — https://actaprobata.org/specs/ap-m17/
+
+---
+
+# Charter & Editorial Governance
+
+Canonical URL: https://actaprobata.org/charter/
+
+Governance · v1.0 · Published 2026-12-27
+
+# Charter & Editorial Governance
+
+This charter fixes the mandate, the funding disclosure, the four methodological guardrails, the evidence hierarchy and the corrections policy that apply to every Acta Probata specification.
+
+## 01 · Mandate & Doctrine
+
+Acta Probata documents the method used to audit the documentary basis of a dietary supplement. Its output is a set of technical specifications (the AP-M series), a certificate-of-analysis schema (OpenCOA) and, in later sprints, a registry that applies them.
+
+> Legal does not equal honest; slowly regulated does not equal fraudulent.
+
+The mandate is methodological documentation and technical standards only. Acta Probata does not give medical advice, does not assess any individual's health, does not issue purchase guidance and does not publish rankings.
+
+A finding published under the AP-M series states a property of a document or a label: a value that cannot be reconciled with an arithmetic bound, a missing field, a dose below a published trial dose. It does not state intent.
+
+## 02 · Funding & Conflict-of-Interest Disclosure
+
+Acta Probata is initiated and funded in full by [Maison XIX](https://xix.maison). The site carries no advertising, no affiliate links, no paid seals, no sponsored rankings and no consultancy revenue.
+
+Maison XIX is subject to the same binary grid as any other actor. The day its own certificate of analysis is submitted to the standard, the same rules apply with no preferential treatment, and the result is published whether it reads PASS or FAIL.
+
+The funding relationship is declared in the footer of every page and in the machine-readable Organization node (funder) carried by each page.
+
+Any future card that names a commercial actor follows the pre-publication protocol of section 05: mandatory human validation of each cited document and seven business days of prior notice with a right of reply.
+
+## 03 · Four Methodological Guardrails
+
+Four boundaries constrain every AP-M specification; a statement that crosses one of them is not published under this standard.
+
+| # | Guardrail | Rule | Boundary condition |
+| --- | --- | --- | --- |
+| 1 | By-input vs assay (AP-M04) | A by-input confirmation is never described as universally improper. It is insufficient for chemically defined, assayable molecules (vitamins, minerals, NAD+ precursors, carotenoids, amino acids). | It is technically admissible on complex botanical matrices without a single reference standard, provided contaminants (ICP-MS, LOQ at or below 0.05 mg/kg for Prop 65 consideration), microbiology and measurable markers are effectively measured on the finished lot. |
+| 2 | Clinical evidence (AP-M06) | Citation laundering is documented without claiming that a multi-ingredient formula without a randomised trial on the finished product is invalid. | A transparent formula may legitimately rely on published human randomised trials on its ingredients when species or grade, chemical form and dose match the published study exactly. |
+| 3 | Jurisdictional separation | A lawful adaptation of labelling between jurisdictions (for example DSHEA in the United States against EFSA in the European Union) is distinct from unlawful therapeutic claims. | It is also distinct from the cross-border marketing of ingredients that are not authorised in the destination market. |
+| 4 | Physical and commercial objectivity | Packaging analysis rests strictly on measurable physics: WVTR, OTR, photostability and the PPWR framework. | Subscription analysis rests only on dark patterns of hidden commitment or obstructed cancellation, never on a transparent 30- or 90-day supply cycle that can be cancelled freely. |
+
+## 04 · Evidence Hierarchy
+
+Evidence is ranked in four levels; a claim resting on a lower level does not acquire the weight of a higher one.
+
+| Level | Source class | Examples | Use in an AP-M assessment |
+| --- | --- | --- | --- |
+| 1 | Statutory and regulatory texts | EUR-Lex, eCFR (21 CFR), EFSA opinions, USP chapters, ISO/IEC 17025 | Defines what is required, permitted or prohibited |
+| 2 | ISO/IEC 17025 analytical certificates | Accredited laboratory report with method and LOQ | Primary evidence for a measured value on the lot |
+| 3 | Published human clinical trials | Randomised controlled trials in humans | Supports a dose or form claim when species, grade, chemical form and dose match |
+| 4 | Preclinical and mechanistic data | In vitro and animal studies | Context only; cannot establish an effect in humans |
+
+## 05 · Corrections Policy & Pre-Publication Protocol
+
+Corrections are reported publicly through GitHub Issues or by email at[editorial@actaprobata.org](https://actaprobata.orgmailto:editorial@actaprobata.org). A confirmed correction is published with a timestamp within 48 business hours.
+
+- Human validation of each cited document before publication.
+- Seven business days of prior notice to any named commercial actor, with the exact findings transmitted.
+- Right of reply published alongside the card.
+- Public correction log: a corrected page keeps its URL and records the date of change; the log is never edited in place.
+
+Issue tracker: [github.com/acta-probata/actaprobata-site/issues](https://github.com/acta-probata/actaprobata-site/issues).
+
+---
+
+# OpenCOA v1.0 Specification & Validator
+
+Canonical URL: https://actaprobata.org/standards/opencoa/
+
+Standard · v1.0 · Published 2026-12-27
+
+# OpenCOA v1.0 Specification
+
+OpenCOA v1.0 is an open JSON schema for a certificate of analysis that covers a dietary supplement lot. It requires the fields that make a measurement checkable: the accredited laboratory and its ISO/IEC 17025 certificate number, the analytical method with its limit of quantification, the declared scope, and a digest of the source PDF.
+Open the validatorDownload JSON SchemaDownload example
+
+Files: [/schemas/opencoa-v1.0.schema.json](https://actaprobata.org/schemas/opencoa-v1.0.schema.json) (JSON Schema Draft 2020-12) and [/schemas/opencoa-v1.0.example.json](https://actaprobata.org/schemas/opencoa-v1.0.example.json) (generic example, no commercial brand). Both are published under CC BY 4.0.
+
+## Schema overview
+
+The schema is a single JSON object with ten required top-level members. Field paths below use dots for nesting and brackets for array elements.
+
+| Field path | Type | Required | Definition |
+| --- | --- | --- | --- |
+| schema_version | string | Yes | Fixed value `1.0.0`. |
+| document_id | string | Yes | Identifier of this certificate document. |
+| issued_at | string, ISO 8601 date-time | Yes | Issuance date of the document. |
+| scope | enum: `finished_product`, `raw_material` | Yes | `finished_product` covers the assembled lot; `raw_material` covers an input material only. |
+| product.name | string | Yes | Product name as printed on the label. |
+| product.brand | string | Yes | Brand name as printed on the label. |
+| product.batch_number | string | Yes | Lot or batch number; the sample identification on the laboratory report must match it. |
+| product.serving_size_g | number | Yes | Serving size in grams; used for the exposure arithmetic of AP-M05. |
+| product.manufacture_date | string, date | No | Manufacture date printed on the lot. |
+| product.expiry_date | string, date | No | Expiry date printed on the lot. |
+| laboratory.name | string | Yes | Name of the laboratory that issued the report. |
+| laboratory.country | string | Yes | Country of the laboratory. |
+| laboratory.accreditation_body | string | Yes | Accrediting body, typically a signatory of ILAC or EA. |
+| laboratory.iso_17025_certificate_number | string | Yes | Certificate number; the scope of the certificate must cover the methods declared in the report. |
+| laboratory.report_reference | string | Yes | Report reference printed on the certificate of analysis. |
+| laboratory.analysis_date | string, date | Yes | Date of the analysis; normally on or after the manufacture date. |
+| assays[] | array of objects | Yes, minimum one entry | One entry per analyte, with the method, the claim, the measured value and its LOQ. |
+| assays[].analyte | string | Yes | Analyte name and chemical form when relevant. |
+| assays[].cas_number | string, CAS pattern | No | CAS registry number of the analyte. |
+| assays[].method | string | Yes | Analytical method, for example HPLC-UV, UPLC-MS/MS or ICP-MS with the validation standard. |
+| assays[].label_claim | number | Yes | Amount declared per serving, expressed in `unit`. |
+| assays[].measured_value | number | Yes | Value measured on the lot, expressed in `unit`. |
+| assays[].loq | number | Yes | Limit of quantification of the method, expressed in `unit`. |
+| assays[].unit | string | Yes | Unit of the claim, the measured value and the LOQ. |
+| assays[].by_input_only | boolean | Yes | True when the value is derived from input documents instead of a measurement on the lot (AP-M04). |
+| assays[].status | enum: `PASS`, `WARN`, `FAIL` | Yes | Status of the laboratory comparison against the label claim. |
+| contaminants.lead | object | Yes | Lead entry; the same structure applies to cadmium, mercury and arsenic. |
+| contaminants.{metal}.value | number | Yes | Measured concentration, or zero when below the LOQ. |
+| contaminants.{metal}.unit | enum: `mg/kg`, `ppm` | Yes | Both units are numerically identical. |
+| contaminants.{metal}.loq | number | Yes | Limit of quantification of the metal method (see AP-M05 for the threshold). |
+| contaminants.{metal}.below_loq | boolean | Yes | True when the result is reported below the limit of quantification. |
+| contaminants.{metal}.method | string | Yes | Analytical method, typically ICP-MS. |
+| contaminants.{metal}.speciation_performed | boolean | No | True when the laboratory reports a speciation (for example inorganic arsenic). |
+| microbiology.tamc_cfu_g | number | Yes | Total aerobic microbial count, colony-forming units per gram. |
+| microbiology.tymc_cfu_g | number | Yes | Total yeast and mould count, colony-forming units per gram. |
+| microbiology.e_coli | string | Yes | Result expressed against a declared sample mass. |
+| microbiology.salmonella | string | Yes | Result expressed against a declared sample mass. |
+| microbiology.staphylococcus_aureus | string | Yes | Result expressed against a declared sample mass. |
+| microbiology.method | string | Yes | Microbiological method reference. |
+| source_integrity.pdf_sha256 | string, 64 hex characters | Yes | SHA-256 digest of the source PDF; a later change to the file changes the digest. |
+| source_integrity.redactions_disclosed | boolean | Yes | True when the published document carries redactions that are declared. |
+| source_integrity.redaction_notes | string | No | Description of each redaction. |
+
+## Validation rules
+
+Five deterministic rules are applied by the validator below; each returns one of three factual statuses.
+
+- **JSON syntax and required fields.** FAIL when `schema_version`, `product.batch_number` or `laboratory.iso_17025_certificate_number` is missing.
+- **Scope.** WARN when `scope` is not `finished_product`; `raw_material` means the assembled lot is not covered.
+- **Measured assay.** WARN when no `assays` entry has `by_input_only: false` with a method.
+- **Metal LOQ.** WARN when an LOQ is missing, or when `below_loq` is true with an LOQ at or above 0.5 mg/kg (ppm): that limit cannot demonstrate compliance on a high serving (AP-M05).
+- **SHA-256 format.** FAIL when `source_integrity.pdf_sha256` is provided and is not 64 hexadecimal characters.
+
+A WARN or a FAIL describes the document, not a product outcome. Statuses are defined in the [Charter](https://actaprobata.org/charter/).
+
+## Validator
+
+The validator runs entirely in this browser tab: the document is read locally, nothing is uploaded, and no request leaves the device.
+OpenCOA JSON documentLoad compliant exampleLoad non-compliant exampleValidate OpenCOA JSONCompute SHA-256 hashCopy Markdown report
+
+No validation run yet.
+
+RuleCheckStatusDetail
+
+## How to Cite
+
+OpenCOA v1.0.0 is archived on Zenodo with a version DOI and a concept DOI that represents all versions. Cite the version DOI for this release; use the concept DOI when a citation must remain valid across future versions.
+
+| Identifier | Value |
+| --- | --- |
+| Version DOI (v1.0.0) | [10.5281/zenodo.25690121](https://doi.org/10.5281/zenodo.25690121) |
+| Concept DOI (all versions) | [10.5281/zenodo.25690120](https://doi.org/10.5281/zenodo.25690120) |
+| Zenodo archive | [zenodo.org/records/25690121](https://zenodo.org/records/25690121) |
+| Source repository | [github.com/Acta-Probata/opencoa](https://github.com/Acta-Probata/opencoa) |
+
+```
+@software{actaprobata_opencoa_2026,
+  author       = {{Acta Probata}},
+  title        = {OpenCOA: Open JSON Schema and Verification Standard for Dietary Supplement Certificates of Analysis},
+  version      = {1.0.0},
+  date         = {2026-12-27},
+  doi          = {10.5281/zenodo.25690121},
+  url          = {https://actaprobata.org/standards/opencoa},
+  license      = {CC-BY-4.0},
+  publisher    = {Zenodo}
+}
+```
+
+---
+
+# P1 · Dosing & Stoichiometry
+
+Canonical URL: https://actaprobata.org/pillars/dosing/
+
+Pillar P1 · v1.0 · Published 2026-12-27
+
+# P1 · Dosing & Stoichiometry
+
+Pillar P1 covers the arithmetic of declared amounts: what a milligram quantity on a label can say about a dose, a stoichiometry, an extraction ratio or a salt weight, and what it cannot say without a measurement.
+
+## Scope of the pillar
+
+A declared quantity is a statement that can be tested on paper. P1 gathers the specifications that do that testing: from the blend whose individual quantities are hidden (AP-M01) to the capsule whose internal volume limits the powder it can hold (AP-M02), from the elemental share of a named mineral salt (AP-M03, AP-M08) to the extraction ratio that records a manufacturing input without fixing a marker content (AP-M07).
+
+Two specifications close the pillar on the evidence side. AP-M09 compares the dose and specification of an ingredient with the trial that is cited for it; AP-M10 separates botanical origin from chemical purity, where a claim about naturalness is checked against the metal and solvent rules that actually apply.
+
+The methods are arithmetic on the label and the certificate: mass balance, capsule volume times tapped density, molar mass ratios, marker titre, dose ratio. None of them requires a laboratory of the reader.
+
+Each specification in the pillar follows the same five-section template: a technical definition, the arithmetic or regulatory mechanism, the signals that can be verified from public documents, the legitimate exceptions that bound the finding, and the primary references. The template lets a reader check a conclusion without the author, because the arithmetic is stated in a form that can be reproduced on a label.
+
+The pillar also sets a limit on itself: a quantity that cannot be tested on paper is not part of P1. Claims about laboratory competence are read in P2, claims about study design in P3. A declaration that defies the arithmetic of the label is recorded as a finding on the document, never as a statement about intent.
+
+Where a specification in the pillar cites a study, the comparison is written as a ratio: declared dose against studied dose, declared chemical form against the form used. Where the label omits the data needed for the comparison, the record says so: a ratio cannot be computed from a quantity whose titre is not printed.
+
+The published pages of the pillar are stable documents: a coefficient, a formula or a threshold once printed keeps its value and its source, and a correction keeps the URL and states its date.
+
+## Specifications in this pillar
+
+Seven specifications are published in version 1.0; the pillar is complete and no identifier is scheduled.
+
+| ID | Title | Status |
+| --- | --- | --- |
+| [AP-M01](https://actaprobata.org/specs/ap-m01/) | Opaque Proprietary Blends & Minimum-Bound Concentration | Published · v1.0 |
+| [AP-M02](https://actaprobata.org/specs/ap-m02/) | Sub-Clinical Dosing & Capsule Fill-Volume Physics | Published · v1.0 |
+| [AP-M03](https://actaprobata.org/specs/ap-m03/) | Buffered & Oxide-Spiked Chelated Minerals (Stoichiometric Inflation) | Published · v1.0 |
+| [AP-M07](https://actaprobata.org/specs/ap-m07/) | Unstandardized Extraction Ratios ("10:1 / 20:1") & Carrier Excipient Dilution | Published · v1.0 |
+| [AP-M08](https://actaprobata.org/specs/ap-m08/) | Compound Salt Weight vs. Elemental Labeling & Stereoisomer Dilution | Published · v1.0 |
+| [AP-M09](https://actaprobata.org/specs/ap-m09/) | Borrowed Ingredient Science (Generic Substitutions Citing Patented Trials) | Published · v1.0 |
+| [AP-M10](https://actaprobata.org/specs/ap-m10/) | The "100% Natural / Organic" Purity Fallacy | Published · v1.0 |
+
+## What the pillar does not cover
+
+Laboratory method questions belong to pillar [P2 · Analytical & Supply-Chain Integrity](https://actaprobata.org/pillars/coa-analytics/): whether a certificate measures the finished lot, whether the method separates the analyte, and what a limit of quantification allows. Study design and authority claims belong to[P3](https://actaprobata.org/pillars/clinical-evidence/). Packaging physics and regulatory adaptation sit in[P4](https://actaprobata.org/pillars/formulation-physics/) and [P5](https://actaprobata.org/pillars/regulatory/).
+
+## Tools
+
+- [COA PDF Inspector](https://actaprobata.org/coa-check/) — reads a certificate and reports the assay, LOQ and batch signals.
+- [OpenCOA v1.0 validator](https://actaprobata.org/standards/opencoa/#validator) — checks a structured certificate against six rules.
+- [Forensic Taxonomy](https://actaprobata.org/taxonomy/) — the six pillars and the 42 canonical identifiers.
+
+---
+
+# P2 · Analytical & Supply-Chain Integrity
+
+Canonical URL: https://actaprobata.org/pillars/coa-analytics/
+
+Pillar P2 · v1.0 · Published 2026-12-27
+
+# P2 · Analytical & Supply-Chain Integrity
+
+Pillar P2 covers what a certificate of analysis measures, the method behind a result, the contaminant classes a report can omit, and the traceability of a lot from raw material to the capsule sold.
+
+## Scope of the pillar
+
+The pillar starts with the document class: a finished-lot assay, a contaminant-only report and a by-input confirmation are three different evidence classes (AP-M04, AP-M11). It continues with the measurement itself: a non-separative UV-Vis reading sums every chromophore in the band (AP-M12), a high limit of quantification makes compliance unprovable whatever the number says (AP-M05), and a missing speciation or a missing mineral oil result leaves the contaminant statement open (AP-M13).
+
+Supply-chain integrity sits in the same pillar. White-label catalogue formulas resold as proprietary research (AP-M14), laboratory reports whose certificate number or scope cannot be checked (AP-M15), botanical substitution of plant part or spent marc where a DNA test cannot resolve it (AP-M16), and nitrogen inflation of protein values or starch dilution in myceliated grain (AP-M17) are all documentary signals: each is observable on the label, the certificate or the public register.
+
+Three questions run through the nine specifications of the pillar: does the document cover the finished lot; does the method separate the analyte and quantify it at a limit low enough to support the claim; and can the laboratory, the method and the file be traced to a public register. A certificate that answers all three is complete; a certificate that answers one of three is partial.
+
+Two practical boundaries keep the reading neutral. A report can be accurate for the stage it covers without proving the finished batch, and a missing field is recorded as a missing verification signal rather than a finding on the product. The legitimate exceptions stay visible in every specification: raw-material testing under 21 CFR Part 111, compendial identity ratios, disclosed redactions and contract manufacturing on a buyer specification are all admissible.
+
+Certificates are read in the order in which they are built: scope and sample identification, then method and limit, then value. A report whose sample line does not match the pack is not rejected; it is recorded with the scope it declares, and the comparison stops at that line.
+
+## Specifications in this pillar
+
+Nine specifications are published in version 1.0; the pillar is complete and no identifier is scheduled.
+
+| ID | Title | Status |
+| --- | --- | --- |
+| [AP-M04](https://actaprobata.org/specs/ap-m04/) | Assay Omission & Unverified By-Input Certificates of Analysis | Published · v1.0 |
+| [AP-M05](https://actaprobata.org/specs/ap-m05/) | Insensitive Contaminant LOQ Thresholds (Unprovable Heavy-Metal Compliance) | Published · v1.0 |
+| [AP-M11](https://actaprobata.org/specs/ap-m11/) | Raw-Material Supplier COAs Presented as Finished-Batch Testing | Published · v1.0 |
+| [AP-M12](https://actaprobata.org/specs/ap-m12/) | UV-Vis Spectrophotometry Inflation vs. HPLC/UPLC Assay | Published · v1.0 |
+| [AP-M13](https://actaprobata.org/specs/ap-m13/) | Missing Contaminant Speciation, MOAH Omissions & Expired Certificates (>18 Months) | Published · v1.0 |
+| [AP-M14](https://actaprobata.org/specs/ap-m14/) | White-Label Contract Catalogs Marketed as Proprietary R&D | Published · v1.0 |
+| [AP-M15](https://actaprobata.org/specs/ap-m15/) | Dry-Labbing, Undisclosed PDF Redactions & Unaccredited Lab Claims | Published · v1.0 |
+| [AP-M16](https://actaprobata.org/specs/ap-m16/) | Botanical Adulteration (Wrong Plant Part, Spent Marc & DNA Barcoding vs. HPTLC) | Published · v1.0 |
+| [AP-M17](https://actaprobata.org/specs/ap-m17/) | Protein Amino Spiking, "Mycelium on Grain" Starch Dilution & Hidden Adulterants | Published · v1.0 |
+
+## What the pillar does not cover
+
+Dose arithmetic and stoichiometry belong to [P1 · Dosing & Stoichiometry](https://actaprobata.org/pillars/dosing/). Study design and citation analysis belong to [P3](https://actaprobata.org/pillars/clinical-evidence/). Packaging and regulatory adaptation belong to [P4](https://actaprobata.org/pillars/formulation-physics/) and[P5](https://actaprobata.org/pillars/regulatory/). The pillar does not assign a verdict on a product: every finding is a property of a document.
+
+## Tools
+
+- [COA PDF Inspector](https://actaprobata.org/coa-check/) — six families of signals on a PDF certificate.
+- [OpenCOA v1.0 validator](https://actaprobata.org/standards/opencoa/#validator) — checks scope, assay and LOQ fields.
+- [Forensic Taxonomy](https://actaprobata.org/taxonomy/) — the six pillars and the 42 canonical identifiers.
+
+---
+
+# P3 · Clinical Evidence & Scientific Authority
+
+Canonical URL: https://actaprobata.org/pillars/clinical-evidence/
+
+Pillar P3 · v1.0 · Published 2026-12-27
+
+# P3 · Clinical Evidence & Scientific Authority
+
+Pillar P3 covers the design, dose, chemical form and provenance of the studies and authorities cited in support of a supplement formula: what a citation can support, and what it only borrows.
+
+## Scope of the pillar
+
+A trial supports a statement only for the material, dose and population it studied. The pillar fixes the arithmetic that compares a label with a citation: the dose ratio between the declared amount and the studied amount, the chemical form or botanical grade tested, and the design class of the study (in vitro, animal, uncontrolled questionnaire, randomised trial on an ingredient, randomised trial on the finished product).
+
+The first specification, AP-M06, classifies citations by design, dose and chemical form. Its neighbour on the dosing side, AP-M09 in pillar [P1](https://actaprobata.org/pillars/dosing/), treats the commercial variant: citing trials of a characterised or patented extract while formulating with an uncharacterised generic or a fraction of the dose.
+
+Identifiers AP-M18 to AP-M24 are reserved for the remaining classes of the pillar: study quality, population and duration, authority and expert-endorsement claims, and the citation practices built on them. They are scheduled and carry no page until the text is complete.
+
+The method of the pillar is bibliographic. A citation is opened, the design is read from the abstract, the dose and chemical form are extracted, and the comparison with the label is written as a ratio. Where the paper is not accessible, the record states what could not be verified rather than assuming a value.
+
+The pillar also guards against two symmetric errors: treating a published trial as proof for every product that shares an ingredient name, and treating a formula without its own randomised trial as invalid. The first is the mechanism of AP-M06 and AP-M09; the second is excluded by the second charter guardrail, which admits transparent ingredient-level evidence when species, grade, form and dose match.
+
+Seven identifiers remain scheduled. They will cover the remaining classes of the pillar: study quality, population and duration, authority claims and endorsement practices. Until each text is complete, the identifier carries no page and no link.
+
+A ratio is the smallest readable unit of the pillar: one number for the dose, one for the form. Where the study, the label and the ratio are printed together, the reader needs no trust in the brand: the arithmetic exposes the gap between the claim and the paper it cites.
+
+A citation list is read as a list of claims about a paper, not as a paper. Each line is opened, classified and compared with the label; the pillar publishes ratios and classifications, not verdicts on a brand. Where the design is unclear in the abstract, the record marks the design as not established and states that the paper was not accessible in full.
+
+## Specifications in this pillar
+
+One specification is published in version 1.0; seven identifiers are scheduled.
+
+| ID | Title | Status |
+| --- | --- | --- |
+| [AP-M06](https://actaprobata.org/specs/ap-m06/) | Citation Laundering (Preclinical Inflation & Borrowed Ingredient Claims) | Published · v1.0 |
+| AP-M18 | Scheduled — identifier reserved | Scheduled |
+| AP-M19 | Scheduled — identifier reserved | Scheduled |
+| AP-M20 | Scheduled — identifier reserved | Scheduled |
+| AP-M21 | Scheduled — identifier reserved | Scheduled |
+| AP-M22 | Scheduled — identifier reserved | Scheduled |
+| AP-M23 | Scheduled — identifier reserved | Scheduled |
+| AP-M24 | Scheduled — identifier reserved | Scheduled |
+
+## What the pillar does not cover
+
+The laboratory question belongs to [P2](https://actaprobata.org/pillars/coa-analytics/): whether the certificate measures the finished lot and with which method. The dose arithmetic of a blend or a capsule belongs to[P1](https://actaprobata.org/pillars/dosing/). The pillar does not judge a product; it records whether the evidence cited matches the ingredient, dose and form declared.
+
+## Tools
+
+- [OpenCOA v1.0 validator](https://actaprobata.org/standards/opencoa/#validator) — checks a structured certificate.
+- [COA PDF Inspector](https://actaprobata.org/coa-check/) — reads a PDF certificate.
+- [Forensic Taxonomy](https://actaprobata.org/taxonomy/) — the six pillars and the 42 canonical identifiers.
+
+---
+
+# P4 · Formulation & Packaging Physics
+
+Canonical URL: https://actaprobata.org/pillars/formulation-physics/
+
+Pillar P4 · v1.0 · Published 2026-12-27
+
+# P4 · Formulation & Packaging Physics
+
+Pillar P4 covers the measurable physics of a finished container: water vapour and oxygen transmission, photostability, moisture and the packaging rules of the PPWR framework.
+
+## Scope of the pillar
+
+Packaging claims are testable quantities. Water vapour transmission rate (WVTR) is expressed in grams per square metre per day; oxygen transmission rate (OTR) in cubic centimetres per square metre per day at a stated temperature and relative humidity. A blister film, a high-density polyethylene bottle and a desiccant cartridge differ by orders of magnitude on these two figures, and the difference sets the shelf life of hygroscopic actives.
+
+The pillar holds the specifications that compare a packaging claim with a measured transmission rate, a photostability result (ICH Q1B light exposure) and the moisture or water activity of the finished blend. It also covers the packaging and packaging waste framework (PPWR): recyclability design, recycled content and recyclate quality are physical parameters, not marketing descriptors.
+
+Identifiers AP-M25 to AP-M32 are reserved and scheduled. They are listed below with no page: a specification is published only when its text, table and references are complete.
+
+Three quantities organise the pillar. WVTR states how much water vapour crosses the barrier per unit area and day; OTR states the same for oxygen at a stated temperature and relative humidity; the water activity of the finished powder states how much water is available to react. A hygroscopic active in a container with a high transmission rate hydrolyses faster than the same blend sealed in a foil blister, whatever the label says about stability.
+
+Photostability is measured, not asserted: under ICH Q1B a sample is placed under defined light doses and the degradation is compared with a dark control. A claim that an amber bottle protects a light-sensitive compound is a statement that can be tested against the transmission spectrum of the container.
+
+The packaging framework adds a regulatory layer that is still physics. The packaging and packaging waste regulation defines recyclability and recycled-content requirements in terms a converter can measure, and the pillar follows the measurable part: material, barrier, closure, recyclate.
+
+Barrier measurements are reported under stated conditions, because transmission depends on temperature and relative humidity. A figure printed without those conditions cannot be compared with a second figure. The pillar treats the stated condition as part of the number.
+
+A container claim is testable without opening the product: the material, the wall thickness and the closure are readable, and the transmission figures of the material are published by the converter. The pillar compares the two numbers under the stated test conditions; where the conditions differ, the comparison stops.
+
+## Specifications in this pillar
+
+No specification is published in version 1.0; eight identifiers are scheduled.
+
+| ID | Title | Status |
+| --- | --- | --- |
+| AP-M25 | Scheduled — identifier reserved | Scheduled |
+| AP-M26 | Scheduled — identifier reserved | Scheduled |
+| AP-M27 | Scheduled — identifier reserved | Scheduled |
+| AP-M28 | Scheduled — identifier reserved | Scheduled |
+| AP-M29 | Scheduled — identifier reserved | Scheduled |
+| AP-M30 | Scheduled — identifier reserved | Scheduled |
+| AP-M31 | Scheduled — identifier reserved | Scheduled |
+| AP-M32 | Scheduled — identifier reserved | Scheduled |
+
+## What the pillar does not cover
+
+The barrier pillar is deliberately physical. It does not judge label wording (pillar[P5](https://actaprobata.org/pillars/regulatory/)), nor the arithmetic of declared amounts (pillar[P1](https://actaprobata.org/pillars/dosing/)), nor the analytical certificate (pillar [P2](https://actaprobata.org/pillars/coa-analytics/)). A claim that a container protects an active is a statement about transmission and light, and it is compared with a measured transmission rate, not with an adjective.
+
+## Tools
+
+- [OpenCOA v1.0 validator](https://actaprobata.org/standards/opencoa/#validator).
+- [COA PDF Inspector](https://actaprobata.org/coa-check/).
+- [Forensic Taxonomy](https://actaprobata.org/taxonomy/) — the six pillars and the 42 canonical identifiers.
+
+---
+
+# P5 · Regulatory & Cross-Border Safety
+
+Canonical URL: https://actaprobata.org/pillars/regulatory/
+
+Pillar P5 · v1.0 · Published 2026-12-27
+
+# P5 · Regulatory & Cross-Border Safety
+
+Pillar P5 covers jurisdictional labelling adaptation, novel food status and the cross-border marketing of ingredients and claims that are not authorised in the destination market.
+
+## Scope of the pillar
+
+A lawful label in one jurisdiction can be an unlawful claim in another. Pillar P5 holds the specifications that separate a legitimate adaptation of labelling from an unauthorised claim: the EU list of permitted nutrition and health claims under Regulation (EC) No 1924/2006, the food supplement directive 2002/46/EC with its Annex I and Annex II, and the United States regime of structure and function statements with the disclaimer required by DSHEA and 21 CFR 101.93.
+
+The pillar also addresses novel food status. An ingredient with no significant history of consumption in the Union before 15 May 1997 falls under Regulation (EU) 2015/2283 and requires an authorisation before it is placed on the market; the Union list of novel foods records the authorised substances, the conditions and the specifications, including purity criteria such as those set for synthetic beta-NMN by Regulation (EU) 2026/2732 or for L-ergothioneine by (EU) 2017/1281.
+
+Five specifications, AP-M33 to AP-M37, are reserved and scheduled. They are listed below without a page: a specification is published only when its text, tables and primary references are complete.
+
+Three questions structure the pillar. Which claims are permitted in the destination market, and in what wording; whether the ingredient has the status of a food, a food supplement ingredient, a novel food or an unauthorised substance; and whether the label adaptation consists in translating a wording or in importing a claim with no authorised equivalent.
+
+Novel food status is the narrowest filter. A substance without a significant history of consumption in the Union before 15 May 1997 requires an authorisation under Regulation (EU) 2015/2283, and the Union list records the specification, including purity and manufacturing conditions. A substance outside the list, or sold outside the conditions attached to an authorisation, cannot be regularised by a label.
+
+The pillar keeps the third charter guardrail in view: legal adaptation between jurisdictions, such as rendering a United States structure and function statement within an authorised European claim, is a legitimate practice and not a finding.
+
+The Union list of novel foods is a public register: each entry gives the substance, the conditions of use and the specification it must meet. A claim that an ingredient is authorised is therefore checkable in one place, and the specification, not the label, is the reference document.
+
+Enforcement notices and border rejections are public and dated: an ingredient that is the subject of a rapid alert is a matter of record, not a matter of opinion, and the pillar treats the record as the reference.
+
+## Specifications in this pillar
+
+No specification is published in version 1.0; five identifiers are scheduled.
+
+| ID | Title | Status |
+| --- | --- | --- |
+| AP-M33 | Scheduled — identifier reserved | Scheduled |
+| AP-M34 | Scheduled — identifier reserved | Scheduled |
+| AP-M35 | Scheduled — identifier reserved | Scheduled |
+| AP-M36 | Scheduled — identifier reserved | Scheduled |
+| AP-M37 | Scheduled — identifier reserved | Scheduled |
+
+## What the pillar does not cover
+
+The pillar does not treat jurisdictional differences as defects. A structure and function statement allowed in the United States that is reformulated for Europe within an authorised claim is a legitimate adaptation, not a finding. What the pillar records is a claim that no regime authorises, or an ingredient sold across borders that is not permitted in the destination market. Dosing arithmetic belongs to[P1](https://actaprobata.org/pillars/dosing/), laboratory evidence to [P2](https://actaprobata.org/pillars/coa-analytics/), study design to [P3](https://actaprobata.org/pillars/clinical-evidence/).
+
+## Tools
+
+- [OpenCOA v1.0 validator](https://actaprobata.org/standards/opencoa/#validator).
+- [COA PDF Inspector](https://actaprobata.org/coa-check/).
+- [Forensic Taxonomy](https://actaprobata.org/taxonomy/) — the six pillars and the 42 canonical identifiers.
+
+---
+
+# P6 · Commercial & Authority Patterns
+
+Canonical URL: https://actaprobata.org/pillars/commercial-patterns/
+
+Pillar P6 · v1.0 · Published 2026-12-27
+
+# P6 · Commercial & Authority Patterns
+
+Pillar P6 covers commitment and cancellation practices around recurring supply, and the authority-signalling patterns used to support a formula.
+
+## Scope of the pillar
+
+A subscription is a contract, and a contract can be read. Pillar P6 holds the specifications that distinguish a transparent supply cycle, priced per day and cancellable at will, from the patterns that bind a buyer without a clear exit: renewal that is not announced, cancellation that requires a telephone call or a letter, a minimum commitment buried after the first screen.
+
+The pillar reads two kinds of public evidence. The terms of service and the checkout flow give the commitment structure: billing period, renewal notice, cancellation route. The price per daily dose gives the commercial comparison between formulas with the same panel. The authority side is documentary too: an endorsement is identified by its author, its qualification and the arrangement behind it.
+
+Five specifications, AP-M38 to AP-M42, are reserved and scheduled. They are listed below without a page: a specification is published only when its text, tables and primary references are complete.
+
+The method is documentary and uses public pages. A subscription page states a billing period, a renewal notice and a cancellation route; the same three elements are read on the checkout screen and in the terms of service. A cycle of thirty or ninety days that is announced and freely cancellable is recorded as transparent and stays outside the findings of the pillar.
+
+Authority claims follow the same rule: an endorsement has an author, a qualification and an arrangement. An expert statement that discloses its basis is a normal testimonial; an endorsement presented as independent while a payment exists is the pattern the pillar will specify when its text is published.
+
+The pillar is the last of the six because it depends on the other five: a price per daily dose needs the stoichiometry and the certificate, and a claim about research needs the clinical pillar. Identifiers AP-M38 to AP-M42 are reserved for the commitment, cancellation, pricing, endorsement and disclosure classes.
+
+The terms of service are part of the record of a supply relationship. Where a renewal clause is described in one line and a cancellation route in another, both are public statements that can be compared with the checkout screen. The pillar compares documents and leaves the intention of the seller outside its scope.
+
+A disclosure is read the way a price is read: as a figure with a date and a source. An endorsement page that names the author, the qualification and the arrangement gives a reader three fields to check; a page that shows a photograph alone gives one. The pillar records those fields with the date of the reading.
+
+## Specifications in this pillar
+
+No specification is published in version 1.0; five identifiers are scheduled.
+
+| ID | Title | Status |
+| --- | --- | --- |
+| AP-M38 | Scheduled — identifier reserved | Scheduled |
+| AP-M39 | Scheduled — identifier reserved | Scheduled |
+| AP-M40 | Scheduled — identifier reserved | Scheduled |
+| AP-M41 | Scheduled — identifier reserved | Scheduled |
+| AP-M42 | Scheduled — identifier reserved | Scheduled |
+
+## What the pillar does not cover
+
+Guardrail 4 of the charter bounds this pillar: a 30-day or 90-day supply cycle that is announced and freely cancellable is not a finding. The specification treats hidden commitment and obstructed cancellation, not the existence of a subscription. Manufacturing arrangements belong to [P2](https://actaprobata.org/pillars/coa-analytics/), claim wording to [P5](https://actaprobata.org/pillars/regulatory/), and the arithmetic of the dose to[P1](https://actaprobata.org/pillars/dosing/).
+
+## Tools
+
+- [OpenCOA v1.0 validator](https://actaprobata.org/standards/opencoa/#validator).
+- [COA PDF Inspector](https://actaprobata.org/coa-check/).
+- [Forensic Taxonomy](https://actaprobata.org/taxonomy/) — the six pillars and the 42 canonical identifiers.
+
+---
+
+# AP-M01 · Opaque Proprietary Blends & Minimum-Bound Concentration
+
+Canonical URL: https://actaprobata.org/specs/ap-m01/
+
+AP-M01 · Pillar P1 · v1.0 · Published 2026-12-27
+
+# AP-M01 · Opaque Proprietary Blends & Minimum-Bound Concentration
+
+AP-M01 defines how an undeclared quantitative distribution inside a proprietary blend is bounded arithmetically, and what a reader can conclude from the declared total weight and the descending order of ingredients.
+
+## 01 · Technical Definition
+
+A proprietary blend declares the total weight of a group of dietary ingredients and lists the ingredient names in descending order of predominance by weight, without individual quantities. In the United States the format is defined by 21 CFR 101.36(c): the amount printed for the blend is the total weight of all other dietary ingredients in the blend, and those ingredients are listed in descending order of predominance by weight under the term Proprietary Blend.
+
+In the European Union, Directive 2002/46/EC requires the declared amount, per daily dose, of the vitamins and minerals listed in its Annex I; Regulation (EU) No 1169/2011 sets the general food information rules. Other substances, such as many botanical extracts, carry no mandatory individual quantitative declaration under either regime.
+
+AP-M01 treats the blend as a partial disclosure. The total mass W is known, the number of ingredients N is known, the order is known, and the individual amounts are bounded but not stated. The specification calls the result a minimum-bound concentration because the lower end of the interval is zero and only the upper end can be computed from the label.
+
+## 02 · Arithmetic or Regulatory Mechanism
+
+Let W be the blend weight and a1 ≥ a2 ≥ … ≥ aN ≥ 0 the ingredient weights, with the sum of all a_i equal to W. Because the first k ingredients are each at least a_k, their partial sum is at least k·a_k; that partial sum cannot exceed W, so the bound a_k ≤ W/k follows. No positive lower bound exists for any ingredient: any a_k can approach zero while the order is preserved.
+
+| Position k | Upper bound on a_k | Bound for W = 1,200 mg, N = 12 |
+| --- | --- | --- |
+| 1 | W | 1,200 mg |
+| 2 | W / 2 | 600 mg |
+| 3 | W / 3 | 400 mg |
+| 6 | W / 6 | 200 mg |
+| 12 | W / 12 | 100 mg |
+
+A blend of 1,200 mg that contains 12 names is consistent with a distribution in which the first ingredient carries 1,199 mg and the remaining eleven carry about 0.09 mg each; the same label is also consistent with an even distribution of 100 mg per ingredient. Both distributions satisfy the declared total and the printed order, so the label alone cannot distinguish them.
+
+When the position of an ingredient is known and a published human trial used a daily dose D of the same ingredient, the comparison is direct: the largest amount the label can deliver is W/k, and the ratio (W/k)/D states the fraction of the studied dose that the label can reach at most.
+
+| Blend weight W | Position k | Maximum amount W/k | Trial dose D | Maximum share of D |
+| --- | --- | --- | --- | --- |
+| 1,200 mg | 3 | 400 mg | 500 mg | 80% |
+| 1,200 mg | 6 | 200 mg | 500 mg | 40% |
+| 1,500 mg | 10 | 150 mg | 600 mg | 25% |
+
+## 03 · Objective Verification Signals
+
+Three label elements are sufficient to compute the bound: the blend total weight, the number of ingredient names it contains, and their printed order. All three are required in a compliant United States supplement facts panel for dietary ingredients listed under a proprietary blend.
+
+- The blend total weight in mg or g, printed on the same line as the blend name.
+- The count and order of the ingredient names listed under the blend.
+- Any individual quantity stated elsewhere by the same seller (product page, certificate, press material): a value above W/k contradicts the printed order and the declared total.
+- For an ingredient with a published human dose D, the ratio (W/k)/D, computable from the label alone, without any assay.
+
+A second check uses the serving mass S: the largest share of the daily serving that a position-k ingredient can occupy is (W/k)/S. When the label recommends several servings per day, the same fraction applies to the total daily blend weight.
+
+## 04 · Legitimate Exceptions & Boundaries
+
+A proprietary blend is not, by itself, a finding of misleading disclosure. The format is lawful in the United States and serves legitimate purposes in three situations: botanical or multi-component extracts that have no single reference standard; supplier-defined mixtures sold under a trade-secret composition; and flavour or excipient blends that carry no dose claim.
+
+In each of these cases the total weight and the descending order remain verifiable, and the bound of section 02 still applies. The specification sets two limits on what a reader may conclude. A blend does not demonstrate that an ingredient is present at the studied dose, and a blend does not demonstrate that an ingredient is absent. Both statements require either a measured assay or a published quantitative formula.
+
+## 05 · Primary References
+
+- [21 CFR 101.36 — Nutrition labeling of dietary supplements](https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-C/section-101.36), paragraph (c) on proprietary blends.
+- [Directive 2002/46/EC](https://eur-lex.europa.eu/eli/dir/2002/46/oj) on food supplements, Annex I.
+- [Regulation (EU) No 1169/2011](https://eur-lex.europa.eu/eli/reg/2011/1169/oj) on the provision of food information to consumers.
+
+Pillar: [P1 · Dosing & Stoichiometry](https://actaprobata.org/pillars/dosing/) · Neighbouring specifications:[AP-M02](https://actaprobata.org/specs/ap-m02/), [AP-M07](https://actaprobata.org/specs/ap-m07/), [AP-M08](https://actaprobata.org/specs/ap-m08/) · Tool: [COA PDF Inspector](https://actaprobata.org/coa-check/).
+
+---
+
+# AP-M02 · Sub-Clinical Dosing & Capsule Fill-Volume Physics
+
+Canonical URL: https://actaprobata.org/specs/ap-m02/
+
+AP-M02 · Pillar P1 · v1.0 · Published 2026-12-27
+
+# AP-M02 · Sub-Clinical Dosing & Capsule Fill-Volume Physics
+
+AP-M02 defines how a declared daily dose and a capsule count are checked against each other using the fill-volume range of hard capsules, and when a dose qualifies as sub-clinical relative to the published human trial intake.
+
+## 01 · Technical Definition
+
+A sub-clinical dose is a declared daily intake of an ingredient that sits below the dose used in published human trials for the same ingredient, grade and chemical form, while the label repeats the vocabulary of the trial. Capsule fill-volume physics is the geometric constraint that bounds the total powder mass a single hard capsule can contain: the fill mass equals the internal capsule volume multiplied by the tapped density of the powder blend.
+
+The two notions meet in one inequality. The total mass of a serving cannot exceed the number of capsules it declares multiplied by the capacity of one capsule, and an ingredient inside a blend of total weight W with N names cannot exceed W/k at position k (AP-M01). Either bound can fall below a published trial dose without any laboratory measurement.
+
+## 02 · Arithmetic or Regulatory Mechanism
+
+For one capsule of internal volume V and a blend of tapped density ρ, the fill mass is m = V·ρ. For a serving of c capsules, the total powder mass M satisfies c ≥ M / (V·ρ). Typical capsule volumes and the resulting mass range at a tapped density between 0.55 and 0.80 g/mL are given below; excipients are counted in M.
+
+| Capsule size | Internal volume (mL) | Mass at 0.55 g/mL | Mass at 0.80 g/mL |
+| --- | --- | --- | --- |
+| 000 | 1.37 | 0.75 g | 1.10 g |
+| 00 | 0.95 | 0.52 g | 0.76 g |
+| 0 | 0.68 | 0.37 g | 0.54 g |
+| 1 | 0.50 | 0.28 g | 0.40 g |
+| 2 | 0.37 | 0.20 g | 0.30 g |
+| 3 | 0.30 | 0.17 g | 0.24 g |
+| 4 | 0.21 | 0.12 g | 0.17 g |
+
+A serving declared as two size 0 capsules can hold at most about 1.1 g of powder at the upper density. A serving that lists 3 g of gram-level ingredients in two size 0 capsules is therefore not fillable, and a 30-ingredient blend at 100 mg each totals 3,000 mg, which requires at least six size 0 capsules at 0.54 g per capsule.
+
+The dose ratio compares the declared daily dose with the dose D of a published human trial on the same ingredient: R = declared dose / D. R below 0.25 places the declared dose below one quarter of the studied dose; R between 0.25 and 0.75 places it in a partial range; R at or above 1 matches the studied dose or exceeds it.
+
+| Trial dose D | Declared daily dose | Ratio R | Classification |
+| --- | --- | --- | --- |
+| 300 mg | 30 mg | 0.10 | Below the studied dose |
+| 500 mg | 250 mg | 0.50 | Partial range |
+| 100 mg | 100 mg | 1.00 | Aligned with the studied dose |
+
+## 03 · Objective Verification Signals
+
+Capsule size or capsule count and the declared serving mass are the two label elements that make the geometric check possible; the dose ratio needs only the cited trial.
+
+- The serving line: number of capsules or tablets per serving, and the capsule size when printed.
+- The total powder mass per serving, from the supplement facts panel (blend totals plus individual actives).
+- Any gram-level ingredient (for example 3 g of a single amino acid) against c × V × ρ: a mass above capacity cannot fit.
+- The trial dose cited for the ingredient, and the ratio R computed from the declared dose.
+- In OpenCOA v1.0, the field `product.serving_size_g` records the serving mass used by this arithmetic.
+
+## 04 · Legitimate Exceptions & Boundaries
+
+A low declared dose is not by itself a finding. Several situations justify a dose far below the gram range: vitamins declared in micrograms, minerals limited by a tolerable upper intake level, and standardised botanical extracts where the extract mass is not the mass of the marker compound. A dose may also be split across several servings, in which case the daily total is the sum of all servings.
+
+Capsule volumes vary with the fill technique and with powder flow; the specification uses the range of section 02 and allows for excipients rather than a single point value. The sub-clinical classification applies only when the label connects the ingredient to a trial claim, by language or by citation; a declared dose below a trial dose, stated without such a claim, is simply a declared dose.
+
+## 05 · Primary References
+
+- [EFSA — Tolerable upper intake levels for vitamins and minerals](https://www.efsa.europa.eu/en/topics/topic/tolerable-upper-intake-levels).
+- [Regulation (EU) No 1169/2011](https://eur-lex.europa.eu/eli/reg/2011/1169/oj) — nutrient reference values in Annex XIII.
+- [21 CFR 101.36 — Nutrition labeling of dietary supplements](https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-C/section-101.36).
+- [PubMed](https://pubmed.ncbi.nlm.nih.gov/) — bibliographic index used to retrieve the trial dose D.
+
+Pillar: [P1 · Dosing & Stoichiometry](https://actaprobata.org/pillars/dosing/) · Neighbouring specifications:[AP-M01](https://actaprobata.org/specs/ap-m01/), [AP-M03](https://actaprobata.org/specs/ap-m03/), [AP-M08](https://actaprobata.org/specs/ap-m08/) · Tool: [COA PDF Inspector](https://actaprobata.org/coa-check/).
+
+---
+
+# AP-M03 · Buffered & Oxide-Spiked Chelated Minerals (Stoichiometric Inflation)
+
+Canonical URL: https://actaprobata.org/specs/ap-m03/
+
+AP-M03 · Pillar P1 · v1.0 · Published 2026-12-27
+
+# AP-M03 · Buffered & Oxide-Spiked Chelated Minerals (Stoichiometric Inflation)
+
+AP-M03 defines the maximum theoretical share of an element in a named chelate, and how a declared elemental amount that exceeds that share is identified arithmetically as inconsistent with the named compound.
+
+## 01 · Technical Definition
+
+Stoichiometric inflation is the declaration of an elemental amount attributed to a named chelate whose implied elemental share exceeds the theoretical share of that compound. Magnesium bisglycinate (magnesium diglycinate) has the anhydrous formula C4H8MgN2O4 and a molar mass of 172.42 g/mol; the magnesium mass fraction is 24.305 / 172.42, or 14.10%. No magnesium bisglycinate grade, buffered or not, can deliver more than 14.10% elemental magnesium per gram of anhydrous compound.
+
+When a label states both the elemental amount and the compound mass, the implied share is computed directly. An implied share above the theoretical maximum means the claimed mass cannot be pure bisglycinate; the excess requires a compound with a higher elemental share, typically magnesium oxide, which supplies 60.30% magnesium.
+
+## 02 · Arithmetic or Regulatory Mechanism
+
+The implied share is S = (declared elemental amount / declared compound mass) × 100. The same value can be read the other way: the compound mass needed for a declared elemental amount is M = elemental amount / S_max.
+
+| Magnesium compound | Formula | Molar mass (g/mol) | Elemental share | Compound mass for 100 mg Mg |
+| --- | --- | --- | --- | --- |
+| Bisglycinate, anhydrous | C4H8MgN2O4 | 172.42 | 14.10% | 709 mg |
+| Bisglycinate, dihydrate | C4H12MgN2O6 | 208.45 | 11.66% | 858 mg |
+| Oxide | MgO | 40.30 | 60.30% | 166 mg |
+| Carbonate | MgCO3 | 84.31 | 28.83% | 347 mg |
+| Citrate, tribasic | Mg3(C6H5O7)2 | 451.11 | 16.16% | 619 mg |
+
+A label stating 200 mg of magnesium from 1,000 mg of magnesium bisglycinate implies a share of 20.0%. Pure anhydrous bisglycinate at 1,000 mg delivers at most 141 mg of magnesium, so at least 59 mg must come from a source with a higher share: 98 mg of magnesium oxide would supply 59 mg of magnesium.
+
+The mixture can also be solved for any declared pair. With 800 mg of bisglycinate at 14.10% the chelate supplies 112.8 mg of magnesium; reaching a declared 200 mg then requires 87.2 mg from another source, which is 144.6 mg of magnesium oxide at 60.30%. A label that states buffered magnesium bisglycinate without printing the oxide mass leaves the implied share as the only available figure.
+
+| Declared Mg | Claimed bisglycinate mass | Implied share | Reading against the theoretical maximum |
+| --- | --- | --- | --- |
+| 200 mg | 1,000 mg | 20.0% | Above 14.10%: inconsistent with pure bisglycinate |
+| 140 mg | 1,000 mg | 14.0% | Consistent with the anhydrous grade |
+| 110 mg | 1,000 mg | 11.0% | Consistent with the dihydrate grade |
+
+## 03 · Objective Verification Signals
+
+The pair of figures printed on the label — elemental amount and compound mass — is sufficient to test the share without a laboratory; the qualifiers around the compound name tell which mass is being claimed.
+
+- The elemental amount declared per serving and the compound mass placed in the same line or in parentheses.
+- The qualifier buffered, which denotes an admixture; when both masses are printed, the share of each can be solved.
+- The hydration state when named (anhydrous against dihydrate); when it is omitted, the comparison uses the 14.10% ceiling.
+- An assay of magnesium by ICP-MS, when a certificate of analysis is published, gives the measured elemental value against the claim.
+- The molar mass printed on a supplier specification, when available, allows the implied share to be recomputed from the formula.
+
+## 04 · Legitimate Exceptions & Boundaries
+
+A buffered or blended magnesium product is lawful when the mixture is disclosed. When the label names both the bisglycinate mass and the oxide mass, the elemental total is the sum of each compound at its own share and no inconsistency arises. Carrier materials such as maltodextrin lower the elemental share and never raise it, so a carrier cannot explain an implied share above 14.10%.
+
+The ceiling depends on the compound named. Magnesium lysinate glycinate has a different formula and a different share, and the atomic-weight rounding of the reference tables moves the bisglycinate figure by a fraction of a point. The specification therefore flags a share above 14.10% as inconsistent with the named compound, not as a statement about the product's safety or its lab results.
+
+## 05 · Primary References
+
+- [CIAAW — Standard atomic weights](https://www.ciaaw.org/atomic-weights.htm) (magnesium, carbon, hydrogen, nitrogen, oxygen).
+- [PubChem](https://pubchem.ncbi.nlm.nih.gov/) — compound identifiers and molecular formulas.
+- [21 CFR 101.36 — Nutrition labeling of dietary supplements](https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-C/section-101.36).
+- [Regulation (EU) No 1169/2011](https://eur-lex.europa.eu/eli/reg/2011/1169/oj) — Annex I and Annex XIII (nutrient reference values).
+
+Pillar: [P1 · Dosing & Stoichiometry](https://actaprobata.org/pillars/dosing/) · Neighbouring specifications:[AP-M01](https://actaprobata.org/specs/ap-m01/), [AP-M08](https://actaprobata.org/specs/ap-m08/), [AP-M09](https://actaprobata.org/specs/ap-m09/) · Tool: [OpenCOA v1.0](https://actaprobata.org/standards/opencoa/).
+
+---
+
+# AP-M04 · Assay Omission & Unverified By-Input Certificates of Analysis
+
+Canonical URL: https://actaprobata.org/specs/ap-m04/
+
+AP-M04 · Pillar P2 · v1.0 · Published 2026-12-27
+
+# AP-M04 · Assay Omission & Unverified By-Input Certificates of Analysis
+
+AP-M04 defines the difference between an analytical assay on the finished lot, a certificate that reports only contaminants, and a confirmation derived from input documents, and lists the fields that let a reader identify each.
+
+## 01 · Technical Definition
+
+An assay is a measurement of a declared analyte on the finished lot, with a named method and a stated limit of quantification. A contaminant-only report records metals, microbiology or both without measuring the declared actives. A by-input confirmation (the label phrase confirmed by input) derives the value from supplier documents and label arithmetic rather than from a measurement on the lot.
+
+The three documents answer different questions. Only the assay reports what the tested batch actually contained; the other two report what the inputs were declared to contain, or that the batch was tested for a list of contaminants. Naming them with one word, certificate of analysis, hides the difference.
+
+## 02 · Arithmetic or Regulatory Mechanism
+
+The three classes differ by what is measured on the finished lot and by the identifiers that an accredited laboratory attaches to the report.
+
+| Document class | Measured on the finished lot | Left unverified | Identifiers expected |
+| --- | --- | --- | --- |
+| Finished-product assay | Declared analyte, by named method (HPLC-UV, UPLC-MS/MS, ICP-MS) | Nothing within the method scope; outside it, nothing is covered | Report reference, sample batch matching the label, method, LOQ, ISO/IEC 17025 certificate number |
+| Contaminant-only report | Metals, microbiology or both | The identity and the quantity of the declared actives | Method and LOQ per contaminant; sample batch; laboratory certificate number |
+| Raw-material certificate | An input lot held by the supplier | The finished lot assembled from it | Supplier lot number, supplier laboratory, analysis date |
+| By-input statement | Nothing; value derived from input documents | Every measurement on the finished lot | The phrase confirmed by input, or no analytical method at all |
+
+ISO/IEC 17025 accreditation applies to the laboratory and to a defined scope of methods, not to the marketing claim of the certificate holder. The certificate number in a report can be checked against the register published by the accrediting body, and the method must appear in the accredited scope.
+
+Two further identifiers separate the classes. A finished-product assay reports a measured value with its acceptance criterion and the deviation from the label claim; a certificate that reproduces the label claim without dispersion, or that carries no numeric result, cannot be read as a measurement. A by-input statement cites the supplier lot number rather than the finished batch number, which makes the document traceable to the input lot and not to the lot on the shelf.
+
+## 03 · Objective Verification Signals
+
+A finished-product assay carries a fixed set of identifiers; their absence, or the presence of a by-input qualifier, classifies the document on its face.
+
+- A report reference and a sample identification equal to the product batch number (field `product.batch_number` in OpenCOA v1.0).
+- An analysis date on or after the manufacture date, and a laboratory name, country and ISO/IEC 17025 certificate number.
+- A named method and its LOQ for each analyte, and a numeric result with the acceptance criterion applied.
+- The qualifier by input or confirmed by input, or an analyte line without a method and without a numeric value.
+- In OpenCOA v1.0, the boolean `assays[].by_input_only`, checked by the [validator](https://actaprobata.org/standards/opencoa/#validator).
+
+## 04 · Legitimate Exceptions & Boundaries
+
+A by-input confirmation is not improper in every matrix. Complex botanical extracts often lack a single reference standard, and input documentation is admissible there when three conditions are met: measurable marker compounds are assayed on the finished lot, microbiology is tested on the finished lot, and contaminants are measured by ICP-MS with a limit of quantification at or below 0.05 mg/kg for Prop 65 consideration.
+
+For chemically defined, assayable molecules — vitamins, minerals, NAD+ precursors, carotenoids, amino acids — the by-input statement leaves the finished lot unverified, because the identity and the quantity are both measurable by standard methods. Identity testing of raw materials remains mandatory in the United States under 21 CFR Part 111 in either case; the specification concerns the evidence produced on the finished lot, not the supplier record.
+
+When a certificate is published, the specification asks for the document class to be stated in its first line: finished-product assay, contaminant-only report, raw-material certificate or by-input confirmation. A reader can then choose the relevant AP-M rule without opening the appendix.
+
+## 05 · Primary References
+
+- [ISO/IEC 17025:2017 — General requirements for the competence of testing and calibration laboratories](https://www.iso.org/standard/66912.html).
+- [21 CFR Part 111 — Current good manufacturing practice in manufacturing, packaging, labeling, or holding operations for dietary supplements](https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-111).
+- [USP  Elemental Contaminants in Dietary Supplements](https://doi.usp.org/USPNF/USPNF_M5291_02_01.html).
+- [Commission Regulation (EU) 2023/915](https://eur-lex.europa.eu/eli/reg/2023/915/oj) — maximum levels for certain contaminants in food.
+
+Pillar: [P2 · Analytical & Supply-Chain Integrity](https://actaprobata.org/pillars/coa-analytics/) · Neighbouring specifications:[AP-M05](https://actaprobata.org/specs/ap-m05/), [AP-M11](https://actaprobata.org/specs/ap-m11/), [AP-M12](https://actaprobata.org/specs/ap-m12/) · Tool: [COA PDF Inspector](https://actaprobata.org/coa-check/).
+
+---
+
+# AP-M05 · Insensitive Contaminant LOQ Thresholds (Unprovable Heavy-Metal Compliance)
+
+Canonical URL: https://actaprobata.org/specs/ap-m05/
+
+AP-M05 · Pillar P2 · v1.0 · Published 2026-12-27
+
+# AP-M05 · Insensitive Contaminant LOQ Thresholds (Unprovable Heavy-Metal Compliance)
+
+AP-M05 defines the limit-of-quantification threshold above which a heavy-metal certificate cannot demonstrate compliance with a daily exposure limit, and gives the arithmetic that converts a concentration into a daily intake.
+
+## 01 · Technical Definition
+
+A limit of quantification (LOQ) is the lowest concentration a method can quantify with a stated precision. A result reported below the LOQ states only that the true concentration lies between zero and the LOQ. An insensitive LOQ is a limit whose value, multiplied by the daily serving, exceeds the applicable exposure limit, so the certificate cannot demonstrate compliance whatever the true value.
+
+Compliance with a daily exposure limit is provable when LOQ ≤ L / S, where L is the exposure limit in µg/day and S is the daily serving in g/day. The formula is exact because 1 mg/kg equals 1 µg/g.
+
+## 02 · Arithmetic or Regulatory Mechanism
+
+The daily intake implied by a below-LOQ result is at most concentration × serving, with concentration in mg/kg and serving in g/day, the product being in µg/day. The table below fixes the ceiling for an LOQ of 0.5 mg/kg.
+
+| Serving (g/day) | 1 | 3 | 6 | 12 | 30 |
+| --- | --- | --- | --- | --- | --- |
+| Maximum intake at LOQ 0.5 mg/kg (µg/day) | 0.5 | 1.5 | 3.0 | 6.0 | 15.0 |
+
+Three reference limits apply to lead and the other metals; they answer different questions. California Proposition 65 sets a maximum allowable dose level of 0.5 µg/day for lead. USP  sets permitted daily exposures of 5 µg/day for lead and cadmium, 15 µg/day for inorganic arsenic and total mercury, and 2 µg/day for methylmercury. Regulation (EU) 2023/915 sets concentration caps in food supplements, not daily intakes.
+
+| Benchmark | Element | Value | Unit and basis |
+| --- | --- | --- | --- |
+| California Prop 65 (OEHHA) | Lead | 0.5 | µg/day, maximum allowable dose level |
+| USP  | Lead / cadmium | 5 | µg/day, permitted daily exposure |
+| USP  | Inorganic arsenic / total mercury | 15 | µg/day, permitted daily exposure |
+| Regulation (EU) 2023/915 | Lead in food supplements | 3.0 | mg/kg, concentration cap |
+| Regulation (EU) 2023/915 | Mercury in food supplements | 0.10 | mg/kg, concentration cap |
+
+The required LOQ follows from the same formula. For the USP lead limit of 5 µg/day, a 12 g/day serving requires LOQ ≤ 0.42 mg/kg and a 30 g/day serving requires LOQ ≤ 0.17 mg/kg. For the Prop 65 lead level of 0.5 µg/day, a 12 g/day serving requires LOQ ≤ 0.04 mg/kg.
+
+| Exposure limit L | Serving S | Maximum LOQ (L / S) |
+| --- | --- | --- |
+| 5 µg/day | 12 g/day | 0.42 mg/kg |
+| 5 µg/day | 30 g/day | 0.17 mg/kg |
+| 0.5 µg/day | 12 g/day | 0.04 mg/kg |
+| 0.5 µg/day | 1 g/day | 0.50 mg/kg |
+
+A certificate that reports below 0.5 mg/kg can therefore demonstrate the 5 µg/day lead limit at servings up to 10 g/day, and the 0.5 µg/day lead level at servings up to 1 g/day. Above those servings the LOQ, not the result, carries the finding.
+
+## 03 · Objective Verification Signals
+
+Five fields on the certificate decide whether the LOQ question can be answered: the LOQ, its unit, the measurement method, the qualifier below the limit, and the serving size it is compared with.
+
+- An LOQ column for each of lead, cadmium, mercury and arsenic, with the unit ppm or mg/kg printed.
+- The qualifier below the limit, or a result expressed as a number with its LOQ; a blank cell is not a result.
+- The method (ICP-MS, ICP-OES) and any speciation performed, for example inorganic arsenic.
+- The serving size or daily dose printed on the same document or the label it refers to.
+- The recomputation: LOQ × serving (g/day) compared with the limit L from the table above.
+
+## 04 · Legitimate Exceptions & Boundaries
+
+An LOQ of 0.5 mg/kg is sufficient when the daily serving is small: at 1 g/day it bounds the intake at 0.5 µg/day. The finding applies to the pair (LOQ, serving), never to the LOQ alone. Speciation qualifies the same reading: total arsenic and inorganic arsenic are different analytes with different limits, and methylmercury is reported against a lower value than total mercury.
+
+Regulation (EU) 2023/915 sets no specific maximum level for arsenic in food supplements, and it sets concentration caps rather than daily exposures; a concentration below the European cap can still imply a daily intake above a United States permitted daily exposure for a botanic-heavy serving. The specification states both readings and leaves the choice of limit to the reader's jurisdiction.
+
+## 05 · Primary References
+
+- [Commission Regulation (EU) 2023/915](https://eur-lex.europa.eu/eli/reg/2023/915/oj) — maximum levels for lead, cadmium and mercury in food, including food supplements.
+- [OEHHA — California Proposition 65 list and safe harbor levels](https://oehha.ca.gov/proposition-65/proposition-65-list).
+- [USP  Elemental Contaminants in Dietary Supplements](https://doi.usp.org/USPNF/USPNF_M5291_02_01.html).
+- A conversion aid for certificate values is maintained separately at[xix.maison/en/tools/coa-heavy-metals-calculator](https://xix.maison/en/tools/coa-heavy-metals-calculator)(EU thresholds, ppm to µg/day).
+
+Pillar: [P2 · Analytical & Supply-Chain Integrity](https://actaprobata.org/pillars/coa-analytics/) · Neighbouring specifications:[AP-M04](https://actaprobata.org/specs/ap-m04/), [AP-M13](https://actaprobata.org/specs/ap-m13/), [AP-M12](https://actaprobata.org/specs/ap-m12/) · Tool: [COA PDF Inspector](https://actaprobata.org/coa-check/).
+
+---
+
+# AP-M06 · Citation Laundering (Preclinical Inflation & Borrowed Ingredient Claims)
+
+Canonical URL: https://actaprobata.org/specs/ap-m06/
+
+AP-M06 · Pillar P3 · v1.0 · Published 2026-12-27
+
+# AP-M06 · Citation Laundering (Preclinical Inflation & Borrowed Ingredient Claims)
+
+AP-M06 defines citation laundering as the use of a study whose design, dose or chemical form does not support the claim made for the finished product, and gives a classification that tests each cited reference.
+
+## 01 · Technical Definition
+
+Citation laundering is the citation of a study whose design, dose or chemical form does not support the claim made for the finished product, presented as if it did. The specification classifies each cited reference by its design class and by the ratio between the declared dose and the studied dose.
+
+A citation carries three attributes that must match the product: the study population and design, the dose and duration administered, and the chemical form or botanical grade tested. A match on one attribute alone does not support the claim.
+
+## 02 · Arithmetic or Regulatory Mechanism
+
+Each cited study falls into one of five design classes, and each class supports a different statement about the finished product.
+
+| Design class | What it can support | Typical mismatch with the finished product |
+| --- | --- | --- |
+| In vitro | A mechanism hypothesis | No dose, no human exposure, sometimes a supraphysiological concentration |
+| Animal | A toxicological or mechanistic signal | Species scaling; a dose far above a human serving |
+| Uncontrolled human questionnaire | A self-reported association | No control arm; no product assay on the batch |
+| Randomised trial on an ingredient | A cause-and-effect relation for that ingredient, at the studied dose and form | Dose, chemical form, species or grade different from the label |
+| Randomised trial on the finished product | The product, at the tested dose and batch | Batch and dose scope only; not other lots |
+
+The dose ratio is R = declared daily dose / studied dose. A ratio below one states the fraction of the studied dose that the label delivers; a form mismatch is recorded separately because it cannot be expressed as a ratio.
+
+A second axis is the study population. A trial in adults under 50 years does not describe an older population, and a trial in trained athletes does not describe sedentary adults. The duration axis follows the same rule: a four-week trial supports a four-week claim, not a twelve-month claim. The specification records the population and the duration beside the ratio R, so the three axes can be read together.
+
+| Studied dose | Declared dose | Ratio R | Reading |
+| --- | --- | --- | --- |
+| 300 mg | 30 mg | 0.10 | One tenth of the studied dose |
+| 300 mg | 300 mg | 1.00 | Aligned on dose |
+| 300 mg bisglycinate | 300 mg oxide | not comparable | Chemical form mismatch: 14.10% against 60.30% elemental share (AP-M03) |
+
+## 03 · Objective Verification Signals
+
+Five elements of a citation can be checked from the public record: an identifier, the design, the population, the dose and the form.
+
+- An identifier for the study: a DOI or a PubMed identifier; a claim without one is unverifiable on its face.
+- The design stated in the abstract: randomised, controlled, blinded, number of participants, duration.
+- The dose and the chemical form or botanical grade administered, compared with the label in the same units.
+- The product tested: the trial concerns an ingredient, a combination, or the finished branded product.
+- The ratio R and any form mismatch, recorded for each citation line.
+
+## 04 · Legitimate Exceptions & Boundaries
+
+A multi-ingredient formula without a randomised trial on the finished product is not invalid. A transparent formula may legitimately rely on published human randomised trials on its ingredients when the species or grade, the chemical form and the dose match the published study exactly; the citation then states the ingredient, the dose and the ratio R.
+
+The recommendation is limited to the attribute that matches: an ingredient trial at the same dose does not establish an effect for a combination, and a trial on a different chemical form does not support the form on the label. The specification describes the citation, not the intent of the author.
+
+When the citation is an ingredient trial, the card states the ingredient and the ratio R on the same line; the reader can verify the match without opening the paper. A citation with no identifier is recorded as unverifiable rather than as absent.
+
+## 05 · Primary References
+
+- [Regulation (EC) No 1924/2006](https://eur-lex.europa.eu/eli/reg/1924/2006/oj) on nutrition and health claims made on foods.
+- [CONSORT 2010 statement](https://www.equator-network.org/reporting-guidelines/consort/) — reporting standard for randomised trials.
+- [PubMed](https://pubmed.ncbi.nlm.nih.gov/) — bibliographic index for trials and their identifiers.
+
+Pillar: [P3 · Clinical Evidence & Scientific Authority](https://actaprobata.org/pillars/clinical-evidence/) · Neighbouring specifications:[AP-M09](https://actaprobata.org/specs/ap-m09/), [AP-M04](https://actaprobata.org/specs/ap-m04/), [AP-M02](https://actaprobata.org/specs/ap-m02/) · Tool: [OpenCOA v1.0](https://actaprobata.org/standards/opencoa/).
+
+---
+
+# AP-M07 · Unstandardized Extraction Ratios ("10:1 / 20:1") & Carrier Excipient Dilution
+
+Canonical URL: https://actaprobata.org/specs/ap-m07/
+
+AP-M07 · Pillar P1 · v1.0 · Published 2026-12-27
+
+# AP-M07 · Unstandardized Extraction Ratios ("10:1 / 20:1") & Carrier Excipient Dilution
+
+An extract ratio such as 10:1 expresses only the mass of dried plant used per mass of extract. It does not state the content of any marker compound. Without a quantified titre by a chromatographic method, a declared 500 mg of extract cannot be converted into a dose of active constituents.
+
+## 01 · Technical Definition
+
+An extraction ratio is a mass ratio between the dried starting material and the resulting extract: a 10:1 extract is produced from ten grams of dried plant for one gram of extract, and a 20:1 extract from twenty grams for one gram. The ratio is an input-to-output record of an extraction step, not an analytical result. It says nothing about the concentration of any molecule inside the extract.
+
+A standardised extract states something different: the titre of a named marker compound measured by a chromatographic method on the extract, for example 4% rosmarinic acid by HPLC, and the extraction solvent used to obtain it. The ratio and the titre are independent variables. The same plant produces different marker content at the same ratio when the solvent changes (water, ethanol, hydroethanolic mixture, supercritical CO2), when temperature changes, or when a different plant part is extracted.
+
+Carrier excipient dilution is the second part of the definition. A declared quantity of extract may include carriers such as maltodextrin, starch or silicon dioxide. Those masses count inside the declared extract weight while contributing no marker compound, so the dry-herb equivalence printed on the label overstates the quantity of extract actually present.
+
+## 02 · Arithmetic or Regulatory Mechanism
+
+Let R be the extraction ratio and f the native marker fraction of the dried herb (mass of marker per mass of herb). Mass conservation bounds the marker content of the extract: the extract cannot contain more marker than the herb it came from, so the theoretical maximum titre is f × R, and the realised titre is lower by the losses of the extraction. The ratio alone never fixes the titre.
+
+| Declared extract ratio | Dry-herb equivalent of 500 mg | Maximum titre if the herb carries 1% marker | Maximum marker in 500 mg |
+| --- | --- | --- | --- |
+| 10:1 | 5,000 mg | 10% | 50 mg |
+| 20:1 | 10,000 mg | 20% | 100 mg |
+| 50:1 | 25,000 mg | 50% | 250 mg |
+
+The same arithmetic runs in the other direction. A 500 mg quantity whose measured titre is 0.5% delivers 2.5 mg of marker, whether it is labelled 10:1 or 50:1. The ratio cannot be converted into a dose; only mass times titre gives the dose.
+
+Carrier content transforms the dry-herb equivalence. If 500 mg labelled "10:1 extract" contains 50%, 80% or 100% carrier, the extract fraction and the actual dry-herb equivalent fall accordingly.
+
+| Declared "500 mg of 10:1 extract" | Extract fraction | Actual extract mass | Actual dry-herb equivalent |
+| --- | --- | --- | --- |
+| Carrier absent | 100% | 500 mg | 5,000 mg |
+| Half carrier | 50% | 250 mg | 2,500 mg |
+| Heavy carrier | 20% | 100 mg | 1,000 mg |
+
+## 03 · Objective Verification Signals
+
+Four elements on the label and the certificate decide whether the extract content is verifiable: the marker name with its titre, the analytical method, the extraction solvent, and the carrier declaration.
+
+- A quantified marker with unit and method, for example "standardised to 4% rosmarinic acid by HPLC".
+- The extraction solvent named (water, ethanol, hydroethanolic, supercritical CO2).
+- The ratio printed as a secondary attribute, not as a dose equivalence.
+- The excipient list and the carrier mass inside the declared extract quantity.
+- A certificate of analysis with a chromatographic titre per batch, not a by-input value.
+
+The common label phrase "500 mg of 10:1 extract, equivalent to 5,000 mg of dried herb" without a titre is recorded as unverifiable for content: the equivalence is arithmetic on the ratio, not a measurement.
+
+## 04 · Legitimate Exceptions & Boundaries
+
+Two configurations are legitimate and are not captured by this specification. First, a standardised extract that declares both the native ratio and a quantified analytical titre is fully informative; the ratio then describes the manufacturing route and the titre carries the dose. Second, technological carriers are a normal part of solid dosage forms: preblends at 0.1 to 1% are required for content uniformity of vitamins dosed in micrograms (D3, K2, B9, B12), and micro-encapsulation matrices protect carotenoids and lipophiles against oxidation.
+
+A carrier is legitimate when it is declared. The specification concerns the case where a carrier mass is presented as extract mass, or where an unstandardised ratio is presented as a dose equivalence. The finding is about the documentation, not about the plant material.
+
+## 05 · Primary References
+
+- [European Pharmacopoeia (EDQM)](https://www.edqm.eu/en/european-pharmacopoeia) — general methods and monographs for herbal drugs and herbal drug preparations.
+- [EMA — herbal medicinal products](https://www.ema.europa.eu/en/human-regulatory-overview/herbal-medicinal-products).
+- [Regulation (EU) No 1169/2011](https://eur-lex.europa.eu/eli/reg/2011/1169/oj) — food information to consumers.
+- [21 CFR 101.36 — Nutrition labeling of dietary supplements](https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-C/section-101.36).
+
+Pillar: [P1 · Dosing & Stoichiometry](https://actaprobata.org/pillars/dosing/) · Neighbouring specifications:[AP-M01](https://actaprobata.org/specs/ap-m01/), [AP-M08](https://actaprobata.org/specs/ap-m08/),[AP-M16](https://actaprobata.org/specs/ap-m16/) · Tool: [COA PDF Inspector](https://actaprobata.org/coa-check/).
+
+---
+
+# AP-M08 · Compound Salt Weight vs. Elemental Labeling & Stereoisomer Dilution
+
+Canonical URL: https://actaprobata.org/specs/ap-m08/
+
+AP-M08 · Pillar P1 · v1.0 · Published 2026-12-27
+
+# AP-M08 · Compound Salt Weight vs. Elemental Labeling & Stereoisomer Dilution
+
+The elemental share of a mineral salt follows from its formula, molar mass and hydration state. A declared elemental amount above the theoretical share of the named compound cannot come from that compound alone. The same arithmetic applies to stereoisomers, where inactive forms can fill a declared milligram weight.
+
+## 01 · Technical Definition
+
+A mineral label can express the amount as the compound mass (magnesium bisglycinate 1,000 mg) or as the elemental mass (magnesium 100 mg). The two are linked by the elemental share of the compound, a fixed number derived from its formula and from standard atomic weights. The share changes with the hydration state: a hydrated salt carries water in its molar mass and therefore a lower elemental share per gram.
+
+Stereoisomer dilution is the same arithmetic applied to spatial isomers. A milligram weight may contain the active isomer only, or a mixture of active and inactive isomers. Vitamin K2 as menaquinone-7 has an all-trans form and cis isomers that are chromatographically separable and not interchangeable; all-rac-alpha-tocopherol contains eight stereoisomers including 2S forms that the alpha-TTP transport protein retains less than the RRR form.
+
+## 02 · Arithmetic or Regulatory Mechanism
+
+The elemental share is the molar mass of the element divided by the molar mass of the compound, multiplied by one hundred. The table states the theoretical share of each named salt, with the hydration state in the last column; any declared pair (elemental amount, compound mass) is tested against these ceilings.
+
+| Compound | Formula | Molar mass (g/mol) | Elemental share | Hydration state and notes |
+| --- | --- | --- | --- | --- |
+| Magnesium bisglycinate | C4H8MgN2O4 | 172.42 | 14.10% | Anhydrous; theoretical maximum. Commercial grades typically 10 to 14%. |
+| Magnesium oxide | MgO | 40.30 | 60.30% | Anhydrous. |
+| Trimagnesium dicitrate (3:2) | Mg3(C6H5O7)2 | 451.11 | 16.16% | Anhydrous; nonahydrate (613.25 g/mol): 11.89%. |
+| Magnesium hydrogen citrate (1:1) | MgC6H6O7 | 214.41 | 11.34% | Anhydrous. |
+| Monomagnesium malate (1:1) | C4H4MgO5 | 156.38 | 15.54% | Anhydrous; trihydrate (210.42 g/mol): 11.55%. |
+| Zinc bisglycinate | C4H8N2O4Zn | 213.50 | 30.62% | Anhydrous; monohydrate (231.51 g/mol): 28.24%. Commercial grades 20 to 28%. |
+| Zinc gluconate | C12H22O14Zn | 455.67 | 14.35% | Anhydrous; trihydrate (509.72 g/mol): 12.83%. |
+| Zinc picolinate | C12H8N2O4Zn | 309.59 | 21.12% | Anhydrous. |
+| Zinc oxide | ZnO | 81.38 | 80.34% | Anhydrous. |
+| Calcium carbonate | CaCO3 | 100.09 | 40.04% | Anhydrous. |
+| Tricalcium dicitrate | Ca3(C6H5O7)2 | — | 24.12% | Anhydrous; tetrahydrate USP (570.49 g/mol): 21.08%. |
+
+Di-magnesium malate (CAS 671197-50-5), assessed by EFSA as Mg2(OH)2C4H4O5, is a distinct complex specified at 20% elemental magnesium or more (analytical mean about 22.05%). It must not be confused with the 1:1 monomagnesium malate row above: the two carry different elemental shares and different formulas.
+
+The verification is one division: elemental share implied = declared elemental amount / declared compound mass × 100. For example, "magnesium 200 mg from magnesium bisglycinate 1,000 mg" implies 20.0%, which exceeds the 14.10% ceiling of the anhydrous salt. Pure bisglycinate at 1,000 mg delivers at most 141 mg; the remainder requires a compound with a higher share, or a label that mixes the salt with magnesium oxide (60.30%).
+
+For stereoisomers the reading is chromatographic. An all-trans menaquinone-7 content of 95% on a 100 mg K2 declaration leaves 5 mg of cis isomers; an all-rac-alpha-tocopherol declaration of 100 mg IU-equivalent covers eight stereoisomers of which half are 2S forms with lower retention by alpha-TTP. The declared mass is a mixture unless the isomer ratio is stated.
+
+## 03 · Objective Verification Signals
+
+Four label elements decide the calculation: the compound name, the hydration state, the isomer specification, and the analytical method cited beside the amount.
+
+- The compound as named on the label, with its hydration state where printed (anhydrous, dihydrate, nonahydrate, trihydrate, monohydrate, tetrahydrate).
+- The elemental amount and the compound mass on the same line, both in milligrams.
+- For vitamins K2 and E, the isomer wording: "all-trans MK-7" against "MK-7", and "RRR-alpha-tocopherol" against "all-rac-alpha-tocopherol".
+- A chromatographic isomeric ratio (HPLC) in the certificate of analysis, not a by-input value.
+
+## 04 · Legitimate Exceptions & Boundaries
+
+Hydrated salts, disclosed mixtures and stable synthetic forms are legitimate and are not findings. A hydrated grade (nonahydrate citrate, trihydrate malate, monohydrate zinc bisglycinate) is fully admissible when the hydration state is named. A buffered mixture that prints each compound and its mass can be checked against each share separately.
+
+Stable synthetic forms such as folic acid or cyanocobalamin are regulatory validated and biologically active; the specification does not describe them as ineffective. It requires that they be identified by their exact chemical form, because the milligram weight of a synthetic form and the weight of a natural isomer are not interchangeable quantities.
+
+## 05 · Primary References
+
+- [CIAAW — Standard atomic weights](https://www.ciaaw.org/atomic-weights.htm).
+- [PubChem](https://pubchem.ncbi.nlm.nih.gov/) — formulas, molar masses and CAS identifiers.
+- [Regulation (EU) No 1169/2011](https://eur-lex.europa.eu/eli/reg/2011/1169/oj) — Annex XIII nutrient reference values.
+- [21 CFR 101.36 — Nutrition labeling of dietary supplements](https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-C/section-101.36).
+
+Pillar: [P1 · Dosing & Stoichiometry](https://actaprobata.org/pillars/dosing/) · Neighbouring specifications:[AP-M03](https://actaprobata.org/specs/ap-m03/), [AP-M07](https://actaprobata.org/specs/ap-m07/),[AP-M12](https://actaprobata.org/specs/ap-m12/) · Tool: [OpenCOA v1.0](https://actaprobata.org/standards/opencoa/).
+
+---
+
+# AP-M09 · Borrowed Ingredient Science (Generic Substitutions Citing Patented Trials)
+
+Canonical URL: https://actaprobata.org/specs/ap-m09/
+
+AP-M09 · Pillar P1 · v1.0 · Published 2026-12-27
+
+# AP-M09 · Borrowed Ingredient Science (Generic Substitutions Citing Patented Trials)
+
+Borrowed ingredient science is the citation of clinical trials on a characterised or patented extract while the formula contains an uncharacterised generic, or 20 to 50 percent of the studied dose. The dose ratio and the specification mismatch can be computed from the label and the paper alone.
+
+## 01 · Technical Definition
+
+Ingredient science is a trial conducted on a defined ingredient: a named species and plant part, an extraction solvent, a quantified marker titre and a stated daily dose. Borrowing that science means citing the trial while the finished formula contains an ingredient that differs from the studied one in specification, or a dose below the studied one.
+
+Two substitutions are possible and combine. The specification substitution keeps the ingredient name and changes its composition (same plant, lower marker titre, different solvent or part). The dose substitution keeps the ingredient and multiplies the studied dose by a factor lower than one. A claim can be built on both at once, which is why the specification examines them separately.
+
+## 02 · Arithmetic or Regulatory Mechanism
+
+The dose ratio is R = declared daily dose / studied dose of the cited trial. A ratio below one states the fraction of the studied dose the label delivers. The specification substitution is assessed on the marker: the marker amount per serving equals extract mass × titre, and the comparable ratio is the marker dose against the marker dose of the studied extract.
+
+| Studied dose and extract | Label dose and extract | Ratio R on dose | Ratio on marker | Reading |
+| --- | --- | --- | --- | --- |
+| 300 mg at 10% marker | 300 mg at 10% marker | 1.00 | 1.00 | Aligned |
+| 300 mg at 10% marker | 300 mg at 2% marker | 1.00 | 0.20 | Same mass, one fifth of the marker |
+| 300 mg at 10% marker | 60 mg at 10% marker | 0.20 | 0.20 | One fifth of the studied dose |
+| 300 mg at 10% marker | 300 mg, titre not declared | 1.00 | not computable | Specification unverified |
+
+The last row is the common case: the label gives the same milligram quantity without a titre, so the comparison stops at the mass and the marker comparison is recorded as not computable. When the label does print the marker, the arithmetic of the third column reduces the claim to its real fraction.
+
+## 03 · Objective Verification Signals
+
+Five elements of the citation can be checked against the label: identifier, species and part, solvent, titre, and dose.
+
+- A study identifier (DOI or PubMed) whose abstract states species, plant part, extraction solvent and marker titre.
+- The extract specification printed on the label: ratio where present, marker titre, solvent.
+- The dose ratio R and, where a titre is printed, the marker ratio.
+- The product tested by the study: ingredient, combination, or the finished branded product.
+- The form of the claim: ingredient evidence stated as such, or presented as finished-product evidence.
+
+A citation list that names the trial, the species, the plant part and the extract titre can be checked in minutes against the abstract; a list of author names and years cannot. The presence of the specification in the label text is itself a verification signal.
+
+## 04 · Legitimate Exceptions & Boundaries
+
+Using a licensed or otherwise characterised ingredient at the exact grade, the exact specification and the exact dose of the published human trials is scientifically receivable. It is presented transparently as ingredient-level evidence: the study tested that ingredient, at that dose, in that population.
+
+The specification does not require a finished-product trial for every formula. It records whether the evidence cited matches the ingredient in the bottle, and whether the text says so. A matched ingredient citation and a borrowed one are distinguished by the two ratios of section 02 and by the declared specification.
+
+A worked comparison shows the arithmetic. A trial of 300 mg of an extract titrated at 10% marker delivers 30 mg of marker per day. A label declaring 300 mg of a 2% extract delivers 6 mg: the ratio on mass is 1.00 while the ratio on marker is 0.20. Both lines print the same milligram quantity.
+
+A matched ingredient citation is a legitimate evidentiary unit. The study tested a defined extract at a defined dose in a defined population; the label declares the same extract at the same dose; the text states that the evidence is ingredient-level. Nothing in this specification asks a brand to run a trial on the finished product: it asks the claim to stay within what the cited study measured.
+
+Two questions settle the boundary in practice: is the extract specification printed in the paper reproducible from the label wording, and is the daily dose at least equal to the studied dose? Where both answers are yes, the citation is recorded as matched. Where either answer is no, the difference is recorded as the two ratios of section 02, without an inference about intent.
+
+## 05 · Primary References
+
+- [Regulation (EC) No 1924/2006](https://eur-lex.europa.eu/eli/reg/1924/2006/oj) on nutrition and health claims made on foods.
+- [CONSORT 2010 statement](https://www.equator-network.org/reporting-guidelines/consort/) — reporting standard for randomised trials.
+- [PubMed](https://pubmed.ncbi.nlm.nih.gov/) — bibliographic index for the cited trials.
+- [EFSA — health claims](https://www.efsa.europa.eu/en/topics/topic/health-claims).
+
+Pillar: [P1 · Dosing & Stoichiometry](https://actaprobata.org/pillars/dosing/) · Neighbouring specifications:[AP-M06](https://actaprobata.org/specs/ap-m06/), [AP-M08](https://actaprobata.org/specs/ap-m08/),[AP-M14](https://actaprobata.org/specs/ap-m14/) · Tool: [COA PDF Inspector](https://actaprobata.org/coa-check/).
+
+---
+
+# AP-M10 · The "100% Natural / Organic" Purity Fallacy
+
+Canonical URL: https://actaprobata.org/specs/ap-m10/
+
+AP-M10 · Pillar P1 · v1.0 · Published 2026-12-27
+
+# AP-M10 · The "100% Natural / Organic" Purity Fallacy
+
+Botanical origin does not establish chemical purity. Plants bioaccumulate metals from soil and water, extraction can leave solvent residues, and the European organic label is governed by exact agricultural-ingredient rules, not by a purity claim.
+
+## 01 · Technical Definition
+
+The purity fallacy is the substitution of an origin statement for a chemical measurement: treating "botanical" or "organic" as if it implied a lower contaminant load. Origin describes where a raw material came from. Purity describes what a laboratory measures in the finished lot: elemental contaminants, residual solvents, microbiological load and the assay of the declared actives.
+
+Three mechanisms connect the two and make the substitution visible. Plants and algae take up metals from soil and water and concentrate them in particular tissues; solvent extraction can leave residues in the extract; and the legal meaning of the organic label is a share of certified agricultural ingredients with a separate rule for isolated micronutrients.
+
+## 02 · Arithmetic or Regulatory Mechanism
+
+The organic label is defined by Regulation (EU) 2018/848. Article 30 reserves the reference to organic production for products of which at least 95% by weight of ingredients of agricultural origin are certified organic. Annex II, Part IV, point 2.2.2(f) allows isolated vitamins, minerals, amino acids and micronutrients in organic food only when their use is legally required, which is not the case for food supplements; Implementing Regulation (EU) 2021/1165 lists the additives and processing aids authorised in organic production.
+
+| Case | Origin statement | What the origin does not control | Control that applies |
+| --- | --- | --- | --- |
+| Rice-derived excipient or protein | Botanical | Arsenic taken up from paddy soil | ICP-MS with LOQ; (EU) 2023/915 limits |
+| Seaweed, cocoa, root botanicals | Botanical | Cadmium and arsenic bioaccumulation | ICP-MS and speciation (AP-M13) |
+| Ethanolic extract | Botanical | Residual ethanol and other solvents | ICH Q3C limits on the extract |
+| Certified organic blend | Organic | Whether an added vitamin is legally permitted | (EU) 2018/848 Art. 30 and Annex II Part IV 2.2.2(f) |
+
+A current clarification: by judgment of 22 October 2026 the Court of Justice of the European Union confirmed that certified organic powder of the calcified alga Lithothamnium calcareum falls within the category of organic agricultural ingredients, not of an added isolated mineral. The case turns on the processing of the whole organism and is not a statement that any mineral salt becomes organic when a plant-like name is printed.
+
+## 03 · Objective Verification Signals
+
+Four documents decide whether the origin statement is backed by a measurement: the certificate of inspection, the contaminant report, the solvent statement and the certification code.
+
+- The organic certification body code and the certified share printed on the pack under (EU) 2018/848 Article 30.
+- Elemental contaminants on the finished lot by ICP-MS with LOQ and result per metal (AP-M05, AP-M13).
+- A residual solvent statement against ICH Q3C limits for the extraction solvent declared.
+- Whether each added vitamin or mineral is legally permitted in an organic product under Annex II Part IV 2.2.2(f).
+
+The exposure rule is the same for every origin: the relevant number is a concentration on the finished lot, multiplied by the serving. An organic botanical extract carries the same obligation to a measured lead, cadmium, arsenic and mercury result as a conventional one, and the same obligation to declare its extraction solvent.
+
+## 04 · Legitimate Exceptions & Boundaries
+
+Synthetic molecules with a published specification often carry a lower contaminant load than crude plant extracts. L-ergothioneine of synthetic origin, authorised under (EU) 2017/1281 and (EU) 2018/462, is specified with an HPLC purity at or above 99.5% and loss on drying below 0.5%; the synthetic beta-NMN of Regulation (EU) 2026/2732 is specified at a purity of 99.0% or more. Purity and origin are two different axes, and a synthetic molecule is not disqualified as impure by being synthetic.
+
+The specification does not treat organic production as a defect, nor natural origin as a defect. It refuses the inference from origin to purity: only a measured result on the finished lot supports a claim about contaminants.
+
+Nothing here implies that synthetic molecules are purer in practice or that plant matrices cannot produce a clean result. The rule is evidential: a statement about contaminants is supported by a measured concentration on the finished lot, whatever the origin printed on the front. The organic label and the contaminant report are two separate documents, and only the second answers the question.
+
+## 05 · Primary References
+
+- [Regulation (EU) 2018/848](https://eur-lex.europa.eu/eli/reg/2018/848/oj) — organic production, Article 30 and Annex II Part IV 2.2.2(f).
+- [Implementing Regulation (EU) 2021/1165](https://eur-lex.europa.eu/eli/reg_impl/2021/1165/oj) — authorised products and substances in organic production.
+- [ICH Q3C](https://www.ich.org/page/quality-guidelines) — guideline for residual solvents.
+- [Implementing Regulation (EU) 2017/1281](https://eur-lex.europa.eu/eli/reg_impl/2017/1281/oj) — L-ergothioneine authorisation.
+- [Implementing Regulation (EU) 2026/2732](https://eur-lex.europa.eu/eli/reg_impl/2026/2732/oj) — beta-NMN authorisation.
+- Court of Justice of the European Union, judgment of 22 October 2026 on certified organic Lithothamnium calcareum powder.
+
+Pillar: [P1 · Dosing & Stoichiometry](https://actaprobata.org/pillars/dosing/) · Neighbouring specifications:[AP-M13](https://actaprobata.org/specs/ap-m13/), [AP-M16](https://actaprobata.org/specs/ap-m16/),[AP-M14](https://actaprobata.org/specs/ap-m14/) · Tool: [COA PDF Inspector](https://actaprobata.org/coa-check/).
+
+---
+
+# AP-M11 · Raw-Material Supplier COAs Presented as Finished-Batch Testing
+
+Canonical URL: https://actaprobata.org/specs/ap-m11/
+
+AP-M11 · Pillar P2 · v1.0 · Published 2026-12-27
+
+# AP-M11 · Raw-Material Supplier COAs Presented as Finished-Batch Testing
+
+A supplier certificate of analysis documents an input lot. It cannot show whether the blend was homogeneous, whether each capsule carries the declared dose, or whether the finished batch stayed within contaminant and microbiological limits after mixing and encapsulation.
+
+## 01 · Technical Definition
+
+A certificate of analysis has a scope: the material and the stage of production it covers. A raw-material supplier certificate covers an input lot held before blending. A finished-batch certificate covers the lot as assembled, mixed, encapsulated or compressed, and placed on the market. The two answer different questions and carry different sample identifications.
+
+OpenCOA v1.0 names the distinction in the field `scope`: the value `finished_product`covers the assembled lot, and `raw_material` covers an input material only. When a supplier certificate is published as if it were finished-lot testing, the document class is misstated even when every value on it is accurate for the input.
+
+## 02 · Arithmetic or Regulatory Mechanism
+
+Three operations happen between the input lot and the finished batch: blending, dosage forming and packaging. Each creates failure modes that no input certificate can observe.
+
+| Failure mode after the input stage | Why a raw-material certificate cannot address it | Test that addresses it |
+| --- | --- | --- |
+| Blend segregation and content uniformity | The certificate describes the input, not the mix | Blend uniformity sampling and finished-lot assay |
+| Per-capsule or per-tablet potency | Dosing weight and powder flow are not measured on inputs | Finished-lot assay by unit or by batch |
+| Cross-contamination between runs | Line cleaning and carry-over belong to the finished process | Finished-lot contaminants and microbiology |
+| Degradation during processing | Heat, moisture and compression act on the blend | Finished-lot assay of the declared actives |
+| Final microbiological load | Water activity and handling change after the input stage | Finished-lot microbiology (TAMC, TYMC, pathogens) |
+
+Content uniformity is a mass-fraction problem. A 1 mg active in a 500 mg capsule is 0.2% by mass; with twenty ingredients of similar low mass, the mixing step decides whether each unit receives 0.8 mg or 1.2 mg. That variance is invisible in an input certificate and appears only in finished-lot sampling.
+
+## 03 · Objective Verification Signals
+
+Four identifiers separate the document classes: sample identification, dates, the declared scope and the presence of a finished-lot assay.
+
+- The sample identification on the report equals the batch number printed on the pack.
+- The analysis date is later than the manufacture date, not the date of the input lot.
+- In an OpenCOA v1.0 document, `scope` is `finished_product`; the [validator](https://actaprobata.org/standards/opencoa/#validator) returns WARN for `raw_material`.
+- At least one measured assay on the finished lot, plus contaminants and microbiology of that lot.
+
+The [COA PDF Inspector](https://actaprobata.org/coa-check/) applies the same reading to a PDF certificate: sample identification, analysis date, assay method and the presence of a by-input qualifier.
+
+## 04 · Legitimate Exceptions & Boundaries
+
+A raw-material certificate is a legitimate document at its own stage: 21 CFR Part 111 requires identity testing of dietary ingredients, and supplier documentation is part of incoming quality control. It becomes sufficient for a market claim only when it is combined with finished-lot testing of at least one active, the elemental contaminants and the microbiological load.
+
+For botanical inputs, identity testing (macroscopic, microscopic or chromatographic) belongs to the raw material stage and is not replaced by finished-lot testing. The specification separates the two scopes; it does not treat one as a substitute for the other.
+
+Finished-lot testing has its own limits and they are stated in the same neutral terms. Sampling one unit from a batch does not prove every unit; a certificate covers the lot sampled, at the date printed, and does not replace blend validation records or stability data. The specification compares two document classes, not two laboratories.
+
+In practice the comparison is made on identifiers before any value. If the batch number on the report matches the pack and the analysis date follows the manufacture date, the document class can be established; if not, the report is recorded for the scope it declares and the finished-lot question stays open.
+
+Two documents can come from the same laboratory on the same day: one for the input lot, one for the finished lot. The scope line and the sample identification separate them, and the reading is the same for both: the report covers what it sampled.
+
+Where a manufacturer buys a blended premix and encapsulates it, two input certificates may exist for one finished lot. Neither replaces the finished-lot certificate: the scope test applies to the report that names the batch printed on the pack.
+
+## 05 · Primary References
+
+- [21 CFR Part 111](https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-111) — current good manufacturing practice for dietary supplements.
+- [ISO/IEC 17025:2017](https://www.iso.org/standard/66912.html) — competence of testing and calibration laboratories.
+- [USP  Elemental Contaminants in Dietary Supplements](https://doi.usp.org/USPNF/USPNF_M5291_02_01.html).
+- [Commission Regulation (EU) 2023/915](https://eur-lex.europa.eu/eli/reg/2023/915/oj) — maximum levels for certain contaminants in food.
+
+Pillar: [P2 · Analytical & Supply-Chain Integrity](https://actaprobata.org/pillars/coa-analytics/) · Neighbouring specifications: [AP-M04](https://actaprobata.org/specs/ap-m04/), [AP-M14](https://actaprobata.org/specs/ap-m14/),[AP-M15](https://actaprobata.org/specs/ap-m15/) · Tool: [COA PDF Inspector](https://actaprobata.org/coa-check/).
+
+---
+
+# AP-M12 · UV-Vis Spectrophotometry Inflation vs. HPLC/UPLC Assay
+
+Canonical URL: https://actaprobata.org/specs/ap-m12/
+
+AP-M12 · Pillar P2 · v1.0 · Published 2026-12-27
+
+# AP-M12 · UV-Vis Spectrophotometry Inflation vs. HPLC/UPLC Assay
+
+UV-Vis spectrophotometry measures every chromophore absorbing in the same band, so it inflates the apparent content of a single compound. A chromatographic separation is required to isolate the molecule from its degradation products and from its isomers.
+
+## 01 · Technical Definition
+
+A UV-Vis reading applies the Beer-Lambert law to the total absorbance of a sample at a given wavelength. Every species in the cuvette that absorbs at that wavelength contributes additively, whether or not it is the declared compound. A chromatographic assay first separates the mixture on a column and then quantifies the resolved peak: only what elutes at the retention time of the standard counts.
+
+Spectrophotometric inflation is the difference between the two results when a non-separative reading is reported as the content of a single substance. The reading can exceed the true content because co-absorbing molecules are counted in the same number.
+
+## 02 · Arithmetic or Regulatory Mechanism
+
+The reading is a sum over species: absorbance = path length × Σ (molar absorptivity × concentration) for every absorber at the wavelength chosen. Where matrix components share the band, the reported concentration rises in proportion to their contribution, commonly from 20% to 300% above the separated value on botanical matrices.
+
+| Analyte class | Non-separative reading | Species counted in the same band | Separative method required |
+| --- | --- | --- | --- |
+| Proanthocyanidins and polyphenols | Colorimetric or UV at 280 nm | Reducing sugars, proteins, non-phenolic reductants | HPLC-UV or LC-MS/MS with a named standard |
+| Anthocyanins | pH-differential visible reading | Other pigments in the extract | HPLC-DAD at the anthocyanin wavelengths |
+| Curcuminoids | Visible reading near 420 nm | Other yellow pigments and co-extractives | HPLC-UV with the three curcuminoid peaks resolved |
+| Beta-NMN around 260 nm | Single-wavelength UV reading | Nicotinamide from hydrolysis, alpha-anomer of NMN | HPLC-DAD or LC-MS/MS (and specific optical rotation on raw material) |
+
+The beta-NMN case is instructive because the degradation products share the chromophore. Hydrolysis of NMN gives nicotinamide, and the alpha-anomer differs only by linkage: both absorb near 260 nm, so a single reading cannot distinguish the intact molecule from either. Separation is what makes the distinction. The European authorisation of synthetic beta-NMN, (EU) 2026/2732, specifies chromatographic purity and, on the raw material, a specific optical rotation of −49° to −51° to confirm anomeric identity.
+
+## 03 · Objective Verification Signals
+
+Four fields of a certificate expose the method: the method name, the wavelength, the sample preparation and the treatment of degradation products.
+
+- The method column: UV-Vis against HPLC-UV, HPLC-DAD, UPLC or LC-MS/MS.
+- The wavelength or the colorimetric reagent named, which identifies a non-separative reading.
+- Separate reporting of degradation products and isomers (alpha-anomer, nicotinamide) with their own limits.
+- The standard used to quantify the peak: a named reference substance with a specified purity.
+
+## 04 · Legitimate Exceptions & Boundaries
+
+UV-Vis remains a legitimate compendial control of identity when it is used as a secondary check next to a chromatographic assay. The specification for the disodium salt of pyrroloquinoline quinone under (EU) 2018/1122 includes an absorbance ratio A322/A259 of 0.56 ± 0.03, an identity parameter; it complements an HPLC assay and does not replace it.
+
+The finding concerns the substitution of a non-separative result for a quantitative assay of a single molecule. An identity ratio used as an identity ratio, and a chromatographic assay used as an assay, fall outside the mechanism.
+
+An assay that separates the analyte states its column, mobile phase, wavelength, retention time and system suitability acceptance criteria. When a certificate prints a single wavelength and no chromatographic condition, the reading is non-separative by construction; when it prints an assay by HPLC with a reference substance, the content claim rests on a separation.
+
+The order of magnitude explains why the distinction matters. A 20% inflation shifts the label comparison; a 300% inflation can turn a sub-clinical product into an apparently standardised one. Both effects disappear when the method separates the molecule from the rest of the mixture that absorbs in the same band.
+
+A certificate that reports an assay value without naming the method cannot be placed in either column. The neutral treatment is to record the value as method-unverified and to request the analytical procedure; the comparison with the label claim then waits on a document.
+
+A label claim in milligrams and a spectrophotometric reading in absorbance units are not the same quantity: the conversion goes through a calibration curve of a single standard and assumes that only that standard absorbs in the band. The assumption is the part that a chromatographic separation tests.
+
+## 05 · Primary References
+
+- [Commission Implementing Regulation (EU) 2018/1122](https://eur-lex.europa.eu/eli/reg_impl/2018/1122/oj) — PQQ disodium salt specification (absorbance ratio).
+- [Commission Implementing Regulation (EU) 2026/2732](https://eur-lex.europa.eu/eli/reg_impl/2026/2732/oj) — beta-NMN specification (purity, specific optical rotation).
+- [European Pharmacopoeia (EDQM)](https://www.edqm.eu/en/european-pharmacopoeia) — spectrophotometric and chromatographic general methods.
+- [Regulation (EU) No 1169/2011](https://eur-lex.europa.eu/eli/reg/2011/1169/oj) — food information to consumers.
+
+Pillar: [P2 · Analytical & Supply-Chain Integrity](https://actaprobata.org/pillars/coa-analytics/) · Neighbouring specifications: [AP-M04](https://actaprobata.org/specs/ap-m04/), [AP-M05](https://actaprobata.org/specs/ap-m05/),[AP-M15](https://actaprobata.org/specs/ap-m15/) · Tool: [COA PDF Inspector](https://actaprobata.org/coa-check/).
+
+---
+
+# AP-M13 · Missing Contaminant Speciation, MOAH Omissions & Expired Certificates (>18 Months)
+
+Canonical URL: https://actaprobata.org/specs/ap-m13/
+
+AP-M13 · Pillar P2 · v1.0 · Published 2026-12-27
+
+# AP-M13 · Missing Contaminant Speciation, MOAH Omissions & Expired Certificates (>18 Months)
+
+A contaminant certificate is complete only when the chemical form of arsenic and mercury is established where the total exceeds the toxic-form limit, when mineral oil aromatic hydrocarbons are reported against the 2027 European limits, and when the document is attached to the batch actually sold.
+
+## 01 · Technical Definition
+
+Speciation is the measurement of a chemical form rather than a total element: inorganic arsenic against organic arsenobetaïne, methylmercury against total mercury. A total result can be compliant while the toxic form, if it were the whole total, would not be. Mineral oil aromatic hydrocarbons (MOAH, from C10 to C50) are a contaminant class of petroleum origin that a metals-only report never measures. The age of a certificate is a third dimension: a report eighteen months old describes a lot that has since been sold out.
+
+## 02 · Arithmetic or Regulatory Mechanism
+
+USP  sets permitted daily exposures in micrograms per day. The total measurement is sufficient while it stays below the limit attached to the toxic form; speciation by HPLC-ICP-MS becomes necessary above it.
+
+| Element | USP  permitted daily exposure | When speciation is required |
+| --- | --- | --- |
+| Inorganic arsenic | 15 µg/day | Total arsenic above 15 µg/day (marine and algal matrices rich in arsenobetaïne) |
+| Cadmium | 5 µg/day | Not applicable: the element is measured as such |
+| Lead | 5 µg/day | Not applicable: the element is measured as such |
+| Total mercury | 15 µg/day | Total mercury above 2 µg/day for methylmercury speciation |
+| Methylmercury | 2 µg/day | Reference limit for the speciated form |
+
+Commission Regulation (EU) 2026/2695, adopted on 8 December 2026 and published on 9 December 2026, amends Regulation (EU) 2023/915 and applies from 1 January 2027. It sets the first European caps for MOAH in food supplements and in marine or algal oils. The analytical method is fixed by Commission Regulation (EU) 2026/2696 and a monitoring recommendation for MOSH and MOAH, (EU) 2026/2698, accompanies the transition.
+
+| Application date | MOAH limit (C10 to C50) | Scope |
+| --- | --- | --- |
+| 1 January 2027 | 10.0 mg/kg | Food supplements; marine and algal oils |
+| 1 January 2030 | 5.0 mg/kg | Food supplements; marine and algal oils |
+
+The age rule is arithmetic: a certificate is compared with the current lot. A report dated more than eighteen months before the sale, or not carrying the batch number printed on the pack, cannot be attached to the lot under review. The [COA PDF Inspector](https://actaprobata.org/coa-check/) returns a WARN when the analysis date exceeds eighteen months.
+
+## 03 · Objective Verification Signals
+
+Five fields decide the three gaps: a speciation column, the MOAH line, the analytical method, the certificate date and the batch identifier.
+
+- A speciation marker (for example `speciation_performed` in OpenCOA v1.0) and the HPLC-ICP-MS method named for arsenic and mercury.
+- A MOAH result with its method, against the 10.0 mg/kg limit applicable from 1 January 2027.
+- The analysis date and the batch number, compared with the pack.
+- The laboratory certificate number, to confirm that the method is inside the accredited scope.
+
+## 04 · Legitimate Exceptions & Boundaries
+
+When the total arsenic or mercury result sits below the limit attached to the toxic form, speciation is not required: the total measurement already answers the question. Before 1 January 2027 the MOAH cap is not yet applicable, and the monitoring recommendation (EU) 2026/2698 is the applicable instrument.
+
+The specification reports the absence of a field as a missing verification signal, not as a finding on the product. A certificate without a MOAH line for a marine oil sold after 1 January 2027 leaves the compliance statement unproven; it does not by itself establish a concentration.
+
+An exposure calculation makes the speciation rule concrete. A total arsenic result of 0.5 mg/kg with a 1 g daily serving gives 0.5 µg/day, far below 15 µg/day: the total suffices. A result of 20 mg/kg on the same serving gives 20 µg/day, above the threshold, and the inorganic fraction must be measured by HPLC-ICP-MS before the comparison with 15 µg/day is made. The same arithmetic applies to mercury against the 2 µg/day methylmercury limit.
+
+The applicability date is part of the finding. A certificate issued before 2027 for a marine oil and printed without a MOAH line does not fail a legal limit that did not yet apply; it is a document whose contaminant statement will be incomplete after 1 January 2027.
+
+The three gaps share one remedy, which is a complete certificate: a method line, a speciation result where the threshold is crossed, a MOAH line for oils, and a date and batch number that match the pack.
+
+## 05 · Primary References
+
+- [USP  Elemental Contaminants in Dietary Supplements](https://doi.usp.org/USPNF/USPNF_M5291_02_01.html).
+- [Commission Regulation (EU) 2023/915](https://eur-lex.europa.eu/eli/reg/2023/915/oj).
+- [Commission Regulation (EU) 2026/2695](https://eur-lex.europa.eu/eli/reg/2026/2695/oj) — MOAH limits from 1 January 2027.
+- [Commission Regulation (EU) 2026/2696](https://eur-lex.europa.eu/eli/reg/2026/2696/oj) — analytical method for mineral oil hydrocarbons.
+- Commission Recommendation (EU) 2026/2698 — monitoring of MOSH and MOAH.
+
+Pillar: [P2 · Analytical & Supply-Chain Integrity](https://actaprobata.org/pillars/coa-analytics/) · Neighbouring specifications: [AP-M05](https://actaprobata.org/specs/ap-m05/), [AP-M10](https://actaprobata.org/specs/ap-m10/),[AP-M16](https://actaprobata.org/specs/ap-m16/) · Tool: [COA PDF Inspector](https://actaprobata.org/coa-check/).
+
+---
+
+# AP-M14 · White-Label Contract Catalogs Marketed as Proprietary R&D
+
+Canonical URL: https://actaprobata.org/specs/ap-m14/
+
+AP-M14 · Pillar P2 · v1.0 · Published 2026-12-27
+
+# AP-M14 · White-Label Contract Catalogs Marketed as Proprietary R&D
+
+An identical catalogue formula sold under several brands at the same milligram amounts and a price multiple of three to eight is a supply arrangement, not a research programme. The specification separates that case from a proprietary formula produced by a contract manufacturer on the buyer specifications.
+
+## 01 · Technical Definition
+
+A white-label catalogue formula is a finished product specification held by a contract manufacturer and sold to several brand owners. The formula, the excipient list and the dosages are fixed by the manufacturer; the buyer applies its own label. Proprietary research and development, by contrast, means that the buyer wrote the specification: the actives, their grades, the assay limits and the release criteria.
+
+The observable difference is in the documents: a catalogue formula reproduces the same milligram panel across unrelated brands; a proprietary specification appears in the buyer's quality agreement and in the certificate of analysis acceptance criteria, and cannot be changed without the buyer.
+
+Contract manufacturing is a normal industry arrangement. The distinction this specification draws is documentary: whether the buyer holds a specification of its own, or selects a finished formula from a catalogue and applies a label.
+
+## 02 · Arithmetic or Regulatory Mechanism
+
+Two measurements make the case checkable: the panel identity and the price per daily dose. The panel identity compares ingredient names and quantities across products; the price per daily dose divides the pack price by the number of days at the label dose.
+
+| Observable | Catalogue formula resold | Proprietary specification |
+| --- | --- | --- |
+| Ingredient panel | Identical to the milligram across brands | Differs in actives, grades or amounts |
+| Excipient list | Identical order and quantities | Set by the buyer specification |
+| Certificate template | Same laboratory and same template across brands | Buyer acceptance criteria in the report |
+| Price per daily dose | Multiples of three to eight for the same panel | Price follows the specification cost |
+| Clinical evidence | Ingredient citations only, no finished-product trial | May include finished-product testing |
+
+The price multiple is not a finding in itself. It becomes a verification signal when the same formula is sold under a different brand at a multiple of the first price and the more expensive label claims proprietary research.
+
+A price comparison is arithmetic: divide the pack price by the number of days at the label dose. Two brands on the same panel with a three to eight multiple differ in label, distribution and claim. The comparison becomes a signal when the higher-priced label asserts proprietary research on a formula already on sale under another brand.
+
+## 03 · Objective Verification Signals
+
+Five items can be checked from public labels: panel, excipients, manufacturer identification, trademark ownership and trial basis.
+
+- The ingredient panel and quantities, compared across brands.
+- The excipient list and its order.
+- The manufacturer identifier printed on the pack or declared in the certificate.
+- The owner of the formula trademark, when the brand claims exclusive research.
+- The trial basis: ingredient citations, or testing on the finished product.
+
+## 04 · Legitimate Exceptions & Boundaries
+
+Contract manufacturing is legitimate and standard. A contract manufacturer accredited to GMP or ISO that produces a proprietary formula on the buyer specification — with the active specifications, the quality control and the lot release controlled by the buyer — is a different object from the resale of a standard catalogue formula.
+
+The specification compares documentation, not manufacturing arrangements. A brand that discloses the shared supply and prices it as a commodity is outside the mechanism; a brand that presents a shared catalogue panel as proprietary research is inside it.
+
+The evidence basis can be checked in the same way: a catalogue formula is generally supported by ingredient citations, while a proprietary specification may add testing on the finished product. The presence or absence of such testing is a fact of the dossier, not an inference from the price.
+
+The catalogue structure also leaves traces in the certificate: identical laboratory, identical report template and identical batch-prefix patterns appear across brands that present themselves as separate developers. These are public documents and can be compared without access to the brands.
+
+Comparable formulas can be found from public listings without any confidential source: the panel, the order of the excipients and the manufacturer code are printed on the pack under labelling rules. The comparison requires care with dosage units, which are read in milligrams per serving and then multiplied by the daily serving count.
+
+## 05 · Primary References
+
+- [21 CFR Part 111](https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-111) — current good manufacturing practice for dietary supplements.
+- [ISO 22000:2018](https://www.iso.org/standard/65464.html) — food safety management systems.
+- [Regulation (EU) No 1169/2011](https://eur-lex.europa.eu/eli/reg/2011/1169/oj) — food information to consumers.
+- [ISO/IEC 17025:2017](https://www.iso.org/standard/66912.html) — testing laboratory competence.
+
+Pillar: [P2 · Analytical & Supply-Chain Integrity](https://actaprobata.org/pillars/coa-analytics/) · Neighbouring specifications: [AP-M09](https://actaprobata.org/specs/ap-m09/), [AP-M11](https://actaprobata.org/specs/ap-m11/),[AP-M15](https://actaprobata.org/specs/ap-m15/) · Tool: [COA PDF Inspector](https://actaprobata.org/coa-check/).
+
+---
+
+# AP-M15 · Dry-Labbing, Undisclosed PDF Redactions & Unaccredited Lab Claims
+
+Canonical URL: https://actaprobata.org/specs/ap-m15/
+
+AP-M15 · Pillar P2 · v1.0 · Published 2026-12-27
+
+# AP-M15 · Dry-Labbing, Undisclosed PDF Redactions & Unaccredited Lab Claims
+
+A laboratory report is verifiable only when the certificate number and its accredited scope can be checked with the accrediting body, and when the published PDF shows no undisclosed modification. Redaction of a contractor name is legitimate when it is declared.
+
+## 01 · Technical Definition
+
+Dry-labbing is the issuance of an analytical result that no measurement produced. Unaccredited laboratory claims are statements of accreditation that the laboratory cannot document: a certificate number that does not resolve in the directory of the accrediting body, or an accredited scope that does not cover the matrix and the method printed on the report. Undisclosed redaction is a modification of the published PDF that the document does not record.
+
+## 02 · Arithmetic or Regulatory Mechanism
+
+ISO/IEC 17025 accreditation attaches to a laboratory and to a listed scope of methods and matrices, not to the commercial claim of the certificate holder. Each of the three signals has a verification step that uses a public register or the file itself.
+
+| Signal | Verification step | Public source |
+| --- | --- | --- |
+| Certificate number printed on the report | Resolve the number in the directory of the accrediting body | ILAC-MRA signatory registers (COFRAC, DAkkS, UKAS, ANAB, A2LA and others) |
+| Method coverage | Match the method and matrix printed on the report against the accredited scope | Scope PDF published by the accreditor |
+| Subcontracted test | Verify that subcontracting is disclosed in the report | Report body; ISO/IEC 17025 |
+| PDF modification | Compare Creator, Producer, CreationDate and ModDate; detect editing tools | [COA PDF Inspector](https://actaprobata.org/coa-check/) |
+| Redaction | Check whether the document states that material was withheld | Report text or metadata |
+
+Dry-labbing leaves traces that are statistical rather than declarative: an identical result reported to the same decimal across several different lots, an analysis date preceding the manufacture date, or a report that carries a result with no method and no limit of quantification. Each trace is a reason to request the original from the laboratory.
+
+A complete report carries its report number, the date of receipt of the sample, the sample description, the method with its reference, the result with its unit, the reviewer signature and the accreditation statement with its number. The absence of one of these fields is observable on the PDF, and the[COA PDF Inspector](https://actaprobata.org/coa-check/) lists them as signals.
+
+A certificate number that resolves in an accreditation register while the scope excludes the matrix or the method printed on the report is a distinct and common finding: the laboratory is accredited, the specific test is not. It is read on the scope document, not inferred from the report header.
+
+## 03 · Objective Verification Signals
+
+Five items can be verified without contacting the brand: the certificate number, the method, the dates, the metadata trace and the redaction statement.
+
+- The certificate number and its scope line for the matrix and the method.
+- The method and LOQ printed beside each result.
+- The analysis date against the manufacture date and the sale date.
+- The metadata trace of the PDF: an editing tool in Creator or Producer, or a modification timestamp more than 24 hours after creation.
+- The redaction statement: a PDF that carries a blank overlay without disclosing it.
+
+## 04 · Legitimate Exceptions & Boundaries
+
+Redaction of a contract manufacturer name is legitimate, is common, and is not evidence of falsification. The neutral question is whether the redaction is disclosed in the document or its metadata, and whether the report reference can be confirmed with the laboratory. Under ISO/IEC 17025 a laboratory may subcontract analyses provided the subcontracting is disclosed in the report.
+
+The specification records a missing scope check or an undeclared modification as an incomplete verification signal. It does not convert metadata into a verdict on the product.
+
+No inference of misconduct follows from an undisclosed redaction or from a missing field. The specification records what could not be verified and the step that would verify it: the scope line, the laboratory confirmation, the original file.
+
+Two reports from the same laboratory on the same day can differ in one field only: the sample identification. Comparing dates and identifiers is the cheapest step, and it is done before any judgement on the values.
+
+The report number, the date of receipt and the reviewer signature are the fields that make a laboratory confirmation possible; a PDF that omits them cannot be traced back to a laboratory record.
+
+## 05 · Primary References
+
+- [ISO/IEC 17025:2017](https://www.iso.org/standard/66912.html) — general requirements for the competence of testing and calibration laboratories.
+- [ILAC](https://ilac.org/) — International Laboratory Accreditation Cooperation, mutual recognition arrangement.
+- [European co-operation for Accreditation](https://european-accreditation.org/) — national accreditation bodies.
+- [Commission Regulation (EU) 2023/915](https://eur-lex.europa.eu/eli/reg/2023/915/oj) — maximum levels for certain contaminants in food.
+
+Pillar: [P2 · Analytical & Supply-Chain Integrity](https://actaprobata.org/pillars/coa-analytics/) · Neighbouring specifications: [AP-M11](https://actaprobata.org/specs/ap-m11/), [AP-M04](https://actaprobata.org/specs/ap-m04/),[AP-M12](https://actaprobata.org/specs/ap-m12/) · Tool: [COA PDF Inspector](https://actaprobata.org/coa-check/).
+
+---
+
+# AP-M16 · Botanical Adulteration (Wrong Plant Part, Spent Marc & DNA Barcoding vs. HPTLC)
+
+Canonical URL: https://actaprobata.org/specs/ap-m16/
+
+AP-M16 · Pillar P2 · v1.0 · Published 2026-12-27
+
+# AP-M16 · Botanical Adulteration (Wrong Plant Part, Spent Marc & DNA Barcoding vs. HPTLC)
+
+Substitution of plant part, re-extracted spent marc and added dyes are detected by chromatographic fingerprints. DNA barcoding fails on purified extracts because the genome is shared by leaf, root and spent marc.
+
+## 01 · Technical Definition
+
+Botanical adulteration is the substitution of a cheaper botanical material for the declared one. Three forms are documented: the wrong plant part (root sold for leaf, stem for flower), re-extracted spent marc (material already exhausted by a first extraction), and added dyes or foreign extracts that mimic a colour or a test.
+
+The identity of an extract is a chemical identity, not only a genomic one. Two materials from the same plant share the same genome while carrying different chemistry; a spent marc has the genome of the fresh plant and almost none of its markers.
+
+Spent marc is the plant material that remains after a first extraction. It keeps the fibre and part of the colour of the original drug and has lost part of its markers. A dye added to a pale extract produces a colour the material never had; an HPTLC plate shows it as an extra band, often at the solvent front, with no counterpart in the reference preparation.
+
+## 02 · Arithmetic or Regulatory Mechanism
+
+DNA barcoding amplifies short sequences from plant tissue. Extraction with ethanol or water, heating and purification fragment the DNA, so the method loses sensitivity exactly where extracts are tested; and because leaf, root and spent marc carry the same sequence, a barcode match cannot distinguish between them. A chromatographic fingerprint measures the molecules the plant actually contains, which differ by part and collapse after a first extraction.
+
+| Method | What it detects | What it cannot detect | Reference |
+| --- | --- | --- | --- |
+| DNA barcoding | Species identity on raw, unpurified plant material | Plant part substitution, spent marc, degraded DNA in extracts | Applicable before extraction only |
+| HPTLC fingerprint | Whole chromatographic pattern, foreign species, added dyes, absent markers | Exact milligram content without a validated quantitation | Ph. Eur. 2.8.25; USP , ,  |
+| HPLC marker profile | Quantified markers and the ratio between two or more of them | Unknown adulterants with no marker | Monograph assay |
+
+The ratio between two markers is the arithmetic that exposes a spent marc: a fresh extract carries both the primary and the secondary marker in a characteristic proportion, while a re-extracted marc keeps a depleted profile.
+
+Marker ratios make the case numeric. A fresh extract of a given part shows several markers in a reproducible proportion; a re-extracted marc keeps a depleted and shifted profile even when the chromatogram still looks familiar. Two or more quantified markers turn that observation into a number.
+
+## 03 · Objective Verification Signals
+
+Three records carry the verification: the chromatographic fingerprint against a reference, the marker ratio and the named plant part.
+
+- An HPTLC fingerprint compared against a reference preparation of the declared species and part.
+- At least two markers quantified by HPLC, with their ratio reported.
+- The plant part named on the label and consistent with the marker profile.
+- A limit test for added dyes and foreign species, which HPTLC plates are designed to reveal.
+
+## 04 · Legitimate Exceptions & Boundaries
+
+DNA barcoding remains a valid identity test on raw plant material before extraction, and for the verification of a supplier's starting material. Pharmacopoeial HPTLC is used both as an identity test and as a limit test for adulterants, which is the intended purpose of a fingerprint comparison.
+
+The specification describes which method can answer which question. It does not disqualify a botanical extract because a DNA test was performed; it records that a DNA test cannot establish the plant part or the absence of spent marc in a purified extract.
+
+A single chromatographic fingerprint is not a quantitative assay, and a quantitative assay of one marker is not a species identification. The two methods answer different questions, and the pillar pairs them for that reason rather than to replace one with the other.
+
+Chromatographic identity is read against a reference preparation rather than against a name: the declared species and plant part then have a document stating which markers must be present and in which relation.
+
+Where a label names the part (root, leaf, flower), the chromatographic pattern can be compared with a reference preparation of that part; where no part is named, the comparison is limited to the species. Without the named part, a laboratory can compare the species, not the organ.
+
+## 05 · Primary References
+
+- [European Pharmacopoeia (EDQM)](https://www.edqm.eu/en/european-pharmacopoeia) — general chapter 2.8.25, high-performance thin-layer chromatography of herbal products.
+- USP  — high-performance thin-layer chromatography.
+- USP  and USP  — identification of articles of botanical origin.
+
+Pillar: [P2 · Analytical & Supply-Chain Integrity](https://actaprobata.org/pillars/coa-analytics/) · Neighbouring specifications: [AP-M07](https://actaprobata.org/specs/ap-m07/), [AP-M10](https://actaprobata.org/specs/ap-m10/),[AP-M13](https://actaprobata.org/specs/ap-m13/) · Tool: [COA PDF Inspector](https://actaprobata.org/coa-check/).
+
+---
+
+# AP-M17 · Protein Amino Spiking, "Mycelium on Grain" Starch Dilution & Hidden Adulterants
+
+Canonical URL: https://actaprobata.org/specs/ap-m17/
+
+AP-M17 · Pillar P2 · v1.0 · Published 2026-12-27
+
+# AP-M17 · Protein Amino Spiking, "Mycelium on Grain" Starch Dilution & Hidden Adulterants
+
+Kjeldahl and Dumas nitrogen methods count non-protein nitrogen from added amino acids or creatine, and beta-glucan assays distinguish myceliated grain from cereal starch only when the enzymatic method is specified.
+
+## 01 · Technical Definition
+
+Amino spiking is the addition of a cheap nitrogen-rich compound (glycine, creatine, taurine) to raise an apparent protein value measured by nitrogen combustion or digestion. Mycelium on grain is a fungal culture grown on a cereal substrate and sold by weight: the starch of the grain is counted in the product mass while the fungal beta-glucans it contains are the intended fraction. Hidden adulterants are added pharmaceutical actives that no label declares.
+
+## 02 · Arithmetic or Regulatory Mechanism
+
+Kjeldahl and Dumas measure nitrogen and multiply it by a conversion factor. The general labelling factor is N × 6.25 (Regulation (EU) No 1169/2011, Annex I; 21 CFR 101.9). For milk and whey proteins the specific factor is N × 6.38 under ISO 8968 | IDF 20, because milk proteins carry about 15.67% nitrogen. Any added compound with a high nitrogen content inflates the value in proportion.
+
+| Added nitrogen source | Nitrogen content | Apparent protein at N × 6.25 |
+| --- | --- | --- |
+| Glycine | 18.66% N | 116.6% |
+| Creatine, anhydrous | 32.05% N | 200.3% |
+| Creatine monohydrate | 28.17% N | 176.1% |
+| Milk protein (for reference) | 15.67% N | 100% at N × 6.38 |
+
+The inflation is only visible with a second measurement: a complete amino acid profile by HPLC after hydrolysis, which shows whether the amino acid distribution matches a protein, or true protein nitrogen after trichloroacetic acid precipitation, which separates nitrogen in peptide bonds from free nitrogen compounds.
+
+The glucan case turns on the method. Fungal cell walls carry beta-(1→3)(1→6)-D-glucans; cereal starch carries alpha-glucans; cereal beta-glucans are beta-(1→3)(1→4)-linked and structurally different. Only an enzymatic method that hydrolyses the alpha-glucan and quantifies the fungal beta-glucan by difference answers the question.
+
+| Method | Target glucan | Matrix | Reference |
+| --- | --- | --- | --- |
+| K-YBGL enzymatic method | Beta-(1→3)(1→6)-D-glucans after alpha-glucan hydrolysis | Mushroom and mycelial products | McCleary & Draga 2016, J. AOAC Int. 99(2):364–373 |
+| AOAC 995.16 | Beta-(1→3)(1→4)-D-glucans of cereal origin | Oat and barley products | AOAC 995.16 is not a fungal method |
+
+AOAC 995.16 is not a fungal method: it targets cereal beta-(1→3)(1→4)-glucans such as oats and barley, and cannot be reported as the beta-glucan content of a mushroom or mycelial product. The validated enzymatic assay for fungal beta-glucans is the K-YBGL method of McCleary and Draga (2016).
+
+For undeclared pharmaceutical actives, the public reference sources are the FDA Tainted Products Database and the European RASFF portal, which publish notifications of adulterated or non-compliant products.
+
+Kjeldahl digests the sample and titrates the ammonia released; Dumas burns the sample and measures the nitrogen gas. Both return a nitrogen mass, not a protein mass, and the conversion factor is the only link between the two. That is why a nitrogen-rich non-protein addition is indistinguishable from protein by the method alone.
+
+## 03 · Objective Verification Signals
+
+Four records separate the three cases: the nitrogen measurement method, the amino acid profile, the glucan method name and the declared glucan fractions.
+
+- The protein method stated (Kjeldahl or Dumas) and the conversion factor applied (6.25 general, 6.38 for milk and whey).
+- A complete amino acid profile by HPLC after hydrolysis, or true protein nitrogen after TCA precipitation.
+- The glucan method named: K-YBGL for fungal beta-glucans, never AOAC 995.16.
+- Separate beta-glucan and alpha-glucan figures for a myceliated grain product.
+
+## 04 · Legitimate Exceptions & Boundaries
+
+Added amino acids or creatine that are declared as such, outside the total protein value, are a transparent formulation and not a finding. A myceliated grain product explicitly labelled as myceliated grain, with its beta-glucan and alpha-glucan contents stated separately, gives a reader the information needed to judge the starch load.
+
+The specification records the measurement that a claim would require. It does not infer an adulterant from a nitrogen value; it states that a nitrogen value alone cannot distinguish protein from a nitrogen-rich addition.
+
+A protein claim is not invalidated by a declared amino acid blend or a declared creatine line. What the specification asks is that the total protein figure not silently include them, and that the glucan method named on a mushroom product be able to measure the fungal fraction.
+
+## 05 · Primary References
+
+- [Regulation (EU) No 1169/2011](https://eur-lex.europa.eu/eli/reg/2011/1169/oj) — Annex I, protein conversion factor N x 6.25.
+- [21 CFR 101.9 — Nutrition labeling of food](https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-C/section-101.9).
+- ISO 8968 | IDF 20 — determination of nitrogen content of milk and milk products; protein factor N x 6.38.
+- [McCleary & Draga 2016, Journal of AOAC International 99(2):364–373](https://doi.org/10.5740/jaoacint.15-0289) — measurement of beta-glucan in mushrooms and mycelial products.
+- [FDA Tainted Products Database](https://www.accessdata.fda.gov/scripts/sda/sdNavigation.cfm?sd=tainted_supplements_cder).
+- European Commission — RASFF (Rapid Alert System for Food and Feed) portal.
+
+Pillar: [P2 · Analytical & Supply-Chain Integrity](https://actaprobata.org/pillars/coa-analytics/) · Neighbouring specifications: [AP-M09](https://actaprobata.org/specs/ap-m09/), [AP-M12](https://actaprobata.org/specs/ap-m12/),[AP-M16](https://actaprobata.org/specs/ap-m16/) · Tool: [COA PDF Inspector](https://actaprobata.org/coa-check/).
+

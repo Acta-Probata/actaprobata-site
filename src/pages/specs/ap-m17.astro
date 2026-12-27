@@ -1,0 +1,179 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const path = '/specs/ap-m17/';
+const title = 'AP-M17 · Protein Amino Spiking, "Mycelium on Grain" Starch Dilution & Hidden Adulterants | Acta Probata';
+const description =
+  'AP-M17 covers non-protein nitrogen inflation of Kjeldahl and Dumas protein values, the glucan methods that separate fungal beta-glucans from cereal starch in myceliated grain, and public adulterant databases.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Taxonomy', href: '/taxonomy/' },
+  { name: 'AP-M17', href: '/specs/ap-m17/' },
+];
+
+const articleNode = {
+  '@type': 'TechArticle',
+  '@id': 'https://actaprobata.org/specs/ap-m17/#article',
+  headline: 'AP-M17 · Protein Amino Spiking, "Mycelium on Grain" Starch Dilution & Hidden Adulterants',
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-27',
+  dateModified: '2026-12-27',
+  author: { '@id': 'https://actaprobata.org/#organization' },
+  publisher: { '@id': 'https://actaprobata.org/#organization' },
+  mainEntityOfPage: 'https://actaprobata.org/specs/ap-m17/',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  isPartOf: { '@id': 'https://actaprobata.org/pillars/coa-analytics/#collection' },
+};
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={[articleNode]}>
+  <p class="kicker">AP-M17 · Pillar P2 · v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
+  <h1>AP-M17 · Protein Amino Spiking, "Mycelium on Grain" Starch Dilution &amp; Hidden Adulterants</h1>
+  <p class="lede">
+    Kjeldahl and Dumas nitrogen methods count non-protein nitrogen from added amino acids or creatine, and
+    beta-glucan assays distinguish myceliated grain from cereal starch only when the enzymatic method is specified.
+  </p>
+
+  <section id="definition">
+    <h2>01 · Technical Definition</h2>
+    <p>
+      Amino spiking is the addition of a cheap nitrogen-rich compound (glycine, creatine, taurine) to raise an
+      apparent protein value measured by nitrogen combustion or digestion. Mycelium on grain is a fungal culture
+      grown on a cereal substrate and sold by weight: the starch of the grain is counted in the product mass while
+      the fungal beta-glucans it contains are the intended fraction. Hidden adulterants are added pharmaceutical
+      actives that no label declares.
+    </p>
+  </section>
+
+  <section id="mechanism">
+    <h2>02 · Arithmetic or Regulatory Mechanism</h2>
+    <p>
+      Kjeldahl and Dumas measure nitrogen and multiply it by a conversion factor. The general labelling factor is
+      N × 6.25 (Regulation (EU) No 1169/2011, Annex I; 21 CFR 101.9). For milk and whey proteins the specific
+      factor is N × 6.38 under ISO 8968 | IDF 20, because milk proteins carry about 15.67% nitrogen. Any added
+      compound with a high nitrogen content inflates the value in proportion.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Added nitrogen source</th>
+            <th>Nitrogen content</th>
+            <th>Apparent protein at N × 6.25</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Glycine</td><td class="mono">18.66% N</td><td class="mono">116.6%</td></tr>
+          <tr><td>Creatine, anhydrous</td><td class="mono">32.05% N</td><td class="mono">200.3%</td></tr>
+          <tr><td>Creatine monohydrate</td><td class="mono">28.17% N</td><td class="mono">176.1%</td></tr>
+          <tr><td>Milk protein (for reference)</td><td class="mono">15.67% N</td><td class="mono">100% at N × 6.38</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      The inflation is only visible with a second measurement: a complete amino acid profile by HPLC after
+      hydrolysis, which shows whether the amino acid distribution matches a protein, or true protein nitrogen after
+      trichloroacetic acid precipitation, which separates nitrogen in peptide bonds from free nitrogen compounds.
+    </p>
+    <p>
+      The glucan case turns on the method. Fungal cell walls carry beta-(1→3)(1→6)-D-glucans; cereal starch carries
+      alpha-glucans; cereal beta-glucans are beta-(1→3)(1→4)-linked and structurally different. Only an enzymatic
+      method that hydrolyses the alpha-glucan and quantifies the fungal beta-glucan by difference answers the
+      question.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>Target glucan</th>
+            <th>Matrix</th>
+            <th>Reference</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>K-YBGL enzymatic method</td>
+            <td>Beta-(1→3)(1→6)-D-glucans after alpha-glucan hydrolysis</td>
+            <td>Mushroom and mycelial products</td>
+            <td>McCleary &amp; Draga 2016, J. AOAC Int. 99(2):364–373</td>
+          </tr>
+          <tr>
+            <td>AOAC 995.16</td>
+            <td>Beta-(1→3)(1→4)-D-glucans of cereal origin</td>
+            <td>Oat and barley products</td>
+            <td>AOAC 995.16 is not a fungal method</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">
+      AOAC 995.16 is not a fungal method: it targets cereal beta-(1→3)(1→4)-glucans such as oats and barley, and
+      cannot be reported as the beta-glucan content of a mushroom or mycelial product. The validated enzymatic assay
+      for fungal beta-glucans is the K-YBGL method of McCleary and Draga (2016).
+    </p>
+    <p>
+      For undeclared pharmaceutical actives, the public reference sources are the FDA Tainted Products Database and
+      the European RASFF portal, which publish notifications of adulterated or non-compliant products.
+    </p>
+
+    <p>
+      Kjeldahl digests the sample and titrates the ammonia released; Dumas burns the sample and measures the nitrogen
+      gas. Both return a nitrogen mass, not a protein mass, and the conversion factor is the only link between the
+      two. That is why a nitrogen-rich non-protein addition is indistinguishable from protein by the method alone.
+    </p>
+  </section>
+
+  <section id="signals">
+    <h2>03 · Objective Verification Signals</h2>
+    <p>
+      Four records separate the three cases: the nitrogen measurement method, the amino acid profile, the glucan
+      method name and the declared glucan fractions.
+    </p>
+    <ul>
+      <li>The protein method stated (Kjeldahl or Dumas) and the conversion factor applied (6.25 general, 6.38 for milk and whey).</li>
+      <li>A complete amino acid profile by HPLC after hydrolysis, or true protein nitrogen after TCA precipitation.</li>
+      <li>The glucan method named: K-YBGL for fungal beta-glucans, never AOAC 995.16.</li>
+      <li>Separate beta-glucan and alpha-glucan figures for a myceliated grain product.</li>
+    </ul>
+  </section>
+
+  <section id="exceptions">
+    <h2>04 · Legitimate Exceptions &amp; Boundaries</h2>
+    <p>
+      Added amino acids or creatine that are declared as such, outside the total protein value, are a transparent
+      formulation and not a finding. A myceliated grain product explicitly labelled as myceliated grain, with its
+      beta-glucan and alpha-glucan contents stated separately, gives a reader the information needed to judge the
+      starch load.
+    </p>
+    <p>
+      The specification records the measurement that a claim would require. It does not infer an adulterant from a
+      nitrogen value; it states that a nitrogen value alone cannot distinguish protein from a nitrogen-rich addition.
+    </p>
+
+    <p>
+      A protein claim is not invalidated by a declared amino acid blend or a declared creatine line. What the
+      specification asks is that the total protein figure not silently include them, and that the glucan method named
+      on a mushroom product be able to measure the fungal fraction.
+    </p>
+  </section>
+
+  <section id="references">
+    <h2>05 · Primary References</h2>
+    <ul>
+      <li><a href="https://eur-lex.europa.eu/eli/reg/2011/1169/oj">Regulation (EU) No 1169/2011</a> — Annex I, protein conversion factor N x 6.25.</li>
+      <li><a href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-C/section-101.9">21 CFR 101.9 — Nutrition labeling of food</a>.</li>
+      <li>ISO 8968 | IDF 20 — determination of nitrogen content of milk and milk products; protein factor N x 6.38.</li>
+      <li><a href="https://doi.org/10.5740/jaoacint.15-0289">McCleary &amp; Draga 2016, Journal of AOAC International 99(2):364–373</a> — measurement of beta-glucan in mushrooms and mycelial products.</li>
+      <li><a href="https://www.accessdata.fda.gov/scripts/sda/sdNavigation.cfm?sd=tainted_supplements_cder">FDA Tainted Products Database</a>.</li>
+      <li>European Commission — RASFF (Rapid Alert System for Food and Feed) portal.</li>
+    </ul>
+    <p class="note">
+      Pillar: <a href="/pillars/coa-analytics/">P2 · Analytical &amp; Supply-Chain Integrity</a> · Neighbouring
+      specifications: <a href="/specs/ap-m09/">AP-M09</a>, <a href="/specs/ap-m12/">AP-M12</a>,
+      <a href="/specs/ap-m16/">AP-M16</a> · Tool: <a href="/coa-check/">COA PDF Inspector</a>.
+    </p>
+  </section>
+</BaseLayout>

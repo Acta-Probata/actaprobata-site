@@ -1,0 +1,151 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const path = '/specs/ap-m10/';
+const title = 'AP-M10 · The "100% Natural / Organic" Purity Fallacy | Acta Probata';
+const description =
+  'AP-M10 separates botanical origin from chemical purity: metal bioaccumulation, residual solvents under ICH Q3C and the exact EU organic rules of Regulation (EU) 2018/848.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Taxonomy', href: '/taxonomy/' },
+  { name: 'AP-M10', href: '/specs/ap-m10/' },
+];
+
+const articleNode = {
+  '@type': 'TechArticle',
+  '@id': 'https://actaprobata.org/specs/ap-m10/#article',
+  headline: 'AP-M10 · The "100% Natural / Organic" Purity Fallacy',
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-27',
+  dateModified: '2026-12-27',
+  author: { '@id': 'https://actaprobata.org/#organization' },
+  publisher: { '@id': 'https://actaprobata.org/#organization' },
+  mainEntityOfPage: 'https://actaprobata.org/specs/ap-m10/',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  isPartOf: { '@id': 'https://actaprobata.org/pillars/dosing/#collection' },
+};
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={[articleNode]}>
+  <p class="kicker">AP-M10 · Pillar P1 · v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
+  <h1>AP-M10 · The "100% Natural / Organic" Purity Fallacy</h1>
+  <p class="lede">
+    Botanical origin does not establish chemical purity. Plants bioaccumulate metals from soil and water, extraction
+    can leave solvent residues, and the European organic label is governed by exact agricultural-ingredient rules,
+    not by a purity claim.
+  </p>
+
+  <section id="definition">
+    <h2>01 · Technical Definition</h2>
+    <p>
+      The purity fallacy is the substitution of an origin statement for a chemical measurement: treating "botanical"
+      or "organic" as if it implied a lower contaminant load. Origin describes where a raw material came from.
+      Purity describes what a laboratory measures in the finished lot: elemental contaminants, residual solvents,
+      microbiological load and the assay of the declared actives.
+    </p>
+    <p>
+      Three mechanisms connect the two and make the substitution visible. Plants and algae take up metals from soil
+      and water and concentrate them in particular tissues; solvent extraction can leave residues in the extract;
+      and the legal meaning of the organic label is a share of certified agricultural ingredients with a separate
+      rule for isolated micronutrients.
+    </p>
+  </section>
+
+  <section id="mechanism">
+    <h2>02 · Arithmetic or Regulatory Mechanism</h2>
+    <p>
+      The organic label is defined by Regulation (EU) 2018/848. Article 30 reserves the reference to organic
+      production for products of which at least 95% by weight of ingredients of agricultural origin are certified
+      organic. Annex II, Part IV, point 2.2.2(f) allows isolated vitamins, minerals, amino acids and micronutrients
+      in organic food only when their use is legally required, which is not the case for food supplements;
+      Implementing Regulation (EU) 2021/1165 lists the additives and processing aids authorised in organic
+      production.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Case</th>
+            <th>Origin statement</th>
+            <th>What the origin does not control</th>
+            <th>Control that applies</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Rice-derived excipient or protein</td><td>Botanical</td><td>Arsenic taken up from paddy soil</td><td>ICP-MS with LOQ; (EU) 2023/915 limits</td></tr>
+          <tr><td>Seaweed, cocoa, root botanicals</td><td>Botanical</td><td>Cadmium and arsenic bioaccumulation</td><td>ICP-MS and speciation (AP-M13)</td></tr>
+          <tr><td>Ethanolic extract</td><td>Botanical</td><td>Residual ethanol and other solvents</td><td>ICH Q3C limits on the extract</td></tr>
+          <tr><td>Certified organic blend</td><td>Organic</td><td>Whether an added vitamin is legally permitted</td><td>(EU) 2018/848 Art. 30 and Annex II Part IV 2.2.2(f)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      A current clarification: by judgment of 22 October 2026 the Court of Justice of the European Union confirmed
+      that certified organic powder of the calcified alga Lithothamnium calcareum falls within the category of
+      organic agricultural ingredients, not of an added isolated mineral. The case turns on the processing of the
+      whole organism and is not a statement that any mineral salt becomes organic when a plant-like name is printed.
+    </p>
+  </section>
+
+  <section id="signals">
+    <h2>03 · Objective Verification Signals</h2>
+    <p>
+      Four documents decide whether the origin statement is backed by a measurement: the certificate of inspection,
+      the contaminant report, the solvent statement and the certification code.
+    </p>
+    <ul>
+      <li>The organic certification body code and the certified share printed on the pack under (EU) 2018/848 Article 30.</li>
+      <li>Elemental contaminants on the finished lot by ICP-MS with LOQ and result per metal (AP-M05, AP-M13).</li>
+      <li>A residual solvent statement against ICH Q3C limits for the extraction solvent declared.</li>
+      <li>Whether each added vitamin or mineral is legally permitted in an organic product under Annex II Part IV 2.2.2(f).</li>
+    </ul>
+
+    <p>
+      The exposure rule is the same for every origin: the relevant number is a concentration on the finished lot,
+      multiplied by the serving. An organic botanical extract carries the same obligation to a measured lead, cadmium,
+      arsenic and mercury result as a conventional one, and the same obligation to declare its extraction solvent.
+    </p>
+  </section>
+
+  <section id="exceptions">
+    <h2>04 · Legitimate Exceptions &amp; Boundaries</h2>
+    <p>
+      Synthetic molecules with a published specification often carry a lower contaminant load than crude plant
+      extracts. L-ergothioneine of synthetic origin, authorised under (EU) 2017/1281 and (EU) 2018/462, is specified
+      with an HPLC purity at or above 99.5% and loss on drying below 0.5%; the synthetic beta-NMN of Regulation
+      (EU) 2026/2732 is specified at a purity of 99.0% or more. Purity and origin are two different axes, and a
+      synthetic molecule is not disqualified as impure by being synthetic.
+    </p>
+    <p>
+      The specification does not treat organic production as a defect, nor natural origin as a defect. It refuses
+      the inference from origin to purity: only a measured result on the finished lot supports a claim about
+      contaminants.
+    </p>
+
+    <p>
+      Nothing here implies that synthetic molecules are purer in practice or that plant matrices cannot produce a
+      clean result. The rule is evidential: a statement about contaminants is supported by a measured concentration on
+      the finished lot, whatever the origin printed on the front. The organic label and the contaminant report are
+      two separate documents, and only the second answers the question.
+    </p>
+  </section>
+
+  <section id="references">
+    <h2>05 · Primary References</h2>
+    <ul>
+      <li><a href="https://eur-lex.europa.eu/eli/reg/2018/848/oj">Regulation (EU) 2018/848</a> — organic production, Article 30 and Annex II Part IV 2.2.2(f).</li>
+      <li><a href="https://eur-lex.europa.eu/eli/reg_impl/2021/1165/oj">Implementing Regulation (EU) 2021/1165</a> — authorised products and substances in organic production.</li>
+      <li><a href="https://www.ich.org/page/quality-guidelines">ICH Q3C</a> — guideline for residual solvents.</li>
+      <li><a href="https://eur-lex.europa.eu/eli/reg_impl/2017/1281/oj">Implementing Regulation (EU) 2017/1281</a> — L-ergothioneine authorisation.</li>
+      <li><a href="https://eur-lex.europa.eu/eli/reg_impl/2026/2732/oj">Implementing Regulation (EU) 2026/2732</a> — beta-NMN authorisation.</li>
+      <li>Court of Justice of the European Union, judgment of 22 October 2026 on certified organic Lithothamnium calcareum powder.</li>
+    </ul>
+    <p class="note">
+      Pillar: <a href="/pillars/dosing/">P1 · Dosing &amp; Stoichiometry</a> · Neighbouring specifications:
+      <a href="/specs/ap-m13/">AP-M13</a>, <a href="/specs/ap-m16/">AP-M16</a>,
+      <a href="/specs/ap-m14/">AP-M14</a> · Tool: <a href="/coa-check/">COA PDF Inspector</a>.
+    </p>
+  </section>
+</BaseLayout>
