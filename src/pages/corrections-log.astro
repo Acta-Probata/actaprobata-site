@@ -26,6 +26,19 @@ const webPageNode = {
 
 const ENTRIES = [
   {
+    version: 'v1.3.2',
+    date: '2026-12-27',
+    scope: 'Version reconciliation, three Zenodo DOIs, reproducible held-out statistics, autopsy of the five false rejections, OSF preprint manuscript',
+    changes: [
+      'Version labels dissociated on the home page and in /api/v1/index.json: platform_version 1.3.2 (site and tools), taxonomy_version 1.0.0 (42 specifications AP-M01 to AP-M42), opencoa_schema_version 1.0.0 with validator_errata 1.0.1. The three verified Zenodo DOIs are listed with their direct https://doi.org links and concept DOIs on /, /benchmark, /api/v1/index.json and in llms.txt: OpenCOA v1.0.0 10.5281/zenodo.25690121 (concept 10.5281/zenodo.25690120), acta-probata-mcp v1.1.0 10.5281/zenodo.25699826 (concept 10.5281/zenodo.25698763), nutra-forensics-bench v1.1.1 10.5281/zenodo.25699908 (concept 10.5281/zenodo.25699907). The home page, the API index and /tools name /benchmark, /signals and /registry, with the honest status of the registry: infrastructure live, 0 brand entries published yet.',
+      'Held-out T1 replication published with its recomputed binary metrics: sensitivity 97.8% (44/45), specificity 66.7% (10/15), false rejection rate 33.3% (5/15), balanced accuracy 82.2% for arm C, with Wilson intervals, the six complete McNemar 2x2 discordance matrices (all pairs and non-conforming pairs), and the link to the reproducibility package (paired_results.jsonl/.csv, prompts_and_system_config.json, recompute_stats.py, verified_metrics.json, false_rejections_analysis.md). The page states: single-model evaluation (deepseek-flash, n = 60) — does not establish cross-model generalization nor autonomous compliance verdicts.',
+      'Autopsy of the five compliant controls rejected in arm C: all five are input-extraction errors by the model (a dry-herb equivalence line added to the counted mass in four fill-window cases, and the hydration state dropped from a salt name in one mineral-ratio case); the parser returned the correct counted mass and a capsule_fill PASS every time it was called. A four-level verdict taxonomy is proposed for a future v1.2.0 of the MCP server (proven_arithmetic_anomaly, probable_anomaly, insufficient_data, human_review_required) and not implemented in the frozen run.',
+      'Published on the benchmark repository branch feat/reproducibility-package-v1.1.2: the reproducibility package and the OSF preprint manuscript paper/preprint_v1.0.md. No retroactive modification of the parser or of the frozen run; no merge on main before human review.',
+    ],
+    review: 'Internal white-box review; the held-out figures were recomputed from the paired table by a zero-dependency script (16 of 16 cross-checks against the frozen report pass).',
+    sources: ['reports/reproducibility_t1_heldout_v1.0/verified_metrics.json', 'reports/reproducibility_t1_heldout_v1.0/false_rejections_analysis.md', 'paper/preprint_v1.0.md', 'Zenodo records 25690121, 25699826, 25699908'],
+  },
+  {
     version: 'v1.3.1',
     date: '2026-12-27',
     scope: 'Scientific credibility patch: held-out T1 replication, neutral vocabulary and three-family registry, three-layer signals, vitamin A reference wording',
@@ -190,7 +203,7 @@ const ENTRIES = [
   <section id="log">
     <h2>Chronological log</h2>
     <p>
-      Ten entries at this date: the initial publication, the patch that followed an external adversarial desk
+      Eleven entries at this date: the initial publication, the patch that followed an external adversarial desk
       review, the closure of the taxonomy with six pillars and 42 specifications, the reliability patch that followed
       the live control, the France patch that separated the three French texts, the closure of five further review
       findings, the white-box hardening of the four engines, and the publication of the benchmark page.

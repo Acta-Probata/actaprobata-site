@@ -1,6 +1,15 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { PILLARS, SPECIFICATIONS, buildTaxonomyMap } from '../data/api-source.mjs';
+import {
+  PILLARS,
+  SPECIFICATIONS,
+  buildTaxonomyMap,
+  PLATFORM_VERSION,
+  TAXONOMY_VERSION,
+  OPENCOA_SCHEMA_VERSION,
+  OPENCOA_VALIDATOR_ERRATA,
+  ZENODO_DOIS,
+} from '../data/api-source.mjs';
 
 const path = '/';
 const title = 'Acta Probata — Open Forensic Standards for Dietary Supplements';
@@ -25,7 +34,7 @@ const webPageNode = {
 ---
 
 <BaseLayout title={title} description={description} path={path} nodes={[webPageNode]}>
-  <p class="kicker">Release v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
+  <p class="kicker">Platform v{PLATFORM_VERSION} · Taxonomy v{TAXONOMY_VERSION} · OpenCOA schema v{OPENCOA_SCHEMA_VERSION} (validator errata {OPENCOA_VALIDATOR_ERRATA}) · <time datetime="2026-12-27">Published 2026-12-27</time></p>
   <h1>Acta Probata</h1>
   <p class="lede">
     Acta Probata publishes open technical specifications for auditing the documentation that accompanies dietary
@@ -63,32 +72,70 @@ const webPageNode = {
           <td>Charter &amp; Governance</td>
           <td><a href="/charter/">/charter</a></td>
           <td>HTML · CC BY 4.0</td>
-          <td><span class="badge badge-pass">Published · v1.0</span></td>
+          <td><span class="badge badge-pass">Published · v{PLATFORM_VERSION}</span></td>
         </tr>
         <tr>
-          <td>OpenCOA v1.0 Schema &amp; Validator</td>
+          <td>OpenCOA v{OPENCOA_SCHEMA_VERSION} Schema &amp; Validator <span class="small">(validator errata {OPENCOA_VALIDATOR_ERRATA}, nine deterministic rules)</span></td>
           <td><a href="/standards/opencoa/">/standards/opencoa</a></td>
           <td>HTML · JSON Schema · CC BY 4.0</td>
-          <td><span class="badge badge-pass">Published · v1.0</span></td>
+          <td><span class="badge badge-pass">Published · schema v{OPENCOA_SCHEMA_VERSION}</span></td>
         </tr>
         <tr>
-          <td>Forensic Taxonomy — {PILLARS.length} pillars · AP-M01 to AP-M{String(totalIds).padStart(2, '0')}</td>
+          <td>Forensic Taxonomy v{TAXONOMY_VERSION} — {PILLARS.length} pillars · AP-M01 to AP-M{String(totalIds).padStart(2, '0')}</td>
           <td><a href="/taxonomy/">/taxonomy</a></td>
           <td>HTML · JSON · CC BY 4.0</td>
-          <td><span class="badge badge-pass">Published · v1.0</span></td>
+          <td><span class="badge badge-pass">Published · v{TAXONOMY_VERSION}</span></td>
         </tr>
         <tr>
           <td>Client-Side Verification Tools — five standalone forensic tools plus one embedded OpenCOA v1.0 schema validator (six interactive client-side utilities in total)</td>
           <td><a href="/tools/">/tools</a></td>
-          <td>HTML · <a href="/coa-check/">/coa-check</a> · <a href="/scan/">/scan</a> · <a href="/audit/">/audit</a> · <a href="/evidence-check/">/evidence-check</a> · <a href="/stability-calc/">/stability-calc</a> · <a href="/benchmark/">/benchmark</a> · <a href="/corrections-log/">/corrections-log</a> · CC BY 4.0</td>
-          <td><span class="badge badge-pass">Live · v1.0</span></td>
+          <td>HTML · <a href="/coa-check/">/coa-check</a> · <a href="/scan/">/scan</a> · <a href="/audit/">/audit</a> · <a href="/evidence-check/">/evidence-check</a> · <a href="/stability-calc/">/stability-calc</a> · CC BY 4.0</td>
+          <td><span class="badge badge-pass">Live · v{PLATFORM_VERSION}</span></td>
+        </tr>
+        <tr>
+          <td>Benchmark &amp; Empirical Results — <a href="/benchmark/">/benchmark</a> <span class="small">(RLVR tasks, Persuasion Flip Rate, NIH DSLD census)</span></td>
+          <td><a href="/benchmark/">/benchmark</a> · <a href="/api/v1/benchmark.json">benchmark.json</a></td>
+          <td>HTML · JSON · CC BY 4.0</td>
+          <td><span class="badge badge-pass">Published · v1.0</span></td>
+        </tr>
+        <tr>
+          <td>Regulatory Signals — <a href="/signals/">/signals</a> <span class="small">(official government recall notices, three separate layers)</span></td>
+          <td><a href="/signals/">/signals</a> · <a href="/signals/feed.xml">feed.xml</a></td>
+          <td>HTML · JSON · Atom · CC BY 4.0</td>
+          <td><span class="badge badge-pass">Live · v1</span></td>
+        </tr>
+        <tr>
+          <td>Documented Brands — <a href="/registry/">/registry</a> <span class="small">(infrastructure live · 0 brand entries published yet)</span></td>
+          <td><a href="/registry/">/registry</a> · <a href="/api/v1/registry.json">registry.json</a></td>
+          <td>HTML · JSON · CC BY 4.0</td>
+          <td><span class="badge badge-neutral">Infrastructure live · 0 brand entries published yet</span></td>
         </tr>
         <tr>
           <td>Machine-Readable API &amp; OpenAPI</td>
           <td><a href="/api/v1/index.json">/api/v1/index.json</a></td>
           <td>JSON · OpenAPI 3.1.0 · CC BY 4.0</td>
-          <td><span class="badge badge-pass">Published · v1.0</span></td>
+          <td><span class="badge badge-pass">Published · API v1</span></td>
         </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Zenodo archives (DOIs)</h2>
+  <p class="small">Three archives are deposited on Zenodo and cited by their DOI. The site itself is versioned separately (platform v{PLATFORM_VERSION}).</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Component</th><th>Version</th><th>DOI</th><th>Concept DOI</th></tr>
+      </thead>
+      <tbody>
+        {ZENODO_DOIS.map((entry) => (
+          <tr>
+            <td>{entry.title}</td>
+            <td class="mono">{entry.version}</td>
+            <td class="mono"><a href={entry.url}>https://doi.org/{entry.doi}</a></td>
+            <td class="mono">{entry.concept_doi}</td>
+          </tr>
+        ))}
       </tbody>
     </table>
   </div>
@@ -112,8 +159,10 @@ const webPageNode = {
 
   <h2>Scope of this release</h2>
   <p>
-    Version 1.0 covers method statements, schema definitions and taxonomy entries. It names no commercial product: the
-    first registry entries are planned for a later sprint and follow the pre-publication protocol defined in the
-    <a href="/charter/">Charter</a>.
+    Platform v{PLATFORM_VERSION} covers method statements, schema definitions, the {publishedCount} taxonomy specifications
+    (taxonomy v{TAXONOMY_VERSION}) and the OpenCOA v{OPENCOA_SCHEMA_VERSION} schema with its validator errata
+    {OPENCOA_VALIDATOR_ERRATA}. The Documented Brands registry is live as infrastructure with <strong>0 brand entries
+    published yet</strong>; entries follow the twelve-field documentary grid and the contradictory protocol published on
+    <a href="/registry/">/registry</a>. The site names no commercial product.
   </p>
 </BaseLayout>

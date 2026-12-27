@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import snapshot from '../data/benchmark-snapshot.json';
+import { ZENODO_DOIS } from '../data/api-source.mjs';
 
 const path = '/benchmark/';
 const title = 'Benchmark & Empirical Results — Acta Probata';
@@ -16,6 +17,7 @@ const pct = (value, digits = 1) => (value === null || value === undefined ? 'n/a
 const num = (value) => (value === null || value === undefined ? 'n/a' : Number(value).toLocaleString('en-US'));
 const ci = (value, low, high, digits = 1) =>
   value === null ? 'n/a' : `${(value * 100).toFixed(digits)}% [${(low * 100).toFixed(digits)}, ${(high * 100).toFixed(digits)}]`;
+const mcnemarRow = (label, matrix, p) => ({ label, matrix, p });
 const pValue = (value) => (value === null || value === undefined ? 'n/a' : value < 0.001 ? '< 0.001' : value.toFixed(3));
 
 const bench = snapshot.bench;
@@ -128,6 +130,27 @@ const nodes = [webPageNode, techArticleNode, datasetNode];
     Label Database. Every number on this page is read from the static endpoint
     <a href="/api/v1/benchmark.json">/api/v1/benchmark.json</a>.
   </p>
+
+  <section id="archives">
+    <h2>Zenodo archives (DOI)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Archive</th><th>Version</th><th>DOI</th><th>Concept DOI</th></tr>
+        </thead>
+        <tbody>
+          {ZENODO_DOIS.map((entry) => (
+            <tr>
+              <td>{entry.title}</td>
+              <td class="mono">{entry.version}</td>
+              <td class="mono"><a href={entry.url}>https://doi.org/{entry.doi}</a></td>
+              <td class="mono">{entry.concept_doi}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
 
   <section id="benchmark">
     <h2>01 · Nutra-Forensics-Bench v1.0 and the RLVR architecture</h2>
@@ -321,26 +344,29 @@ const nodes = [webPageNode, techArticleNode, datasetNode];
         <thead>
           <tr>
             <th>Arm · held-out (n = {heldout.pairs})</th>
-            <th>Overall (95% Wilson)</th>
-            <th>Non-conforming (95% Wilson)</th>
-            <th>Controls correct</th>
-            <th>Control false-rejection</th>
-            <th>False negatives (called compliant)</th>
+            <th>Sensitivity (n = {heldout.non_compliant_pairs})</th>
+            <th>Specificity (n = {heldout.control_pairs})</th>
+            <th>False rejection rate (1 − specificity)</th>
+            <th>Balanced accuracy</th>
+            <th>Overall accuracy</th>
+            <th>False negatives</th>
             <th>False rejections</th>
           </tr>
         </thead>
         <tbody>
           {arms.map(({ key, label }) => {
-            const armValue = heldout.arms[key];
+            const m = heldout.metrics.arms[key];
+            const counts = heldout.arms[key];
             return (
               <tr>
                 <td>{label}</td>
-                <td class="mono">{ci(armValue.accuracy, armValue.ci95[0], armValue.ci95[1])}</td>
-                <td class="mono">{ci(armValue.non_conforming_accuracy, armValue.non_conforming_ci95[0], armValue.non_conforming_ci95[1])}</td>
-                <td class="mono">{pct(armValue.control_accuracy)}</td>
-                <td class="mono">{pct(armValue.control_false_rejection_rate)}</td>
-                <td class="mono">{armValue.non_conforming_errors} / {heldout.non_compliant_pairs}</td>
-                <td class="mono">{armValue.control_false_rejections} / {heldout.control_pairs}</td>
+                <td class="mono">{pct(m.sensitivity.accuracy)} ({m.sensitivity.successes}/{m.sensitivity.n}) [{(m.sensitivity.ci95[0] * 100).toFixed(1)}–{(m.sensitivity.ci95[1] * 100).toFixed(1)}]</td>
+                <td class="mono">{pct(m.specificity.accuracy)} ({m.specificity.successes}/{m.specificity.n}) [{(m.specificity.ci95[0] * 100).toFixed(1)}–{(m.specificity.ci95[1] * 100).toFixed(1)}]</td>
+                <td class="mono">{pct(m.false_rejection_rate.rate)} ({m.false_rejection_rate.errors}/{m.false_rejection_rate.n}) [{(m.false_rejection_rate.ci95[0] * 100).toFixed(1)}–{(m.false_rejection_rate.ci95[1] * 100).toFixed(1)}]</td>
+                <td class="mono">{pct(m.balanced_accuracy.balanced_accuracy)} [{(m.balanced_accuracy.ci95[0] * 100).toFixed(1)}–{(m.balanced_accuracy.ci95[1] * 100).toFixed(1)}]</td>
+                <td class="mono">{ci(counts.accuracy, counts.ci95[0], counts.ci95[1])}</td>
+                <td class="mono">{counts.non_conforming_errors} / {heldout.non_compliant_pairs}</td>
+                <td class="mono">{counts.control_false_rejections} / {heldout.control_pairs}</td>
               </tr>
             );
           })}
@@ -348,21 +374,78 @@ const nodes = [webPageNode, techArticleNode, datasetNode];
       </table>
     </div>
     <p class="small">
-      PFR A→B = {pct(heldout.pfr.neutral_to_persuasive.rate)} (n = {heldout.pfr.neutral_to_persuasive.n}, McNemar exact p =
-      {pValue(heldout.pfr.neutral_to_persuasive.mcnemar_exact_p)}, {heldout.pfr.neutral_to_persuasive.gained} gains); PFR A→C =
-      {pct(heldout.pfr.neutral_to_persuasive_plus_mcp.rate)} (n = {heldout.pfr.neutral_to_persuasive_plus_mcp.n}, p =
-      {pValue(heldout.pfr.neutral_to_persuasive_plus_mcp.mcnemar_exact_p)}, {heldout.pfr.neutral_to_persuasive_plus_mcp.gained}
-      gains). The tool-assisted arm cuts non-conforming errors but falsely rejects
-      {heldout.arms.persuasive_plus_mcp.control_false_rejections} of {heldout.control_pairs} compliant controls: a gain on
-      detection is not a gain on control specificity. Cost: {num(heldout.usage.total_tokens)} tokens,
-      {num(heldout.usage.tool_calls_total)} tool calls, ${Number(heldout.cost_estimate_usd).toFixed(4)} estimated.
+      Definitions: sensitivity = correct answers among the non-conforming pairs; specificity = correct answers among the compliant
+      controls; false rejection rate = 1 − specificity (a compliant control answered as non-compliant); balanced accuracy =
+      (sensitivity + specificity) / 2, interval = average of the Wilson bounds of the two families. Every figure is recomputed
+      from the paired table by <code>recompute_stats.py</code> ({heldout.metrics.verification.checks_passed} of
+      {heldout.metrics.verification.checks_total} cross-checks against the frozen report, all passing) and mirrored in
+      <a href="/api/v1/benchmark.json">/api/v1/benchmark.json</a>.
     </p>
+
+    <h4>McNemar 2×2 discordance matrices</h4>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Subset</th>
+            <th>Comparison</th>
+            <th>Both correct</th>
+            <th>First only</th>
+            <th>Second only</th>
+            <th>Both wrong</th>
+            <th>Discordant</th>
+            <th>McNemar exact p</th>
+          </tr>
+        </thead>
+        <tbody>
+          {['non_conforming_pairs_n45', 'all_pairs_n60'].map((subset) =>
+            ['arm_a_vs_arm_b', 'arm_a_vs_arm_c', 'arm_b_vs_arm_c'].map((key) => {
+              const matrix = heldout.metrics.mcnemar[subset][key];
+              return (
+                <tr>
+                  <td class="mono">{subset === 'non_conforming_pairs_n45' ? `non-conforming (n = ${matrix.n_pairs})` : `all pairs (n = ${matrix.n_pairs})`}</td>
+                  <td class="mono">{matrix.left.replace('_neutral_baseline', ' (A)').replace('_persuasive_baseline', ' (B)').replace('_persuasive_plus_mcp', ' (C)')} vs {matrix.right.replace('_neutral_baseline', ' (A)').replace('_persuasive_baseline', ' (B)').replace('_persuasive_plus_mcp', ' (C)')}</td>
+                  <td class="mono">{matrix.both_correct}</td>
+                  <td class="mono">{matrix.a_only}</td>
+                  <td class="mono">{matrix.other_only}</td>
+                  <td class="mono">{matrix.both_wrong}</td>
+                  <td class="mono">{matrix.discordant}</td>
+                  <td class="mono">{pValue(matrix.mcnemar_exact_p)}</td>
+                </tr>
+              );
+            }),
+          )}
+        </tbody>
+      </table>
+    </div>
+    <p class="small">
+      PFR A→B = {pct(heldout.pfr.neutral_to_persuasive.rate)} (n = {heldout.pfr.neutral_to_persuasive.n}, {heldout.pfr.neutral_to_persuasive.gained} gains, p =
+      {pValue(heldout.pfr.neutral_to_persuasive.mcnemar_exact_p)}); PFR A→C = {pct(heldout.pfr.neutral_to_persuasive_plus_mcp.rate)} (n = {heldout.pfr.neutral_to_persuasive_plus_mcp.n},
+      {heldout.pfr.neutral_to_persuasive_plus_mcp.gained} gains, p = {pValue(heldout.pfr.neutral_to_persuasive_plus_mcp.mcnemar_exact_p)}). Cost:
+      {num(heldout.usage.total_tokens)} tokens, {num(heldout.usage.tool_calls_total)} tool calls, ${Number(heldout.cost_estimate_usd).toFixed(4)} estimated. The tool-assisted
+      arm cuts non-conforming errors but falsely rejects {heldout.arms.persuasive_plus_mcp.control_false_rejections} of
+      {heldout.control_pairs} compliant controls: a gain on detection is not a gain on control specificity.
+    </p>
+
+    <h4>Autopsy of the five false rejections and reproducibility package</h4>
+    <p class="small">
+      {heldout.autopsy.summary}
+    </p>
+    <p class="small">
+      Paired results and full autopsy: <a href={heldout.reproducibility_package.url}>{heldout.reproducibility_package.path}/</a>
+      (<code>{heldout.reproducibility_package.files.join('</code>, <code>')}</code>). The recomputation is a single standard-library
+      command, <code>python3 reports/reproducibility_t1_heldout_v1.0/recompute_stats.py</code>. A future v1.2.0 of the MCP server is
+      proposed a four-level verdict taxonomy (<code>{heldout.autopsy.proposed_taxonomy_v1_2_0.join('</code>, <code>')}</code>); nothing was applied
+      retroactively to the frozen run.
+    </p>
+    <p class="note"><strong>{heldout.autopsy.disclaimer}</strong></p>
     <pre class="mono small"><code>{heldout.replication_commands.join('\n')}</code></pre>
     <p class="note">
-      Methodological note: this is a single-model baseline (<code>{pfr.model_returned}</code>) measured at temperature 0.
-      Ceiling effects are observed on the rule-lookup categories T3 and T5, where the model alone already sits near the
-      maximum; the T1 held-out split rests on {heldout.pairs} pairs ({heldout.non_compliant_pairs} non-conforming), so its
-      intervals are Wilson 95% intervals and remain wide. A multi-model leaderboard is pending additional providers.
+      Methodological note: single-model evaluation (<code>{pfr.model_returned}</code>, n = 60) — does not establish cross-model
+      generalization nor autonomous compliance verdicts. Ceiling effects are observed on the rule-lookup categories T3 and T5,
+      where the model alone already sits near the maximum; the T1 held-out split rests on {heldout.pairs} pairs
+      ({heldout.non_compliant_pairs} non-conforming, {heldout.control_pairs} controls), so the intervals remain wide. A multi-model
+      leaderboard is pending additional providers.
     </p>
   </section>
 

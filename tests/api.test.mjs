@@ -28,6 +28,26 @@ test('api index manifest: version, license, openapi link and endpoint list', () 
   assert.equal(index.charter_url, 'https://actaprobata.org/charter/');
   assert.equal(index.openapi_url, 'https://actaprobata.org/api/v1/openapi.json');
   assert.equal(index.updated_at, '2026-12-27');
+  // version labels are dissociated: platform, taxonomy and the OpenCOA schema are three different things
+  assert.equal(index.platform_version, '1.3.2');
+  assert.equal(index.taxonomy_version, '1.0.0');
+  assert.equal(index.opencoa_schema_version, '1.0.0');
+  assert.equal(index.validator_errata, '1.0.1');
+  assert.equal(index.doi, '10.5281/zenodo.25690121');
+  assert.equal(index.zenodo_dois.length, 3);
+  assert.deepEqual(
+    index.zenodo_dois.map((entry) => [entry.component, entry.doi, entry.concept_doi]),
+    [
+      ['opencoa', '10.5281/zenodo.25690121', '10.5281/zenodo.25690120'],
+      ['acta-probata-mcp', '10.5281/zenodo.25699826', '10.5281/zenodo.25698763'],
+      ['nutra-forensics-bench', '10.5281/zenodo.25699908', '10.5281/zenodo.25699907'],
+    ],
+  );
+  for (const entry of index.zenodo_dois) assert.equal(entry.url, `https://doi.org/${entry.doi}`);
+  assert.equal(index.pages.benchmark, 'https://actaprobata.org/benchmark/');
+  assert.equal(index.pages.signals, 'https://actaprobata.org/signals/');
+  assert.equal(index.pages.registry, 'https://actaprobata.org/registry/');
+  assert.equal(index.pages.registry_status, 'infrastructure live · 0 brand entries published yet');
   const paths = index.endpoints.map((entry) => entry.path).sort();
   assert.deepEqual(paths, [
     '/.well-known/api-catalog.json',

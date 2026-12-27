@@ -497,3 +497,75 @@ test('coherence: no page uses the approval tier vocabulary or a global quality n
     assert.ok(!/green tier|marques vertes/i.test(html), `${page} still carries the tier wording`);
   }
 });
+
+test('coherence: home page and API index carry the three versions, the three Zenodo DOIs and the registry status', () => {
+  const html = readFileSync(join(DIST, 'index.html'), 'utf8');
+  assert.ok(html.includes('Platform v1.3.2'));
+  assert.ok(html.includes('Taxonomy v1.0.0'));
+  assert.ok(html.includes('OpenCOA schema v1.0.0'));
+  assert.ok(html.includes('validator errata 1.0.1'));
+  for (const doi of ['10.5281/zenodo.25690121', '10.5281/zenodo.25699826', '10.5281/zenodo.25699908']) {
+    assert.ok(html.includes(`https://doi.org/${doi}`), `missing DOI link ${doi}`);
+  }
+  for (const concept of ['10.5281/zenodo.25690120', '10.5281/zenodo.25698763', '10.5281/zenodo.25699907']) {
+    assert.ok(html.includes(concept), `missing concept DOI ${concept}`);
+  }
+  for (const link of ['/benchmark/', '/signals/', '/registry/']) assert.ok(html.includes(`href="${link}"`), `missing link ${link}`);
+  assert.ok(html.includes('0 brand entries published yet'));
+  const llms = readFileSync(join(ROOT, 'public', 'llms.txt'), 'utf8');
+  for (const doi of ['10.5281/zenodo.25690121', '10.5281/zenodo.25699826', '10.5281/zenodo.25699908']) assert.ok(llms.includes(doi));
+  assert.ok(llms.includes('Platform v1.3.2'));
+  const tools = readFileSync(join(DIST, 'tools/index.html'), 'utf8');
+  assert.ok(tools.includes('/benchmark/') && tools.includes('/signals/') && tools.includes('/registry/'));
+  assert.ok(tools.includes('0 brand entries published yet'));
+});
+
+test('coherence: /benchmark publishes sensitivity, specificity, balanced accuracy, FPR, McNemar matrices and the disclaimer', () => {
+  const html = readFileSync(join(DIST, 'benchmark/index.html'), 'utf8');
+  const text = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  for (const label of ['Sensitivity', 'Specificity', 'False rejection rate', 'Balanced accuracy', 'McNemar exact p']) {
+    assert.ok(text.includes(label), `missing column or heading: ${label}`);
+  }
+  assert.ok(text.includes('97.8%'), 'sensitivity of arm C must appear');
+  assert.ok(text.includes('66.7%'), 'specificity of arm C must appear');
+  assert.ok(text.includes('82.2%'), 'balanced accuracy of arm C must appear');
+  assert.ok(text.includes('33.3%'), 'false rejection rate of arm C must appear');
+  assert.ok(text.includes('5/15'), 'the five false rejections of fifteen controls must appear');
+  assert.ok(text.includes('single-model evaluation (deepseek-flash, n = 60)'));
+  assert.ok(text.includes('does not establish cross-model generalization nor autonomous compliance verdicts'));
+  assert.ok(text.includes('paired_results.jsonl'));
+  assert.ok(text.includes('recompute_stats.py'));
+  assert.ok(text.includes('reproducibility_t1_heldout_v1.0'));
+  const mirror = readJson('dist/api/v1/benchmark.json');
+  const metrics = mirror.t1_heldout.metrics;
+  assert.equal(metrics.verification.all_match, true);
+  assert.equal(metrics.verification.checks_total, 16);
+  assert.equal(metrics.arms.persuasive_plus_mcp.sensitivity.successes, 44);
+  assert.equal(metrics.arms.persuasive_plus_mcp.specificity.successes, 10);
+  assert.equal(metrics.arms.persuasive_plus_mcp.false_rejection_rate.errors, 5);
+  assert.equal(metrics.arms.persuasive_plus_mcp.balanced_accuracy.balanced_accuracy, 0.8222222222);
+  const n45 = metrics.mcnemar.non_conforming_pairs_n45;
+  assert.deepEqual(
+    [n45.arm_a_vs_arm_b.both_correct, n45.arm_a_vs_arm_b.a_only, n45.arm_a_vs_arm_b.other_only, n45.arm_a_vs_arm_b.both_wrong],
+    [5, 0, 10, 30],
+  );
+  assert.deepEqual(
+    [n45.arm_a_vs_arm_c.both_correct, n45.arm_a_vs_arm_c.a_only, n45.arm_a_vs_arm_c.other_only, n45.arm_a_vs_arm_c.both_wrong],
+    [5, 0, 39, 1],
+  );
+  assert.equal(mirror.t1_heldout.autopsy.pairs.length, 5);
+  assert.deepEqual(mirror.t1_heldout.autopsy.proposed_taxonomy_v1_2_0, [
+    'proven_arithmetic_anomaly',
+    'probable_anomaly',
+    'insufficient_data',
+    'human_review_required',
+  ]);
+});
+
+test('coherence: correction log carries v1.3.2 and the version labels are distinct', () => {
+  const html = readFileSync(join(DIST, 'corrections-log/index.html'), 'utf8');
+  assert.ok(html.includes('v1.3.2'));
+  const text = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  assert.ok(text.includes('platform_version 1.3.2'));
+  assert.ok(text.includes('0 brand entries published yet'));
+});

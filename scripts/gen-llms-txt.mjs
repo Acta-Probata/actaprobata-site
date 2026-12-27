@@ -7,10 +7,15 @@ import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
+  OPENCOA_SCHEMA_VERSION,
   OPENCOA_STANDARD,
+  OPENCOA_VALIDATOR_ERRATA,
   PILLARS,
+  PLATFORM_VERSION,
   SITE,
   SPECIFICATIONS,
+  TAXONOMY_VERSION,
+  ZENODO_DOIS,
   buildTaxonomyMap,
 } from '../src/data/api-source.mjs';
 
@@ -86,6 +91,7 @@ const lines = [
   `- [Bibliography & Citation Integrity Auditor](${SITE}/evidence-check/): classifies citations into seven evidence tiers (meta-analysis, human RCT, human non-RCT, animal, in vitro, preprint, unclassified), extracts sample size, trial registry, preprint, retraction and funding signals, and states the portfolio proportions. Offline paste mode runs with zero external requests; Live Lookup queries public Europe PMC and CrossRef APIs directly from the browser only when the user initiates it. Supports \`?embed=1\`.`,
   `- [Stability Screening Calculator](${SITE}/stability-calc/): client-side physical screening of water vapour ingress from the WVTR of the container scaled to ICH Zone II, IVb or the accelerated condition, desiccant saturation against the dated period, and the Arrhenius acceleration factor with the equivalent duration at the reference temperature. Screening only; never replaces real-time ICH Q1A(R2) testing. Supports \`?embed=1\`.`,
   `- [OpenCOA v${OPENCOA_STANDARD.version} JSON Validator](${SITE}/standards/opencoa/#validator): validates an OpenCOA JSON certificate against ${rulesCount} deterministic rules.`,
+  `Platform v${PLATFORM_VERSION} · taxonomy v${TAXONOMY_VERSION} · OpenCOA schema v${OPENCOA_SCHEMA_VERSION} (validator errata ${OPENCOA_VALIDATOR_ERRATA}). Zenodo archives with DOIs: ${ZENODO_DOIS.map((entry) => `${entry.component} v${entry.version} https://doi.org/${entry.doi} (concept https://doi.org/${entry.concept_doi})`).join('; ')}.`,
   `- [Benchmark & Empirical Results](${SITE}/benchmark/): Nutra-Forensics-Bench v1.0 (600 canonical RLVR tasks, 200 paired Persuasion Flip Rate prompts including 50 compliant controls, binary exact verifier), the three-arm evaluation of a real model (neutral, persuasive, persuasive with the acta-probata-mcp tools) with Wilson 95% intervals and exact McNemar p, and the census of the public NIH ODS DSLD database split on the official offMarket flag (on-market and full archive).`,
   `- [Regulatory Signals](${SITE}/signals/): weekly watch of official government recall notices on dietary supplements from the U.S. FDA openFDA Food Enforcement database and the French DGCCRF RappelConso open dataset, normalised as immutable AP-SIG records kept in three separate layers: official_record (verbatim facts, official reference and direct URL), automated_classification (category and candidate AP-M codes from a keyword rule, explicitly not an official authority classification, editable via correction) and editorial_review (reviewed / reviewed_at / note). Brand and firm names are withheld. Rolling window of 50 signals, last_successful_sync_utc recorded; Atom feed at ${SITE}/signals/feed.xml.`,
   `- [Documented Brands](${SITE}/registry/): Documentary Disclosure Profile, twelve binary fields in three families that are never merged into one figure — Analytical Evidence (4), Label & Regulatory Documentation (6), Commercial & Access Disclosures (2). Each field is VERIFIED / NOT_DISCLOSED / NOT_APPLICABLE with a dated proof. Acta Probata verifies published documentary disclosures; it does not certify product quality, efficacy, or clinical safety. Seven working days notice applies to planned contradictory audits; a missing reply is recorded neutrally as No response received within 7 business days and does not block the publication of verified public facts; official health-authority alerts are published without delay; the right of reply stays open permanently with a 48 working-hour integration. Discovery: /.well-known/opencoa.json (OpenCOA v1.1-draft). Entries are listed alphabetically, with no score; the entries array is empty while no brand is published.`,
