@@ -119,6 +119,16 @@ const pages = [
     title: 'Bibliography & Citation Integrity Auditor (/evidence-check)',
     url: 'https://actaprobata.org/evidence-check/',
   },
+  {
+    file: 'stability-calc/index.html',
+    title: 'Stability Screening Calculator (/stability-calc)',
+    url: 'https://actaprobata.org/stability-calc/',
+  },
+  {
+    file: 'corrections-log/index.html',
+    title: 'Public Correction Log (/corrections-log)',
+    url: 'https://actaprobata.org/corrections-log/',
+  },
   ...PILLARS.map((pillar) => ({
     file: `pillars/${pillar.route.replace('/pillars/', '').replace(/\/$/, '')}/index.html`,
     title: `${pillar.id} · ${pillar.name}`,

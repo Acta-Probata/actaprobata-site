@@ -1,0 +1,149 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const path = '/specs/ap-m37/';
+const title = 'AP-M37 · Unauthorized Medical Claims, "On-Hold" Botanical Claims & Split-Post Influencer Laundering | Acta Probata';
+const description =
+  'AP-M37 covers Regulation (EC) 1924/2006 Article 10, Regulation (EU) 1169/2011 Article 7(3), Directive 2001/83/EC, the GB NHC Register and CAP Code section 15, on-hold botanical claims and split-post influencer wording.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Taxonomy', href: '/taxonomy/' },
+  { name: 'AP-M37', href: '/specs/ap-m37/' },
+];
+
+const articleNode = {
+  '@type': 'TechArticle',
+  '@id': 'https://actaprobata.org/specs/ap-m37/#article',
+  headline: 'AP-M37 · Unauthorized Medical Claims, "On-Hold" Botanical Claims & Split-Post Influencer Laundering',
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-27',
+  dateModified: '2026-12-27',
+  author: { '@id': 'https://actaprobata.org/#organization' },
+  publisher: { '@id': 'https://actaprobata.org/#organization' },
+  mainEntityOfPage: 'https://actaprobata.org/specs/ap-m37/',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  isPartOf: { '@id': 'https://actaprobata.org/pillars/regulatory/#collection' },
+};
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={[articleNode]}>
+  <p class="kicker">AP-M37 · Pillar P5 · v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
+  <h1>AP-M37 · Unauthorized Medical Claims, "On-Hold" Botanical Claims &amp; Split-Post Influencer Laundering</h1>
+  <p class="lede">
+    Regulation (EC) No 1924/2006 Article 10 permits a health claim only when it is authorised in the Union list, and a
+    claim that attributes prevention or treatment of a disease to a food falls under Directive 2001/83/EC. The wording
+    can sit on a page, in a review quote or in a paid post.
+  </p>
+
+  <section id="definition">
+    <h2>01 · Technical Definition</h2>
+    <p>
+      Three legal frames meet on one product page. Article 10(1) of Regulation (EC) No 1924/2006 provides that a health
+      claim shall not be made unless it is authorised and used in accordance with the conditions of that authorisation;
+      Article 10(3) frames general, non-specific references to health or well-being, which must be accompanied by an
+      authorised specific claim. Article 7(3) of Regulation (EU) No 1169/2011 forbids attributing the prevention,
+      treatment or cure of a human disease to a food. A product presented with such a claim can be qualified as a
+      medicinal product by presentation under Directive 2001/83/EC.
+    </p>
+    <p>
+      "On-hold" botanical claims are a third category. Roughly two thousand botanical health claims were submitted after
+      Regulation (EC) No 1924/2006 and left without a Union decision since 2010 to 2012, pending EFSA assessment; they
+      are neither authorised nor finally refused, and their use depends on national enforcement, which is strict in
+      Germany. A claim on hold is therefore a claim whose status has been suspended for more than a decade.
+    </p>
+  </section>
+
+  <section id="mechanism">
+    <h2>02 · Arithmetic or Regulatory Mechanism</h2>
+    <p>
+      The classification of a wording runs in four steps: is it a health claim, a disease claim, a claim on hold or a
+      claim authorised with a condition? Each step has a public list to check.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Frame</th>
+            <th>Source</th>
+            <th>Test</th>
+            <th>Consequence</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Unauthorised health claim</td><td>Regulation (EC) No 1924/2006, Article 10(1)</td><td>Wording absent from the Union list</td><td>Prohibited in commercial communication</td></tr>
+          <tr><td>General well-being mention</td><td>Article 10(3)</td><td>No specific authorised claim accompanying it</td><td>Prohibited as a standalone</td></tr>
+          <tr><td>Disease claim</td><td>Regulation (EU) No 1169/2011, Article 7(3)</td><td>Prevention, treatment or cure of a disease</td><td>Medicinal product by presentation, Directive 2001/83/EC</td></tr>
+          <tr><td>Botanical claim on hold</td><td>Transitional status since 2010 to 2012</td><td>Submitted, never decided</td><td>National enforcement; strict in Germany</td></tr>
+          <tr><td>United Kingdom</td><td>GB NHC Register; CAP Code section 15</td><td>Claim absent from the GB register</td><td>Prohibited; public rulings of the ASA</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Wording also arrives through channels the brand can describe as outside its page: curated customer reviews,
+      influencer posts paid by an agency, newsletters, and a second storefront. Directive 2005/29/EC Annex I point 11
+      treats editorial content paid for as advertising, and the FTC Endorsement Guides in the United States attach the
+      disclosure obligation to the material connection. The test is the content of the communication and who paid for
+      it, not the container it sits in.
+    </p>
+    <p>
+      "Split-post" describes the arrangement: a product page that respects the authorised list, and a set of posts
+      carrying the therapeutic promise, linked to that page. Read together, they form one commercial communication; read
+      separately, they escape both. The verification therefore reads the whole set.
+    </p>
+  </section>
+
+  <section id="signals">
+    <h2>03 · Objective Verification Signals</h2>
+    <p>
+      Five elements can be checked from public documents without contacting the brand.
+    </p>
+    <ul>
+      <li>The claim wording compared with the Union list and with the conditions attached to the entry.</li>
+      <li>The presence of a disease term: prevent, treat, cure, or a disease named.</li>
+      <li>The status of a botanical claim (on hold, authorised, refused) and the national practice.</li>
+      <li>The wording of reviews, quotes and paid posts linked from the page, and the disclosure they carry.</li>
+      <li>For a United Kingdom buyer: the GB NHC Register entry and the CAP Code section 15 wording.</li>
+    </ul>
+    <p>
+      The <a href="/evidence-check/">Bibliography &amp; Citation Integrity Auditor</a> classifies the study behind a
+      claim; the <a href="/scan/">Label &amp; Stoichiometry Scanner</a> records the claim and its quantitative condition.
+    </p>
+  </section>
+
+  <section id="exceptions">
+    <h2>04 · Legitimate Exceptions &amp; Boundaries</h2>
+    <p>
+      Authorised claims under Article 13(1) or Article 14 are legitimate when their quantitative condition is met: a
+      nutrient claim requires the amount named in the Annex, for example at least 15% of the nutrient reference value
+      per quantified serving, and a health claim requires the amount the Union list names for that claim.
+    </p>
+    <p>
+      Structure and function statements under 21 CFR 101.93 are legitimate in the United States with their disclaimer,
+      and they are confined to the storefront serving that market. A statement valid in one jurisdiction does not travel
+      to another; a brand that separates the two is applying localisation.
+    </p>
+    <p>
+      A customer quotation that describes a personal experience without a disease claim is not converted automatically
+      into a health claim. What changes the analysis is the brand's use of it: a curated testimonial that promises a
+      therapeutic outcome, placed next to a purchase button, is a claim of the brand.
+    </p>
+  </section>
+
+  <section id="references">
+    <h2>05 · Primary References</h2>
+    <ul>
+      <li><a href="https://eur-lex.europa.eu/eli/reg/1924/2006/oj">Regulation (EC) No 1924/2006</a> — Article 10, health claims.</li>
+      <li><a href="https://eur-lex.europa.eu/eli/reg/2011/1169/oj">Regulation (EU) No 1169/2011</a> — Article 7(3), disease claims.</li>
+      <li><a href="https://eur-lex.europa.eu/eli/dir/2001/83/oj">Directive 2001/83/EC</a> — medicinal products, presentation.</li>
+      <li><a href="https://www.asa.org.uk/codes-and-rulings/advertising-codes/non-broadcast-code.html">CAP Code, section 15</a> — food, food supplements and associated health or nutrition claims.</li>
+    </ul>
+    <p class="note">
+      Pillar: <a href="/pillars/regulatory/">P5 · Regulatory &amp; Cross-Border Safety</a> · Neighbouring specifications:
+      <a href="/specs/ap-m33/">AP-M33</a>, <a href="/specs/ap-m34/">AP-M34</a>, <a href="/specs/ap-m06/">AP-M06</a> ·
+      Tools: <a href="/evidence-check/">Bibliography &amp; Citation Integrity Auditor</a>,
+      <a href="/scan/">Label &amp; Stoichiometry Scanner</a>.
+    </p>
+  </section>
+</BaseLayout>

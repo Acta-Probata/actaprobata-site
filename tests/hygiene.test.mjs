@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SCHEDULED_PILLARS } from '../src/lib/scan-engine.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const read = (relative) => readFileSync(join(ROOT, relative), 'utf8');
@@ -50,32 +49,32 @@ test('taxonomy hygiene: no page still announces six published specifications', (
   const root = read('src/pages/index.astro');
   assert.ok(!/six specifications|6 published|six published/i.test(root));
   const llms = read('public/llms.txt');
-  assert.ok(llms.includes('32 published'));
+  assert.ok(llms.includes('42 published'));
   assert.ok(!/six published specifications|AP-M01 to AP-M06/.test(llms));
 
   const dataset = JSON.parse(read('public/data/ap-taxonomy-v1.0.json'));
-  assert.equal(dataset.specifications.length, 32);
-  assert.equal(dataset.count, 32);
+  assert.equal(dataset.specifications.length, 42);
+  assert.equal(dataset.count, 42);
   assert.equal(dataset.identifiers_total, 42);
   const api = JSON.parse(read('public/api/v1/taxonomy.json'));
-  assert.equal(api.specifications.length, 32);
+  assert.equal(api.specifications.length, 42);
   assert.equal(api.map.length, 42);
 });
 
-test('scan: scheduled identifiers link to their pillar, never to a missing /specs/ page', () => {
-  assert.deepEqual(Object.keys(SCHEDULED_PILLARS).sort(), ['AP-M33', 'AP-M36']);
-  assert.equal(SCHEDULED_PILLARS['AP-M33'].href, '/pillars/regulatory/');
-  assert.equal(SCHEDULED_PILLARS['AP-M36'].href, '/pillars/regulatory/');
-
+test('scan: no scheduled marker remains, AP-M33 and AP-M36 link to their published pages', () => {
   const page = read('src/pages/scan.astro');
-  assert.match(page, /Scheduled · see Pillar/);
-  assert.ok(page.includes('/pillars/regulatory/'));
+  assert.ok(!page.includes('Scheduled'), 'no Scheduled marker may remain in /scan');
+  assert.ok(page.includes('/specs/ap-m33/'), 'AP-M33 must link to its published page');
+  assert.ok(page.includes('/specs/ap-m36/'), 'AP-M36 must link to its published page');
   assert.ok(page.includes('/specs/ap-m25/'), 'AP-M25 is published and must link to its page');
-  for (const dead of ['/specs/ap-m33/', '/specs/ap-m36/']) {
-    assert.ok(!page.includes(dead), `dead scheduled link present: ${dead}`);
-  }
-  for (const dead of ['AP-M18', 'AP-M38', 'AP-M42']) {
-    assert.ok(!page.includes(`/specs/${dead.toLowerCase()}/`), 'no link to a scheduled identifier');
-  }
   assert.ok(existsSync(join(ROOT, 'src/pages/pillars/formulation-physics.astro')));
+});
+
+test('tools page: no scheduled or roadmap placeholder, five live tools listed', () => {
+  const page = read('src/pages/tools.astro');
+  assert.ok(!/Scheduled\.span|Scheduled\.badge/.test(page));
+  for (const route of ['/coa-check/', '/scan/', '/audit/', '/evidence-check/', '/stability-calc/']) {
+    assert.ok(page.includes(route), `tools page missing ${route}`);
+  }
+  assert.ok(page.includes('/corrections-log/'));
 });

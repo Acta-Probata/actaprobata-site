@@ -75,8 +75,8 @@ comme ligne `Scheduled` sans lien mort.
 | P2 · Analytical & Supply-Chain Integrity | `/pillars/coa-analytics/` | AP-M04–AP-M05, AP-M11–AP-M17 (9) | — |
 | P3 · Clinical Evidence & Scientific Authority | `/pillars/clinical-evidence/` | AP-M06, AP-M18–AP-M24 (8) | — |
 | P4 · Formulation & Packaging Physics | `/pillars/formulation-physics/` | AP-M25–AP-M32 (8) | — |
-| P5 · Regulatory & Cross-Border Safety | `/pillars/regulatory/` | — | AP-M33–AP-M37 (5) |
-| P6 · Commercial & Authority Patterns | `/pillars/commercial-patterns/` | — | AP-M38–AP-M42 (5) |
+| P5 · Regulatory & Cross-Border Safety | `/pillars/regulatory/` | AP-M33–AP-M37 (5) | — |
+| P6 · Commercial & Authority Patterns | `/pillars/commercial-patterns/` | AP-M38–AP-M42 (5) | — |
 
 Maillage obligatoire : chaque fiche AP-M pointe vers son pilier parent, 2 à 3 fiches voisines et l'outil
 pertinent (`/coa-check` ou `/standards/opencoa`). Gabarit de fiche : 800–1 000 mots, bloc *chunk-ready*
@@ -88,7 +88,7 @@ Regulatory Mechanism`, `03 · Objective Verification Signals`, `04 · Legitimate
 
 - `/api/v1/*.json`, `/data/croissant.json`, `/api/v1/api-catalog.json` et `/.well-known/api-catalog(.json)` :
   `scripts/gen-api.mjs` (hooks `prebuild` et `pretest`).
-- `/llms-full.txt` : `scripts/gen-llms-full.mjs` (concatène Charter, OpenCOA, 6 piliers, `/scan`, `/audit`, `/evidence-check` et les 32 fiches publiées).
+- `/llms-full.txt` : `scripts/gen-llms-full.mjs` (concatène Charter, OpenCOA, 6 piliers, `/scan`, `/audit`, `/evidence-check`, `/stability-calc`, `/corrections-log` et les 42 fiches publiées).
 - Croissant 1.0 : `sha256` et `contentSize` calculés sur les fichiers réellement générés.
 - `public/llms.txt` est généré par `scripts/gen-llms-txt.mjs` (hooks `prebuild` et `pretest`) depuis
   `api-source.mjs` : aucun compteur n'est tapé à la main.
@@ -110,8 +110,10 @@ exactement `connect-src 'self'`.
 
 1. **Transparence du financement** : `/charter` (section 02), footer de toutes les pages, nœud JSON-LD
    `Organization.funder`.
-2. **Un seul lien utilitaire neutre** : section 05 de `AP-M05`, en co-citation avec EUR-Lex
-   `(EU) 2023/915`, vers `https://xix.maison/en/tools/coa-heavy-metals-calculator`.
+2. **Liens utilitaires neutres, toujours en co-citation avec un texte EUR-Lex ou EFSA** :
+   `https://xix.maison/en/tools/coa-heavy-metals-calculator` (§05 de `AP-M05`),
+   `https://xix.maison/en/dossiers/eu-novel-food-limits` (§05 de `AP-M33`),
+   `https://xix.maison/en/tools/eu-vitamin-mineral-limit-checker` (§05 de `AP-M35` et page `/audit`).
 
 Rien d'autre. Aucune publicité, aucun lien d'affiliation, aucun badge payant, aucun CTA commercial,
 aucun lien vers les pages produit de `xix.maison`.
@@ -136,10 +138,20 @@ aucun lien vers les pages produit de `xix.maison`.
     `accreditation_scope_url`), métadonnées juridiques et avis ANSES 2023-SA-0165 dans `/audit`,
     compteurs 100 % dynamiques (dont `scripts/gen-llms-txt.mjs`). Parité `/root/opencoa` poussée sans
     tag ni Release (la release signée `v1.1.0` attend Ed25519 et `.well-known/opencoa.json`).
-  - Reste à venir : Lots 1B-3 et suivants (piliers P5–P6).
+  - Lot 1B-3 — livré : clôture 42/42 (`AP-M33`–`AP-M42`, piliers P5 et P6), `/stability-calc`, `/corrections-log`
+    et `GOVERNANCE.md`. Six piliers complets, 42 identifiants publiés, 0 programmé, cinq outils forensiques.
+  - Reste à venir : études primaires anonymisées, départ de Sprint 3.
   - Études primaires anonymisées + DOI Zenodo.
 - **Sprint 3** : registre d'audits, en commençant par des marques européennes transparentes ;
   validation humaine obligatoire et notification préalable de 7 jours ouvrés (Charter 05).
+
+## Gouvernance ouverte
+
+`GOVERNANCE.md` (racine du dépôt) décrit le processus public : Issues/PR GitHub ou
+`editorial@actaprobata.org`, accusé sous 48 h ouvrées, déclaration des conflits d'intérêts, séparation stricte
+entre vérification documentaire et certification de sécurité, journalisation immuable. Le journal public est la
+page `/corrections-log` : chaque entrée porte version, date, classes de changement et sources primaires ; une
+entrée n'est jamais supprimée.
 
 ## Interdits de publication
 

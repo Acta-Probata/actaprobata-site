@@ -1,0 +1,156 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const path = '/corrections-log/';
+const title = 'Public Correction Log — Acta Probata';
+const description =
+  'Immutable public log of every published change to the Acta Probata specifications, the OpenCOA standard, the static API and the verification tools: version, date, classes of change and primary sources.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Correction log', href: '/corrections-log/' },
+];
+
+const webPageNode = {
+  '@type': 'WebPage',
+  '@id': 'https://actaprobata.org/corrections-log/#webpage',
+  url: 'https://actaprobata.org/corrections-log/',
+  name: title,
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-27',
+  dateModified: '2026-12-27',
+  isPartOf: { '@id': 'https://actaprobata.org/#website' },
+  about: { '@id': 'https://actaprobata.org/#organization' },
+};
+
+const ENTRIES = [
+  {
+    version: 'v1.1.0',
+    date: '2026-12-27',
+    scope: 'Taxonomy and tools',
+    changes: [
+      'Closing pillars P5 and P6: the ten remaining specifications AP-M33 to AP-M42 are published, completing the six pillars and the 42 canonical identifiers with 0 scheduled.',
+      'Launch of /stability-calc: WVTR moisture ingress scaled by the water vapour pressure ratio, desiccant saturation, and the Arrhenius acceleration factor.',
+      'Launch of /corrections-log and of GOVERNANCE.md.',
+      'All counters are computed from the single source; the machine artefacts are regenerated at build.',
+    ],
+    sources: ['EUR-Lex', 'EFSA', 'USP', 'ISO', 'ICH Q1A(R2)'],
+  },
+  {
+    version: 'v1.0.1',
+    date: '2026-12-27',
+    scope: 'Corrections after external technical review',
+    changes: [
+      'OpenCOA: a left-censored result below the LOQ is encoded as null with qualifier "<LOQ"; numeric zero is flagged and explained.',
+      'OpenCOA: the maximum non-excluded exposure E = LOQ x serving is computed and compared with the AP-M05 benchmarks; the generic LOQ >= 0.5 mg/kg heuristic applies only when the daily serving mass is absent.',
+      'OpenCOA: accreditation scope fields (matrix_method_in_scope, accreditation_scope_url) added; an ISO/IEC 17025 number alone does not prove the scope.',
+      'Physics harmonisation between AP-M02 and /scan: size 00 capsule 0.95 mL, 520 to 760 mg at 0.55 to 0.80 g/mL, 900 to 950 mg only for dense mineral salts.',
+      'AP-M12: UV-Vis is not intrinsically invalid; the boundary is the demonstrated selectivity of the validated method.',
+      'AP-M14: label similarity and price gap are a documentary indicator, not proof of the absence of internal R&D.',
+      'AP-M19: predatory venues distinguished from legitimate gold open access journals charging an APC.',
+      'AP-M05, AP-M06, AP-M09, AP-M18, AP-M20: link to the bibliography auditor.',
+      '/audit: explicit legal status, primary source, date and population per jurisdiction, with the consultative ANSES opinion of 31 July 2024 (saisine 2023-SA-0165) as a draft-order reading.',
+      'Counters generated from the single source (llms.txt generator); llms-full conversion no longer truncates text containing a comparison sign.',
+    ],
+    sources: [
+      'Commission Regulation (EU) 2023/915',
+      'USP <2232>',
+      'California Proposition 65 list',
+      'ANSES saisine 2023-SA-0165',
+      'BfR 006/2024',
+      'ICH Q1A(R2)',
+    ],
+  },
+  {
+    version: 'v1.0.0',
+    date: '2026-12-27',
+    scope: 'Initial publication',
+    changes: [
+      'Publication of the Charter and the four methodological guardrails.',
+      'OpenCOA v1.0: specification, JSON Schema Draft 2020-12, generic example and validator; archived on Zenodo with DOI 10.5281/zenodo.25690121 (concept DOI 10.5281/zenodo.25690120).',
+      'Launch of /coa-check (PDF inspector, client-side) and of the static API under /api/v1/ with its OpenAPI 3.1.0 description.',
+      'Publication of the AP-M taxonomy and of the first specifications, pillars and tools.',
+    ],
+    sources: ['OpenCOA v1.0 specification', 'Regulation (EU) No 1169/2011', '21 CFR 101.36', 'ISO/IEC 17025:2017'],
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={[webPageNode]}>
+  <p class="kicker">Governance · v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
+  <h1>Public Correction Log</h1>
+  <p class="lede">
+    Every published change to a specification, a validator rule, an API artefact or a tool is recorded here with a
+    version, a date and the primary sources that motivated it. An entry is never removed; a later entry may supersede
+    it.
+  </p>
+  <p class="mono small">
+    Correction process: GitHub issues or pull requests on the two repositories, or editorial@actaprobata.org. Receipt
+    acknowledged within 48 business hours; a factual error backed by a primary source is corrected or answered in the
+    same window.
+  </p>
+
+  <section id="log">
+    <h2>Chronological log</h2>
+    <p>
+      Three entries at this date: the initial publication, the patch that followed an external technical review, and
+      the closure of the taxonomy with six pillars, 42 specifications and five tools.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="mono">Version</th>
+            <th class="mono">Date</th>
+            <th>Scope</th>
+            <th>Classes of change</th>
+            <th>Primary sources</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            ENTRIES.map((entry) => (
+              <tr>
+                <td class="mono">{entry.version}</td>
+                <td class="mono">
+                  <time datetime={entry.date}>{entry.date}</time>
+                </td>
+                <td>{entry.scope}</td>
+                <td>
+                  <ul>
+                    {entry.changes.map((change) => (
+                      <li>{change}</li>
+                    ))}
+                  </ul>
+                </td>
+                <td class="small">{entry.sources.join(' · ')}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="policy">
+    <h2>Policy</h2>
+    <p>
+      The full process — open submission, the 48-business-hour acknowledgement, the disclosure of interests, the
+      separation between documentary verification and any certification of safety, and the immutability of this log —
+      is published in the governance document of the repository. Statuses used by the tools (PASS, WARN, FAIL, INFO)
+      describe a document or a computation, never a product outcome.
+    </p>
+    <p>
+      Funder and initiator: Maison XIX, declared in the <a href="/charter/">Charter</a>, the site footer and the
+      JSON-LD organization node. No advertising, no affiliate link, no paid seal.
+    </p>
+    <p class="note">
+      Related tools: <a href="/standards/opencoa/#validator">OpenCOA v1.0 validator</a> ·
+      <a href="/coa-check/">COA PDF Inspector</a> · <a href="/scan/">Label &amp; Stoichiometry Scanner</a> ·
+      <a href="/audit/">Multi-Bottle Stack Auditor</a> ·
+      <a href="/evidence-check/">Bibliography &amp; Citation Integrity Auditor</a> ·
+      <a href="/stability-calc/">Stability Screening Calculator</a>.
+    </p>
+  </section>
+</BaseLayout>

@@ -1,0 +1,166 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const path = '/specs/ap-m42/';
+const title = 'AP-M42 · Narrative Pricing, Reference-Price Inflation (Omnibus 30-Day Rule), Permanent Discounts & Covert Shrinkflation | Acta Probata';
+const description =
+  'AP-M42 covers Directive 98/6/EC Article 6a introduced by Directive (EU) 2019/2161: an announced price reduction must state the lowest price of the previous thirty days at least, which makes permanent struck-through prices unlawful.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Taxonomy', href: '/taxonomy/' },
+  { name: 'AP-M42', href: '/specs/ap-m42/' },
+];
+
+const articleNode = {
+  '@type': 'TechArticle',
+  '@id': 'https://actaprobata.org/specs/ap-m42/#article',
+  headline: 'AP-M42 · Narrative Pricing, Reference-Price Inflation (Omnibus 30-Day Rule), Permanent Discounts & Covert Shrinkflation',
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-27',
+  dateModified: '2026-12-27',
+  author: { '@id': 'https://actaprobata.org/#organization' },
+  publisher: { '@id': 'https://actaprobata.org/#organization' },
+  mainEntityOfPage: 'https://actaprobata.org/specs/ap-m42/',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  isPartOf: { '@id': 'https://actaprobata.org/pillars/commercial-patterns/#collection' },
+};
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={[articleNode]}>
+  <p class="kicker">AP-M42 · Pillar P6 · v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
+  <h1>AP-M42 · Narrative Pricing, Reference-Price Inflation (Omnibus 30-Day Rule), Permanent Discounts &amp; Covert Shrinkflation</h1>
+  <p class="lede">
+    Directive 98/6/EC Article 6a, introduced by Directive (EU) 2019/2161, requires any announced price reduction to
+    state the lowest price practised during the thirty days preceding it at least. A permanently struck-through
+    reference price is therefore a measurable statement, not a style.
+  </p>
+
+  <section id="definition">
+    <h2>01 · Technical Definition</h2>
+    <p>
+      A reference price is the number against which a reduction is announced. Article 6a of Directive 98/6/EC makes that
+      number a prior fact: the lowest price the trader applied during the period starting thirty days before the
+      reduction. The rule turns a decorative strike-through into a verifiable claim with a thirty-day look-back.
+    </p>
+    <p>
+      Three adjacent practices complete the picture. A permanent influencer code sets the real price while a reference
+      price stays struck through, so the "discount" never ends. A counter of remaining stock or a countdown timer resets
+      on reload. And a reformulation reduces the number of capsules, the mass per capsule or the active form without a
+      visible notice, so the price per gram of active rises while the pack price stays still.
+    </p>
+  </section>
+
+  <section id="mechanism">
+    <h2>02 · Arithmetic or Regulatory Mechanism</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Practice</th>
+            <th>Arithmetic test</th>
+            <th>Instrument</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Permanent struck-through reference price</td>
+            <td>Announced reduction compared with the lowest price of the previous 30 days</td>
+            <td>Directive 98/6/EC, Article 6a (Omnibus 2019/2161)</td>
+          </tr>
+          <tr>
+            <td>Permanent influencer code</td>
+            <td>Code active every day of the month: the discounted price is the list price</td>
+            <td>Directive 2005/29/EC, misleading price practice</td>
+          </tr>
+          <tr>
+            <td>Stock or countdown counter reset on reload</td>
+            <td>Counter value identical across reloads</td>
+            <td>Directive 2005/29/EC, Annex I, false urgency</td>
+          </tr>
+          <tr>
+            <td>Covert shrinkflation</td>
+            <td>Mass of active per pack divided by price, across versions</td>
+            <td>Directive 98/6/EC; Regulation (EU) No 1169/2011</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      The arithmetic of shrinkflation is a price per unit of active. A jar of 120 capsules at 39 EUR holding 500 mg
+      each costs 0.65 EUR per gram of active; the same jar at 39 EUR with 90 capsules of 400 mg costs 1.08 EUR per gram,
+      a 67% rise with an unchanged headline price. Nothing on the pack announces it unless the number of capsules and
+      the mass per capsule are read.
+    </p>
+    <p>
+      The thirty-day rule also constrains the length of a promotion. A promotion that runs longer than the look-back
+      window and resets the reference becomes its own reference; the announcement then compares the price with itself.
+    </p>
+  </section>
+
+    <p>
+      The thirty-day look-back has a consequence for the calendar of a promotion. A campaign that starts by raising a
+      reference price and striking it through two weeks later fails the comparison, because the lowest price of the
+      preceding thirty days is the ordinary price. A campaign that keeps a permanent code live fails the same test from
+      the other side: the discount never ends, so the reference is no longer a prior price but a fixed decoration.
+    </p>
+    <p>
+      Covert shrinkflation is the variant that survives a thirty-day check, because the price does not change. The unit
+      that must be tracked is the mass of active per pack; when the number of capsules drops from 120 to 90 without a
+      visible notice, the label still prints the same composition per capsule, and only the arithmetic of price per
+      gram reveals the change.
+    </p>
+
+  <section id="signals">
+    <h2>03 · Objective Verification Signals</h2>
+    <p>
+      Five observations, four of them from the page itself.
+    </p>
+    <ul>
+      <li>The announced reduction, its reference price and the date of the lowest price of the previous thirty days.</li>
+      <li>An influencer code active continuously, checked on several dates.</li>
+      <li>The stock or countdown counter, before and after a reload.</li>
+      <li>The number of capsules, the mass per capsule and the chemical form, compared with an earlier catalogue version.</li>
+      <li>The price per gram of active across serving sizes, computed rather than displayed.</li>
+    </ul>
+    <p>
+      The <a href="/scan/">Label &amp; Stoichiometry Scanner</a> reads mass per capsule and serving count; the
+      <a href="/audit/">Multi-Bottle Stack Auditor</a> computes the 90-day and annual cost of a stack.
+    </p>
+  </section>
+
+  <section id="exceptions">
+    <h2>04 · Legitimate Exceptions &amp; Boundaries</h2>
+    <p>
+      Real limits are legitimate: a batch limit that can be verified in the order system, a quantity that is actually
+      finite, a seasonal promotion measured against the true price of the preceding thirty days. A promotion whose
+      reference is the observed thirty-day price is compliant by construction.
+    </p>
+    <p>
+      A reformulation is also legitimate, and common; what the reader needs is the record. A brand that publishes a
+      version history with the date, the previous composition and the reason for the change converts a covert
+      shrinkflation into a disclosed product evolution.
+    </p>
+    <p>
+      The specification does not treat a discount as a defect. It asks for the reference, the date and the unit price,
+      and it compares the announced reduction with the lowest price of the preceding thirty days, which is exactly what
+      the directive requires.
+    </p>
+  </section>
+
+  <section id="references">
+    <h2>05 · Primary References</h2>
+    <ul>
+      <li><a href="https://eur-lex.europa.eu/eli/dir/1998/6/oj">Directive 98/6/EC</a> — Article 6a, price reduction announcements.</li>
+      <li><a href="https://eur-lex.europa.eu/eli/dir/2019/2161/oj">Directive (EU) 2019/2161</a> — Omnibus, insertion of Article 6a.</li>
+      <li><a href="https://eur-lex.europa.eu/eli/dir/2005/29/oj">Directive 2005/29/EC</a> — unfair commercial practices, false urgency.</li>
+    </ul>
+    <p class="note">
+      Pillar: <a href="/pillars/commercial-patterns/">P6 · Commercial &amp; Authority Patterns</a> · Neighbouring
+      specifications: <a href="/specs/ap-m41/">AP-M41</a>, <a href="/specs/ap-m07/">AP-M07</a>,
+      <a href="/specs/ap-m02/">AP-M02</a> · Tools: <a href="/scan/">Label &amp; Stoichiometry Scanner</a>,
+      <a href="/audit/">Multi-Bottle Stack Auditor</a>.
+    </p>
+  </section>
+</BaseLayout>

@@ -1,0 +1,556 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { MATERIALS, DESICCANTS, ICH_CONDITIONS, VAPOUR_PRESSURE_KPA, DEFAULT_EA_KJ, humidityScalingFactor } from '../lib/stability-engine.mjs';
+
+const path = '/stability-calc/';
+const title = 'Stability Screening Calculator — WVTR Moisture Ingress & Arrhenius Thermal Model | Acta Probata';
+const description =
+  'Client-side screening model: Fickian moisture ingress from WVTR at 38 °C / 90% RH scaled to ICH zones, desiccant saturation, and the Arrhenius acceleration factor between a reference and an exposure temperature.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Tools', href: '/tools/' },
+  { name: 'Stability Screening Calculator', href: '/stability-calc/' },
+];
+
+const softwareNode = {
+  '@type': 'SoftwareApplication',
+  '@id': 'https://actaprobata.org/stability-calc/#app',
+  name: 'Acta Probata Stability Screening Calculator',
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Web Browser',
+  url: 'https://actaprobata.org/stability-calc/',
+  description,
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+  featureList: [
+    'Moisture ingress from WVTR scaled by the water vapour pressure ratio',
+    'Desiccant saturation estimate against the dated period',
+    'Arrhenius acceleration factor and equivalent duration at the reference temperature',
+    'Five container presets and three desiccant grades, all editable',
+    'Markdown and JSON exports generated in the browser',
+  ],
+  publisher: { '@id': 'https://actaprobata.org/#organization' },
+};
+
+const articleNode = {
+  '@type': 'TechArticle',
+  '@id': 'https://actaprobata.org/stability-calc/#article',
+  headline: 'Stability Screening Calculator — physical formulas, materials and ICH zones',
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-27',
+  dateModified: '2026-12-27',
+  author: { '@id': 'https://actaprobata.org/#organization' },
+  publisher: { '@id': 'https://actaprobata.org/#organization' },
+  mainEntityOfPage: 'https://actaprobata.org/stability-calc/',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  about: { '@id': 'https://actaprobata.org/stability-calc/#app' },
+};
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={[softwareNode, articleNode]}>
+  <div id="embed-bar" class="embed-bar" hidden>
+    <a href="https://actaprobata.org/stability-calc/">Powered by Acta Probata — actaprobata.org/stability-calc</a>
+  </div>
+
+  <p class="kicker">Tool · v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
+  <h1>Stability Screening Calculator</h1>
+  <p class="lede">
+    The calculator screens two physical risks of a finished container: water ingress through the wall against the
+    capacity of a desiccant, and thermal acceleration of degradation between a storage temperature and an excursion
+    temperature. Both are first-principles estimates, computed in the browser.
+  </p>
+  <p class="mono small" id="mode-banner">
+    100% client-side physical screening model — first-principles WVTR permeation and Arrhenius kinetic estimation.
+    Screening only; never replaces real-time ICH Q1A(R2) HPLC stability testing.
+  </p>
+
+  <section id="calculator">
+    <h2>Screen a container</h2>
+
+    <div class="btn-row">
+      <button type="button" class="btn" id="btn-preset-monobloc">Monobloc aluminum + 2 g 4A sieve (24m, 25 C / 60% RH)</button>
+      <button type="button" class="btn" id="btn-preset-monope">High-barrier Mono-PE pouch + 2 g 4A sieve (24m, 38 C / 90% RH unscaled stress)</button>
+      <button type="button" class="btn" id="btn-preset-thermal">60-day 40 C summer warehouse excursion (Ea = 83.14 kJ/mol, 0% legal overage)</button>
+    </div>
+
+    <h3>Module 1 — Moisture ingress and desiccant saturation (AP-M28, AP-M31)</h3>
+    <div class="field">
+      <label for="material-select">Container material preset</label>
+      <select id="material-select">
+        {
+          MATERIALS.map((material) => (
+            <option value={material.id}>{material.label}</option>
+          ))
+        }
+      </select>
+    </div>
+    <div class="field">
+      <label for="wvtr-input">WVTR (g/m2/day at 38 °C / 90% RH)</label>
+      <input type="number" id="wvtr-input" min="0" step="0.01" inputmode="decimal" value="0.04" />
+    </div>
+    <div class="field">
+      <label for="area-input">Barrier area (m2)</label>
+      <input type="number" id="area-input" min="0" step="0.001" inputmode="decimal" value="0.020" />
+    </div>
+    <div class="field">
+      <label for="condition-select">Storage condition</label>
+      <select id="condition-select">
+        {
+          ICH_CONDITIONS.map((condition) => (
+            <option value={condition.id}>{condition.label}</option>
+          ))
+        }
+      </select>
+    </div>
+    <div class="field">
+      <label for="months-select">Dated period</label>
+      <select id="months-select">
+        <option value="12">12 months</option>
+        <option value="18">18 months</option>
+        <option value="24" selected>24 months</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="desiccant-select">Desiccant</label>
+      <select id="desiccant-select">
+        {
+          DESICCANTS.map((desiccant) => (
+            <option value={desiccant.id}>{desiccant.label}</option>
+          ))
+        }
+      </select>
+    </div>
+    <div class="field">
+      <label for="desiccant-mass-input">Desiccant mass (g)</label>
+      <input type="number" id="desiccant-mass-input" min="0" step="0.1" inputmode="decimal" value="2" />
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn btn-primary" id="btn-compute-moisture">Compute moisture ingress</button>
+    </div>
+
+    <h3>Module 2 — Arrhenius thermal acceleration and the zero-overage trap (AP-M31, AP-M32)</h3>
+    <div class="field">
+      <label for="ea-input">Activation energy Ea (kJ/mol, 50 to 120)</label>
+      <input type="number" id="ea-input" min="50" max="120" step="0.01" inputmode="decimal" value={DEFAULT_EA_KJ} />
+    </div>
+    <div class="field">
+      <label for="tref-input">Reference temperature (°C)</label>
+      <input type="number" id="tref-input" min="5" max="60" step="1" inputmode="decimal" value="25" />
+    </div>
+    <div class="field">
+      <label for="texp-input">Exposure temperature (°C)</label>
+      <input type="number" id="texp-input" min="5" max="60" step="1" inputmode="decimal" value="40" />
+    </div>
+    <div class="field">
+      <label for="exposure-input">Exposure duration (days)</label>
+      <input type="number" id="exposure-input" min="1" step="1" inputmode="decimal" value="60" />
+    </div>
+    <div class="field">
+      <label for="overage-check">
+        <input type="checkbox" id="overage-check" /> Active dosed at EU statutory maximum (0% legal overage allowed)
+      </label>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn btn-primary" id="btn-compute-thermal">Compute thermal acceleration</button>
+    </div>
+
+    <p id="calc-status" class="small" role="status" aria-live="polite">No screening run yet.</p>
+
+    <div class="btn-row">
+      <button type="button" class="btn" id="btn-copy-md">Copy Markdown Screening Report</button>
+      <button type="button" class="btn" id="btn-export-json">Export JSON</button>
+    </div>
+
+    <div id="calc-report" hidden>
+      <h3>Screening report</h3>
+      <p id="calc-summary" class="mono small"></p>
+      <div class="table-wrap">
+        <table id="calc-table">
+          <thead>
+            <tr>
+              <th>Module</th>
+              <th>Output</th>
+              <th>Value</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="calc-body"></tbody>
+        </table>
+      </div>
+      <p id="calc-reading" class="small"></p>
+    </div>
+  </section>
+
+  <section id="formulas">
+    <h2>Physical formulas</h2>
+    <p>
+      Moisture ingress through a polymer or foil wall is Fickian: the flux is proportional to the partial pressure
+      difference across the wall. A WVTR measured at 38 °C / 90% RH is therefore rescaled to the storage condition by
+      the ratio of the two water vapour partial pressures, and not by the ratio of the relative humidities alone.
+    </p>
+    <pre><code>p_sat(38 °C) = 6.63 kPa ; p = 6.63 x 0.90 = 5.967 kPa   (reference condition)
+p_sat(25 °C) = 3.17 kPa ; p = 3.17 x 0.60 = 1.902 kPa   (ratio 0.319)
+p_sat(30 °C) = 4.245 kPa; p = 4.245 x 0.75 = 3.184 kPa  (ratio 0.534)
+p_sat(40 °C) = 7.381 kPa; p = 7.381 x 0.75 = 5.536 kPa  (ratio 0.928)
+
+daily ingress (mg/day) = WVTR (g/m2/day) x area (m2) x 1000 x RH scaling factor
+saturation day         = desiccant useful capacity (mg) / daily ingress (mg/day)</code></pre>
+    <p>
+      Thermal acceleration follows Arrhenius: the rate constant of a single mechanism scales with exp(-Ea / R T). The
+      acceleration factor between a reference temperature and an exposure temperature is the ratio of the two rate
+      constants, and the equivalent duration is the exposure duration multiplied by that factor.
+    </p>
+    <pre><code>AF = exp[ (Ea / R) x (1 / T_ref - 1 / T_exp) ]     R = 8.3144626 J/mol/K, T in kelvin
+T = 25 -> 298.15 K ;  Ea = 83.14 kJ/mol ;  25 °C to 40 °C  ->  AF = 4.986
+60 days at 40 °C  ->  60 x 4.986 = 299 equivalent days at 25 °C
+Q10 (local) = exp[ (Ea / R) x (1 / T_ref - 1 / (T_ref + 10 K)) ]</code></pre>
+    <p class="small">
+      Saturation vapour pressures used: 5 °C {VAPOUR_PRESSURE_KPA[5]} kPa, 20 °C {VAPOUR_PRESSURE_KPA[20]} kPa,
+      25 °C {VAPOUR_PRESSURE_KPA[25]} kPa, 30 °C {VAPOUR_PRESSURE_KPA[30]} kPa, 38 °C {VAPOUR_PRESSURE_KPA[38]} kPa,
+      40 °C {VAPOUR_PRESSURE_KPA[40]} kPa, 60 °C {VAPOUR_PRESSURE_KPA[60]} kPa.
+    </p>
+  </section>
+
+  <section id="tables">
+    <h2>Container presets (WVTR at 38 °C / 90% RH)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Container</th>
+            <th class="mono">WVTR (g/m2/day)</th>
+            <th class="mono">Barrier area (m2)</th>
+            <th class="mono">Ingress at Zone II (mg/day)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            MATERIALS.map((material) => (
+              <tr>
+                <td>{material.label}</td>
+                <td class="mono">{material.wvtr}</td>
+                <td class="mono">{material.areaM2}</td>
+                <td class="mono">{(material.wvtr * material.areaM2 * 1000 * humidityScalingFactor({ temperatureC: 25, rhPercent: 60 })).toFixed(3)}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Desiccant grades and useful capacity</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Desiccant</th>
+            <th class="mono">Useful uptake</th>
+            <th>Thermodynamic note</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            DESICCANTS.map((desiccant) => (
+              <tr>
+                <td>{desiccant.label}</td>
+                <td class="mono">{Math.round(desiccant.capacityFraction * 100)}% w/w</td>
+                <td>{desiccant.note}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <h2>ICH Q1A(R2) storage conditions</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Condition</th>
+            <th class="mono">Temperature</th>
+            <th class="mono">Relative humidity</th>
+            <th class="mono">WVTR scaling factor</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            ICH_CONDITIONS.map((condition) => (
+              <tr>
+                <td>{condition.label}</td>
+                <td class="mono">{condition.temperatureC ? `${condition.temperatureC} °C` : '—'}</td>
+                <td class="mono">{condition.rhPercent ? `${condition.rhPercent}%` : '—'}</td>
+                <td class="mono">{condition.scalingFactor ?? humidityScalingFactor(condition)}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Methodological limitations</h2>
+    <p>
+      The model screens, it does not conclude. Loss on drying, water activity and the deliquescence relative humidity
+      of a mixture are three distinct quantities: a powder at 2% loss on drying can still sit at a water activity above
+      0.50, and a salt blend deliquesces at its own RH0, often far below the zone humidity. The ingress estimate assumes
+      a constant WVTR, a sealed closure and a headspace in equilibrium with the powder.
+    </p>
+    <p>
+      Arrhenius assumes a single degradation mechanism with a constant activation energy, no phase change, and no
+      glass transition in the range explored. Above the glass transition temperature Tg of an amorphous matrix, or when
+      the mechanism changes, the linear scaling breaks and the accelerated result over- or under-states the real shelf
+      life. A real stability protocol remains the reference: ICH Q1A(R2) timepoints, HPLC assay, degradation products
+      and a mass balance.
+    </p>
+    <p>
+      Related specifications: <a href="/specs/ap-m28/">AP-M28</a>, <a href="/specs/ap-m31/">AP-M31</a>,
+      <a href="/specs/ap-m32/">AP-M32</a> · Pillar: <a href="/pillars/formulation-physics/">P4 · Formulation &amp;
+      Packaging Physics</a> · Tools: <a href="/coa-check/">COA PDF Inspector</a>,
+      <a href="/scan/">Label &amp; Stoichiometry Scanner</a>.
+    </p>
+  </section>
+</BaseLayout>
+
+<script>
+  import {
+    MATERIAL_BY_ID,
+    ICH_CONDITIONS,
+    screenPackaging,
+    screenThermal,
+    toStabilityMarkdown,
+  } from '../lib/stability-engine.mjs';
+
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('embed') === '1') {
+    document.documentElement.classList.add('embed');
+    const bar = document.getElementById('embed-bar');
+    if (bar) bar.hidden = false;
+  }
+
+  const el = (id) => document.getElementById(id);
+  const materialSelect = el('material-select');
+  const wvtrInput = el('wvtr-input');
+  const areaInput = el('area-input');
+  const conditionSelect = el('condition-select');
+  const monthsSelect = el('months-select');
+  const desiccantSelect = el('desiccant-select');
+  const desiccantMassInput = el('desiccant-mass-input');
+  const eaInput = el('ea-input');
+  const trefInput = el('tref-input');
+  const texpInput = el('texp-input');
+  const exposureInput = el('exposure-input');
+  const overageCheck = el('overage-check');
+  const statusEl = el('calc-status');
+  const reportEl = el('calc-report');
+  const summaryEl = el('calc-summary');
+  const bodyEl = el('calc-body');
+  const readingEl = el('calc-reading');
+
+  const badgeClass = (status) =>
+    status === 'PASS' ? 'badge badge-pass' : status === 'WARN' ? 'badge badge-warn' : 'badge badge-neutral';
+
+  let report = { packaging: null, thermal: null };
+
+  function setStatus(message) {
+    if (statusEl) statusEl.textContent = message;
+  }
+
+  function addRow(module, output, value, status) {
+    const tr = document.createElement('tr');
+    const cells = [module, output, value];
+    for (const cell of cells) {
+      const td = document.createElement('td');
+      td.textContent = cell;
+      tr.append(td);
+    }
+    const tdStatus = document.createElement('td');
+    const span = document.createElement('span');
+    span.className = badgeClass(status);
+    span.textContent = status;
+    tdStatus.append(span);
+    tr.append(tdStatus);
+    bodyEl.append(tr);
+  }
+
+  function render() {
+    if (!reportEl || !bodyEl) return;
+    const parts = [];
+    if (report.packaging) parts.push(`moisture ${report.packaging.status}`);
+    if (report.thermal) parts.push(`thermal ${report.thermal.status}`);
+    reportEl.hidden = false;
+    bodyEl.replaceChildren();
+    summaryEl.textContent = `Screening: ${parts.join(' · ') || 'none'}`;
+
+    const readings = [];
+    if (report.packaging) {
+      const p = report.packaging;
+      addRow('Moisture', 'Daily ingress (mg/day)', String(p.dailyMg), p.status);
+      addRow('Moisture', `Cumulative over ${p.months} months (mg)`, String(p.totalIngressMg), p.status);
+      addRow('Moisture', 'Desiccant useful capacity (mg)', String(p.capacityMg), p.status);
+      addRow(
+        'Moisture',
+        'Estimated saturation day',
+        p.saturationDays === null ? 'not reached in the model' : `${p.saturationDays} days`,
+        p.status,
+      );
+      addRow('Moisture', 'Scaling factor applied', String(p.scalingFactor), p.status);
+      readings.push(`Moisture: ${p.reading}`);
+    }
+    if (report.thermal) {
+      const t = report.thermal;
+      addRow('Thermal', `Acceleration factor ${t.temperatureRefC} °C to ${t.temperatureExpC} °C`, `${t.factor}x`, t.status);
+      addRow('Thermal', 'Local Q10', String(t.q10), t.status);
+      addRow('Thermal', `Equivalent days at ${t.temperatureRefC} °C`, String(t.equivalentDays), t.status);
+      readings.push(`Thermal: ${t.reading}`);
+      if (t.zeroOverageNote) readings.push(t.zeroOverageNote);
+    }
+    readingEl.textContent = readings.join(' ');
+  }
+
+  function collectPackaging() {
+    return {
+      materialId: materialSelect?.value,
+      wvtr: Number(wvtrInput?.value),
+      areaM2: Number(areaInput?.value),
+      conditionId: conditionSelect?.value,
+      months: Number(monthsSelect?.value),
+      desiccantId: desiccantSelect?.value,
+      desiccantMassG: Number(desiccantMassInput?.value),
+    };
+  }
+
+  function collectThermal() {
+    return {
+      eaKJ: Number(eaInput?.value),
+      temperatureRefC: Number(trefInput?.value),
+      temperatureExpC: Number(texpInput?.value),
+      exposureDays: Number(exposureInput?.value),
+      zeroOverage: Boolean(overageCheck?.checked),
+    };
+  }
+
+  function runPackaging() {
+    report = { ...report, packaging: screenPackaging(collectPackaging()) };
+    render();
+    setStatus(`Moisture screening computed: ${report.packaging.status}.`);
+  }
+
+  function runThermal() {
+    report = { ...report, thermal: screenThermal(collectThermal()) };
+    render();
+    setStatus(`Thermal screening computed: ${report.thermal.status}.`);
+  }
+
+  materialSelect?.addEventListener('change', () => {
+    const material = MATERIAL_BY_ID[materialSelect.value];
+    if (material) {
+      wvtrInput.value = String(material.wvtr);
+      areaInput.value = String(material.areaM2);
+    }
+  });
+
+  el('btn-compute-moisture')?.addEventListener('click', runPackaging);
+  el('btn-compute-thermal')?.addEventListener('click', runThermal);
+
+  function applyPreset({ packaging, thermal }) {
+    if (packaging) {
+      if (packaging.materialId) {
+        materialSelect.value = packaging.materialId;
+        const material = MATERIAL_BY_ID[packaging.materialId];
+        if (material) {
+          wvtrInput.value = String(material.wvtr);
+          areaInput.value = String(material.areaM2);
+        }
+      }
+      if (packaging.conditionId) conditionSelect.value = packaging.conditionId;
+      if (packaging.months) monthsSelect.value = String(packaging.months);
+      if (packaging.desiccantId) desiccantSelect.value = packaging.desiccantId;
+      if (packaging.desiccantMassG !== undefined) desiccantMassInput.value = String(packaging.desiccantMassG);
+      runPackaging();
+    }
+    if (thermal) {
+      eaInput.value = String(thermal.eaKJ);
+      trefInput.value = String(thermal.temperatureRefC);
+      texpInput.value = String(thermal.temperatureExpC);
+      exposureInput.value = String(thermal.exposureDays);
+      if (overageCheck) overageCheck.checked = Boolean(thermal.zeroOverage);
+      runThermal();
+    }
+  }
+
+  el('btn-preset-monobloc')?.addEventListener('click', () =>
+    applyPreset({
+      packaging: { materialId: 'monobloc', conditionId: 'zone2', months: 24, desiccantId: 'sieve-4a', desiccantMassG: 2 },
+      thermal: null,
+    }),
+  );
+  el('btn-preset-monope')?.addEventListener('click', () =>
+    applyPreset({
+      packaging: { materialId: 'mono-pe', conditionId: 'raw', months: 24, desiccantId: 'sieve-4a', desiccantMassG: 2 },
+      thermal: null,
+    }),
+  );
+  el('btn-preset-thermal')?.addEventListener('click', () =>
+    applyPreset({
+      packaging: null,
+      thermal: { eaKJ: 83.14, temperatureRefC: 25, temperatureExpC: 40, exposureDays: 60, zeroOverage: true },
+    }),
+  );
+
+  async function copyText(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // fallback for contexts where the Clipboard API is refused
+    }
+    const helper = document.createElement('textarea');
+    helper.value = text;
+    helper.style.position = 'fixed';
+    helper.style.opacity = '0';
+    document.body.appendChild(helper);
+    helper.select();
+    let ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } catch {
+      ok = false;
+    }
+    helper.remove();
+    return ok;
+  }
+
+  el('btn-copy-md')?.addEventListener('click', async () => {
+    if (!report.packaging && !report.thermal) {
+      setStatus('Run a screening first.');
+      return;
+    }
+    const ok = await copyText(toStabilityMarkdown(report));
+    setStatus(ok ? 'Markdown screening report copied to the clipboard.' : 'Clipboard access was refused by the browser.');
+  });
+
+  el('btn-export-json')?.addEventListener('click', () => {
+    if (!report.packaging && !report.thermal) {
+      setStatus('Run a screening first.');
+      return;
+    }
+    const payload = {
+      tool: 'https://actaprobata.org/stability-calc/',
+      generated_at: new Date().toISOString(),
+      constants: { gas_constant: 8.3144626, reference_condition: '38 C / 90% RH' },
+      report,
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'actaprobata-stability-screening.json';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+    setStatus('JSON screening exported.');
+  });
+</script>

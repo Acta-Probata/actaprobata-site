@@ -1,0 +1,167 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const path = '/specs/ap-m34/';
+const title = 'AP-M34 · "FDA-Registered Facility" Illusions, Warehouse GMP Claims & Self-Notification Loopholes (DSHEA NDI / Japan FFC) | Acta Probata';
+const description =
+  'AP-M34 separates four instruments often conflated on a product page: facility registration under 21 CFR Part 1 Subpart H, cGMP under 21 CFR Part 111, the DSHEA NDIN under 21 U.S.C. 350b and the Japanese Foods with Function Claims notification.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Taxonomy', href: '/taxonomy/' },
+  { name: 'AP-M34', href: '/specs/ap-m34/' },
+];
+
+const articleNode = {
+  '@type': 'TechArticle',
+  '@id': 'https://actaprobata.org/specs/ap-m34/#article',
+  headline: 'AP-M34 · "FDA-Registered Facility" Illusions, Warehouse GMP Claims & Self-Notification Loopholes (DSHEA NDI / Japan FFC)',
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-27',
+  dateModified: '2026-12-27',
+  author: { '@id': 'https://actaprobata.org/#organization' },
+  publisher: { '@id': 'https://actaprobata.org/#organization' },
+  mainEntityOfPage: 'https://actaprobata.org/specs/ap-m34/',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  isPartOf: { '@id': 'https://actaprobata.org/pillars/regulatory/#collection' },
+};
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={[articleNode]}>
+  <p class="kicker">AP-M34 · Pillar P5 · v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
+  <h1>AP-M34 · "FDA-Registered Facility" Illusions, Warehouse GMP Claims &amp; Self-Notification Loopholes (DSHEA NDI / Japan FFC)</h1>
+  <p class="lede">
+    A facility registration number is an administrative entry under 21 CFR Part 1 Subpart H, not an approval of any
+    product. cGMP under 21 CFR Part 111, a new dietary ingredient notification under 21 U.S.C. 350b and the Japanese
+    Foods with Function Claims notification are three further instruments, each with its own scope.
+  </p>
+
+  <section id="definition">
+    <h2>01 · Technical Definition</h2>
+    <p>
+      Four documents circulate on supplement pages with the same visual weight: a registration number, a GMP
+      certificate, an ingredient notification and a foreign claim system. Each answers a different question, and none
+      of them is a marketing authorisation. Reading them requires the scope printed on the document and the name of the
+      site it covers.
+    </p>
+    <p>
+      The FDA registration obligation flows from 21 U.S.C. 350d and 21 CFR Part 1, Subpart H: a facility that
+      manufactures, processes, packs or holds food for consumption in the United States files its name and address
+      every two years. The rule states that registration does not imply approval, and the agency prohibits presenting
+      registration as an endorsement, certification or approval of a product.
+    </p>
+  </section>
+
+  <section id="mechanism">
+    <h2>02 · Arithmetic or Regulatory Mechanism</h2>
+    <p>
+      The table places the four instruments against the question each one answers and the wording each one does not
+      support.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Instrument</th>
+            <th>Legal basis</th>
+            <th>What it establishes</th>
+            <th>What it does not establish</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>FDA facility registration</td>
+            <td>21 U.S.C. 350d; 21 CFR Part 1, Subpart H</td>
+            <td>The name and address of the site are on file with the agency</td>
+            <td>No approval, no certification, no evaluation of any product</td>
+          </tr>
+          <tr>
+            <td>cGMP manufacturing</td>
+            <td>21 CFR Part 111</td>
+            <td>Identity, purity, strength and composition controls on the manufactured lot</td>
+            <td>A warehouse or distribution certificate proves none of these controls</td>
+          </tr>
+          <tr>
+            <td>New dietary ingredient notification</td>
+            <td>21 U.S.C. 350b; 21 CFR 190.6</td>
+            <td>The manufacturer notified the agency of the safety basis for the ingredient</td>
+            <td>Self-affirmed GRAS, a conventional food status, does not replace the notification</td>
+          </tr>
+          <tr>
+            <td>Japan Foods with Function Claims (FFC)</td>
+            <td>Food Labelling Act, Foods with Function Claims system</td>
+            <td>Prior notification to the Consumer Affairs Agency, under the company's responsibility</td>
+            <td>No pre-market evaluation of efficacy by the State, unlike a FOSHU approval</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      The two most frequent conflations follow from this table. A warehouse certificate covering storage and
+      distribution is read against 21 CFR Part 111, which addresses manufacturing controls and the identity and potency
+      testing of each batch; the two scopes do not overlap. A self-affirmed GRAS statement covers a substance added to
+      conventional food; a dietary ingredient marketed before 15 October 1994 is a different category, and an
+      ingredient first marketed after that date requires either a notification or a full safety record.
+    </p>
+    <p>
+      In Japan, the distinction between FOSHU and FFC is the level of State involvement. FOSHU approvals follow a
+      review, and products carry the FOSHU seal; FFC notifications are filed before sale and the company itself holds
+      the scientific dossier. Both are legitimate regimes, and the label states which one applies.
+    </p>
+  </section>
+
+  <section id="signals">
+    <h2>03 · Objective Verification Signals</h2>
+    <p>
+      Five elements on the certificate or the page decide which instrument is being claimed: the scope, the site, the
+      date, the reference number and the wording used next to it.
+    </p>
+    <ul>
+      <li>The registration number and the site named against the facility named on the same page.</li>
+      <li>The scope of a GMP certificate: manufactured, packed, stored or distributed.</li>
+      <li>The validity date of the certificate and the audit cycle it belongs to.</li>
+      <li>The notification reference for a new dietary ingredient, and the agency acknowledgement.</li>
+      <li>For Japanese products: the FFC notification number and the wording of the function claim beneath it.</li>
+    </ul>
+    <p>
+      The <a href="/coa-check/">COA PDF Inspector</a> reads the certificate for the site, the scope and the date; the
+      <a href="/scan/">Label &amp; Stoichiometry Scanner</a> records the claim wording printed on the page.
+    </p>
+  </section>
+
+  <section id="exceptions">
+    <h2>04 · Legitimate Exceptions &amp; Boundaries</h2>
+    <p>
+      Third-party cGMP audits are the honest substitute for a registration number. A certificate issued under NSF/ANSI
+      455-2, a USP verification or an FSSC 22000 audit, tied to the actual manufacturing site, with a validity date and
+      a published scope, tells the reader what was audited, by whom and when. The same test applies to a contract
+      manufacturer: the site named must be the site that made the lot.
+    </p>
+    <p>
+      A disclosed NDIN acknowledgement or a FOSHU approval number is a second legitimate case, because it can be checked
+      in the agency records and it states its own scope. The specification does not treat a small dossier as a defect;
+      it records which evaluation, if any, took place.
+    </p>
+    <p>
+      A registered facility that prints the registration number with the plain words required by the rule, without
+      any claim of approval, is compliant and readable. The boundary is the word approval, certified or inspected when
+      no inspection and no certification support it.
+    </p>
+  </section>
+
+  <section id="references">
+    <h2>05 · Primary References</h2>
+    <ul>
+      <li><a href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-1/subpart-H">21 CFR Part 1, Subpart H</a> — registration of food facilities.</li>
+      <li><a href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-111">21 CFR Part 111</a> — current good manufacturing practice in manufacturing, packaging, labelling or holding operations.</li>
+      <li><a href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-190">21 CFR Part 190</a> — new dietary ingredient notifications.</li>
+      <li><a href="https://www.caa.go.jp/policies/policy/food_labeling/foods_with_function_claims/index.html">Consumer Affairs Agency of Japan</a> — Foods with Function Claims notification system.</li>
+    </ul>
+    <p class="note">
+      Pillar: <a href="/pillars/regulatory/">P5 · Regulatory &amp; Cross-Border Safety</a> · Neighbouring specifications:
+      <a href="/specs/ap-m33/">AP-M33</a>, <a href="/specs/ap-m37/">AP-M37</a>, <a href="/specs/ap-m14/">AP-M14</a> ·
+      Tools: <a href="/coa-check/">COA PDF Inspector</a>, <a href="/scan/">Label &amp; Stoichiometry Scanner</a>.
+    </p>
+  </section>
+</BaseLayout>

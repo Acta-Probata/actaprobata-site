@@ -1,0 +1,173 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const path = '/specs/ap-m39/';
+const title = 'AP-M39 · Pay-to-Play Media Badges ("As Seen In"), Licensed Awards & Undisclosed Affiliate Rankings | Acta Probata';
+const description =
+  'AP-M39 covers press badges built on paid placements, annual awards licensed for a fee and affiliate rankings without a published method, against Directive 2005/29/EC Annex I point 11, the FTC Endorsement Guides and the CAP Code.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Taxonomy', href: '/taxonomy/' },
+  { name: 'AP-M39', href: '/specs/ap-m39/' },
+];
+
+const articleNode = {
+  '@type': 'TechArticle',
+  '@id': 'https://actaprobata.org/specs/ap-m39/#article',
+  headline: 'AP-M39 · Pay-to-Play Media Badges ("As Seen In"), Licensed Awards & Undisclosed Affiliate Rankings',
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-27',
+  dateModified: '2026-12-27',
+  author: { '@id': 'https://actaprobata.org/#organization' },
+  publisher: { '@id': 'https://actaprobata.org/#organization' },
+  mainEntityOfPage: 'https://actaprobata.org/specs/ap-m39/',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  isPartOf: { '@id': 'https://actaprobata.org/pillars/commercial-patterns/#collection' },
+};
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={[articleNode]}>
+  <p class="kicker">AP-M39 · Pillar P6 · v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
+  <h1>AP-M39 · Pay-to-Play Media Badges ("As Seen In"), Licensed Awards &amp; Undisclosed Affiliate Rankings</h1>
+  <p class="lede">
+    A press logo, a trophy and a ranking are three commercial products before they are three signs of quality. Directive
+    2005/29/EC Annex I point 11 prohibits paid editorial content presented as editorial, and the FTC guides attach the
+    disclosure duty to the material connection.
+  </p>
+
+  <section id="definition">
+    <h2>01 · Technical Definition</h2>
+    <p>
+      Three artefacts are read as independent recognition and are frequently purchased. A syndication or paid placement
+      puts an article about a product on a media site, whose logo is then reused as a badge. An awards programme grants
+      an annual licence to use a seal for a fee, sometimes with an entry category. A comparison site ranks products and
+      is paid a commission on the sales its links generate.
+    </p>
+    <p>
+      Each artefact has a verifiable property: the article exists or not, the placement is labelled or not, the award
+      criteria are published or not, the affiliate relationship is disclosed or not. The question is not whether a
+      payment occurred; it is whether the reader is told.
+    </p>
+  </section>
+
+  <section id="mechanism">
+    <h2>02 · Arithmetic or Regulatory Mechanism</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Artefact</th>
+            <th>What is purchased</th>
+            <th>Legal frame</th>
+            <th>Disclosure the frame requires</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Press badge "as seen in"</td>
+            <td>A placement or a syndicated article</td>
+            <td>Directive 2005/29/EC, Annex I point 11</td>
+            <td>Editorial content paid for must be identified as advertising</td>
+          </tr>
+          <tr>
+            <td>Award or trophy</td>
+            <td>A licence to use a seal, sometimes an entry fee</td>
+            <td>Directive 2005/29/EC, misleading practices</td>
+            <td>Criteria, jury and payment model stated</td>
+          </tr>
+          <tr>
+            <td>Ranking "top 10"</td>
+            <td>Commission on sales, typically 15 to 40%</td>
+            <td>FTC 16 CFR Part 255; UK CAP Code section 2</td>
+            <td>Material connection disclosed clearly before the ranking</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Commission rates on supplement affiliate programmes commonly fall between 15 and 40% of the sale price. A ranking
+      produced with that revenue model and no published method is a commercial communication; where the same operator
+      also sells its own product in the list, the conflict is structural rather than incidental.
+    </p>
+    <p>
+      The disclosure duty has a location. A footnote in the terms of service does not accompany the endorsement; the
+      disclosure must be where the reader meets the endorsement, in plain words, before the ranking or the recommendation
+      is read.
+    </p>
+  </section>
+
+    <p>
+      Syndication has an economics that explains the badge. A network publishes the same article on dozens of outlets
+      for a monthly fee; each outlet supplies a logo, and the logos are then arranged in a row on the product page.
+      The row is a count of outlets, not a count of tests: one article, many domains, one payment.
+    </p>
+    <p>
+      Awards follow a similar pattern, with a cycle. An operator opens a category, collects entries, publishes the
+      winners and licenses the seal for a year. The seal carries the year of the edition, which is the one detail that
+      makes the award checkable; a seal displayed without a year cannot be matched to any edition.
+    </p>
+
+    <p>
+      A disclosure placed after the ranking, or inside a collapsed panel, does not accompany the endorsement. The
+      observable is its position and its wording: plain language, before the reader forms the ranking, naming the
+      relationship and the fact that a commission may be paid.
+    </p>
+    <p>
+      An independent test body publishes its protocol, its sample and its acceptance criteria, and declines affiliate
+      revenue; its result can then be reproduced by a laboratory. That is the difference between a ranking produced
+      from a behaviour and a ranking produced from a measurement.
+    </p>
+
+  <section id="signals">
+    <h2>03 · Objective Verification Signals</h2>
+    <p>
+      Five checks are made from the page and from the linked documents.
+    </p>
+    <ul>
+      <li>The article behind a press badge: its existence, its date and the mention of the product in it.</li>
+      <li>The awards page: entry criteria, jury, fee, and the licence terms for the seal.</li>
+      <li>Affiliate parameters in the outbound links and the disclosure displayed with the ranking.</li>
+      <li>Whether the operator also sells a product ranked in the same list.</li>
+      <li>Whether an independent test report with a method backs the ranking.</li>
+    </ul>
+    <p>
+      The <a href="/evidence-check/">Bibliography &amp; Citation Integrity Auditor</a> separates a study from a press
+      mention; the <a href="/scan/">Label &amp; Stoichiometry Scanner</a> keeps the composition side of the same page.
+    </p>
+  </section>
+
+  <section id="exceptions">
+    <h2>04 · Legitimate Exceptions &amp; Boundaries</h2>
+    <p>
+      Independent journalism that received no payment is independent, and a badge that links to such an article is a
+      factual statement. The same holds for a body that tests products with a published protocol and no affiliate
+      revenue: such results are reproducible and can be checked.
+    </p>
+    <p>
+      A comparison site that discloses its affiliate model, publishes its criteria and keeps the disclosure visible
+      before the ranking is inside the boundary. Affiliate revenue is a legitimate business model; undisclosed
+      affiliate revenue is not.
+    </p>
+    <p>
+      A licensed award is also legitimate when the terms say so: criteria, jury, fee, date of the edition. The boundary
+      is crossed when a paid seal is presented as an independent evaluation of the product's composition or efficacy.
+    </p>
+  </section>
+
+  <section id="references">
+    <h2>05 · Primary References</h2>
+    <ul>
+      <li><a href="https://eur-lex.europa.eu/eli/dir/2005/29/oj">Directive 2005/29/EC</a> — Annex I point 11, editorial content used as advertising.</li>
+      <li><a href="https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-255">16 CFR Part 255</a> — FTC Endorsement Guides.</li>
+      <li><a href="https://www.asa.org.uk/codes-and-rulings/advertising-codes/non-broadcast-code.html">CAP Code, section 2</a> — recognition of marketing communications.</li>
+    </ul>
+    <p class="note">
+      Pillar: <a href="/pillars/commercial-patterns/">P6 · Commercial &amp; Authority Patterns</a> · Neighbouring
+      specifications: <a href="/specs/ap-m24/">AP-M24</a>, <a href="/specs/ap-m40/">AP-M40</a>,
+      <a href="/specs/ap-m38/">AP-M38</a> · Tools: <a href="/evidence-check/">Bibliography &amp; Citation Integrity
+      Auditor</a>, <a href="/scan/">Label &amp; Stoichiometry Scanner</a>.
+    </p>
+  </section>
+</BaseLayout>

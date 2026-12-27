@@ -138,3 +138,48 @@ test('audit page: ANSES opinion 2023-SA-0165, LSS minus P95 and the draft-order 
   assert.match(ANSES_NOTE.caveat, /consultative scientific opinion on a draft order/);
   assert.match(ANSES_NOTE.caveat, /not a maximum level already in force/);
 });
+
+test('closure 42/42: taxonomy.json, the dataset and llms-full.txt carry 42 published and 0 scheduled', () => {
+  const api = JSON.parse(read('public/api/v1/taxonomy.json'));
+  const dataset = JSON.parse(read('public/data/ap-taxonomy-v1.0.json'));
+  const llmsFull = read('public/llms-full.txt');
+  const llms = read('public/llms.txt');
+  for (const [label, doc] of [['api', api], ['dataset', dataset]]) {
+    assert.equal(doc.specifications.length, 42, `${label} specifications`);
+    const scheduled = (doc.map ?? []).filter((entry) => entry.status === 'scheduled');
+    assert.equal(scheduled.length, 0, `${label} scheduled entries`);
+    assert.equal((doc.map ?? []).filter((entry) => entry.status === 'published').length, 42, `${label} published map`);
+  }
+  let total = 0;
+  for (const pillar of api.pillars) {
+    assert.equal(pillar.scheduled.length, 0, `${pillar.id} still has a scheduled identifier`);
+    assert.ok(pillar.published.length > 0, `${pillar.id} has no published specification`);
+    total += pillar.published.length;
+  }
+  assert.equal(total, 42, 'the six pillars must hold 42 published identifiers');
+  for (let index = 1; index <= 42; index += 1) {
+    const code = `AP-M${String(index).padStart(2, '0')}`;
+    assert.ok(llmsFull.includes(`# ${code} · `), `llms-full missing ${code}`);
+  }
+  assert.ok(llms.includes('42 published'));
+  assert.ok(llms.includes('0 scheduled'));
+});
+
+test('closure 42/42: five tools live and a correction log reachable from the footer, tools and charter', () => {
+  const tools = read('src/pages/tools.astro');
+  const layout = read('src/layouts/BaseLayout.astro');
+  const charter = read('src/pages/charter.astro');
+  const log = read('src/pages/corrections-log.astro');
+  const count = (source) => (source.match(/Live · v1\.0/g) ?? []).length;
+  assert.ok(count(tools) >= 10, 'tools page must show the card and table Live badges for five tools');
+  assert.ok(layout.includes('/corrections-log/'));
+  assert.ok(tools.includes('/corrections-log/'));
+  assert.ok(charter.includes('/corrections-log/'));
+  for (const version of ['v1.0.0', 'v1.0.1', 'v1.1.0']) {
+    assert.ok(log.includes(version), `correction log missing ${version}`);
+  }
+  assert.ok(log.includes('10.5281/zenodo.25690121'));
+  assert.ok(log.includes('2023-SA-0165'));
+  assert.ok(log.includes('42 canonical identifiers'));
+  assert.ok(read('GOVERNANCE.md').includes('48 business hours'));
+});

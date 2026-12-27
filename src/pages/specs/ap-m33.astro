@@ -1,0 +1,185 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const path = '/specs/ap-m33/';
+const title = 'AP-M33 · Cross-Border Regulatory Arbitrage (Unauthorized EU Novel Foods & US Claims Served to EU Buyers) | Acta Probata';
+const description =
+  'AP-M33 covers Regulation (EU) 2015/2283 and the Union list of Implementing Regulation (EU) 2017/2470, the five-year data protection window of Article 26, unauthorized novel foods served to EU buyers and the post-Brexit and Swiss separations.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Taxonomy', href: '/taxonomy/' },
+  { name: 'AP-M33', href: '/specs/ap-m33/' },
+];
+
+const articleNode = {
+  '@type': 'TechArticle',
+  '@id': 'https://actaprobata.org/specs/ap-m33/#article',
+  headline: 'AP-M33 · Cross-Border Regulatory Arbitrage (Unauthorized EU Novel Foods & US Claims Served to EU Buyers)',
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-27',
+  dateModified: '2026-12-27',
+  author: { '@id': 'https://actaprobata.org/#organization' },
+  publisher: { '@id': 'https://actaprobata.org/#organization' },
+  mainEntityOfPage: 'https://actaprobata.org/specs/ap-m33/',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  isPartOf: { '@id': 'https://actaprobata.org/pillars/regulatory/#collection' },
+};
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={[articleNode]}>
+  <p class="kicker">AP-M33 · Pillar P5 · v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
+  <h1>AP-M33 · Cross-Border Regulatory Arbitrage (Unauthorized EU Novel Foods &amp; US Claims Served to EU Buyers)</h1>
+  <p class="lede">
+    Regulation (EU) 2015/2283 and the Union list of Implementing Regulation (EU) 2017/2470 fix which novel foods may be
+    placed on the Union market, at which maximum level and under which conditions. A storefront in another jurisdiction
+    serving a Union buyer is judged on the law of the destination.
+  </p>
+
+  <section id="definition">
+    <h2>01 · Technical Definition</h2>
+    <p>
+      A novel food is a food not consumed to a significant degree within the Union before 15 May 1997. Regulation (EU)
+      2015/2283 requires an authorisation before it is placed on the Union market, and the authorisation appears as an
+      entry in the Union list held by Implementing Regulation (EU) 2017/2470: the food, the maximum level per day, the
+      form permitted and the conditions of use.
+    </p>
+    <p>
+      Regulatory arbitrage is the sale, into a jurisdiction, of an ingredient or a claim that this jurisdiction does not
+      authorise, on the basis that the storefront, the company or the hosting server sits elsewhere. The mechanism does
+      not depend on the intention attributed to the seller: the ingredient appears on the label of a product shipped to
+      the Union, or the claim is printed on the page the Union buyer reads.
+    </p>
+  </section>
+
+  <section id="mechanism">
+    <h2>02 · Arithmetic or Regulatory Mechanism</h2>
+    <p>
+      Two lists decide the case. The first is the list of authorised novel foods with their ceiling per day; the second
+      is the list of ingredients sold on .com domains that do not appear in the Union list at all. Article 26 adds a
+      time dimension: data protection of five years from the date of authorisation, during which a second applicant must
+      rely on the first applicant's data or produce its own.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Ingredient</th>
+            <th>Union status</th>
+            <th class="mono">Maximum level per day</th>
+            <th>Note</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>beta-Nicotinamide mononucleotide (NMN)</td>
+            <td>Authorised under (EU) 2026/2732, applicable 4 January 2027</td>
+            <td class="mono">300 mg</td>
+            <td>Equivalent to 109.7 mg of nicotinamide on a molar basis; data protection until 4 January 2032</td>
+          </tr>
+          <tr>
+            <td>Nicotinamide riboside chloride</td>
+            <td>Authorised</td>
+            <td class="mono">300 mg</td>
+            <td>Conditions of use fixed in the Union list</td>
+          </tr>
+          <tr>
+            <td>L-ergothioneine</td>
+            <td>Authorised, synthetic form only</td>
+            <td class="mono">30 mg</td>
+            <td>The extracted natural form is not covered by the authorisation</td>
+          </tr>
+          <tr>
+            <td>Pyrroloquinoline quinone (PQQ) disodium salt</td>
+            <td>Authorised</td>
+            <td class="mono">20 mg</td>
+            <td>Identity ratio fixed by the authorising regulation</td>
+          </tr>
+          <tr>
+            <td>Astaxanthin</td>
+            <td>Authorised</td>
+            <td class="mono">8 mg</td>
+            <td>Ceiling above 14 years in Regulation (EU) 2023/1581</td>
+          </tr>
+          <tr>
+            <td>Urolithin A, fisetin, pterostilbene, nicotinamide riboside hydrogen malate</td>
+            <td>Not in the Union list</td>
+            <td class="mono">—</td>
+            <td>Sold online to Union residents; no authorised entry</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      The same page also carries claims. A claim authorised in the United States under DSHEA, or written as a structure
+      and function statement, remains unauthorised in the Union where it does not appear in the Union list of Regulation
+      (EC) No 1924/2006. The storefront thus combines two separate mismatches, the ingredient and the wording.
+    </p>
+    <p>
+      Two jurisdictions left the Union framework and now apply their own lists: the United Kingdom through the Food
+      Standards Agency register, and Switzerland through the FSVO/OSAV rules on novel foods. The three lists differ, and
+      an ingredient authorised by the FSA or the FSVO is not thereby authorised in the Union.
+    </p>
+  </section>
+
+  <section id="signals">
+    <h2>03 · Objective Verification Signals</h2>
+    <p>
+      The verification is a lookup: the ingredient name on the shipped product against the Union list, then the claim
+      against the authorised list, then the destination of the order.
+    </p>
+    <ul>
+      <li>The ingredient checked in the Union list of Implementing Regulation (EU) 2017/2470, with its entry date.</li>
+      <li>The maximum level per day and the conditions of use, compared with the declared dose per serving.</li>
+      <li>The Article 26 data protection window and the date of authorisation where a second applicant is involved.</li>
+      <li>The shipping destination and the currency served, at the point of sale, not the address of the corporate site.</li>
+      <li>The claim list applied to the wording served to the Union buyer (Regulation (EC) No 1924/2006).</li>
+    </ul>
+    <p>
+      The <a href="/scan/">Label &amp; Stoichiometry Scanner</a> screens a pasted label against the Union ceilings; the
+      <a href="/evidence-check/">Bibliography &amp; Citation Integrity Auditor</a> classifies the study cited for a
+      novel-food claim.
+    </p>
+  </section>
+
+  <section id="exceptions">
+    <h2>04 · Legitimate Exceptions &amp; Boundaries</h2>
+    <p>
+      Localising a product is legitimate and ordinary. A manufacturer that adapts formulas, doses and claim sets to
+      market it sells in the European Union, the United Kingdom, Switzerland and the United States differently, with a
+      separate storefront, a separate label and the dosage permitted in each, applies the law of each destination. That
+      is a compliance architecture, not an arbitrage.
+    </p>
+    <p>
+      The boundary is crossed where the adaptation is only visual. A page that keeps an unauthorised novel food in the
+      cart of a Union buyer, or that prints an unauthorised claim in the Union locale, is arbitrage whatever the
+      corporate structure. The test is not where the company sits; it is what the Union buyer can buy and read.
+    </p>
+    <p>
+      A second legitimate case is the traditional food from a third country notified to a competent authority, where the
+      notification has been accepted and its safety history is documented. The notification is a different route from
+      authorisation and carries its own conditions.
+    </p>
+  </section>
+
+  <section id="references">
+    <h2>05 · Primary References</h2>
+    <ul>
+      <li><a href="https://eur-lex.europa.eu/eli/reg/2015/2283/oj">Regulation (EU) 2015/2283</a> — novel foods, Article 26 data protection.</li>
+      <li><a href="https://eur-lex.europa.eu/eli/reg_impl/2017/2470/oj">Implementing Regulation (EU) 2017/2470</a> — Union list of authorised novel foods.</li>
+      <li><a href="https://eur-lex.europa.eu/eli/reg_impl/2026/2732/oj">Commission Implementing Regulation (EU) 2026/2732</a> — beta-NMN entry.</li>
+      <li>
+        A conversion and ceiling aid is maintained separately at
+        <a href="https://xix.maison/en/dossiers/eu-novel-food-limits">xix.maison/en/dossiers/eu-novel-food-limits</a>
+        (Union list ceilings, per day).
+      </li>
+    </ul>
+    <p class="note">
+      Pillar: <a href="/pillars/regulatory/">P5 · Regulatory &amp; Cross-Border Safety</a> · Neighbouring specifications:
+      <a href="/specs/ap-m34/">AP-M34</a>, <a href="/specs/ap-m36/">AP-M36</a>, <a href="/specs/ap-m37/">AP-M37</a> ·
+      Tools: <a href="/scan/">Label &amp; Stoichiometry Scanner</a>, <a href="/evidence-check/">Bibliography &amp;
+      Citation Integrity Auditor</a>.
+    </p>
+  </section>
+</BaseLayout>

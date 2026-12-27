@@ -1,0 +1,163 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const path = '/specs/ap-m35/';
+const title = 'AP-M35 · Silent Multi-Bottle Upper-Limit (UL) Accumulation & the "% NRV" Paradox | Acta Probata';
+const description =
+  'AP-M35 separates the EU NRV of Regulation (EU) 1169/2011, the EFSA UL or Safe Level of the v11 summary (August 2025) and the national limits of France, Germany, Luxembourg and Switzerland, and totals the intake of a four-bottle stack.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Taxonomy', href: '/taxonomy/' },
+  { name: 'AP-M35', href: '/specs/ap-m35/' },
+];
+
+const articleNode = {
+  '@type': 'TechArticle',
+  '@id': 'https://actaprobata.org/specs/ap-m35/#article',
+  headline: 'AP-M35 · Silent Multi-Bottle Upper-Limit (UL) Accumulation & the "% NRV" Paradox',
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-27',
+  dateModified: '2026-12-27',
+  author: { '@id': 'https://actaprobata.org/#organization' },
+  publisher: { '@id': 'https://actaprobata.org/#organization' },
+  mainEntityOfPage: 'https://actaprobata.org/specs/ap-m35/',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  isPartOf: { '@id': 'https://actaprobata.org/pillars/regulatory/#collection' },
+};
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={[articleNode]}>
+  <p class="kicker">AP-M35 · Pillar P5 · v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
+  <h1>AP-M35 · Silent Multi-Bottle Upper-Limit (UL) Accumulation &amp; the "% NRV" Paradox</h1>
+  <p class="lede">
+    The EU NRV is a labelling reference, the EFSA UL a toxicological ceiling covering every source, and a national
+    limit either a binding maximum or a recommendation. A percentage of NRV says nothing about safety, and four bottles
+    taken together can pass a ceiling that no single label crosses.
+  </p>
+
+  <section id="definition">
+    <h2>01 · Technical Definition</h2>
+    <p>
+      Three quantities share a page and are read as one. The Nutrient Reference Value of Regulation (EU) No 1169/2011,
+      Annex XIII, is the denominator of the percentage printed on the label; it was set for labelling, not for safety
+      and not as an optimum. The Tolerable Upper Intake Level of EFSA is the highest total intake from all sources that
+      is unlikely to cause harm over a lifetime; it is a toxicological reference, not a legal ceiling. A national limit
+      is a rule written by a member state, and its legal force depends on the instrument that adopted it.
+    </p>
+    <p>
+      The paradox follows from mixing the scales. Vitamin D at 100 µg, the EFSA UL, equals 2,000% of the 5 µg NRV, while
+      zinc at 25 mg, the EFSA UL, equals 250% of the 10 mg NRV. A label showing 250% looks safer than a label showing
+      2,000%, yet both sit exactly at the same kind of ceiling.
+    </p>
+  </section>
+
+  <section id="mechanism">
+    <h2>02 · Arithmetic or Regulatory Mechanism</h2>
+    <p>
+      Intake is additive across products. The table totals five nutrients over a stack of four bottles: a multivitamin,
+      a B complex, an immunity formula and a magnesium product, each at its declared dose per day.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Nutrient</th>
+            <th class="mono">Multivitamin</th>
+            <th class="mono">B complex</th>
+            <th class="mono">Immunity</th>
+            <th class="mono">Magnesium</th>
+            <th class="mono">Total</th>
+            <th class="mono">% NRV</th>
+            <th class="mono">EFSA UL or Safe Level</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Vitamin B6</td><td class="mono">2 mg</td><td class="mono">10 mg</td><td class="mono">2 mg</td><td class="mono">—</td><td class="mono">14 mg</td><td class="mono">1,000%</td><td class="mono">12 mg</td></tr>
+          <tr><td>Zinc</td><td class="mono">10 mg</td><td class="mono">—</td><td class="mono">15 mg</td><td class="mono">—</td><td class="mono">25 mg</td><td class="mono">250%</td><td class="mono">25 mg</td></tr>
+          <tr><td>Vitamin D3</td><td class="mono">25 µg</td><td class="mono">—</td><td class="mono">25 µg</td><td class="mono">—</td><td class="mono">50 µg</td><td class="mono">1,000%</td><td class="mono">100 µg</td></tr>
+          <tr><td>Selenium</td><td class="mono">55 µg</td><td class="mono">—</td><td class="mono">100 µg</td><td class="mono">—</td><td class="mono">155 µg</td><td class="mono">282%</td><td class="mono">255 µg</td></tr>
+          <tr><td>Magnesium</td><td class="mono">80 mg</td><td class="mono">—</td><td class="mono">—</td><td class="mono">200 mg</td><td class="mono">280 mg</td><td class="mono">75%</td><td class="mono">250 mg</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Two readings follow. The total for vitamin B6 exceeds the EFSA UL of 12 mg per day, which the v11 summary lowered;
+      zinc reaches its upper level exactly; magnesium passes the 250 mg figure that applies to dissociable salts taken
+      outside food. No single bottle showed a warning, and the percentage of NRV never exceeded a threshold, because the
+      NRV is not a safety threshold.
+    </p>
+    <p>
+      The tolerance guidance used by European enforcement adds a second layer: a declared content may deviate by up to
+      50% above the label for vitamins and 45% for minerals. That tolerance protects the label from analytical
+      variation; it does not raise a legal ceiling, and it never overrides a binding statutory maximum.
+    </p>
+    <p>
+      The EFSA v11 summary also lowered other figures relevant to a stack: selenium at 255 µg per day, iron with a safe
+      level of 40 mg, folates added at 1,000 µg, and magnesium at 250 mg for dissociable salts in supplements.
+      National limits sit on top: Germany BfR 006/2024 is a non-binding recommendation, the French benchmark is
+      administrative with the consultative ANSES opinion of 2023-SA-0165 on a draft order, while Luxembourg from
+      August 2026 and Switzerland VNem (RS 817.022.14) are binding maxima. Directive 2002/46/EC Article 5 provides for
+      harmonised maximum amounts, announced for the first quarter of 2028.
+    </p>
+  </section>
+
+  <section id="signals">
+    <h2>03 · Objective Verification Signals</h2>
+    <p>
+      The verification needs the label of every product in the stack and the three scales kept apart.
+    </p>
+    <ul>
+      <li>The declared amount per serving and the number of servings taken per day, for each product.</li>
+      <li>The sum per nutrient across the stack, computed before any comparison.</li>
+      <li>The percentage of NRV, recorded as a labelling ratio only.</li>
+      <li>The EFSA UL or Safe Level of the v11 summary, with its date.</li>
+      <li>The national limit applicable where the product is sold, with its legal status.</li>
+    </ul>
+    <p>
+      The <a href="/audit/">Multi-Bottle Stack Auditor</a> performs the summation against the EFSA UL and the four
+      national tables; the <a href="/scan/">Label &amp; Stoichiometry Scanner</a> reads a single label for its declared
+      doses.
+    </p>
+  </section>
+
+  <section id="exceptions">
+    <h2>04 · Legitimate Exceptions &amp; Boundaries</h2>
+    <p>
+      A stack that stays below the EFSA UL is consistent with the toxicological ceiling, though that says nothing about
+      adequacy: the UL is a ceiling, not a target. A national figure exceeded where the instrument is a recommendation
+      is recorded as a reading of that recommendation and not as a breach; only a binding maximum, or an EFSA UL, is
+      reported as an exceeded level.
+    </p>
+    <p>
+      Differences between jurisdictions are also legitimate. A Luxembourg maximum and a German recommendation answer
+      different legal questions on the same nutrient, and the same stack can be compliant in one and above a
+      non-binding recommendation in the other. The specification keeps the two columns distinct rather than merging
+      them into one line.
+    </p>
+    <p>
+      Finally, the tolerance guidance is not a licence. A product may analyse a few percent above its declared content
+      and stay within the tolerance; where that same excess crosses a binding maximum, the maximum wins.
+    </p>
+  </section>
+
+  <section id="references">
+    <h2>05 · Primary References</h2>
+    <ul>
+      <li><a href="https://eur-lex.europa.eu/eli/dir/2002/46/oj">Directive 2002/46/EC</a> — food supplements, Article 5 on maximum amounts.</li>
+      <li><a href="https://eur-lex.europa.eu/eli/reg/2011/1169/oj">Regulation (EU) No 1169/2011</a> — Annex XIII nutrient reference values.</li>
+      <li><a href="https://www.efsa.europa.eu/en/topics/topic/tolerable-upper-intake-levels">EFSA — Tolerable upper intake levels</a> (summary report v11, August 2025).</li>
+      <li>
+        A cumulative intake calculator is maintained separately at
+        <a href="https://xix.maison/en/tools/eu-vitamin-mineral-limit-checker">xix.maison/en/tools/eu-vitamin-mineral-limit-checker</a>
+        (EU ceilings, per day).
+      </li>
+    </ul>
+    <p class="note">
+      Pillar: <a href="/pillars/regulatory/">P5 · Regulatory &amp; Cross-Border Safety</a> · Neighbouring specifications:
+      <a href="/specs/ap-m02/">AP-M02</a>, <a href="/specs/ap-m05/">AP-M05</a>, <a href="/specs/ap-m36/">AP-M36</a> ·
+      Tools: <a href="/audit/">Multi-Bottle Stack Auditor</a>, <a href="/scan/">Label &amp; Stoichiometry Scanner</a>.
+    </p>
+  </section>
+</BaseLayout>

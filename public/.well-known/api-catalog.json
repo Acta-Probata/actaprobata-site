@@ -24,6 +24,14 @@
         {
           "href": "https://actaprobata.org/evidence-check/",
           "type": "text/html"
+        },
+        {
+          "href": "https://actaprobata.org/stability-calc/",
+          "type": "text/html"
+        },
+        {
+          "href": "https://actaprobata.org/corrections-log/",
+          "type": "text/html"
         }
       ],
       "service-meta": [

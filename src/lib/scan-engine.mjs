@@ -19,12 +19,6 @@ export const SPEC_LINKS = {
   'AP-M08': '/specs/ap-m08/',
 };
 
-/** Scheduled identifiers referenced by the scan engines: link to the parent pillar page, never to a spec URL. */
-export const SCHEDULED_PILLARS = {
-  'AP-M33': { pillar: 'P5', href: '/pillars/regulatory/' },
-  'AP-M36': { pillar: 'P5', href: '/pillars/regulatory/' },
-};
-
 /** Mineral salts, exact parity with AP-M08. */
 export const MINERAL_SALTS = [
   {

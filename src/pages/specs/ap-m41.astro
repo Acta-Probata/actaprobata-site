@@ -1,0 +1,152 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const path = '/specs/ap-m41/';
+const title = 'AP-M41 · Subscription Lock-In Dark Patterns, Asymmetric Cancellation & True 90-Day Clinical-Dose Cost | Acta Probata';
+const description =
+  'AP-M41 covers subscription dark patterns: pre-ticked boxes, hidden cycle commitments, asymmetric cancellation, confirmshaming and half-dose daily pricing, against Directive 2011/83/EU, Loi 2022-1158, paragraph 312k BGB and the DMCC Act 2024.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Taxonomy', href: '/taxonomy/' },
+  { name: 'AP-M41', href: '/specs/ap-m41/' },
+];
+
+const articleNode = {
+  '@type': 'TechArticle',
+  '@id': 'https://actaprobata.org/specs/ap-m41/#article',
+  headline: 'AP-M41 · Subscription Lock-In Dark Patterns, Asymmetric Cancellation & True 90-Day Clinical-Dose Cost',
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-27',
+  dateModified: '2026-12-27',
+  author: { '@id': 'https://actaprobata.org/#organization' },
+  publisher: { '@id': 'https://actaprobata.org/#organization' },
+  mainEntityOfPage: 'https://actaprobata.org/specs/ap-m41/',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  isPartOf: { '@id': 'https://actaprobata.org/pillars/commercial-patterns/#collection' },
+};
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={[articleNode]}>
+  <p class="kicker">AP-M41 · Pillar P6 · v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
+  <h1>AP-M41 · Subscription Lock-In Dark Patterns, Asymmetric Cancellation &amp; True 90-Day Clinical-Dose Cost</h1>
+  <p class="lede">
+    An engagement hidden behind a monthly headline price, a pre-ticked box and a cancellation path that requires a
+    telephone call are three distinct practices. Directive 2011/83/EU and national rules on three-click termination
+    address the last one, and a daily price computed on half a clinical dose distorts the first.
+  </p>
+
+  <section id="definition">
+    <h2>01 · Technical Definition</h2>
+    <p>
+      A subscription is a contract for successive supplies. Five practices turn it into a commitment the buyer did not
+      see: a box pre-ticked at checkout, a minimum of three cycles buried in the terms while the headline shows a monthly
+      price, a termination path that is not the mirror of the subscription path, a confirmation dialogue that shames the
+      buyer, and a cost per day computed on a serving below the dose the cited trial used.
+    </p>
+    <p>
+      The measure of the practice is not the existence of a subscription. It is whether the total price of the cycle, its
+      periodicity and the way out are visible before payment, and whether the way out costs the same number of clicks as
+      the way in.
+    </p>
+  </section>
+
+  <section id="mechanism">
+    <h2>02 · Arithmetic or Regulatory Mechanism</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Practice</th>
+            <th>Observable</th>
+            <th>Instrument</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Pre-ticked subscription box</td><td>Box checked by default at checkout</td><td>Directive 2011/83/EU, consent and pre-contractual information</td></tr>
+          <tr><td>Hidden cycle commitment</td><td>Monthly headline price; three-cycle minimum in the terms</td><td>Directive 2011/83/EU; unfair commercial practices</td></tr>
+          <tr><td>Asymmetric cancellation</td><td>Click to subscribe, telephone or chat to cancel</td><td>Loi n° 2022-1158 (three-click termination); paragraph 312k BGB (cancellation button)</td></tr>
+          <tr><td>Confirmshaming</td><td>Declining option worded as a loss or a reproach</td><td>Directive 2005/29/EC, aggressive practices</td></tr>
+          <tr><td>Half-dose daily price</td><td>Cost per day computed on one capsule when the trial used two</td><td>Misleading price presentation; AP-M02 dose ratio</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      The arithmetic of the true cost is simple. A product sold at 1.20 EUR per day on one capsule, where the cited
+      trial used two capsules, costs 2.40 EUR per day at the clinical dose and 72 EUR for 30 days. A 90-day cycle at
+      that dose is 216 EUR, and the comparison with the monthly headline price is not a comparison of the same quantity.
+    </p>
+    <p>
+      National regimes differ in their remedy rather than in their principle. France requires a termination path that is
+      reachable in three clicks and available from the account page; Germany requires a clearly labelled cancellation
+      button on the contract page; the United Kingdom Digital Markets, Competition and Consumers Act 2024 sets
+      requirements on subscription contracts, with remedies that include refunds.
+    </p>
+  </section>
+
+    <p>
+      The third practice is the one national legislatures have addressed most concretely, because a click asymmetry is
+      measurable. Counting the steps from the offer to the termination, in both directions, produces a number the
+      buyer can verify in a minute; a French account page that requires a telephone call for cancellation is a
+      measurable breach of the three-click rule.
+    </p>
+    <p>
+      The half-dose daily price is the practice that belongs to this taxonomy rather than to consumer law alone: it
+      combines a price presentation with the dose arithmetic of AP-M02, and it is settled by reading the serving line
+      next to the trial dose.
+    </p>
+
+  <section id="signals">
+    <h2>03 · Objective Verification Signals</h2>
+    <p>
+      Five observations, each made before payment.
+    </p>
+    <ul>
+      <li>The total price of the cycle, displayed next to the monthly figure, and the number of cycles committed.</li>
+      <li>The state of the subscription box at checkout, and the wording of the terms.</li>
+      <li>The number of steps to subscribe and the number of steps to cancel or pause.</li>
+      <li>The wording of the decline option in the confirmation dialogue.</li>
+      <li>The number of capsules used to compute the cost per day, against the dose of the cited trial.</li>
+    </ul>
+    <p>
+      The <a href="/scan/">Label &amp; Stoichiometry Scanner</a> reads the dose of a single capsule; the
+      <a href="/audit/">Multi-Bottle Stack Auditor</a> multiplies servings and sums the daily cost of a stack.
+    </p>
+  </section>
+
+  <section id="exceptions">
+    <h2>04 · Legitimate Exceptions &amp; Boundaries</h2>
+    <p>
+      A multi-month supply cycle is commercially and scientifically legitimate. A 90-day cycle aligned with a biological
+      observation window, or with a freshness constraint on a sensitive formula, is a supply decision that answers a
+      real constraint. It stays legitimate when the total price of the cycle, the billing periodicity and a one-click
+      pause or termination are stated without ambiguity before payment.
+    </p>
+    <p>
+      The specification therefore does not treat a 90-day cycle as a dark pattern. The four guardrails of the Charter
+      require the opposite: the engagement must be hidden or the exit hindered for the practice to qualify. Where the
+      exit is symmetric and the price of the cycle is visible, the cycle is a term of sale like any other.
+    </p>
+    <p>
+      A discounted multi-cycle commitment is also legitimate when the discount, the binding period and the buy-out cost
+      are stated together, and where the buyer can leave at any time by paying the difference already disclosed.
+    </p>
+  </section>
+
+  <section id="references">
+    <h2>05 · Primary References</h2>
+    <ul>
+      <li><a href="https://eur-lex.europa.eu/eli/dir/2011/83/oj">Directive 2011/83/EU</a> — consumer rights, pre-contractual information.</li>
+      <li><a href="https://legifrance.gouv.fr/codes/article_lc/LEGIARTI000046190107">Code de la consommation, article L215-1-1</a> — termination in three clicks (Loi n° 2022-1158).</li>
+      <li><a href="https://www.gesetze-im-internet.de/bgb/__312k.html">BGB, section 312k</a> — cancellation button for continuing obligations.</li>
+      <li><a href="https://www.legislation.gov.uk/ukpga/2024/13/contents">Digital Markets, Competition and Consumers Act 2024</a> — subscription contracts.</li>
+    </ul>
+    <p class="note">
+      Pillar: <a href="/pillars/commercial-patterns/">P6 · Commercial &amp; Authority Patterns</a> · Neighbouring
+      specifications: <a href="/specs/ap-m42/">AP-M42</a>, <a href="/specs/ap-m02/">AP-M02</a>,
+      <a href="/specs/ap-m40/">AP-M40</a> · Tools: <a href="/scan/">Label &amp; Stoichiometry Scanner</a>,
+      <a href="/audit/">Multi-Bottle Stack Auditor</a>.
+    </p>
+  </section>
+</BaseLayout>

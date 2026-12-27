@@ -101,6 +101,18 @@ const endpoints = [
     description: 'Bibliography & Citation Integrity Auditor: offline citation parsing plus live Europe PMC / CrossRef metadata lookup, seven evidence tiers and objective signals.',
     updated_at: UPDATED_AT,
   },
+  {
+    path: '/stability-calc/',
+    url: `${SITE}/stability-calc/`,
+    description: 'Stability Screening Calculator: WVTR moisture ingress scaled to ICH storage conditions, desiccant saturation and the Arrhenius acceleration factor.',
+    updated_at: UPDATED_AT,
+  },
+  {
+    path: '/corrections-log/',
+    url: `${SITE}/corrections-log/`,
+    description: 'Public correction log: every published change to the specifications, the OpenCOA standard, the API and the tools, with version, date and primary sources.',
+    updated_at: UPDATED_AT,
+  },
 ];
 
 writeFile('index.json', {
@@ -289,6 +301,35 @@ const openapi = {
         responses: {
           200: {
             description: 'HTML page of the bibliography auditor.',
+            content: { 'text/html': { schema: { type: 'string' } } },
+          },
+        },
+      },
+    },
+    '/stability-calc/': {
+      get: {
+        operationId: 'getStabilityCalcTool',
+        tags: ['tools'],
+        summary: 'Stability Screening Calculator (HTML tool)',
+        description:
+          'Static HTML page of the stability screening model: Fickian moisture ingress from WVTR scaled by the water vapour pressure ratio, desiccant saturation against the dated period and the Arrhenius acceleration factor.',
+        responses: {
+          200: {
+            description: 'HTML page of the stability screening calculator.',
+            content: { 'text/html': { schema: { type: 'string' } } },
+          },
+        },
+      },
+    },
+    '/corrections-log/': {
+      get: {
+        operationId: 'getCorrectionsLog',
+        tags: ['tools'],
+        summary: 'Public correction log (HTML page)',
+        description: 'Chronological, immutable log of published changes: version, date, classes of change and primary sources.',
+        responses: {
+          200: {
+            description: 'HTML page of the correction log.',
             content: { 'text/html': { schema: { type: 'string' } } },
           },
         },
@@ -530,6 +571,8 @@ const apiCatalog = {
         { href: `${SITE}/scan/`, type: 'text/html' },
         { href: `${SITE}/audit/`, type: 'text/html' },
         { href: `${SITE}/evidence-check/`, type: 'text/html' },
+        { href: `${SITE}/stability-calc/`, type: 'text/html' },
+        { href: `${SITE}/corrections-log/`, type: 'text/html' },
       ],
       'service-meta': [
         { href: `${SITE}/api/v1/index.json`, type: 'application/json' },

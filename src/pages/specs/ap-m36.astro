@@ -1,0 +1,193 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const path = '/specs/ap-m36/';
+const title = 'AP-M36 · The "Zero Side Effects" Fallacy, CYP450/P-gp Interactions & Restricted Botanicals (EU Annex III) | Acta Probata';
+const description =
+  'AP-M36 covers Regulation (EC) No 1925/2006 Article 8 and Annex III: monacolins prohibited by (EU) 2026/2677, green tea catechins at 800 mg EGCG per day, hydroxyanthracene derivatives, national nutrivigilance and documented interaction classes.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Taxonomy', href: '/taxonomy/' },
+  { name: 'AP-M36', href: '/specs/ap-m36/' },
+];
+
+const articleNode = {
+  '@type': 'TechArticle',
+  '@id': 'https://actaprobata.org/specs/ap-m36/#article',
+  headline: 'AP-M36 · The "Zero Side Effects" Fallacy, CYP450/P-gp Interactions & Restricted Botanicals (EU Annex III)',
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-27',
+  dateModified: '2026-12-27',
+  author: { '@id': 'https://actaprobata.org/#organization' },
+  publisher: { '@id': 'https://actaprobata.org/#organization' },
+  mainEntityOfPage: 'https://actaprobata.org/specs/ap-m36/',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  isPartOf: { '@id': 'https://actaprobata.org/pillars/regulatory/#collection' },
+};
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={[articleNode]}>
+  <p class="kicker">AP-M36 · Pillar P5 · v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
+  <h1>AP-M36 · The "Zero Side Effects" Fallacy, CYP450/P-gp Interactions &amp; Restricted Botanicals (EU Annex III)</h1>
+  <p class="lede">
+    Regulation (EC) No 1925/2006 Article 8 allows the Union to prohibit or restrict a substance added to food, and Annex
+    III records the prohibitions, the restrictions and the substances under scrutiny. A botanical status does not place
+    an active outside that list, nor outside pharmacokinetic interactions.
+  </p>
+
+  <section id="definition">
+    <h2>01 · Technical Definition</h2>
+    <p>
+      Annex III has three parts. Part A lists substances whose addition to food is prohibited; Part B lists substances
+      whose use is restricted to stated conditions; Part C lists substances under Union scrutiny, for which the
+      Commission has requested a safety assessment. A substance in Part A cannot be sold in any amount, a substance in
+      Part B carries a quantified limit and mandatory warnings, and Part C is a monitoring list rather than an
+      authorisation.
+    </p>
+    <p>
+      Article 8 is activated by a Member State or by the Commission, on the basis of safety concerns raised by national
+      surveillance. National nutrivigilance systems (ANSES in France, BfR in Germany, the Dutch DTU network) report and
+      transmit those concerns; they are the observation layer, while Annex III is the legal instrument.
+    </p>
+  </section>
+
+  <section id="mechanism">
+    <h2>02 · Arithmetic or Regulatory Mechanism</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Substance or active</th>
+            <th>Instrument</th>
+            <th>Status</th>
+            <th>Quantified condition</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Monacolins from red yeast rice</td>
+            <td>Commission Regulation (EU) 2026/2677</td>
+            <td>Annex III Part A, prohibited</td>
+            <td>Published 9 December 2026, applicable 29 December 2026</td>
+          </tr>
+          <tr>
+            <td>Green tea catechins</td>
+            <td>Commission Regulation (EU) 2022/2340</td>
+            <td>Annex III Part B, restricted</td>
+            <td>EGCG below 800 mg per day, with mandatory warnings</td>
+          </tr>
+          <tr>
+            <td>Hydroxyanthracene derivatives</td>
+            <td>Commission Regulation (EU) 2021/468</td>
+            <td>Restricted; partly annulled in November 2024</td>
+            <td>Aloe-emodin, emodin, danthron, rhein limits; litigation and follow-up pending</td>
+          </tr>
+          <tr>
+            <td>Ashwagandha</td>
+            <td>National measures and alerts</td>
+            <td>Prohibited in Denmark; ANSES opinion April 2024; BfR 39/2024; Dutch TRIS 2026/0486/NL</td>
+            <td>National divergence, no Union-wide prohibition</td>
+          </tr>
+          <tr>
+            <td>Curcumin with enhanced bioavailability</td>
+            <td>ANSES opinion, June 2022</td>
+            <td>Safety alert on forms with increased absorption</td>
+            <td>Classical extract stated at 153 mg per day</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Two readings are factual and often omitted. First, the partial annulment by the General Court of the European
+      Union in November 2024 removed part of the Commission regulation on hydroxyanthracene derivatives and left the
+      rest standing; the regulatory file is not closed and national restrictions remain. Second, an ingredient that is
+      not in Annex III is not thereby shown safe: it may be under national alert, under a procedure opened under
+      Article 8, or under restriction in a single member state.
+    </p>
+    <p>
+      Interactions follow a separate mechanism. Many botanicals and purified actives modulate drug-metabolising enzymes
+      and transporters, raising or lowering the exposure of a concomitant medicine without any change in its dose.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Mechanism</th>
+            <th>Consequence</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Vitamin K with vitamin K antagonists</td><td>Pharmacodynamic competition</td><td>Loss of INR control; the label must name the interaction</td></tr>
+          <tr><td>Serotonergic actives with SSRIs or MAO inhibitors</td><td>Additive serotonin</td><td>Serotonin syndrome risk; exclusion in pregnancy and with these medicines</td></tr>
+          <tr><td>Divalent cations (zinc, iron, calcium) with levothyroxine</td><td>Luminal chelation</td><td>Reduced absorption; dose spacing stated on the label</td></tr>
+          <tr><td>St John's wort</td><td>Induction of CYP3A4 and P-glycoprotein</td><td>Reduced exposure of many medicines; explicit contraindication warnings</td></tr>
+          <tr><td>Berberine, piperine</td><td>Modulation of CYP450, UGT and P-gp</td><td>Altered exposure of concomitant drugs</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      A claim of "zero side effects" is therefore a statement about an observation window, not a property of a
+      substance: it shows that no adverse event was recorded in the sample studied, during the period of the study, at
+      the dose tested. It describes nothing about interaction classes or about a concomitant medicine.
+    </p>
+  </section>
+
+  <section id="signals">
+    <h2>03 · Objective Verification Signals</h2>
+    <p>
+      Six checks are available on the label and in the public registers.
+    </p>
+    <ul>
+      <li>The substance checked in Annex III of Regulation (EC) No 1925/2006, part by part.</li>
+      <li>For green tea extract: the EGCG amount per day against the 800 mg ceiling and the warnings required.</li>
+      <li>For red yeast rice: the presence of monacolins, prohibited from 29 December 2026.</li>
+      <li>The national alert status of a botanical (Denmark on ashwagandha, ANSES and BfR opinions).</li>
+      <li>The contraindication and interaction statements printed on the label, and their wording.</li>
+      <li>For a "zero side effects" claim: the study duration, dose and population behind it.</li>
+    </ul>
+    <p>
+      The <a href="/audit/">Multi-Bottle Stack Auditor</a> lists the actives of a stack and screens deterministic
+      interaction patterns; the <a href="/evidence-check/">Bibliography &amp; Citation Integrity Auditor</a> classifies
+      the study cited for a tolerance or safety statement.
+    </p>
+  </section>
+
+  <section id="exceptions">
+    <h2>04 · Legitimate Exceptions &amp; Boundaries</h2>
+    <p>
+      A product that prints its contraindications, its interaction warnings and the medicines involved is inside the
+      boundary even when it contains a flagged botanical; the disclosure is what the reader needs. Excluding an active
+      that is under national alert or in Annex III is the other legitimate choice, and it is visible in the
+      composition.
+    </p>
+    <p>
+      A negative adverse event report is a legitimate part of a dossier, provided the duration, the dose and the sample
+      are stated and the wording stays descriptive. The specification does not ask a brand to claim an effect; it asks
+      it not to claim the absence of an effect class.
+    </p>
+    <p>
+      The specification also does not declare a botanical unsafe because it modulates an enzyme. Many medicines are
+      substrates of the same enzymes; the question is what the label discloses and which concomitant medicines are
+      named.
+    </p>
+  </section>
+
+  <section id="references">
+    <h2>05 · Primary References</h2>
+    <ul>
+      <li><a href="https://eur-lex.europa.eu/eli/reg/1925/2006/oj">Regulation (EC) No 1925/2006</a> — Article 8 and Annex III.</li>
+      <li><a href="https://eur-lex.europa.eu/eli/reg/2026/2677/oj">Commission Regulation (EU) 2026/2677</a> — monacolins.</li>
+      <li><a href="https://eur-lex.europa.eu/eli/reg/2022/2340/oj">Commission Regulation (EU) 2022/2340</a> — green tea catechins.</li>
+      <li><a href="https://www.anses.fr/en">ANSES</a> — nutrivigilance and opinions on botanicals.</li>
+    </ul>
+    <p class="note">
+      Pillar: <a href="/pillars/regulatory/">P5 · Regulatory &amp; Cross-Border Safety</a> · Neighbouring specifications:
+      <a href="/specs/ap-m33/">AP-M33</a>, <a href="/specs/ap-m37/">AP-M37</a>, <a href="/specs/ap-m08/">AP-M08</a> ·
+      Tools: <a href="/audit/">Multi-Bottle Stack Auditor</a>, <a href="/evidence-check/">Bibliography &amp; Citation
+      Integrity Auditor</a>.
+    </p>
+  </section>
+</BaseLayout>

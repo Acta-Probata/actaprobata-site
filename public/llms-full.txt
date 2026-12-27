@@ -1,6 +1,6 @@
 # Acta Probata — full document (llms-full.txt)
 
-> Open forensic documentation standards for dietary supplements: the Charter, OpenCOA v1.0.0, six pillars and the published AP-M specifications (AP-M01 to AP-M32).
+> Open forensic documentation standards for dietary supplements: the Charter, OpenCOA v1.0.0, six pillars and the published AP-M specifications (AP-M01 to AP-M42).
 > Canonical site: https://actaprobata.org · License: CC BY 4.0 · API version 1.0.0
 > OpenCOA DOI: 10.5281/zenodo.25690121 (concept DOI 10.5281/zenodo.25690120)
 > Machine-readable index: https://actaprobata.org/api/v1/index.json · Distribution description: https://actaprobata.org/data/croissant.json
@@ -13,44 +13,56 @@
 3. Label & Stoichiometry Scanner (/scan) — https://actaprobata.org/scan/
 4. Multi-Bottle Stack Auditor (/audit) — https://actaprobata.org/audit/
 5. Bibliography & Citation Integrity Auditor (/evidence-check) — https://actaprobata.org/evidence-check/
-6. P1 · Dosing & Stoichiometry — https://actaprobata.org/pillars/dosing/
-7. P2 · Analytical & Supply-Chain Integrity — https://actaprobata.org/pillars/coa-analytics/
-8. P3 · Clinical Evidence & Scientific Authority — https://actaprobata.org/pillars/clinical-evidence/
-9. P4 · Formulation & Packaging Physics — https://actaprobata.org/pillars/formulation-physics/
-10. P5 · Regulatory & Cross-Border Safety — https://actaprobata.org/pillars/regulatory/
-11. P6 · Commercial & Authority Patterns — https://actaprobata.org/pillars/commercial-patterns/
-12. AP-M01 · Opaque Proprietary Blends & Minimum-Bound Concentration — https://actaprobata.org/specs/ap-m01/
-13. AP-M02 · Sub-Clinical Dosing & Capsule Fill-Volume Physics — https://actaprobata.org/specs/ap-m02/
-14. AP-M03 · Buffered & Oxide-Spiked Chelated Minerals (Stoichiometric Inflation) — https://actaprobata.org/specs/ap-m03/
-15. AP-M04 · Assay Omission & Unverified By-Input Certificates of Analysis — https://actaprobata.org/specs/ap-m04/
-16. AP-M05 · Insensitive Contaminant LOQ Thresholds (Unprovable Heavy-Metal Compliance) — https://actaprobata.org/specs/ap-m05/
-17. AP-M06 · Citation Laundering (Preclinical Inflation & Borrowed Ingredient Claims) — https://actaprobata.org/specs/ap-m06/
-18. AP-M07 · Unstandardized Extraction Ratios ("10:1 / 20:1") & Carrier Excipient Dilution — https://actaprobata.org/specs/ap-m07/
-19. AP-M08 · Compound Salt Weight vs. Elemental Labeling & Stereoisomer Dilution — https://actaprobata.org/specs/ap-m08/
-20. AP-M09 · Borrowed Ingredient Science (Generic Substitutions Citing Patented Trials) — https://actaprobata.org/specs/ap-m09/
-21. AP-M10 · The "100% Natural / Organic" Purity Fallacy — https://actaprobata.org/specs/ap-m10/
-22. AP-M11 · Raw-Material Supplier COAs Presented as Finished-Batch Testing — https://actaprobata.org/specs/ap-m11/
-23. AP-M12 · UV-Vis Spectrophotometry Inflation vs. HPLC/UPLC Assay — https://actaprobata.org/specs/ap-m12/
-24. AP-M13 · Missing Contaminant Speciation, MOAH Omissions & Expired Certificates (>18 Months) — https://actaprobata.org/specs/ap-m13/
-25. AP-M14 · White-Label Contract Catalogs Marketed as Proprietary R&D — https://actaprobata.org/specs/ap-m14/
-26. AP-M15 · Dry-Labbing, Undisclosed PDF Redactions & Unaccredited Lab Claims — https://actaprobata.org/specs/ap-m15/
-27. AP-M16 · Botanical Adulteration (Wrong Plant Part, Spent Marc & DNA Barcoding vs. HPTLC) — https://actaprobata.org/specs/ap-m16/
-28. AP-M17 · Protein Amino Spiking, "Mycelium on Grain" Starch Dilution & Hidden Adulterants — https://actaprobata.org/specs/ap-m17/
-29. AP-M18 · Uncontrolled Consumer Surveys Marketed as "Clinical Studies" — https://actaprobata.org/specs/ap-m18/
-30. AP-M19 · Predatory Journals, Unreviewed Preprints & Unrealistic Onset Timelines — https://actaprobata.org/specs/ap-m19/
-31. AP-M20 · Bioavailability Multipliers ("20x–100x Absorption") from In Vitro or Conjugated-AUC Models — https://actaprobata.org/specs/ap-m20/
-32. AP-M21 · Pre-Analytical Biases in Single-Blood-Draw "Personalized" Supplement Algorithms — https://actaprobata.org/specs/ap-m21/
-33. AP-M22 · Epigenetic Biological-Age Clocks & Unvalidated Surrogate Endpoints ("-12 Years") — https://actaprobata.org/specs/ap-m22/
-34. AP-M23 · Intravenous NAD+ Pharmacokinetics & Direct-to-Consumer DNA/Microbiome Upsells — https://actaprobata.org/specs/ap-m23/
-35. AP-M24 · Ghost Advisory Boards, Specialty Mismatch & Paid Practitioner Endorsements — https://actaprobata.org/specs/ap-m24/
-36. AP-M25 · Unverified "Dry Liposomal" Powders Without Vesicle Characterization (TEM/DLS/EE%) — https://actaprobata.org/specs/ap-m25/
-37. AP-M26 · Sublingual Molecular-Weight Barrier (>500 Da) & Gummy Thermal/Water-Activity Degradation — https://actaprobata.org/specs/ap-m26/
-38. AP-M27 · Fasted Malabsorption of Poorly Water-Soluble Lipophilic Actives (BCS Class II/IV & INFOGEST) — https://actaprobata.org/specs/ap-m27/
-39. AP-M28 · Solid-State Chemical Incompatibilities (Micro-pH, Hygroscopicity, Redox & Maillard) — https://actaprobata.org/specs/ap-m28/
-40. AP-M29 · Probiotic Viability Claims ("CFU at Time of Manufacture") & Missing Strain Designations — https://actaprobata.org/specs/ap-m29/
-41. AP-M30 · Unreported Lipid Oxidation in Omega-3 & Marine Oils (PV, p-AV & TOTOX) — https://actaprobata.org/specs/ap-m30/
-42. AP-M31 · High-WVTR Packaging, Multi-Layer "Kraft" Greenwashing & 40 °C Supply-Chain Thermal Abuse — https://actaprobata.org/specs/ap-m31/
-43. AP-M32 · UV Photodegradation in Clear Containers & Missing Real-Time Stability (T0 vs. M+12/M+24) — https://actaprobata.org/specs/ap-m32/
+6. Stability Screening Calculator (/stability-calc) — https://actaprobata.org/stability-calc/
+7. Public Correction Log (/corrections-log) — https://actaprobata.org/corrections-log/
+8. P1 · Dosing & Stoichiometry — https://actaprobata.org/pillars/dosing/
+9. P2 · Analytical & Supply-Chain Integrity — https://actaprobata.org/pillars/coa-analytics/
+10. P3 · Clinical Evidence & Scientific Authority — https://actaprobata.org/pillars/clinical-evidence/
+11. P4 · Formulation & Packaging Physics — https://actaprobata.org/pillars/formulation-physics/
+12. P5 · Regulatory & Cross-Border Safety — https://actaprobata.org/pillars/regulatory/
+13. P6 · Commercial & Authority Patterns — https://actaprobata.org/pillars/commercial-patterns/
+14. AP-M01 · Opaque Proprietary Blends & Minimum-Bound Concentration — https://actaprobata.org/specs/ap-m01/
+15. AP-M02 · Sub-Clinical Dosing & Capsule Fill-Volume Physics — https://actaprobata.org/specs/ap-m02/
+16. AP-M03 · Buffered & Oxide-Spiked Chelated Minerals (Stoichiometric Inflation) — https://actaprobata.org/specs/ap-m03/
+17. AP-M04 · Assay Omission & Unverified By-Input Certificates of Analysis — https://actaprobata.org/specs/ap-m04/
+18. AP-M05 · Insensitive Contaminant LOQ Thresholds (Unprovable Heavy-Metal Compliance) — https://actaprobata.org/specs/ap-m05/
+19. AP-M06 · Citation Laundering (Preclinical Inflation & Borrowed Ingredient Claims) — https://actaprobata.org/specs/ap-m06/
+20. AP-M07 · Unstandardized Extraction Ratios ("10:1 / 20:1") & Carrier Excipient Dilution — https://actaprobata.org/specs/ap-m07/
+21. AP-M08 · Compound Salt Weight vs. Elemental Labeling & Stereoisomer Dilution — https://actaprobata.org/specs/ap-m08/
+22. AP-M09 · Borrowed Ingredient Science (Generic Substitutions Citing Patented Trials) — https://actaprobata.org/specs/ap-m09/
+23. AP-M10 · The "100% Natural / Organic" Purity Fallacy — https://actaprobata.org/specs/ap-m10/
+24. AP-M11 · Raw-Material Supplier COAs Presented as Finished-Batch Testing — https://actaprobata.org/specs/ap-m11/
+25. AP-M12 · UV-Vis Spectrophotometry Inflation vs. HPLC/UPLC Assay — https://actaprobata.org/specs/ap-m12/
+26. AP-M13 · Missing Contaminant Speciation, MOAH Omissions & Expired Certificates (>18 Months) — https://actaprobata.org/specs/ap-m13/
+27. AP-M14 · White-Label Contract Catalogs Marketed as Proprietary R&D — https://actaprobata.org/specs/ap-m14/
+28. AP-M15 · Dry-Labbing, Undisclosed PDF Redactions & Unaccredited Lab Claims — https://actaprobata.org/specs/ap-m15/
+29. AP-M16 · Botanical Adulteration (Wrong Plant Part, Spent Marc & DNA Barcoding vs. HPTLC) — https://actaprobata.org/specs/ap-m16/
+30. AP-M17 · Protein Amino Spiking, "Mycelium on Grain" Starch Dilution & Hidden Adulterants — https://actaprobata.org/specs/ap-m17/
+31. AP-M18 · Uncontrolled Consumer Surveys Marketed as "Clinical Studies" — https://actaprobata.org/specs/ap-m18/
+32. AP-M19 · Predatory Journals, Unreviewed Preprints & Unrealistic Onset Timelines — https://actaprobata.org/specs/ap-m19/
+33. AP-M20 · Bioavailability Multipliers ("20x–100x Absorption") from In Vitro or Conjugated-AUC Models — https://actaprobata.org/specs/ap-m20/
+34. AP-M21 · Pre-Analytical Biases in Single-Blood-Draw "Personalized" Supplement Algorithms — https://actaprobata.org/specs/ap-m21/
+35. AP-M22 · Epigenetic Biological-Age Clocks & Unvalidated Surrogate Endpoints ("-12 Years") — https://actaprobata.org/specs/ap-m22/
+36. AP-M23 · Intravenous NAD+ Pharmacokinetics & Direct-to-Consumer DNA/Microbiome Upsells — https://actaprobata.org/specs/ap-m23/
+37. AP-M24 · Ghost Advisory Boards, Specialty Mismatch & Paid Practitioner Endorsements — https://actaprobata.org/specs/ap-m24/
+38. AP-M25 · Unverified "Dry Liposomal" Powders Without Vesicle Characterization (TEM/DLS/EE%) — https://actaprobata.org/specs/ap-m25/
+39. AP-M26 · Sublingual Molecular-Weight Barrier (>500 Da) & Gummy Thermal/Water-Activity Degradation — https://actaprobata.org/specs/ap-m26/
+40. AP-M27 · Fasted Malabsorption of Poorly Water-Soluble Lipophilic Actives (BCS Class II/IV & INFOGEST) — https://actaprobata.org/specs/ap-m27/
+41. AP-M28 · Solid-State Chemical Incompatibilities (Micro-pH, Hygroscopicity, Redox & Maillard) — https://actaprobata.org/specs/ap-m28/
+42. AP-M29 · Probiotic Viability Claims ("CFU at Time of Manufacture") & Missing Strain Designations — https://actaprobata.org/specs/ap-m29/
+43. AP-M30 · Unreported Lipid Oxidation in Omega-3 & Marine Oils (PV, p-AV & TOTOX) — https://actaprobata.org/specs/ap-m30/
+44. AP-M31 · High-WVTR Packaging, Multi-Layer "Kraft" Greenwashing & 40 °C Supply-Chain Thermal Abuse — https://actaprobata.org/specs/ap-m31/
+45. AP-M32 · UV Photodegradation in Clear Containers & Missing Real-Time Stability (T0 vs. M+12/M+24) — https://actaprobata.org/specs/ap-m32/
+46. AP-M33 · Cross-Border Regulatory Arbitrage (Unauthorized EU Novel Foods & US Claims Served to EU Buyers) — https://actaprobata.org/specs/ap-m33/
+47. AP-M34 · "FDA-Registered Facility" Illusions, Warehouse GMP Claims & Self-Notification Loopholes (DSHEA NDI / Japan FFC) — https://actaprobata.org/specs/ap-m34/
+48. AP-M35 · Silent Multi-Bottle Upper-Limit (UL) Accumulation & the "% NRV" Paradox — https://actaprobata.org/specs/ap-m35/
+49. AP-M36 · The "Zero Side Effects" Fallacy, CYP450/P-gp Interactions & Restricted Botanicals (EU Annex III) — https://actaprobata.org/specs/ap-m36/
+50. AP-M37 · Unauthorized Medical Claims, "On-Hold" Botanical Claims & Split-Post Influencer Laundering — https://actaprobata.org/specs/ap-m37/
+51. AP-M38 · Manufactured Authority: Unpatented "™" Complexes, Origin Halos & the "Pharmacy Halo" — https://actaprobata.org/specs/ap-m38/
+52. AP-M39 · Pay-to-Play Media Badges ("As Seen In"), Licensed Awards & Undisclosed Affiliate Rankings — https://actaprobata.org/specs/ap-m39/
+53. AP-M40 · Review Ecosystem Distortion (Day-7 Solicitation, Incentivized Reviews, AI Generation & Selective Suppression) — https://actaprobata.org/specs/ap-m40/
+54. AP-M41 · Subscription Lock-In Dark Patterns, Asymmetric Cancellation & True 90-Day Clinical-Dose Cost — https://actaprobata.org/specs/ap-m41/
+55. AP-M42 · Narrative Pricing, Reference-Price Inflation (Omnibus 30-Day Rule), Permanent Discounts & Covert Shrinkflation — https://actaprobata.org/specs/ap-m42/
 
 ---
 
@@ -115,7 +127,7 @@ Corrections are reported publicly through GitHub Issues or by email at[editorial
 - Right of reply published alongside the card.
 - Public correction log: a corrected page keeps its URL and records the date of change; the log is never edited in place.
 
-Issue tracker: [github.com/acta-probata/actaprobata-site/issues](https://github.com/acta-probata/actaprobata-site/issues).
+Issue tracker: [github.com/acta-probata/actaprobata-site/issues](https://github.com/acta-probata/actaprobata-site/issues) · public log: [/corrections-log](https://actaprobata.org/corrections-log/) · governance document: [GOVERNANCE.md](https://github.com/acta-probata/actaprobata-site/blob/main/GOVERNANCE.md).
 
 ---
 
@@ -281,7 +293,7 @@ Specification references: [AP-M03](https://actaprobata.org/specs/ap-m03/) (buffe
 | [AP-M03, AP-M08](https://actaprobata.org/specs/ap-m03/) | Mineral stoichiometry & buffered chelate verification | Compares the elemental ratio of a declared salt with the theoretical ceiling of AP-M08 (14.10% magnesium bisglycinate, di-magnesium malate band, hydration ceilings). | PASS · INFO · WARN · MISSING |
 | [AP-M02](https://actaprobata.org/specs/ap-m02/) | Hard-capsule fill-volume physics | Divides the counted powder mass by the serving count and compares mg per capsule with the size 00 hard-capsule capacity: 520 to 760 mg at 0.55 to 0.80 g/mL, 700 to 950 mg INFO (upper fill zone, dense mineral powders or size 000), above 950 mg WARN. | PASS · INFO · WARN · MISSING |
 | [AP-M07, AP-M08, AP-M25](https://actaprobata.org/specs/ap-m07/) · [AP-M25](https://actaprobata.org/specs/ap-m25/) | Extraction ratios, form disclosures & delivery claims | Flags untitrated extract ratios, notes synthetic forms and oxide salts as INFO, and notes dry liposomal claims without TEM/DLS characterisation. | PASS · INFO · WARN · MISSING |
-| [AP-M33, AP-M36](https://actaprobata.org/pillars/regulatory/) (Scheduled · see [Pillar P5](https://actaprobata.org/pillars/regulatory/)) | EU regulatory, novel food & Annex III screening | Compares declared amounts with EU Novel Food ceilings (NMN, NR, PQQ, ergothioneine, astaxanthin, citicoline, resveratrol, magnesium L-threonate, spermidine) and Annex III entries. | PASS · INFO · WARN · MISSING |
+| [AP-M33, AP-M36](https://actaprobata.org/specs/ap-m33/) · [AP-M36](https://actaprobata.org/specs/ap-m36/) | EU regulatory, novel food & Annex III screening | Compares declared amounts with EU Novel Food ceilings (NMN, NR, PQQ, ergothioneine, astaxanthin, citicoline, resveratrol, magnesium L-threonate, spermidine) and Annex III entries. | PASS · INFO · WARN · MISSING |
 
 Capsule fill physics (AP-M02): a size 00 capsule holds 0.95 mL. At 0.55 to 0.80 g/mL that is 520 to 760 mg of botanical or standard powder; about 900 to 950 mg is reachable only with dense mineral salts at 0.95 to 1.0 g/mL, before any flow excipient. The scanner therefore reports 700 to 950 mg per capsule as INFO and above 950 mg as WARN.
 
@@ -463,6 +475,128 @@ Signal extraction is pattern-based. A sample size written in words, a registry n
 Live lookup sends the identifier you enter to Europe PMC (EMBL-EBI) and, for a DOI absent from Europe PMC, to CrossRef. No other data leaves the browser, no identifier list is stored, and offline paste mode issues no network request at all. The two services are public research infrastructure under their own terms.
 
 Related specifications: [AP-M06](https://actaprobata.org/specs/ap-m06/), [AP-M09](https://actaprobata.org/specs/ap-m09/),[AP-M18](https://actaprobata.org/specs/ap-m18/), [AP-M19](https://actaprobata.org/specs/ap-m19/), [AP-M20](https://actaprobata.org/specs/ap-m20/) · Pillar: [P3 · Clinical Evidence & Scientific Authority](https://actaprobata.org/pillars/clinical-evidence/) · Tools:[Multi-Bottle Stack Auditor](https://actaprobata.org/audit/), [Label & Stoichiometry Scanner](https://actaprobata.org/scan/),[COA PDF Inspector](https://actaprobata.org/coa-check/).
+
+---
+
+# Stability Screening Calculator (/stability-calc)
+
+Canonical URL: https://actaprobata.org/stability-calc/
+
+Powered by Acta Probata — actaprobata.org/stability-calc
+
+Tool · v1.0 · Published 2026-12-27
+
+# Stability Screening Calculator
+
+The calculator screens two physical risks of a finished container: water ingress through the wall against the capacity of a desiccant, and thermal acceleration of degradation between a storage temperature and an excursion temperature. Both are first-principles estimates, computed in the browser.
+
+100% client-side physical screening model — first-principles WVTR permeation and Arrhenius kinetic estimation. Screening only; never replaces real-time ICH Q1A(R2) HPLC stability testing.
+
+## Screen a container
+
+### Module 1 — Moisture ingress and desiccant saturation (AP-M28, AP-M31)
+<label for="material-select">Container material preset</label><label for="wvtr-input">WVTR (g/m2/day at 38 °C / 90% RH)</label><label for="area-input">Barrier area (m2)</label><label for="condition-select">Storage condition</label><label for="months-select">Dated period</label><label for="desiccant-select">Desiccant</label><label for="desiccant-mass-input">Desiccant mass (g)</label>
+
+### Module 2 — Arrhenius thermal acceleration and the zero-overage trap (AP-M31, AP-M32)
+<label for="ea-input">Activation energy Ea (kJ/mol, 50 to 120)</label><label for="tref-input">Reference temperature (°C)</label><label for="texp-input">Exposure temperature (°C)</label><label for="exposure-input">Exposure duration (days)</label><label for="overage-check"> Active dosed at EU statutory maximum (0% legal overage allowed)</label>
+
+No screening run yet.
+
+### Screening report
+
+ModuleOutputValueStatus
+
+## Physical formulas
+
+Moisture ingress through a polymer or foil wall is Fickian: the flux is proportional to the partial pressure difference across the wall. A WVTR measured at 38 °C / 90% RH is therefore rescaled to the storage condition by the ratio of the two water vapour partial pressures, and not by the ratio of the relative humidities alone.
+
+```
+p_sat(38 °C) = 6.63 kPa ; p = 6.63 x 0.90 = 5.967 kPa   (reference condition)
+p_sat(25 °C) = 3.17 kPa ; p = 3.17 x 0.60 = 1.902 kPa   (ratio 0.319)
+p_sat(30 °C) = 4.245 kPa; p = 4.245 x 0.75 = 3.184 kPa  (ratio 0.534)
+p_sat(40 °C) = 7.381 kPa; p = 7.381 x 0.75 = 5.536 kPa  (ratio 0.928)
+
+daily ingress (mg/day) = WVTR (g/m2/day) x area (m2) x 1000 x RH scaling factor
+saturation day         = desiccant useful capacity (mg) / daily ingress (mg/day)
+```
+
+Thermal acceleration follows Arrhenius: the rate constant of a single mechanism scales with exp(-Ea / R T). The acceleration factor between a reference temperature and an exposure temperature is the ratio of the two rate constants, and the equivalent duration is the exposure duration multiplied by that factor.
+
+```
+AF = exp[ (Ea / R) x (1 / T_ref - 1 / T_exp) ]     R = 8.3144626 J/mol/K, T in kelvin
+T = 25 -> 298.15 K ;  Ea = 83.14 kJ/mol ;  25 °C to 40 °C  ->  AF = 4.986
+60 days at 40 °C  ->  60 x 4.986 = 299 equivalent days at 25 °C
+Q10 (local) = exp[ (Ea / R) x (1 / T_ref - 1 / (T_ref + 10 K)) ]
+```
+
+Saturation vapour pressures used: 5 °C 0.872 kPa, 20 °C 2.339 kPa, 25 °C 3.17 kPa, 30 °C 4.245 kPa, 38 °C 6.63 kPa, 40 °C 7.381 kPa, 60 °C 19.94 kPa.
+
+## Container presets (WVTR at 38 °C / 90% RH)
+
+| Container | WVTR (g/m2/day) | Barrier area (m2) | Ingress at Zone II (mg/day) |
+| --- | --- | --- | --- |
+| Alu-Alu blister | 0.01 | 0.025 | 0.080 |
+| Monobloc aluminum tube / sealed glass | 0.04 | 0.02 | 0.255 |
+| High-barrier Mono-PE pouch | 0.5 | 0.025 | 3.985 |
+| Standard HDPE pill bottle | 1.2 | 0.022 | 8.416 |
+| Uncoated PLA / bio-laminate pouch | 30 | 0.025 | 239.100 |
+
+## Desiccant grades and useful capacity
+
+| Desiccant | Useful uptake | Thermodynamic note |
+| --- | --- | --- |
+| 4A molecular sieve | 18% w/w | Holds about 18% of its mass at humidity below 20% RH: the grade that keeps aw below 0.20. |
+| Silica gel (low-RH target <= 20% RH) | 10% w/w | About 10% useful uptake at 20% RH. The 20 to 25% often announced is reached near 50% RH, which does not hold aw below 0.20. |
+| None (0 g) | 0% w/w | No desiccant: the water activity of the headspace follows the ingress. |
+
+## ICH Q1A(R2) storage conditions
+
+| Condition | Temperature | Relative humidity | WVTR scaling factor |
+| --- | --- | --- | --- |
+| ICH Zone II — 25 °C / 60% RH | 25 °C | 60% | 0.3188 |
+| ICH Zone IVb — 30 °C / 75% RH | 30 °C | 75% | 0.5336 |
+| Accelerated — 40 °C / 75% RH | 40 °C | 75% | 0.9277 |
+| Raw unscaled WVTR (measured at the storage condition) | — | — | 1 |
+
+## Methodological limitations
+
+The model screens, it does not conclude. Loss on drying, water activity and the deliquescence relative humidity of a mixture are three distinct quantities: a powder at 2% loss on drying can still sit at a water activity above 0.50, and a salt blend deliquesces at its own RH0, often far below the zone humidity. The ingress estimate assumes a constant WVTR, a sealed closure and a headspace in equilibrium with the powder.
+
+Arrhenius assumes a single degradation mechanism with a constant activation energy, no phase change, and no glass transition in the range explored. Above the glass transition temperature Tg of an amorphous matrix, or when the mechanism changes, the linear scaling breaks and the accelerated result over- or under-states the real shelf life. A real stability protocol remains the reference: ICH Q1A(R2) timepoints, HPLC assay, degradation products and a mass balance.
+
+Related specifications: [AP-M28](https://actaprobata.org/specs/ap-m28/), [AP-M31](https://actaprobata.org/specs/ap-m31/),[AP-M32](https://actaprobata.org/specs/ap-m32/) · Pillar: [P4 · Formulation & Packaging Physics](https://actaprobata.org/pillars/formulation-physics/) · Tools: [COA PDF Inspector](https://actaprobata.org/coa-check/),[Label & Stoichiometry Scanner](https://actaprobata.org/scan/).
+
+---
+
+# Public Correction Log (/corrections-log)
+
+Canonical URL: https://actaprobata.org/corrections-log/
+
+Governance · v1.0 · Published 2026-12-27
+
+# Public Correction Log
+
+Every published change to a specification, a validator rule, an API artefact or a tool is recorded here with a version, a date and the primary sources that motivated it. An entry is never removed; a later entry may supersede it.
+
+Correction process: GitHub issues or pull requests on the two repositories, or editorial@actaprobata.org. Receipt acknowledged within 48 business hours; a factual error backed by a primary source is corrected or answered in the same window.
+
+## Chronological log
+
+Three entries at this date: the initial publication, the patch that followed an external technical review, and the closure of the taxonomy with six pillars, 42 specifications and five tools.
+
+| Version | Date | Scope | Classes of change | Primary sources |
+| --- | --- | --- | --- | --- |
+| v1.1.0 | 2026-12-27 | Taxonomy and tools | Closing pillars P5 and P6: the ten remaining specifications AP-M33 to AP-M42 are published, completing the six pillars and the 42 canonical identifiers with 0 scheduled.Launch of /stability-calc: WVTR moisture ingress scaled by the water vapour pressure ratio, desiccant saturation, and the Arrhenius acceleration factor.Launch of /corrections-log and of GOVERNANCE.md.All counters are computed from the single source; the machine artefacts are regenerated at build. | EUR-Lex · EFSA · USP · ISO · ICH Q1A(R2) |
+| v1.0.1 | 2026-12-27 | Corrections after external technical review | OpenCOA: a left-censored result below the LOQ is encoded as null with qualifier "<LOQ"; numeric zero is flagged and explained.OpenCOA: the maximum non-excluded exposure E = LOQ x serving is computed and compared with the AP-M05 benchmarks; the generic LOQ >= 0.5 mg/kg heuristic applies only when the daily serving mass is absent.OpenCOA: accreditation scope fields (matrix_method_in_scope, accreditation_scope_url) added; an ISO/IEC 17025 number alone does not prove the scope.Physics harmonisation between AP-M02 and /scan: size 00 capsule 0.95 mL, 520 to 760 mg at 0.55 to 0.80 g/mL, 900 to 950 mg only for dense mineral salts.AP-M12: UV-Vis is not intrinsically invalid; the boundary is the demonstrated selectivity of the validated method.AP-M14: label similarity and price gap are a documentary indicator, not proof of the absence of internal R&D.AP-M19: predatory venues distinguished from legitimate gold open access journals charging an APC.AP-M05, AP-M06, AP-M09, AP-M18, AP-M20: link to the bibliography auditor./audit: explicit legal status, primary source, date and population per jurisdiction, with the consultative ANSES opinion of 31 July 2024 (saisine 2023-SA-0165) as a draft-order reading.Counters generated from the single source (llms.txt generator); llms-full conversion no longer truncates text containing a comparison sign. | Commission Regulation (EU) 2023/915 · USP <2232> · California Proposition 65 list · ANSES saisine 2023-SA-0165 · BfR 006/2024 · ICH Q1A(R2) |
+| v1.0.0 | 2026-12-27 | Initial publication | Publication of the Charter and the four methodological guardrails.OpenCOA v1.0: specification, JSON Schema Draft 2020-12, generic example and validator; archived on Zenodo with DOI 10.5281/zenodo.25690121 (concept DOI 10.5281/zenodo.25690120).Launch of /coa-check (PDF inspector, client-side) and of the static API under /api/v1/ with its OpenAPI 3.1.0 description.Publication of the AP-M taxonomy and of the first specifications, pillars and tools. | OpenCOA v1.0 specification · Regulation (EU) No 1169/2011 · 21 CFR 101.36 · ISO/IEC 17025:2017 |
+
+## Policy
+
+The full process — open submission, the 48-business-hour acknowledgement, the disclosure of interests, the separation between documentary verification and any certification of safety, and the immutability of this log — is published in the governance document of the repository. Statuses used by the tools (PASS, WARN, FAIL, INFO) describe a document or a computation, never a product outcome.
+
+Funder and initiator: Maison XIX, declared in the [Charter](https://actaprobata.org/charter/), the site footer and the JSON-LD organization node. No advertising, no affiliate link, no paid seal.
+
+Related tools: [OpenCOA v1.0 validator](https://actaprobata.org/standards/opencoa/#validator) ·[COA PDF Inspector](https://actaprobata.org/coa-check/) · [Label & Stoichiometry Scanner](https://actaprobata.org/scan/) ·[Multi-Bottle Stack Auditor](https://actaprobata.org/audit/) ·[Bibliography & Citation Integrity Auditor](https://actaprobata.org/evidence-check/) ·[Stability Screening Calculator](https://actaprobata.org/stability-calc/).
 
 ---
 
@@ -677,6 +811,7 @@ The barrier pillar is deliberately physical. It does not judge label wording (pi
 - [COA PDF Inspector](https://actaprobata.org/coa-check/) — release assay date, batch traceability and method fields.
 - [Label & Stoichiometry Scanner](https://actaprobata.org/scan/) — delivery claims and declared doses.
 - [Multi-Bottle Stack Auditor](https://actaprobata.org/audit/) — cumulative actives across a stack.
+- [Stability Screening Calculator](https://actaprobata.org/stability-calc/) — WVTR moisture ingress, desiccant saturation and the Arrhenius acceleration factor.
 - [Forensic Taxonomy](https://actaprobata.org/taxonomy/) — the six pillars and the 42 canonical identifiers.
 
 ---
@@ -689,45 +824,45 @@ Pillar P5 · v1.0 · Published 2026-12-27
 
 # P5 · Regulatory & Cross-Border Safety
 
-Pillar P5 covers jurisdictional labelling adaptation, novel food status and the cross-border marketing of ingredients and claims that are not authorised in the destination market.
+Pillar P5 covers jurisdictional labelling adaptation, novel food status, the instruments that are mistaken for approvals, upper-limit accumulation, restricted substances and the law of health claims. Five specifications are published, AP-M33 to AP-M37.
 
 ## Scope of the pillar
 
-A lawful label in one jurisdiction can be an unlawful claim in another. Pillar P5 holds the specifications that separate a legitimate adaptation of labelling from an unauthorised claim: the EU list of permitted nutrition and health claims under Regulation (EC) No 1924/2006, the food supplement directive 2002/46/EC with its Annex I and Annex II, and the United States regime of structure and function statements with the disclaimer required by DSHEA and 21 CFR 101.93.
+A lawful label in one jurisdiction can be an unauthorised claim in another. Pillar P5 holds the specifications that separate a legitimate adaptation of labelling from an unauthorised claim or an unauthorised ingredient: the Union list of novel foods under Regulation (EU) 2015/2283, the health claim regimes of Regulation (EC) No 1924/2006 and of the United States, the food supplement directive 2002/46/EC, and the restriction machinery of Regulation (EC) No 1925/2006 Annex III.
 
-The pillar also addresses novel food status. An ingredient with no significant history of consumption in the Union before 15 May 1997 falls under Regulation (EU) 2015/2283 and requires an authorisation before it is placed on the market; the Union list of novel foods records the authorised substances, the conditions and the specifications, including purity criteria such as those set for synthetic beta-NMN by Regulation (EU) 2026/2732 or for L-ergothioneine by (EU) 2017/1281.
+The pillar also reads the instruments that circulate as proof of approval. A facility registration number, a cGMP certificate, a new dietary ingredient notification and the Japanese Foods with Function Claims notification each establish a different and narrower fact; AP-M34 places them in one table so that the wording printed on a product page can be matched to the instrument it invokes.
 
-Five specifications, AP-M33 to AP-M37, are reserved and scheduled. They are listed below without a page: a specification is published only when its text, tables and primary references are complete.
+All five identifiers, AP-M33 to AP-M37, are published with a full page. The pillar is complete in version 1.0 and no identifier is scheduled.
 
 Three questions structure the pillar. Which claims are permitted in the destination market, and in what wording; whether the ingredient has the status of a food, a food supplement ingredient, a novel food or an unauthorised substance; and whether the label adaptation consists in translating a wording or in importing a claim with no authorised equivalent.
 
-Novel food status is the narrowest filter. A substance without a significant history of consumption in the Union before 15 May 1997 requires an authorisation under Regulation (EU) 2015/2283, and the Union list records the specification, including purity and manufacturing conditions. A substance outside the list, or sold outside the conditions attached to an authorisation, cannot be regularised by a label.
+Novel food status is the narrowest filter. A substance without a significant history of consumption in the Union before 15 May 1997 requires an authorisation under Regulation (EU) 2015/2283, and the Union list of Implementing Regulation (EU) 2017/2470 records the specification, the maximum level per day and the conditions of use. A substance outside the list, or sold outside the conditions attached to an authorisation, cannot be regularised by a label. Article 26 adds a five-year data protection window, which is why a second applicant must rely on the first file or produce its own.
 
-The pillar keeps the third charter guardrail in view: legal adaptation between jurisdictions, such as rendering a United States structure and function statement within an authorised European claim, is a legitimate practice and not a finding.
+The pillar keeps the third charter guardrail in view: legal adaptation between jurisdictions, such as rendering a United States structure and function statement within an authorised European claim, is a legitimate practice and not a finding. What the pillar records is an ingredient or a claim that no regime authorises for the buyer it is served to.
 
-The Union list of novel foods is a public register: each entry gives the substance, the conditions of use and the specification it must meet. A claim that an ingredient is authorised is therefore checkable in one place, and the specification, not the label, is the reference document.
-
-Enforcement notices and border rejections are public and dated: an ingredient that is the subject of a rapid alert is a matter of record, not a matter of opinion, and the pillar treats the record as the reference.
+Upper limits form the quantitative side of the pillar. The EU NRV is a labelling reference, the EFSA UL a toxicological ceiling covering every source, and a national figure either a binding maximum or a recommendation; AP-M35 keeps the three apart and totals the intake of a stack, because the accumulation across four bottles is invisible on any single label.
 
 ## Specifications in this pillar
 
-No specification is published in version 1.0; five identifiers are scheduled.
+Five specifications are published in version 1.0; the pillar is complete and no identifier is scheduled.
 
 | ID | Title | Status |
 | --- | --- | --- |
-| AP-M33 | Scheduled — identifier reserved | Scheduled |
-| AP-M34 | Scheduled — identifier reserved | Scheduled |
-| AP-M35 | Scheduled — identifier reserved | Scheduled |
-| AP-M36 | Scheduled — identifier reserved | Scheduled |
-| AP-M37 | Scheduled — identifier reserved | Scheduled |
+| [AP-M33](https://actaprobata.org/specs/ap-m33/) | Cross-Border Regulatory Arbitrage (Unauthorized EU Novel Foods & US Claims Served to EU Buyers) | Published · v1.0 |
+| [AP-M34](https://actaprobata.org/specs/ap-m34/) | "FDA-Registered Facility" Illusions, Warehouse GMP Claims & Self-Notification Loopholes (DSHEA NDI / Japan FFC) | Published · v1.0 |
+| [AP-M35](https://actaprobata.org/specs/ap-m35/) | Silent Multi-Bottle Upper-Limit (UL) Accumulation & the "% NRV" Paradox | Published · v1.0 |
+| [AP-M36](https://actaprobata.org/specs/ap-m36/) | The "Zero Side Effects" Fallacy, CYP450/P-gp Interactions & Restricted Botanicals (EU Annex III) | Published · v1.0 |
+| [AP-M37](https://actaprobata.org/specs/ap-m37/) | Unauthorized Medical Claims, "On-Hold" Botanical Claims & Split-Post Influencer Laundering | Published · v1.0 |
 
 ## What the pillar does not cover
 
-The pillar does not treat jurisdictional differences as defects. A structure and function statement allowed in the United States that is reformulated for Europe within an authorised claim is a legitimate adaptation, not a finding. What the pillar records is a claim that no regime authorises, or an ingredient sold across borders that is not permitted in the destination market. Dosing arithmetic belongs to[P1](https://actaprobata.org/pillars/dosing/), laboratory evidence to [P2](https://actaprobata.org/pillars/coa-analytics/), study design to [P3](https://actaprobata.org/pillars/clinical-evidence/).
+The pillar does not treat jurisdictional differences as defects. A structure and function statement allowed in the United States that is reformulated for Europe within an authorised claim is a legitimate adaptation, not a finding. What the pillar records is a claim that no regime authorises, or an ingredient sold across borders that is not permitted in the destination market. Dosing arithmetic belongs to[P1](https://actaprobata.org/pillars/dosing/), laboratory evidence to [P2](https://actaprobata.org/pillars/coa-analytics/), study design to [P3](https://actaprobata.org/pillars/clinical-evidence/), stability and packaging to[P4](https://actaprobata.org/pillars/formulation-physics/).
 
 ## Tools
 
 - [Multi-Bottle Stack Auditor](https://actaprobata.org/audit/) — cumulative intakes against EFSA UL and binding national ceilings.
+- [Label & Stoichiometry Scanner](https://actaprobata.org/scan/) — label arithmetic and EU screening of declared actives.
+- [Bibliography & Citation Integrity Auditor](https://actaprobata.org/evidence-check/) — the study behind a claim.
 - [OpenCOA v1.0 validator](https://actaprobata.org/standards/opencoa/#validator).
 - [COA PDF Inspector](https://actaprobata.org/coa-check/).
 - [Forensic Taxonomy](https://actaprobata.org/taxonomy/) — the six pillars and the 42 canonical identifiers.
@@ -742,46 +877,43 @@ Pillar P6 · v1.0 · Published 2026-12-27
 
 # P6 · Commercial & Authority Patterns
 
-Pillar P6 covers commitment and cancellation practices around recurring supply, and the authority-signalling patterns used to support a formula.
+Pillar P6 covers the commercial signals that stand in for evidence: a trademark read as a patent, a badge read as a test, a review score read as an outcome, a subscription read as a discount and a struck-through price read as a prior price. Five specifications are published, AP-M38 to AP-M42.
 
 ## Scope of the pillar
 
-A subscription is a contract, and a contract can be read. Pillar P6 holds the specifications that distinguish a transparent supply cycle, priced per day and cancellable at will, from the patterns that bind a buyer without a clear exit: renewal that is not announced, cancellation that requires a telephone call or a letter, a minimum commitment buried after the first screen.
+A commercial pattern is a practice that is measurable from public material and that changes the reading of a product without changing its composition. The pillar holds the five specifications that describe such patterns and the legal instrument each one meets: trade mark and patent registers, origin labelling, editorial advertising, consumer reviews, subscription contracts and price reduction announcements.
 
-The pillar reads two kinds of public evidence. The terms of service and the checkout flow give the commitment structure: billing period, renewal notice, cancellation route. The price per daily dose gives the commercial comparison between formulas with the same panel. The authority side is documentary too: an endorsement is identified by its author, its qualification and the arrangement behind it.
+All five identifiers, AP-M38 to AP-M42, are published with a full page. The pillar is complete in version 1.0 and no identifier is scheduled.
 
-Five specifications, AP-M38 to AP-M42, are reserved and scheduled. They are listed below without a page: a specification is published only when its text, tables and primary references are complete.
+The first specification separates three signals of authority: the trademark sign on a blend name, the geographic halo of the flag and the pharmacy shelf. Each corresponds to a register or a rule, and none of them is an approval, an invention or a clinical evaluation. Implementing Regulation (EU) 2018/775 and the Swiss rules on indications of source give the origin question an exact arithmetic.
 
-The method is documentary and uses public pages. A subscription page states a billing period, a renewal notice and a cancellation route; the same three elements are read on the checkout screen and in the terms of service. A cycle of thirty or ninety days that is announced and freely cancellable is recorded as transparent and stays outside the findings of the pillar.
+The second and third specifications treat the mediated forms of endorsement: press badges, licensed awards and affiliate rankings, then the review ecosystem with its solicitation timing, incentives, generated text and selective removal. Directive 2005/29/EC Annex I point 11, Directive (EU) 2019/2161 Annex I points 23b and 23c, the FTC Endorsement Guides and 16 CFR Part 465 provide the tests.
 
-Authority claims follow the same rule: an endorsement has an author, a qualification and an arrangement. An expert statement that discloses its basis is a normal testimonial; an endorsement presented as independent while a payment exists is the pattern the pillar will specify when its text is published.
+The last two specifications are contractual and price-related. AP-M41 reads subscription patterns against Directive 2011/83/EU and the national rules on three-click termination; AP-M42 reads price announcements against Directive 98/6/EC Article 6a, which requires the lowest price of the preceding thirty days to be stated. The fourth charter guardrail applies to both: a transparent multi-month supply cycle, or a promotion backed by a real prior price, is legitimate and is not a finding.
 
-The pillar is the last of the six because it depends on the other five: a price per daily dose needs the stoichiometry and the certificate, and a claim about research needs the clinical pillar. Identifiers AP-M38 to AP-M42 are reserved for the commitment, cancellation, pricing, endorsement and disclosure classes.
-
-The terms of service are part of the record of a supply relationship. Where a renewal clause is described in one line and a cancellation route in another, both are public statements that can be compared with the checkout screen. The pillar compares documents and leaves the intention of the seller outside its scope.
-
-A disclosure is read the way a price is read: as a figure with a date and a source. An endorsement page that names the author, the qualification and the arrangement gives a reader three fields to check; a page that shows a photograph alone gives one. The pillar records those fields with the date of the reading.
+The method is documentary and uses public pages. A subscription page states a billing period, a renewal notice and a termination route; the same three elements are read on the checkout screen and in the terms of service. The pillar records practices, not intentions, and it compares documents and leaves the intention of the seller outside its scope.
 
 ## Specifications in this pillar
 
-No specification is published in version 1.0; five identifiers are scheduled.
+Five specifications are published in version 1.0; the pillar is complete and no identifier is scheduled.
 
 | ID | Title | Status |
 | --- | --- | --- |
-| AP-M38 | Scheduled — identifier reserved | Scheduled |
-| AP-M39 | Scheduled — identifier reserved | Scheduled |
-| AP-M40 | Scheduled — identifier reserved | Scheduled |
-| AP-M41 | Scheduled — identifier reserved | Scheduled |
-| AP-M42 | Scheduled — identifier reserved | Scheduled |
+| [AP-M38](https://actaprobata.org/specs/ap-m38/) | Manufactured Authority: Unpatented "™" Complexes, Origin Halos & the "Pharmacy Halo" | Published · v1.0 |
+| [AP-M39](https://actaprobata.org/specs/ap-m39/) | Pay-to-Play Media Badges ("As Seen In"), Licensed Awards & Undisclosed Affiliate Rankings | Published · v1.0 |
+| [AP-M40](https://actaprobata.org/specs/ap-m40/) | Review Ecosystem Distortion (Day-7 Solicitation, Incentivized Reviews, AI Generation & Selective Suppression) | Published · v1.0 |
+| [AP-M41](https://actaprobata.org/specs/ap-m41/) | Subscription Lock-In Dark Patterns, Asymmetric Cancellation & True 90-Day Clinical-Dose Cost | Published · v1.0 |
+| [AP-M42](https://actaprobata.org/specs/ap-m42/) | Narrative Pricing, Reference-Price Inflation (Omnibus 30-Day Rule), Permanent Discounts & Covert Shrinkflation | Published · v1.0 |
 
 ## What the pillar does not cover
 
-Guardrail 4 of the charter bounds this pillar: a 30-day or 90-day supply cycle that is announced and freely cancellable is not a finding. The specification treats hidden commitment and obstructed cancellation, not the existence of a subscription. Manufacturing arrangements belong to [P2](https://actaprobata.org/pillars/coa-analytics/), claim wording to [P5](https://actaprobata.org/pillars/regulatory/), and the arithmetic of the dose to[P1](https://actaprobata.org/pillars/dosing/).
+Guardrail 4 of the charter bounds this pillar: a 30-day or 90-day supply cycle that is announced and freely cancellable is not a finding, and the pillar reads hidden commitment and obstructed cancellation rather than the existence of a subscription. Composition and dose arithmetic belong to [P1](https://actaprobata.org/pillars/dosing/), the certificate to [P2](https://actaprobata.org/pillars/coa-analytics/), study design to[P3](https://actaprobata.org/pillars/clinical-evidence/), packaging physics to[P4](https://actaprobata.org/pillars/formulation-physics/), and regulatory status to[P5](https://actaprobata.org/pillars/regulatory/).
 
 ## Tools
 
-- [OpenCOA v1.0 validator](https://actaprobata.org/standards/opencoa/#validator).
-- [COA PDF Inspector](https://actaprobata.org/coa-check/).
+- [Multi-Bottle Stack Auditor](https://actaprobata.org/audit/) — cumulative intakes, duplicates and the 90-day cost of a stack.
+- [Bibliography & Citation Integrity Auditor](https://actaprobata.org/evidence-check/) — evidence tier of a cited study.
+- [Label & Stoichiometry Scanner](https://actaprobata.org/scan/) — declared composition and dose ratio.
 - [Forensic Taxonomy](https://actaprobata.org/taxonomy/) — the six pillars and the 42 canonical identifiers.
 
 ---
@@ -2606,7 +2738,7 @@ The specification does not declare a blend invalid because it contains a reactiv
 - [ICH quality guidelines](https://www.ich.org/page/quality-guidelines) — Q3C residual solvents and related chapters.
 - [European Pharmacopoeia (EDQM)](https://www.edqm.eu/en/european-pharmacopoeia) — loss on drying, water activity and oral dosage forms.
 
-Pillar: [P4 · Formulation & Packaging Physics](https://actaprobata.org/pillars/formulation-physics/) · Neighbouring specifications: [AP-M25](https://actaprobata.org/specs/ap-m25/), [AP-M29](https://actaprobata.org/specs/ap-m29/),[AP-M31](https://actaprobata.org/specs/ap-m31/) · Tools: [COA PDF Inspector](https://actaprobata.org/coa-check/),[Multi-Bottle Stack Auditor](https://actaprobata.org/audit/).
+Pillar: [P4 · Formulation & Packaging Physics](https://actaprobata.org/pillars/formulation-physics/) · Neighbouring specifications: [AP-M25](https://actaprobata.org/specs/ap-m25/), [AP-M29](https://actaprobata.org/specs/ap-m29/),[AP-M31](https://actaprobata.org/specs/ap-m31/) · Tools: [Stability Screening Calculator](https://actaprobata.org/stability-calc/), [COA PDF Inspector](https://actaprobata.org/coa-check/),[Multi-Bottle Stack Auditor](https://actaprobata.org/audit/).
 
 ---
 
@@ -2789,7 +2921,7 @@ The specification does not rank packaging as good or bad. It compares three meas
 - [ICH Q1A(R2)](https://database.ich.org/sites/default/files/Q1A%28R2%29%20Guideline.pdf) — Stability Testing of New Drug Substances and Products, climatic zones.
 - [European Pharmacopoeia (EDQM)](https://www.edqm.eu/en/european-pharmacopoeia) — container and closure materials.
 
-Pillar: [P4 · Formulation & Packaging Physics](https://actaprobata.org/pillars/formulation-physics/) · Neighbouring specifications: [AP-M29](https://actaprobata.org/specs/ap-m29/), [AP-M30](https://actaprobata.org/specs/ap-m30/),[AP-M32](https://actaprobata.org/specs/ap-m32/) · Tools: [Label & Stoichiometry Scanner](https://actaprobata.org/scan/),[COA PDF Inspector](https://actaprobata.org/coa-check/).
+Pillar: [P4 · Formulation & Packaging Physics](https://actaprobata.org/pillars/formulation-physics/) · Neighbouring specifications: [AP-M29](https://actaprobata.org/specs/ap-m29/), [AP-M30](https://actaprobata.org/specs/ap-m30/),[AP-M32](https://actaprobata.org/specs/ap-m32/) · Tools: [Stability Screening Calculator](https://actaprobata.org/stability-calc/), [Label & Stoichiometry Scanner](https://actaprobata.org/scan/),[COA PDF Inspector](https://actaprobata.org/coa-check/).
 
 ---
 
@@ -2850,5 +2982,652 @@ The specification does not require amber glass for every formula. It asks which 
 - [ICH Q1A(R2)](https://database.ich.org/sites/default/files/Q1A%28R2%29%20Guideline.pdf) — Stability Testing of New Drug Substances and Products.
 - [European Pharmacopoeia (EDQM)](https://www.edqm.eu/en/european-pharmacopoeia) — container light transmission and photostability chapters.
 
-Pillar: [P4 · Formulation & Packaging Physics](https://actaprobata.org/pillars/formulation-physics/) · Neighbouring specifications: [AP-M27](https://actaprobata.org/specs/ap-m27/), [AP-M31](https://actaprobata.org/specs/ap-m31/),[AP-M30](https://actaprobata.org/specs/ap-m30/) · Tools: [COA PDF Inspector](https://actaprobata.org/coa-check/),[Bibliography & Citation Integrity Auditor](https://actaprobata.org/evidence-check/).
+Pillar: [P4 · Formulation & Packaging Physics](https://actaprobata.org/pillars/formulation-physics/) · Neighbouring specifications: [AP-M27](https://actaprobata.org/specs/ap-m27/), [AP-M31](https://actaprobata.org/specs/ap-m31/),[AP-M30](https://actaprobata.org/specs/ap-m30/) · Tools: [Stability Screening Calculator](https://actaprobata.org/stability-calc/), [COA PDF Inspector](https://actaprobata.org/coa-check/),[Bibliography & Citation Integrity Auditor](https://actaprobata.org/evidence-check/).
+
+---
+
+# AP-M33 · Cross-Border Regulatory Arbitrage (Unauthorized EU Novel Foods & US Claims Served to EU Buyers)
+
+Canonical URL: https://actaprobata.org/specs/ap-m33/
+
+AP-M33 · Pillar P5 · v1.0 · Published 2026-12-27
+
+# AP-M33 · Cross-Border Regulatory Arbitrage (Unauthorized EU Novel Foods & US Claims Served to EU Buyers)
+
+Regulation (EU) 2015/2283 and the Union list of Implementing Regulation (EU) 2017/2470 fix which novel foods may be placed on the Union market, at which maximum level and under which conditions. A storefront in another jurisdiction serving a Union buyer is judged on the law of the destination.
+
+## 01 · Technical Definition
+
+A novel food is a food not consumed to a significant degree within the Union before 15 May 1997. Regulation (EU) 2015/2283 requires an authorisation before it is placed on the Union market, and the authorisation appears as an entry in the Union list held by Implementing Regulation (EU) 2017/2470: the food, the maximum level per day, the form permitted and the conditions of use.
+
+Regulatory arbitrage is the sale, into a jurisdiction, of an ingredient or a claim that this jurisdiction does not authorise, on the basis that the storefront, the company or the hosting server sits elsewhere. The mechanism does not depend on the intention attributed to the seller: the ingredient appears on the label of a product shipped to the Union, or the claim is printed on the page the Union buyer reads.
+
+## 02 · Arithmetic or Regulatory Mechanism
+
+Two lists decide the case. The first is the list of authorised novel foods with their ceiling per day; the second is the list of ingredients sold on .com domains that do not appear in the Union list at all. Article 26 adds a time dimension: data protection of five years from the date of authorisation, during which a second applicant must rely on the first applicant's data or produce its own.
+
+| Ingredient | Union status | Maximum level per day | Note |
+| --- | --- | --- | --- |
+| beta-Nicotinamide mononucleotide (NMN) | Authorised under (EU) 2026/2732, applicable 4 January 2027 | 300 mg | Equivalent to 109.7 mg of nicotinamide on a molar basis; data protection until 4 January 2032 |
+| Nicotinamide riboside chloride | Authorised | 300 mg | Conditions of use fixed in the Union list |
+| L-ergothioneine | Authorised, synthetic form only | 30 mg | The extracted natural form is not covered by the authorisation |
+| Pyrroloquinoline quinone (PQQ) disodium salt | Authorised | 20 mg | Identity ratio fixed by the authorising regulation |
+| Astaxanthin | Authorised | 8 mg | Ceiling above 14 years in Regulation (EU) 2023/1581 |
+| Urolithin A, fisetin, pterostilbene, nicotinamide riboside hydrogen malate | Not in the Union list | — | Sold online to Union residents; no authorised entry |
+
+The same page also carries claims. A claim authorised in the United States under DSHEA, or written as a structure and function statement, remains unauthorised in the Union where it does not appear in the Union list of Regulation (EC) No 1924/2006. The storefront thus combines two separate mismatches, the ingredient and the wording.
+
+Two jurisdictions left the Union framework and now apply their own lists: the United Kingdom through the Food Standards Agency register, and Switzerland through the FSVO/OSAV rules on novel foods. The three lists differ, and an ingredient authorised by the FSA or the FSVO is not thereby authorised in the Union.
+
+## 03 · Objective Verification Signals
+
+The verification is a lookup: the ingredient name on the shipped product against the Union list, then the claim against the authorised list, then the destination of the order.
+
+- The ingredient checked in the Union list of Implementing Regulation (EU) 2017/2470, with its entry date.
+- The maximum level per day and the conditions of use, compared with the declared dose per serving.
+- The Article 26 data protection window and the date of authorisation where a second applicant is involved.
+- The shipping destination and the currency served, at the point of sale, not the address of the corporate site.
+- The claim list applied to the wording served to the Union buyer (Regulation (EC) No 1924/2006).
+
+The [Label & Stoichiometry Scanner](https://actaprobata.org/scan/) screens a pasted label against the Union ceilings; the[Bibliography & Citation Integrity Auditor](https://actaprobata.org/evidence-check/) classifies the study cited for a novel-food claim.
+
+## 04 · Legitimate Exceptions & Boundaries
+
+Localising a product is legitimate and ordinary. A manufacturer that adapts formulas, doses and claim sets to market it sells in the European Union, the United Kingdom, Switzerland and the United States differently, with a separate storefront, a separate label and the dosage permitted in each, applies the law of each destination. That is a compliance architecture, not an arbitrage.
+
+The boundary is crossed where the adaptation is only visual. A page that keeps an unauthorised novel food in the cart of a Union buyer, or that prints an unauthorised claim in the Union locale, is arbitrage whatever the corporate structure. The test is not where the company sits; it is what the Union buyer can buy and read.
+
+A second legitimate case is the traditional food from a third country notified to a competent authority, where the notification has been accepted and its safety history is documented. The notification is a different route from authorisation and carries its own conditions.
+
+## 05 · Primary References
+
+- [Regulation (EU) 2015/2283](https://eur-lex.europa.eu/eli/reg/2015/2283/oj) — novel foods, Article 26 data protection.
+- [Implementing Regulation (EU) 2017/2470](https://eur-lex.europa.eu/eli/reg_impl/2017/2470/oj) — Union list of authorised novel foods.
+- [Commission Implementing Regulation (EU) 2026/2732](https://eur-lex.europa.eu/eli/reg_impl/2026/2732/oj) — beta-NMN entry.
+- A conversion and ceiling aid is maintained separately at[xix.maison/en/dossiers/eu-novel-food-limits](https://xix.maison/en/dossiers/eu-novel-food-limits)(Union list ceilings, per day).
+
+Pillar: [P5 · Regulatory & Cross-Border Safety](https://actaprobata.org/pillars/regulatory/) · Neighbouring specifications:[AP-M34](https://actaprobata.org/specs/ap-m34/), [AP-M36](https://actaprobata.org/specs/ap-m36/), [AP-M37](https://actaprobata.org/specs/ap-m37/) · Tools: [Label & Stoichiometry Scanner](https://actaprobata.org/scan/), [Bibliography & Citation Integrity Auditor](https://actaprobata.org/evidence-check/).
+
+---
+
+# AP-M34 · "FDA-Registered Facility" Illusions, Warehouse GMP Claims & Self-Notification Loopholes (DSHEA NDI / Japan FFC)
+
+Canonical URL: https://actaprobata.org/specs/ap-m34/
+
+AP-M34 · Pillar P5 · v1.0 · Published 2026-12-27
+
+# AP-M34 · "FDA-Registered Facility" Illusions, Warehouse GMP Claims & Self-Notification Loopholes (DSHEA NDI / Japan FFC)
+
+A facility registration number is an administrative entry under 21 CFR Part 1 Subpart H, not an approval of any product. cGMP under 21 CFR Part 111, a new dietary ingredient notification under 21 U.S.C. 350b and the Japanese Foods with Function Claims notification are three further instruments, each with its own scope.
+
+## 01 · Technical Definition
+
+Four documents circulate on supplement pages with the same visual weight: a registration number, a GMP certificate, an ingredient notification and a foreign claim system. Each answers a different question, and none of them is a marketing authorisation. Reading them requires the scope printed on the document and the name of the site it covers.
+
+The FDA registration obligation flows from 21 U.S.C. 350d and 21 CFR Part 1, Subpart H: a facility that manufactures, processes, packs or holds food for consumption in the United States files its name and address every two years. The rule states that registration does not imply approval, and the agency prohibits presenting registration as an endorsement, certification or approval of a product.
+
+## 02 · Arithmetic or Regulatory Mechanism
+
+The table places the four instruments against the question each one answers and the wording each one does not support.
+
+| Instrument | Legal basis | What it establishes | What it does not establish |
+| --- | --- | --- | --- |
+| FDA facility registration | 21 U.S.C. 350d; 21 CFR Part 1, Subpart H | The name and address of the site are on file with the agency | No approval, no certification, no evaluation of any product |
+| cGMP manufacturing | 21 CFR Part 111 | Identity, purity, strength and composition controls on the manufactured lot | A warehouse or distribution certificate proves none of these controls |
+| New dietary ingredient notification | 21 U.S.C. 350b; 21 CFR 190.6 | The manufacturer notified the agency of the safety basis for the ingredient | Self-affirmed GRAS, a conventional food status, does not replace the notification |
+| Japan Foods with Function Claims (FFC) | Food Labelling Act, Foods with Function Claims system | Prior notification to the Consumer Affairs Agency, under the company's responsibility | No pre-market evaluation of efficacy by the State, unlike a FOSHU approval |
+
+The two most frequent conflations follow from this table. A warehouse certificate covering storage and distribution is read against 21 CFR Part 111, which addresses manufacturing controls and the identity and potency testing of each batch; the two scopes do not overlap. A self-affirmed GRAS statement covers a substance added to conventional food; a dietary ingredient marketed before 15 October 1994 is a different category, and an ingredient first marketed after that date requires either a notification or a full safety record.
+
+In Japan, the distinction between FOSHU and FFC is the level of State involvement. FOSHU approvals follow a review, and products carry the FOSHU seal; FFC notifications are filed before sale and the company itself holds the scientific dossier. Both are legitimate regimes, and the label states which one applies.
+
+## 03 · Objective Verification Signals
+
+Five elements on the certificate or the page decide which instrument is being claimed: the scope, the site, the date, the reference number and the wording used next to it.
+
+- The registration number and the site named against the facility named on the same page.
+- The scope of a GMP certificate: manufactured, packed, stored or distributed.
+- The validity date of the certificate and the audit cycle it belongs to.
+- The notification reference for a new dietary ingredient, and the agency acknowledgement.
+- For Japanese products: the FFC notification number and the wording of the function claim beneath it.
+
+The [COA PDF Inspector](https://actaprobata.org/coa-check/) reads the certificate for the site, the scope and the date; the[Label & Stoichiometry Scanner](https://actaprobata.org/scan/) records the claim wording printed on the page.
+
+## 04 · Legitimate Exceptions & Boundaries
+
+Third-party cGMP audits are the honest substitute for a registration number. A certificate issued under NSF/ANSI 455-2, a USP verification or an FSSC 22000 audit, tied to the actual manufacturing site, with a validity date and a published scope, tells the reader what was audited, by whom and when. The same test applies to a contract manufacturer: the site named must be the site that made the lot.
+
+A disclosed NDIN acknowledgement or a FOSHU approval number is a second legitimate case, because it can be checked in the agency records and it states its own scope. The specification does not treat a small dossier as a defect; it records which evaluation, if any, took place.
+
+A registered facility that prints the registration number with the plain words required by the rule, without any claim of approval, is compliant and readable. The boundary is the word approval, certified or inspected when no inspection and no certification support it.
+
+## 05 · Primary References
+
+- [21 CFR Part 1, Subpart H](https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-1/subpart-H) — registration of food facilities.
+- [21 CFR Part 111](https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-111) — current good manufacturing practice in manufacturing, packaging, labelling or holding operations.
+- [21 CFR Part 190](https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-190) — new dietary ingredient notifications.
+- [Consumer Affairs Agency of Japan](https://www.caa.go.jp/policies/policy/food_labeling/foods_with_function_claims/index.html) — Foods with Function Claims notification system.
+
+Pillar: [P5 · Regulatory & Cross-Border Safety](https://actaprobata.org/pillars/regulatory/) · Neighbouring specifications:[AP-M33](https://actaprobata.org/specs/ap-m33/), [AP-M37](https://actaprobata.org/specs/ap-m37/), [AP-M14](https://actaprobata.org/specs/ap-m14/) · Tools: [COA PDF Inspector](https://actaprobata.org/coa-check/), [Label & Stoichiometry Scanner](https://actaprobata.org/scan/).
+
+---
+
+# AP-M35 · Silent Multi-Bottle Upper-Limit (UL) Accumulation & the "% NRV" Paradox
+
+Canonical URL: https://actaprobata.org/specs/ap-m35/
+
+AP-M35 · Pillar P5 · v1.0 · Published 2026-12-27
+
+# AP-M35 · Silent Multi-Bottle Upper-Limit (UL) Accumulation & the "% NRV" Paradox
+
+The EU NRV is a labelling reference, the EFSA UL a toxicological ceiling covering every source, and a national limit either a binding maximum or a recommendation. A percentage of NRV says nothing about safety, and four bottles taken together can pass a ceiling that no single label crosses.
+
+## 01 · Technical Definition
+
+Three quantities share a page and are read as one. The Nutrient Reference Value of Regulation (EU) No 1169/2011, Annex XIII, is the denominator of the percentage printed on the label; it was set for labelling, not for safety and not as an optimum. The Tolerable Upper Intake Level of EFSA is the highest total intake from all sources that is unlikely to cause harm over a lifetime; it is a toxicological reference, not a legal ceiling. A national limit is a rule written by a member state, and its legal force depends on the instrument that adopted it.
+
+The paradox follows from mixing the scales. Vitamin D at 100 µg, the EFSA UL, equals 2,000% of the 5 µg NRV, while zinc at 25 mg, the EFSA UL, equals 250% of the 10 mg NRV. A label showing 250% looks safer than a label showing 2,000%, yet both sit exactly at the same kind of ceiling.
+
+## 02 · Arithmetic or Regulatory Mechanism
+
+Intake is additive across products. The table totals five nutrients over a stack of four bottles: a multivitamin, a B complex, an immunity formula and a magnesium product, each at its declared dose per day.
+
+| Nutrient | Multivitamin | B complex | Immunity | Magnesium | Total | % NRV | EFSA UL or Safe Level |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Vitamin B6 | 2 mg | 10 mg | 2 mg | — | 14 mg | 1,000% | 12 mg |
+| Zinc | 10 mg | — | 15 mg | — | 25 mg | 250% | 25 mg |
+| Vitamin D3 | 25 µg | — | 25 µg | — | 50 µg | 1,000% | 100 µg |
+| Selenium | 55 µg | — | 100 µg | — | 155 µg | 282% | 255 µg |
+| Magnesium | 80 mg | — | — | 200 mg | 280 mg | 75% | 250 mg |
+
+Two readings follow. The total for vitamin B6 exceeds the EFSA UL of 12 mg per day, which the v11 summary lowered; zinc reaches its upper level exactly; magnesium passes the 250 mg figure that applies to dissociable salts taken outside food. No single bottle showed a warning, and the percentage of NRV never exceeded a threshold, because the NRV is not a safety threshold.
+
+The tolerance guidance used by European enforcement adds a second layer: a declared content may deviate by up to 50% above the label for vitamins and 45% for minerals. That tolerance protects the label from analytical variation; it does not raise a legal ceiling, and it never overrides a binding statutory maximum.
+
+The EFSA v11 summary also lowered other figures relevant to a stack: selenium at 255 µg per day, iron with a safe level of 40 mg, folates added at 1,000 µg, and magnesium at 250 mg for dissociable salts in supplements. National limits sit on top: Germany BfR 006/2024 is a non-binding recommendation, the French benchmark is administrative with the consultative ANSES opinion of 2023-SA-0165 on a draft order, while Luxembourg from August 2026 and Switzerland VNem (RS 817.022.14) are binding maxima. Directive 2002/46/EC Article 5 provides for harmonised maximum amounts, announced for the first quarter of 2028.
+
+## 03 · Objective Verification Signals
+
+The verification needs the label of every product in the stack and the three scales kept apart.
+
+- The declared amount per serving and the number of servings taken per day, for each product.
+- The sum per nutrient across the stack, computed before any comparison.
+- The percentage of NRV, recorded as a labelling ratio only.
+- The EFSA UL or Safe Level of the v11 summary, with its date.
+- The national limit applicable where the product is sold, with its legal status.
+
+The [Multi-Bottle Stack Auditor](https://actaprobata.org/audit/) performs the summation against the EFSA UL and the four national tables; the [Label & Stoichiometry Scanner](https://actaprobata.org/scan/) reads a single label for its declared doses.
+
+## 04 · Legitimate Exceptions & Boundaries
+
+A stack that stays below the EFSA UL is consistent with the toxicological ceiling, though that says nothing about adequacy: the UL is a ceiling, not a target. A national figure exceeded where the instrument is a recommendation is recorded as a reading of that recommendation and not as a breach; only a binding maximum, or an EFSA UL, is reported as an exceeded level.
+
+Differences between jurisdictions are also legitimate. A Luxembourg maximum and a German recommendation answer different legal questions on the same nutrient, and the same stack can be compliant in one and above a non-binding recommendation in the other. The specification keeps the two columns distinct rather than merging them into one line.
+
+Finally, the tolerance guidance is not a licence. A product may analyse a few percent above its declared content and stay within the tolerance; where that same excess crosses a binding maximum, the maximum wins.
+
+## 05 · Primary References
+
+- [Directive 2002/46/EC](https://eur-lex.europa.eu/eli/dir/2002/46/oj) — food supplements, Article 5 on maximum amounts.
+- [Regulation (EU) No 1169/2011](https://eur-lex.europa.eu/eli/reg/2011/1169/oj) — Annex XIII nutrient reference values.
+- [EFSA — Tolerable upper intake levels](https://www.efsa.europa.eu/en/topics/topic/tolerable-upper-intake-levels) (summary report v11, August 2025).
+- A cumulative intake calculator is maintained separately at[xix.maison/en/tools/eu-vitamin-mineral-limit-checker](https://xix.maison/en/tools/eu-vitamin-mineral-limit-checker)(EU ceilings, per day).
+
+Pillar: [P5 · Regulatory & Cross-Border Safety](https://actaprobata.org/pillars/regulatory/) · Neighbouring specifications:[AP-M02](https://actaprobata.org/specs/ap-m02/), [AP-M05](https://actaprobata.org/specs/ap-m05/), [AP-M36](https://actaprobata.org/specs/ap-m36/) · Tools: [Multi-Bottle Stack Auditor](https://actaprobata.org/audit/), [Label & Stoichiometry Scanner](https://actaprobata.org/scan/).
+
+---
+
+# AP-M36 · The "Zero Side Effects" Fallacy, CYP450/P-gp Interactions & Restricted Botanicals (EU Annex III)
+
+Canonical URL: https://actaprobata.org/specs/ap-m36/
+
+AP-M36 · Pillar P5 · v1.0 · Published 2026-12-27
+
+# AP-M36 · The "Zero Side Effects" Fallacy, CYP450/P-gp Interactions & Restricted Botanicals (EU Annex III)
+
+Regulation (EC) No 1925/2006 Article 8 allows the Union to prohibit or restrict a substance added to food, and Annex III records the prohibitions, the restrictions and the substances under scrutiny. A botanical status does not place an active outside that list, nor outside pharmacokinetic interactions.
+
+## 01 · Technical Definition
+
+Annex III has three parts. Part A lists substances whose addition to food is prohibited; Part B lists substances whose use is restricted to stated conditions; Part C lists substances under Union scrutiny, for which the Commission has requested a safety assessment. A substance in Part A cannot be sold in any amount, a substance in Part B carries a quantified limit and mandatory warnings, and Part C is a monitoring list rather than an authorisation.
+
+Article 8 is activated by a Member State or by the Commission, on the basis of safety concerns raised by national surveillance. National nutrivigilance systems (ANSES in France, BfR in Germany, the Dutch DTU network) report and transmit those concerns; they are the observation layer, while Annex III is the legal instrument.
+
+## 02 · Arithmetic or Regulatory Mechanism
+
+| Substance or active | Instrument | Status | Quantified condition |
+| --- | --- | --- | --- |
+| Monacolins from red yeast rice | Commission Regulation (EU) 2026/2677 | Annex III Part A, prohibited | Published 9 December 2026, applicable 29 December 2026 |
+| Green tea catechins | Commission Regulation (EU) 2022/2340 | Annex III Part B, restricted | EGCG below 800 mg per day, with mandatory warnings |
+| Hydroxyanthracene derivatives | Commission Regulation (EU) 2021/468 | Restricted; partly annulled in November 2024 | Aloe-emodin, emodin, danthron, rhein limits; litigation and follow-up pending |
+| Ashwagandha | National measures and alerts | Prohibited in Denmark; ANSES opinion April 2024; BfR 39/2024; Dutch TRIS 2026/0486/NL | National divergence, no Union-wide prohibition |
+| Curcumin with enhanced bioavailability | ANSES opinion, June 2022 | Safety alert on forms with increased absorption | Classical extract stated at 153 mg per day |
+
+Two readings are factual and often omitted. First, the partial annulment by the General Court of the European Union in November 2024 removed part of the Commission regulation on hydroxyanthracene derivatives and left the rest standing; the regulatory file is not closed and national restrictions remain. Second, an ingredient that is not in Annex III is not thereby shown safe: it may be under national alert, under a procedure opened under Article 8, or under restriction in a single member state.
+
+Interactions follow a separate mechanism. Many botanicals and purified actives modulate drug-metabolising enzymes and transporters, raising or lowering the exposure of a concomitant medicine without any change in its dose.
+
+| Class | Mechanism | Consequence |
+| --- | --- | --- |
+| Vitamin K with vitamin K antagonists | Pharmacodynamic competition | Loss of INR control; the label must name the interaction |
+| Serotonergic actives with SSRIs or MAO inhibitors | Additive serotonin | Serotonin syndrome risk; exclusion in pregnancy and with these medicines |
+| Divalent cations (zinc, iron, calcium) with levothyroxine | Luminal chelation | Reduced absorption; dose spacing stated on the label |
+| St John's wort | Induction of CYP3A4 and P-glycoprotein | Reduced exposure of many medicines; explicit contraindication warnings |
+| Berberine, piperine | Modulation of CYP450, UGT and P-gp | Altered exposure of concomitant drugs |
+
+A claim of "zero side effects" is therefore a statement about an observation window, not a property of a substance: it shows that no adverse event was recorded in the sample studied, during the period of the study, at the dose tested. It describes nothing about interaction classes or about a concomitant medicine.
+
+## 03 · Objective Verification Signals
+
+Six checks are available on the label and in the public registers.
+
+- The substance checked in Annex III of Regulation (EC) No 1925/2006, part by part.
+- For green tea extract: the EGCG amount per day against the 800 mg ceiling and the warnings required.
+- For red yeast rice: the presence of monacolins, prohibited from 29 December 2026.
+- The national alert status of a botanical (Denmark on ashwagandha, ANSES and BfR opinions).
+- The contraindication and interaction statements printed on the label, and their wording.
+- For a "zero side effects" claim: the study duration, dose and population behind it.
+
+The [Multi-Bottle Stack Auditor](https://actaprobata.org/audit/) lists the actives of a stack and screens deterministic interaction patterns; the [Bibliography & Citation Integrity Auditor](https://actaprobata.org/evidence-check/) classifies the study cited for a tolerance or safety statement.
+
+## 04 · Legitimate Exceptions & Boundaries
+
+A product that prints its contraindications, its interaction warnings and the medicines involved is inside the boundary even when it contains a flagged botanical; the disclosure is what the reader needs. Excluding an active that is under national alert or in Annex III is the other legitimate choice, and it is visible in the composition.
+
+A negative adverse event report is a legitimate part of a dossier, provided the duration, the dose and the sample are stated and the wording stays descriptive. The specification does not ask a brand to claim an effect; it asks it not to claim the absence of an effect class.
+
+The specification also does not declare a botanical unsafe because it modulates an enzyme. Many medicines are substrates of the same enzymes; the question is what the label discloses and which concomitant medicines are named.
+
+## 05 · Primary References
+
+- [Regulation (EC) No 1925/2006](https://eur-lex.europa.eu/eli/reg/1925/2006/oj) — Article 8 and Annex III.
+- [Commission Regulation (EU) 2026/2677](https://eur-lex.europa.eu/eli/reg/2026/2677/oj) — monacolins.
+- [Commission Regulation (EU) 2022/2340](https://eur-lex.europa.eu/eli/reg/2022/2340/oj) — green tea catechins.
+- [ANSES](https://www.anses.fr/en) — nutrivigilance and opinions on botanicals.
+
+Pillar: [P5 · Regulatory & Cross-Border Safety](https://actaprobata.org/pillars/regulatory/) · Neighbouring specifications:[AP-M33](https://actaprobata.org/specs/ap-m33/), [AP-M37](https://actaprobata.org/specs/ap-m37/), [AP-M08](https://actaprobata.org/specs/ap-m08/) · Tools: [Multi-Bottle Stack Auditor](https://actaprobata.org/audit/), [Bibliography & Citation Integrity Auditor](https://actaprobata.org/evidence-check/).
+
+---
+
+# AP-M37 · Unauthorized Medical Claims, "On-Hold" Botanical Claims & Split-Post Influencer Laundering
+
+Canonical URL: https://actaprobata.org/specs/ap-m37/
+
+AP-M37 · Pillar P5 · v1.0 · Published 2026-12-27
+
+# AP-M37 · Unauthorized Medical Claims, "On-Hold" Botanical Claims & Split-Post Influencer Laundering
+
+Regulation (EC) No 1924/2006 Article 10 permits a health claim only when it is authorised in the Union list, and a claim that attributes prevention or treatment of a disease to a food falls under Directive 2001/83/EC. The wording can sit on a page, in a review quote or in a paid post.
+
+## 01 · Technical Definition
+
+Three legal frames meet on one product page. Article 10(1) of Regulation (EC) No 1924/2006 provides that a health claim shall not be made unless it is authorised and used in accordance with the conditions of that authorisation; Article 10(3) frames general, non-specific references to health or well-being, which must be accompanied by an authorised specific claim. Article 7(3) of Regulation (EU) No 1169/2011 forbids attributing the prevention, treatment or cure of a human disease to a food. A product presented with such a claim can be qualified as a medicinal product by presentation under Directive 2001/83/EC.
+
+"On-hold" botanical claims are a third category. Roughly two thousand botanical health claims were submitted after Regulation (EC) No 1924/2006 and left without a Union decision since 2010 to 2012, pending EFSA assessment; they are neither authorised nor finally refused, and their use depends on national enforcement, which is strict in Germany. A claim on hold is therefore a claim whose status has been suspended for more than a decade.
+
+## 02 · Arithmetic or Regulatory Mechanism
+
+The classification of a wording runs in four steps: is it a health claim, a disease claim, a claim on hold or a claim authorised with a condition? Each step has a public list to check.
+
+| Frame | Source | Test | Consequence |
+| --- | --- | --- | --- |
+| Unauthorised health claim | Regulation (EC) No 1924/2006, Article 10(1) | Wording absent from the Union list | Prohibited in commercial communication |
+| General well-being mention | Article 10(3) | No specific authorised claim accompanying it | Prohibited as a standalone |
+| Disease claim | Regulation (EU) No 1169/2011, Article 7(3) | Prevention, treatment or cure of a disease | Medicinal product by presentation, Directive 2001/83/EC |
+| Botanical claim on hold | Transitional status since 2010 to 2012 | Submitted, never decided | National enforcement; strict in Germany |
+| United Kingdom | GB NHC Register; CAP Code section 15 | Claim absent from the GB register | Prohibited; public rulings of the ASA |
+
+Wording also arrives through channels the brand can describe as outside its page: curated customer reviews, influencer posts paid by an agency, newsletters, and a second storefront. Directive 2005/29/EC Annex I point 11 treats editorial content paid for as advertising, and the FTC Endorsement Guides in the United States attach the disclosure obligation to the material connection. The test is the content of the communication and who paid for it, not the container it sits in.
+
+"Split-post" describes the arrangement: a product page that respects the authorised list, and a set of posts carrying the therapeutic promise, linked to that page. Read together, they form one commercial communication; read separately, they escape both. The verification therefore reads the whole set.
+
+## 03 · Objective Verification Signals
+
+Five elements can be checked from public documents without contacting the brand.
+
+- The claim wording compared with the Union list and with the conditions attached to the entry.
+- The presence of a disease term: prevent, treat, cure, or a disease named.
+- The status of a botanical claim (on hold, authorised, refused) and the national practice.
+- The wording of reviews, quotes and paid posts linked from the page, and the disclosure they carry.
+- For a United Kingdom buyer: the GB NHC Register entry and the CAP Code section 15 wording.
+
+The [Bibliography & Citation Integrity Auditor](https://actaprobata.org/evidence-check/) classifies the study behind a claim; the [Label & Stoichiometry Scanner](https://actaprobata.org/scan/) records the claim and its quantitative condition.
+
+## 04 · Legitimate Exceptions & Boundaries
+
+Authorised claims under Article 13(1) or Article 14 are legitimate when their quantitative condition is met: a nutrient claim requires the amount named in the Annex, for example at least 15% of the nutrient reference value per quantified serving, and a health claim requires the amount the Union list names for that claim.
+
+Structure and function statements under 21 CFR 101.93 are legitimate in the United States with their disclaimer, and they are confined to the storefront serving that market. A statement valid in one jurisdiction does not travel to another; a brand that separates the two is applying localisation.
+
+A customer quotation that describes a personal experience without a disease claim is not converted automatically into a health claim. What changes the analysis is the brand's use of it: a curated testimonial that promises a therapeutic outcome, placed next to a purchase button, is a claim of the brand.
+
+## 05 · Primary References
+
+- [Regulation (EC) No 1924/2006](https://eur-lex.europa.eu/eli/reg/1924/2006/oj) — Article 10, health claims.
+- [Regulation (EU) No 1169/2011](https://eur-lex.europa.eu/eli/reg/2011/1169/oj) — Article 7(3), disease claims.
+- [Directive 2001/83/EC](https://eur-lex.europa.eu/eli/dir/2001/83/oj) — medicinal products, presentation.
+- [CAP Code, section 15](https://www.asa.org.uk/codes-and-rulings/advertising-codes/non-broadcast-code.html) — food, food supplements and associated health or nutrition claims.
+
+Pillar: [P5 · Regulatory & Cross-Border Safety](https://actaprobata.org/pillars/regulatory/) · Neighbouring specifications:[AP-M33](https://actaprobata.org/specs/ap-m33/), [AP-M34](https://actaprobata.org/specs/ap-m34/), [AP-M06](https://actaprobata.org/specs/ap-m06/) · Tools: [Bibliography & Citation Integrity Auditor](https://actaprobata.org/evidence-check/),[Label & Stoichiometry Scanner](https://actaprobata.org/scan/).
+
+---
+
+# AP-M38 · Manufactured Authority: Unpatented "™" Complexes, Origin Halos & the "Pharmacy Halo"
+
+Canonical URL: https://actaprobata.org/specs/ap-m38/
+
+AP-M38 · Pillar P6 · v1.0 · Published 2026-12-27
+
+# AP-M38 · Manufactured Authority: Unpatented "™" Complexes, Origin Halos & the "Pharmacy Halo"
+
+A trademark on a blend name identifies who sells it, not what it contains or who researched it. A geographic claim and a pharmacy shelf are distribution facts; neither is a marketing authorisation, a clinical dossier or an independent safety assessment.
+
+## 01 · Technical Definition
+
+Three signals are installed next to the product name to lend it authority: the trademark sign, the flag and the pharmacy. Each corresponds to a public register, and each register answers a narrow question. The trademark register records who owns the sign; the patent register records a technical invention and its claims; the labelling rules on origin record what the consumer is told about where the product and its primary ingredient come from.
+
+A pharmacy channel adds another layer: distribution by an authorised pharmacy is a sales route, and it does not imply a marketing authorisation (AMM) nor a pharmaceutical evaluation of the formula. Most supplement formulas on pharmacy shelves are sold under food law, not under medicinal product law.
+
+## 02 · Arithmetic or Regulatory Mechanism
+
+| Signal | What it records | Checkable source | What it does not establish |
+| --- | --- | --- | --- |
+| Trademark on a blend name (™ or ®) | Ownership of a sign for a class of goods | Trade mark register (EUIPO, national, USPTO) | No invention, no novelty, no technical protection |
+| Patent (EP, US, WO) | A claimed technical invention and its status | EPO Register, USPTO, WIPO PATENTSCOPE | No clinical efficacy and no authorisation for a claim |
+| Geographic halo | Origin of the product and of the primary ingredient | Implementing Regulation (EU) 2018/775; Swiss rules on origin | No quality standard and no independent control |
+| Pharmacy or parapharmacy shelf | A distribution channel | Marketing authorisation register where one exists | No AMM, no pharmaceutical evaluation, no clinical trial |
+
+Origin claims have a precise arithmetic in two jurisdictions. Under Implementing Regulation (EU) 2018/775, when the origin of the food indicated on the front differs from that of its primary ingredient, the label states the origin of the primary ingredient, or that it differs. In Switzerland, the rules on indications of source require at least 80% of the weight of the raw materials available in Switzerland and a substantial manufacturing step there for the Swiss designation to be used.
+
+The two origin regimes are not interchangeable. A product assembled in Switzerland with imported actives can use the Swiss designation only if the raw materials test is met; otherwise the direction of the labelling rule runs the other way and the imported ingredient has to be named. In the Union the obligation is symmetrical: whichever origin is emphasised, the primary ingredient is stated when it differs.
+
+The cost of checking is small. A trademark lookup takes one query in a public register, a patent lookup one query in a second, and the origin question is answered by reading two lines of the label. The three registers are free and they return a status and a date.
+
+The pharmacy halo is the least documented of the three. A pharmacy may stock a formula on the strength of a supplier relationship rather than of a dossier, and the product is then sold under the food supplement regime. Where a medicinal product authorisation exists, it carries a number, a dated public assessment report and a pharmacy-only classification; where it does not, the shelf tells the reader nothing about evaluation.
+
+## 03 · Objective Verification Signals
+
+Four public lookups settle which signal is being used and what it can support.
+
+- The mark in a trademark register, with the owner and the classes claimed.
+- A patent number in a patent register, with its legal status (granted, pending, expired, lapsed).
+- The origin stated on the front, compared with the origin of the primary ingredient and the rule it cites.
+- Any marketing authorisation number for a pharmacy product, against the public register.
+
+The [Label & Stoichiometry Scanner](https://actaprobata.org/scan/) records the declared composition; the[Multi-Bottle Stack Auditor](https://actaprobata.org/audit/) places a product in its stack so that the same blend sold under several brands can be compared.
+
+## 04 · Legitimate Exceptions & Boundaries
+
+A patented ingredient under licence is legitimate: the brand prints the patent number, the licensor and the specification, and the patent can be checked. A domestic manufacturer that states its site and its origin under the applicable rule, without borrowing authority from a register, is also inside the boundary.
+
+The specification does not forbid trademarks. A name that is registered as a trademark, described as a trademark and nothing more, is accurate; the difficulty begins when the sign is printed in a way that suggests a patent or a proprietary research dossier.
+
+A pharmacy brand that holds an authorisation number for a product is genuinely evaluated under medicinal product law. The boundary is crossed where the same shelf presence is used to imply that an authorisation exists.
+
+## 05 · Primary References
+
+- [Implementing Regulation (EU) 2018/775](https://eur-lex.europa.eu/eli/reg_impl/2018/775/oj) — origin of the primary ingredient of a food.
+- [Federal Act on the Protection of Trade Marks and Indications of Source](https://www.fedlex.admin.ch/eli/cc/1993/274_274_274/de) (Swissness).
+- [European Patent Register (EPO)](https://www.epo.org/) — legal status of European applications and grants.
+- [WIPO PATENTSCOPE](https://patentscope.wipo.int/) — international applications.
+
+Pillar: [P6 · Commercial & Authority Patterns](https://actaprobata.org/pillars/commercial-patterns/) · Neighbouring specifications: [AP-M09](https://actaprobata.org/specs/ap-m09/), [AP-M14](https://actaprobata.org/specs/ap-m14/),[AP-M39](https://actaprobata.org/specs/ap-m39/) · Tools: [Label & Stoichiometry Scanner](https://actaprobata.org/scan/),[Multi-Bottle Stack Auditor](https://actaprobata.org/audit/).
+
+---
+
+# AP-M39 · Pay-to-Play Media Badges ("As Seen In"), Licensed Awards & Undisclosed Affiliate Rankings
+
+Canonical URL: https://actaprobata.org/specs/ap-m39/
+
+AP-M39 · Pillar P6 · v1.0 · Published 2026-12-27
+
+# AP-M39 · Pay-to-Play Media Badges ("As Seen In"), Licensed Awards & Undisclosed Affiliate Rankings
+
+A press logo, a trophy and a ranking are three commercial products before they are three signs of quality. Directive 2005/29/EC Annex I point 11 prohibits paid editorial content presented as editorial, and the FTC guides attach the disclosure duty to the material connection.
+
+## 01 · Technical Definition
+
+Three artefacts are read as independent recognition and are frequently purchased. A syndication or paid placement puts an article about a product on a media site, whose logo is then reused as a badge. An awards programme grants an annual licence to use a seal for a fee, sometimes with an entry category. A comparison site ranks products and is paid a commission on the sales its links generate.
+
+Each artefact has a verifiable property: the article exists or not, the placement is labelled or not, the award criteria are published or not, the affiliate relationship is disclosed or not. The question is not whether a payment occurred; it is whether the reader is told.
+
+## 02 · Arithmetic or Regulatory Mechanism
+
+| Artefact | What is purchased | Legal frame | Disclosure the frame requires |
+| --- | --- | --- | --- |
+| Press badge "as seen in" | A placement or a syndicated article | Directive 2005/29/EC, Annex I point 11 | Editorial content paid for must be identified as advertising |
+| Award or trophy | A licence to use a seal, sometimes an entry fee | Directive 2005/29/EC, misleading practices | Criteria, jury and payment model stated |
+| Ranking "top 10" | Commission on sales, typically 15 to 40% | FTC 16 CFR Part 255; UK CAP Code section 2 | Material connection disclosed clearly before the ranking |
+
+Commission rates on supplement affiliate programmes commonly fall between 15 and 40% of the sale price. A ranking produced with that revenue model and no published method is a commercial communication; where the same operator also sells its own product in the list, the conflict is structural rather than incidental.
+
+The disclosure duty has a location. A footnote in the terms of service does not accompany the endorsement; the disclosure must be where the reader meets the endorsement, in plain words, before the ranking or the recommendation is read.
+
+Syndication has an economics that explains the badge. A network publishes the same article on dozens of outlets for a monthly fee; each outlet supplies a logo, and the logos are then arranged in a row on the product page. The row is a count of outlets, not a count of tests: one article, many domains, one payment.
+
+Awards follow a similar pattern, with a cycle. An operator opens a category, collects entries, publishes the winners and licenses the seal for a year. The seal carries the year of the edition, which is the one detail that makes the award checkable; a seal displayed without a year cannot be matched to any edition.
+
+A disclosure placed after the ranking, or inside a collapsed panel, does not accompany the endorsement. The observable is its position and its wording: plain language, before the reader forms the ranking, naming the relationship and the fact that a commission may be paid.
+
+An independent test body publishes its protocol, its sample and its acceptance criteria, and declines affiliate revenue; its result can then be reproduced by a laboratory. That is the difference between a ranking produced from a behaviour and a ranking produced from a measurement.
+
+## 03 · Objective Verification Signals
+
+Five checks are made from the page and from the linked documents.
+
+- The article behind a press badge: its existence, its date and the mention of the product in it.
+- The awards page: entry criteria, jury, fee, and the licence terms for the seal.
+- Affiliate parameters in the outbound links and the disclosure displayed with the ranking.
+- Whether the operator also sells a product ranked in the same list.
+- Whether an independent test report with a method backs the ranking.
+
+The [Bibliography & Citation Integrity Auditor](https://actaprobata.org/evidence-check/) separates a study from a press mention; the [Label & Stoichiometry Scanner](https://actaprobata.org/scan/) keeps the composition side of the same page.
+
+## 04 · Legitimate Exceptions & Boundaries
+
+Independent journalism that received no payment is independent, and a badge that links to such an article is a factual statement. The same holds for a body that tests products with a published protocol and no affiliate revenue: such results are reproducible and can be checked.
+
+A comparison site that discloses its affiliate model, publishes its criteria and keeps the disclosure visible before the ranking is inside the boundary. Affiliate revenue is a legitimate business model; undisclosed affiliate revenue is not.
+
+A licensed award is also legitimate when the terms say so: criteria, jury, fee, date of the edition. The boundary is crossed when a paid seal is presented as an independent evaluation of the product's composition or efficacy.
+
+## 05 · Primary References
+
+- [Directive 2005/29/EC](https://eur-lex.europa.eu/eli/dir/2005/29/oj) — Annex I point 11, editorial content used as advertising.
+- [16 CFR Part 255](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-255) — FTC Endorsement Guides.
+- [CAP Code, section 2](https://www.asa.org.uk/codes-and-rulings/advertising-codes/non-broadcast-code.html) — recognition of marketing communications.
+
+Pillar: [P6 · Commercial & Authority Patterns](https://actaprobata.org/pillars/commercial-patterns/) · Neighbouring specifications: [AP-M24](https://actaprobata.org/specs/ap-m24/), [AP-M40](https://actaprobata.org/specs/ap-m40/),[AP-M38](https://actaprobata.org/specs/ap-m38/) · Tools: [Bibliography & Citation Integrity Auditor](https://actaprobata.org/evidence-check/), [Label & Stoichiometry Scanner](https://actaprobata.org/scan/).
+
+---
+
+# AP-M40 · Review Ecosystem Distortion (Day-7 Solicitation, Incentivized Reviews, AI Generation & Selective Suppression)
+
+Canonical URL: https://actaprobata.org/specs/ap-m40/
+
+AP-M40 · Pillar P6 · v1.0 · Published 2026-12-27
+
+# AP-M40 · Review Ecosystem Distortion (Day-7 Solicitation, Incentivized Reviews, AI Generation & Selective Suppression)
+
+A review requested on day seven measures delivery and expectation, not the physiological action of an active that requires four to twelve weeks. Directive (EU) 2019/2161 and the FTC rule of 16 CFR Part 465 regulate how reviews are verified, generated and removed.
+
+## 01 · Technical Definition
+
+A review score is a measurement with a sampling date. When the request is sent seven or fourteen days after delivery, the sample predates the window in which the cited trials measured their endpoint; the reviewer can only report taste, capsule size, digestion and the placebo response. The number is real; what it measures is not the effect claimed on the page.
+
+Three further distortions act on the same score: an incentive offered for a review, a review generated by a machine and the selective removal of negative reviews. Each has a legal instrument in the European Union and in the United States.
+
+## 02 · Arithmetic or Regulatory Mechanism
+
+The timing gap is arithmetic. A trial cited for a fatty-acid or collagen endpoint typically runs eight to twelve weeks; a solicitation at day seven samples a moment six weeks before the first timepoint.
+
+| Practice | Legal instrument | Requirement |
+| --- | --- | --- |
+| Verification statement | Directive (EU) 2019/2161, Annex I point 23b | State whether and how the trader ensures that reviews come from buyers of the product |
+| Fabricated or incentivised reviews | Directive (EU) 2019/2161, Annex I point 23c | Prohibits reviews presented as coming from a buyer when they do not, and the removal of negative reviews |
+| AI-generated reviews, purchased reviews, selective suppression | 16 CFR Part 465 (effective 21 October 2024) | Prohibits fabricated reviews including machine-generated ones, reviews conditioned on sentiment, and suppression of negative reviews |
+
+Two details in the American rule matter for a supplement page. A review written in exchange for a benefit is lawful only if the benefit is not conditioned on a positive sentiment, and the rule reaches the sellers who suppress negative reviews of the products they sell. A seller cannot keep a negative review off the site and still display the average derived from the surviving set without the practice qualifying.
+
+The verification statement is the European instrument and it is self-executing in the sense that it must be printed: the page has to state how it checks that a review comes from a buyer. The absence of that statement is observable on the page, without access to the seller's systems.
+
+The distribution of ratings adds a second reading. A product with thousands of orders and forty reviews, all between four and five stars, describes a filtered sample; a product with a long tail of one and two stars describes a sample in which critical buyers were not removed. Neither distribution proves a practice, and the shape of the tail is the observable that distinguishes them.
+
+Timing can be checked without the seller's data: the request date is printed in the email the buyer receives, and the period between order and request is visible on many platforms as the date of the review.
+
+## 03 · Objective Verification Signals
+
+Five observations are available from a product page and a purchase.
+
+- The delay between purchase and the review request, and the words used in it.
+- Any incentive: gift, discount, entry into a draw, free product, and whether it is disclosed.
+- The verification statement: how the seller confirms a buyer.
+- The rating distribution, and whether the low ratings exist at all.
+- The wording of reviews, compared with the duration claimed on the page.
+
+The [Bibliography & Citation Integrity Auditor](https://actaprobata.org/evidence-check/) classifies the study behind a claim; the [Multi-Bottle Stack Auditor](https://actaprobata.org/audit/) reads the declared doses on the same page.
+
+## 04 · Legitimate Exceptions & Boundaries
+
+A solicitation sent after a complete cycle, at sixty to ninety days or later, tied to a verified purchase, measures something the product claims to change. The request is legitimate, and it is even better if the timepoint matches the duration of the trial cited for the active.
+
+Publishing every non-abusive review, including the critical ones, is the second legitimate practice; a page that shows a distribution with a tail of low ratings is more informative than one with a perfect score. Where a sample was offered free of charge, the disclosure of the sample completes the practice.
+
+The specification does not treat an incentive as unlawful in itself, nor a short-window collection as a defect. It reads the request date against the biological window and the disclosure against the requirement: a short window with a disclosure is a limited claim, a short window without one is a measurement presented as something else.
+
+## 05 · Primary References
+
+- [Directive (EU) 2019/2161](https://eur-lex.europa.eu/eli/dir/2019/2161/oj) — Annex I points 23b and 23c, consumer reviews.
+- [16 CFR Part 465](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-465) — Rule on the Use of Consumer Reviews and Testimonials.
+- [Federal Trade Commission](https://www.ftc.gov/) — consumer review rule materials.
+
+Pillar: [P6 · Commercial & Authority Patterns](https://actaprobata.org/pillars/commercial-patterns/) · Neighbouring specifications: [AP-M18](https://actaprobata.org/specs/ap-m18/), [AP-M39](https://actaprobata.org/specs/ap-m39/),[AP-M19](https://actaprobata.org/specs/ap-m19/) · Tools: [Bibliography & Citation Integrity Auditor](https://actaprobata.org/evidence-check/), [Multi-Bottle Stack Auditor](https://actaprobata.org/audit/).
+
+---
+
+# AP-M41 · Subscription Lock-In Dark Patterns, Asymmetric Cancellation & True 90-Day Clinical-Dose Cost
+
+Canonical URL: https://actaprobata.org/specs/ap-m41/
+
+AP-M41 · Pillar P6 · v1.0 · Published 2026-12-27
+
+# AP-M41 · Subscription Lock-In Dark Patterns, Asymmetric Cancellation & True 90-Day Clinical-Dose Cost
+
+An engagement hidden behind a monthly headline price, a pre-ticked box and a cancellation path that requires a telephone call are three distinct practices. Directive 2011/83/EU and national rules on three-click termination address the last one, and a daily price computed on half a clinical dose distorts the first.
+
+## 01 · Technical Definition
+
+A subscription is a contract for successive supplies. Five practices turn it into a commitment the buyer did not see: a box pre-ticked at checkout, a minimum of three cycles buried in the terms while the headline shows a monthly price, a termination path that is not the mirror of the subscription path, a confirmation dialogue that shames the buyer, and a cost per day computed on a serving below the dose the cited trial used.
+
+The measure of the practice is not the existence of a subscription. It is whether the total price of the cycle, its periodicity and the way out are visible before payment, and whether the way out costs the same number of clicks as the way in.
+
+## 02 · Arithmetic or Regulatory Mechanism
+
+| Practice | Observable | Instrument |
+| --- | --- | --- |
+| Pre-ticked subscription box | Box checked by default at checkout | Directive 2011/83/EU, consent and pre-contractual information |
+| Hidden cycle commitment | Monthly headline price; three-cycle minimum in the terms | Directive 2011/83/EU; unfair commercial practices |
+| Asymmetric cancellation | Click to subscribe, telephone or chat to cancel | Loi n° 2022-1158 (three-click termination); paragraph 312k BGB (cancellation button) |
+| Confirmshaming | Declining option worded as a loss or a reproach | Directive 2005/29/EC, aggressive practices |
+| Half-dose daily price | Cost per day computed on one capsule when the trial used two | Misleading price presentation; AP-M02 dose ratio |
+
+The arithmetic of the true cost is simple. A product sold at 1.20 EUR per day on one capsule, where the cited trial used two capsules, costs 2.40 EUR per day at the clinical dose and 72 EUR for 30 days. A 90-day cycle at that dose is 216 EUR, and the comparison with the monthly headline price is not a comparison of the same quantity.
+
+National regimes differ in their remedy rather than in their principle. France requires a termination path that is reachable in three clicks and available from the account page; Germany requires a clearly labelled cancellation button on the contract page; the United Kingdom Digital Markets, Competition and Consumers Act 2024 sets requirements on subscription contracts, with remedies that include refunds.
+
+The third practice is the one national legislatures have addressed most concretely, because a click asymmetry is measurable. Counting the steps from the offer to the termination, in both directions, produces a number the buyer can verify in a minute; a French account page that requires a telephone call for cancellation is a measurable breach of the three-click rule.
+
+The half-dose daily price is the practice that belongs to this taxonomy rather than to consumer law alone: it combines a price presentation with the dose arithmetic of AP-M02, and it is settled by reading the serving line next to the trial dose.
+
+## 03 · Objective Verification Signals
+
+Five observations, each made before payment.
+
+- The total price of the cycle, displayed next to the monthly figure, and the number of cycles committed.
+- The state of the subscription box at checkout, and the wording of the terms.
+- The number of steps to subscribe and the number of steps to cancel or pause.
+- The wording of the decline option in the confirmation dialogue.
+- The number of capsules used to compute the cost per day, against the dose of the cited trial.
+
+The [Label & Stoichiometry Scanner](https://actaprobata.org/scan/) reads the dose of a single capsule; the[Multi-Bottle Stack Auditor](https://actaprobata.org/audit/) multiplies servings and sums the daily cost of a stack.
+
+## 04 · Legitimate Exceptions & Boundaries
+
+A multi-month supply cycle is commercially and scientifically legitimate. A 90-day cycle aligned with a biological observation window, or with a freshness constraint on a sensitive formula, is a supply decision that answers a real constraint. It stays legitimate when the total price of the cycle, the billing periodicity and a one-click pause or termination are stated without ambiguity before payment.
+
+The specification therefore does not treat a 90-day cycle as a dark pattern. The four guardrails of the Charter require the opposite: the engagement must be hidden or the exit hindered for the practice to qualify. Where the exit is symmetric and the price of the cycle is visible, the cycle is a term of sale like any other.
+
+A discounted multi-cycle commitment is also legitimate when the discount, the binding period and the buy-out cost are stated together, and where the buyer can leave at any time by paying the difference already disclosed.
+
+## 05 · Primary References
+
+- [Directive 2011/83/EU](https://eur-lex.europa.eu/eli/dir/2011/83/oj) — consumer rights, pre-contractual information.
+- [Code de la consommation, article L215-1-1](https://legifrance.gouv.fr/codes/article_lc/LEGIARTI000046190107) — termination in three clicks (Loi n° 2022-1158).
+- [BGB, section 312k](https://www.gesetze-im-internet.de/bgb/__312k.html) — cancellation button for continuing obligations.
+- [Digital Markets, Competition and Consumers Act 2024](https://www.legislation.gov.uk/ukpga/2024/13/contents) — subscription contracts.
+
+Pillar: [P6 · Commercial & Authority Patterns](https://actaprobata.org/pillars/commercial-patterns/) · Neighbouring specifications: [AP-M42](https://actaprobata.org/specs/ap-m42/), [AP-M02](https://actaprobata.org/specs/ap-m02/),[AP-M40](https://actaprobata.org/specs/ap-m40/) · Tools: [Label & Stoichiometry Scanner](https://actaprobata.org/scan/),[Multi-Bottle Stack Auditor](https://actaprobata.org/audit/).
+
+---
+
+# AP-M42 · Narrative Pricing, Reference-Price Inflation (Omnibus 30-Day Rule), Permanent Discounts & Covert Shrinkflation
+
+Canonical URL: https://actaprobata.org/specs/ap-m42/
+
+AP-M42 · Pillar P6 · v1.0 · Published 2026-12-27
+
+# AP-M42 · Narrative Pricing, Reference-Price Inflation (Omnibus 30-Day Rule), Permanent Discounts & Covert Shrinkflation
+
+Directive 98/6/EC Article 6a, introduced by Directive (EU) 2019/2161, requires any announced price reduction to state the lowest price practised during the thirty days preceding it at least. A permanently struck-through reference price is therefore a measurable statement, not a style.
+
+## 01 · Technical Definition
+
+A reference price is the number against which a reduction is announced. Article 6a of Directive 98/6/EC makes that number a prior fact: the lowest price the trader applied during the period starting thirty days before the reduction. The rule turns a decorative strike-through into a verifiable claim with a thirty-day look-back.
+
+Three adjacent practices complete the picture. A permanent influencer code sets the real price while a reference price stays struck through, so the "discount" never ends. A counter of remaining stock or a countdown timer resets on reload. And a reformulation reduces the number of capsules, the mass per capsule or the active form without a visible notice, so the price per gram of active rises while the pack price stays still.
+
+## 02 · Arithmetic or Regulatory Mechanism
+
+| Practice | Arithmetic test | Instrument |
+| --- | --- | --- |
+| Permanent struck-through reference price | Announced reduction compared with the lowest price of the previous 30 days | Directive 98/6/EC, Article 6a (Omnibus 2019/2161) |
+| Permanent influencer code | Code active every day of the month: the discounted price is the list price | Directive 2005/29/EC, misleading price practice |
+| Stock or countdown counter reset on reload | Counter value identical across reloads | Directive 2005/29/EC, Annex I, false urgency |
+| Covert shrinkflation | Mass of active per pack divided by price, across versions | Directive 98/6/EC; Regulation (EU) No 1169/2011 |
+
+The arithmetic of shrinkflation is a price per unit of active. A jar of 120 capsules at 39 EUR holding 500 mg each costs 0.65 EUR per gram of active; the same jar at 39 EUR with 90 capsules of 400 mg costs 1.08 EUR per gram, a 67% rise with an unchanged headline price. Nothing on the pack announces it unless the number of capsules and the mass per capsule are read.
+
+The thirty-day rule also constrains the length of a promotion. A promotion that runs longer than the look-back window and resets the reference becomes its own reference; the announcement then compares the price with itself.
+
+The thirty-day look-back has a consequence for the calendar of a promotion. A campaign that starts by raising a reference price and striking it through two weeks later fails the comparison, because the lowest price of the preceding thirty days is the ordinary price. A campaign that keeps a permanent code live fails the same test from the other side: the discount never ends, so the reference is no longer a prior price but a fixed decoration.
+
+Covert shrinkflation is the variant that survives a thirty-day check, because the price does not change. The unit that must be tracked is the mass of active per pack; when the number of capsules drops from 120 to 90 without a visible notice, the label still prints the same composition per capsule, and only the arithmetic of price per gram reveals the change.
+
+## 03 · Objective Verification Signals
+
+Five observations, four of them from the page itself.
+
+- The announced reduction, its reference price and the date of the lowest price of the previous thirty days.
+- An influencer code active continuously, checked on several dates.
+- The stock or countdown counter, before and after a reload.
+- The number of capsules, the mass per capsule and the chemical form, compared with an earlier catalogue version.
+- The price per gram of active across serving sizes, computed rather than displayed.
+
+The [Label & Stoichiometry Scanner](https://actaprobata.org/scan/) reads mass per capsule and serving count; the[Multi-Bottle Stack Auditor](https://actaprobata.org/audit/) computes the 90-day and annual cost of a stack.
+
+## 04 · Legitimate Exceptions & Boundaries
+
+Real limits are legitimate: a batch limit that can be verified in the order system, a quantity that is actually finite, a seasonal promotion measured against the true price of the preceding thirty days. A promotion whose reference is the observed thirty-day price is compliant by construction.
+
+A reformulation is also legitimate, and common; what the reader needs is the record. A brand that publishes a version history with the date, the previous composition and the reason for the change converts a covert shrinkflation into a disclosed product evolution.
+
+The specification does not treat a discount as a defect. It asks for the reference, the date and the unit price, and it compares the announced reduction with the lowest price of the preceding thirty days, which is exactly what the directive requires.
+
+## 05 · Primary References
+
+- [Directive 98/6/EC](https://eur-lex.europa.eu/eli/dir/1998/6/oj) — Article 6a, price reduction announcements.
+- [Directive (EU) 2019/2161](https://eur-lex.europa.eu/eli/dir/2019/2161/oj) — Omnibus, insertion of Article 6a.
+- [Directive 2005/29/EC](https://eur-lex.europa.eu/eli/dir/2005/29/oj) — unfair commercial practices, false urgency.
+
+Pillar: [P6 · Commercial & Authority Patterns](https://actaprobata.org/pillars/commercial-patterns/) · Neighbouring specifications: [AP-M41](https://actaprobata.org/specs/ap-m41/), [AP-M07](https://actaprobata.org/specs/ap-m07/),[AP-M02](https://actaprobata.org/specs/ap-m02/) · Tools: [Label & Stoichiometry Scanner](https://actaprobata.org/scan/),[Multi-Bottle Stack Auditor](https://actaprobata.org/audit/).
 

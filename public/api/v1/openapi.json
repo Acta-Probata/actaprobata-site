@@ -180,6 +180,50 @@
         }
       }
     },
+    "/stability-calc/": {
+      "get": {
+        "operationId": "getStabilityCalcTool",
+        "tags": [
+          "tools"
+        ],
+        "summary": "Stability Screening Calculator (HTML tool)",
+        "description": "Static HTML page of the stability screening model: Fickian moisture ingress from WVTR scaled by the water vapour pressure ratio, desiccant saturation against the dated period and the Arrhenius acceleration factor.",
+        "responses": {
+          "200": {
+            "description": "HTML page of the stability screening calculator.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/corrections-log/": {
+      "get": {
+        "operationId": "getCorrectionsLog",
+        "tags": [
+          "tools"
+        ],
+        "summary": "Public correction log (HTML page)",
+        "description": "Chronological, immutable log of published changes: version, date, classes of change and primary sources.",
+        "responses": {
+          "200": {
+            "description": "HTML page of the correction log.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/scan/": {
       "get": {
         "operationId": "getScanTool",

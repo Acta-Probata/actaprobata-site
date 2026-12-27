@@ -82,14 +82,14 @@
       "url": "https://actaprobata.org/pillars/regulatory/",
       "route": "/pillars/regulatory/",
       "scope": "Jurisdictional labelling adaptation, novel food status and cross-border safety of ingredients and claims.",
-      "published": [],
-      "scheduled": [
+      "published": [
         "AP-M33",
         "AP-M34",
         "AP-M35",
         "AP-M36",
         "AP-M37"
-      ]
+      ],
+      "scheduled": []
     },
     {
       "id": "P6",
@@ -97,14 +97,14 @@
       "url": "https://actaprobata.org/pillars/commercial-patterns/",
       "route": "/pillars/commercial-patterns/",
       "scope": "Commitment, cancellation and authority-signalling practices around recurring supply and expert endorsement.",
-      "published": [],
-      "scheduled": [
+      "published": [
         "AP-M38",
         "AP-M39",
         "AP-M40",
         "AP-M41",
         "AP-M42"
-      ]
+      ],
+      "scheduled": []
     }
   ],
   "specifications": [
@@ -1270,6 +1270,376 @@
       ],
       "status": "published",
       "version": "1.0.0"
+    },
+    {
+      "id": "AP-M33",
+      "pillar": "P5",
+      "title": "Cross-Border Regulatory Arbitrage (Unauthorized EU Novel Foods & US Claims Served to EU Buyers)",
+      "canonical_url": "https://actaprobata.org/specs/ap-m33/",
+      "summary": "Regulation (EU) 2015/2283 and the Union list of Implementing Regulation (EU) 2017/2470 fix which novel foods may be sold in the Union; a .com storefront serving EU residents is judged on the law of the destination.",
+      "verification_signals": [
+        "Novel food status of each ingredient checked in the Union list of Implementing Regulation (EU) 2017/2470",
+        "Authorised maximum level per day and the conditions of use printed next to the ingredient",
+        "Five-year data protection window and the submission date (Article 26), for example beta-NMN under (EU) 2026/2732",
+        "Shipping destination and currency: a .com storefront selling into the Union carries the Union rule",
+        "Claim wording served to the Union buyer checked against Regulation (EC) No 1924/2006"
+      ],
+      "legitimate_exceptions": [
+        "Legitimate regulatory localisation: distinct storefronts, formulas, doses and claim sets per market, each conforming to the law of the market it serves",
+        "An ingredient with a traditional food history outside the Union assessed as a notification to a national competent authority, with the published letter"
+      ],
+      "primary_references": [
+        {
+          "label": "Regulation (EU) 2015/2283 on novel foods",
+          "url": "https://eur-lex.europa.eu/eli/reg/2015/2283/oj"
+        },
+        {
+          "label": "Implementing Regulation (EU) 2017/2470 — Union list",
+          "url": "https://eur-lex.europa.eu/eli/reg_impl/2017/2470/oj"
+        },
+        {
+          "label": "Commission Implementing Regulation (EU) 2026/2732",
+          "url": "https://eur-lex.europa.eu/eli/reg_impl/2026/2732/oj"
+        },
+        {
+          "label": "EU novel food limits dossier (xix.maison)",
+          "url": "https://xix.maison/en/dossiers/eu-novel-food-limits"
+        }
+      ],
+      "status": "published",
+      "version": "1.0.0"
+    },
+    {
+      "id": "AP-M34",
+      "pillar": "P5",
+      "title": "\"FDA-Registered Facility\" Illusions, Warehouse GMP Claims & Self-Notification Loopholes (DSHEA NDI / Japan FFC)",
+      "canonical_url": "https://actaprobata.org/specs/ap-m34/",
+      "summary": "A facility registration number is an administrative entry under 21 CFR Part 1 Subpart H, not a product approval; cGMP under 21 CFR Part 111, an NDIN under 21 U.S.C. 350b and the Japanese FFC notification are four different instruments.",
+      "verification_signals": [
+        "Registration number presented as FDA approval: registration is mandatory and implies no evaluation of the product",
+        "Scope of the GMP certificate: manufacturing facility under 21 CFR Part 111 against a warehouse or distribution certificate",
+        "US new dietary ingredient: NDIN acknowledgement available or absent, against a self-affirmed GRAS statement for conventional food",
+        "Japan: notification number under the Foods with Function Claims system, distinct from an approved FOSHU product",
+        "Name and address of the manufacturing site on the certificate matching the site named in the registration"
+      ],
+      "legitimate_exceptions": [
+        "Independent third-party cGMP audits (NSF/ANSI 455-2, USP, FSSC 22000) tied to the actual manufacturing site, with a validity date",
+        "A publicly verifiable NDIN acknowledgement or a FOSHU approval cited with its reference number"
+      ],
+      "primary_references": [
+        {
+          "label": "21 CFR Part 1, Subpart H — facility registration",
+          "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-1/subpart-H"
+        },
+        {
+          "label": "21 CFR Part 111 — cGMP for dietary supplements",
+          "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-111"
+        },
+        {
+          "label": "21 U.S.C. 350b — new dietary ingredient notification",
+          "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-190"
+        },
+        {
+          "label": "Japan Consumer Affairs Agency — Foods with Function Claims",
+          "url": "https://www.caa.go.jp/policies/policy/food_labeling/foods_with_function_claims/index.html"
+        }
+      ],
+      "status": "published",
+      "version": "1.0.0"
+    },
+    {
+      "id": "AP-M35",
+      "pillar": "P5",
+      "title": "Silent Multi-Bottle Upper-Limit (UL) Accumulation & the \"% NRV\" Paradox",
+      "canonical_url": "https://actaprobata.org/specs/ap-m35/",
+      "summary": "The EU NRV is a labelling reference, the EFSA UL a toxicological ceiling for all sources, and national limits statutory maxima or recommendations; a percentage of NRV cannot be read as a safety margin.",
+      "verification_signals": [
+        "Cumulative daily intake across every product of a stack, nutrient by nutrient",
+        "Percentage of EU NRV printed on the label compared with the EFSA tolerated upper intake level",
+        "National limit of the jurisdiction of sale and its legal status: binding maximum or recommendation",
+        "Dose per serving multiplied by the number of servings taken per day",
+        "Vitamins and minerals declared in several products at once (multivitamin, B complex, immunity, magnesium)"
+      ],
+      "legitimate_exceptions": [
+        "A stack kept below the EFSA UL is consistent with the toxicological ceiling, though it says nothing about adequacy",
+        "A national recommendation exceeded where it is non-binding is recorded as a reading, not as a breach"
+      ],
+      "primary_references": [
+        {
+          "label": "Directive 2002/46/EC — food supplements",
+          "url": "https://eur-lex.europa.eu/eli/dir/2002/46/oj"
+        },
+        {
+          "label": "Regulation (EU) No 1169/2011 — NRV Annex XIII",
+          "url": "https://eur-lex.europa.eu/eli/reg/2011/1169/oj"
+        },
+        {
+          "label": "EFSA tolerable upper intake levels",
+          "url": "https://www.efsa.europa.eu/en/topics/topic/tolerable-upper-intake-levels"
+        },
+        {
+          "label": "EU vitamin and mineral limit checker (xix.maison)",
+          "url": "https://xix.maison/en/tools/eu-vitamin-mineral-limit-checker"
+        }
+      ],
+      "status": "published",
+      "version": "1.0.0"
+    },
+    {
+      "id": "AP-M36",
+      "pillar": "P5",
+      "title": "The \"Zero Side Effects\" Fallacy, CYP450/P-gp Interactions & Restricted Botanicals (EU Annex III)",
+      "canonical_url": "https://actaprobata.org/specs/ap-m36/",
+      "summary": "Regulation (EC) No 1925/2006 Article 8 allows the Union to restrict or prohibit a substance added to food; Annex III Part A, Part B and Part C record the prohibitions, the restrictions and the substances under scrutiny.",
+      "verification_signals": [
+        "Substance listed in Annex III Part A (prohibited), Part B (restricted with conditions) or Part C (under scrutiny)",
+        "Monacolins from red yeast rice: prohibited by Commission Regulation (EU) 2026/2677, applicable 29 December 2026",
+        "Green tea catechins: EGCG below 800 mg per day with the mandatory warnings of Regulation (EU) 2022/2340",
+        "Hydroxyanthracene derivatives: Regulation (EU) 2021/468 and the litigation that followed",
+        "Documented interaction class: vitamin K with vitamin K antagonists, serotonergic actives with SSRIs, divalent cations with levothyroxine"
+      ],
+      "legitimate_exceptions": [
+        "Explicit contraindication and interaction warnings printed on the label, with the concomitant medication named",
+        "Deliberate exclusion of actives under a national alert or an Annex III restriction"
+      ],
+      "primary_references": [
+        {
+          "label": "Regulation (EC) No 1925/2006, Article 8 and Annex III",
+          "url": "https://eur-lex.europa.eu/eli/reg/1925/2006/oj"
+        },
+        {
+          "label": "Commission Regulation (EU) 2026/2677 — monacolins",
+          "url": "https://eur-lex.europa.eu/eli/reg/2026/2677/oj"
+        },
+        {
+          "label": "Commission Regulation (EU) 2022/2340 — green tea catechins",
+          "url": "https://eur-lex.europa.eu/eli/reg/2022/2340/oj"
+        },
+        {
+          "label": "ANSES — nutrivigilance",
+          "url": "https://www.anses.fr/en"
+        }
+      ],
+      "status": "published",
+      "version": "1.0.0"
+    },
+    {
+      "id": "AP-M37",
+      "pillar": "P5",
+      "title": "Unauthorized Medical Claims, \"On-Hold\" Botanical Claims & Split-Post Influencer Laundering",
+      "canonical_url": "https://actaprobata.org/specs/ap-m37/",
+      "summary": "Regulation (EC) No 1924/2006 Article 10 permits a health claim only if it is authorised in the Union list; a claim that attributes the prevention or treatment of a disease to a food is a medicinal claim under Directive 2001/83/EC.",
+      "verification_signals": [
+        "Claim wording compared with the authorised Union list and its conditions of use",
+        "Disease term in the claim (prevention, treatment, cure) read against Regulation (EU) No 1169/2011 Article 7(3)",
+        "Botanical claim cited without a Union authorisation: on-hold status since 2010 to 2012 and national practice",
+        "Wording of testimonials, review quotes and paid posts placed on the same page or linked from it",
+        "United Kingdom: claim checked in the GB NHC Register and against the CAP Code section 15"
+      ],
+      "legitimate_exceptions": [
+        "Authorised claims under Article 13(1) or 14 used with the quantitative condition, for example 15% of the NRV",
+        "Structure and function statements under 21 CFR 101.93 confined to a United States storefront and to its disclaimer"
+      ],
+      "primary_references": [
+        {
+          "label": "Regulation (EC) No 1924/2006, Article 10",
+          "url": "https://eur-lex.europa.eu/eli/reg/1924/2006/oj"
+        },
+        {
+          "label": "Regulation (EU) No 1169/2011, Article 7",
+          "url": "https://eur-lex.europa.eu/eli/reg/2011/1169/oj"
+        },
+        {
+          "label": "Directive 2001/83/EC — medicinal products",
+          "url": "https://eur-lex.europa.eu/eli/dir/2001/83/oj"
+        },
+        {
+          "label": "CAP Code — non-broadcast, section 15",
+          "url": "https://www.asa.org.uk/codes-and-rulings/advertising-codes/non-broadcast-code.html"
+        }
+      ],
+      "status": "published",
+      "version": "1.0.0"
+    },
+    {
+      "id": "AP-M38",
+      "pillar": "P6",
+      "title": "Manufactured Authority: Unpatented \"™\" Complexes, Origin Halos & the \"Pharmacy Halo\"",
+      "canonical_url": "https://actaprobata.org/specs/ap-m38/",
+      "summary": "A trademark on a blend name is a sign of origin, not a technical protection; a geographic halo and a pharmacy shelf are distribution facts, not evidence of an authorised claim or of a clinical dossier.",
+      "verification_signals": [
+        "Name followed by a trademark sign against a patent number in a register (EPO, USPTO, WIPO)",
+        "Ingredient origin stated on the front of the pack compared with the origin of the primary ingredient",
+        "Implementing Regulation (EU) 2018/775 declaration where the primary ingredient comes from elsewhere",
+        "Swissness criteria: 80% of the weight of the raw materials available in Switzerland and a substantial processing step there",
+        "Product sold only through a pharmacy or parapharmacy channel, with no marketing authorisation number"
+      ],
+      "legitimate_exceptions": [
+        "A patented ingredient under licence, cited with verifiable patent numbers and the licensor name",
+        "Domestic manufacturing disclosed under Implementing Regulation (EU) 2018/775 or the Swiss rules on origin"
+      ],
+      "primary_references": [
+        {
+          "label": "Implementing Regulation (EU) 2018/775 — origin of primary ingredient",
+          "url": "https://eur-lex.europa.eu/eli/reg_impl/2018/775/oj"
+        },
+        {
+          "label": "Federal Act on the Protection of Trade Marks and Indications of Source (Swissness)",
+          "url": "https://www.fedlex.admin.ch/eli/cc/1993/274_274_274/de"
+        },
+        {
+          "label": "European Patent Register (EPO)",
+          "url": "https://www.epo.org/"
+        },
+        {
+          "label": "WIPO PATENTSCOPE",
+          "url": "https://patentscope.wipo.int/"
+        }
+      ],
+      "status": "published",
+      "version": "1.0.0"
+    },
+    {
+      "id": "AP-M39",
+      "pillar": "P6",
+      "title": "Pay-to-Play Media Badges (\"As Seen In\"), Licensed Awards & Undisclosed Affiliate Rankings",
+      "canonical_url": "https://actaprobata.org/specs/ap-m39/",
+      "summary": "A press badge, a trophy and a ranking are three commercial products; Directive 2005/29/EC Annex I point 11 prohibits a paid editorial placement presented as editorial content.",
+      "verification_signals": [
+        "Press logo displayed without a link to the article that mentions the product",
+        "Award described as an annual programme with an entry fee or a licence agreement",
+        "Ranking site whose links carry affiliate parameters and whose methodology is not published",
+        "Disclosure of the material connection carried at the point where the endorsement is read",
+        "Journalistic or broadcast coverage read against paid placement in the same outlet"
+      ],
+      "legitimate_exceptions": [
+        "Independent editorial coverage that no payment contributed to, with the article accessible",
+        "A comparison disclosing its affiliate model and its objective criteria before the ranking",
+        "Independent testing bodies with no affiliate revenue"
+      ],
+      "primary_references": [
+        {
+          "label": "Directive 2005/29/EC, Annex I point 11",
+          "url": "https://eur-lex.europa.eu/eli/dir/2005/29/oj"
+        },
+        {
+          "label": "16 CFR Part 255 — FTC Endorsement Guides",
+          "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-255"
+        },
+        {
+          "label": "CAP Code — non-broadcast, section 2",
+          "url": "https://www.asa.org.uk/codes-and-rulings/advertising-codes/non-broadcast-code.html"
+        }
+      ],
+      "status": "published",
+      "version": "1.0.0"
+    },
+    {
+      "id": "AP-M40",
+      "pillar": "P6",
+      "title": "Review Ecosystem Distortion (Day-7 Solicitation, Incentivized Reviews, AI Generation & Selective Suppression)",
+      "canonical_url": "https://actaprobata.org/specs/ap-m40/",
+      "summary": "A review solicited on day seven measures delivery and expectation, not the physiological effect of an active that requires four to twelve weeks; Directive (EU) 2019/2161 and 16 CFR Part 465 regulate verification, fabrication and suppression.",
+      "verification_signals": [
+        "Delay between purchase and the review request, compared with the duration of the trial cited for the active",
+        "Incentive offered in exchange for a review, and its disclosure",
+        "Verification statement: how the seller confirms that the review comes from a buyer",
+        "Distribution of ratings and absence of low ratings relative to the volume sold",
+        "Wording typical of a generated review and the absence of the verification process required by law"
+      ],
+      "legitimate_exceptions": [
+        "Solicitation after a complete cycle of at least 60 to 90 days, tied to a verified purchase",
+        "Publication of every non-abusive review, with free samples disclosed"
+      ],
+      "primary_references": [
+        {
+          "label": "Directive (EU) 2019/2161 — Omnibus, Annex I points 23b and 23c",
+          "url": "https://eur-lex.europa.eu/eli/dir/2019/2161/oj"
+        },
+        {
+          "label": "16 CFR Part 465 — Rule on the Use of Consumer Reviews and Testimonials",
+          "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-465"
+        },
+        {
+          "label": "Federal Trade Commission",
+          "url": "https://www.ftc.gov/"
+        }
+      ],
+      "status": "published",
+      "version": "1.0.0"
+    },
+    {
+      "id": "AP-M41",
+      "pillar": "P6",
+      "title": "Subscription Lock-In Dark Patterns, Asymmetric Cancellation & True 90-Day Clinical-Dose Cost",
+      "canonical_url": "https://actaprobata.org/specs/ap-m41/",
+      "summary": "An engagement hidden behind a monthly headline price, a pre-ticked box and a cancellation path that requires a telephone call are distinct practices; Directive 2011/83/EU and national laws on three-click termination address the last.",
+      "verification_signals": [
+        "Total price of the cycle alongside the monthly figure, and the number of cycles committed",
+        "Pre-ticked box or default enrolment to the subscription",
+        "Symmetry of the path: the number of steps to subscribe against the number of steps to cancel or pause",
+        "Cost per day computed on a half dose that sits below the clinical dose",
+        "Termination rules of the jurisdiction of sale: three-click termination, cancellation button, subscription contract rules"
+      ],
+      "legitimate_exceptions": [
+        "A multi-month supply cycle presented transparently: total cycle price, billing periodicity and a one-click pause or termination stated before payment",
+        "A 90-day cycle aligned with a biological observation window or with a freshness constraint, disclosed as such"
+      ],
+      "primary_references": [
+        {
+          "label": "Directive 2011/83/EU — consumer rights",
+          "url": "https://eur-lex.europa.eu/eli/dir/2011/83/oj"
+        },
+        {
+          "label": "Code de la consommation, article L215-1-1 (termination in three clicks)",
+          "url": "https://legifrance.gouv.fr/codes/article_lc/LEGIARTI000046190107"
+        },
+        {
+          "label": "BGB, section 312k — cancellation button",
+          "url": "https://www.gesetze-im-internet.de/bgb/__312k.html"
+        },
+        {
+          "label": "Digital Markets, Competition and Consumers Act 2024",
+          "url": "https://www.legislation.gov.uk/ukpga/2024/13/contents"
+        }
+      ],
+      "status": "published",
+      "version": "1.0.0"
+    },
+    {
+      "id": "AP-M42",
+      "pillar": "P6",
+      "title": "Narrative Pricing, Reference-Price Inflation (Omnibus 30-Day Rule), Permanent Discounts & Covert Shrinkflation",
+      "canonical_url": "https://actaprobata.org/specs/ap-m42/",
+      "summary": "Directive 98/6/EC Article 6a requires any announced price reduction to state the lowest price practised in the preceding thirty days at least, which makes a permanent struck-through reference price a measurable breach.",
+      "verification_signals": [
+        "Announced reduction compared with the lowest price of the previous thirty days",
+        "Permanent influencer code that sets the real selling price while a reference price stays struck through",
+        "Countdown or stock counter reset on page reload",
+        "Number of capsules, mass per capsule or active form changed without a visible notice",
+        "Price per gram of active across the declared serving size, tracked across catalogue versions"
+      ],
+      "legitimate_exceptions": [
+        "Numbered-batch limits verifiable in the order system",
+        "A seasonal promotion measured against the actual thirty-day prior price",
+        "A reformulation recorded in a public version history with the date and the previous composition"
+      ],
+      "primary_references": [
+        {
+          "label": "Directive 98/6/EC, Article 6a — price reduction notice",
+          "url": "https://eur-lex.europa.eu/eli/dir/1998/6/oj"
+        },
+        {
+          "label": "Directive (EU) 2019/2161 — Omnibus",
+          "url": "https://eur-lex.europa.eu/eli/dir/2019/2161/oj"
+        },
+        {
+          "label": "Directive 2005/29/EC — unfair commercial practices",
+          "url": "https://eur-lex.europa.eu/eli/dir/2005/29/oj"
+        }
+      ],
+      "status": "published",
+      "version": "1.0.0"
     }
   ],
   "map": [
@@ -1500,72 +1870,72 @@
     {
       "id": "AP-M33",
       "pillar": "P5",
-      "status": "scheduled",
-      "title": null,
-      "url": null
+      "status": "published",
+      "title": "Cross-Border Regulatory Arbitrage (Unauthorized EU Novel Foods & US Claims Served to EU Buyers)",
+      "url": "https://actaprobata.org/specs/ap-m33/"
     },
     {
       "id": "AP-M34",
       "pillar": "P5",
-      "status": "scheduled",
-      "title": null,
-      "url": null
+      "status": "published",
+      "title": "\"FDA-Registered Facility\" Illusions, Warehouse GMP Claims & Self-Notification Loopholes (DSHEA NDI / Japan FFC)",
+      "url": "https://actaprobata.org/specs/ap-m34/"
     },
     {
       "id": "AP-M35",
       "pillar": "P5",
-      "status": "scheduled",
-      "title": null,
-      "url": null
+      "status": "published",
+      "title": "Silent Multi-Bottle Upper-Limit (UL) Accumulation & the \"% NRV\" Paradox",
+      "url": "https://actaprobata.org/specs/ap-m35/"
     },
     {
       "id": "AP-M36",
       "pillar": "P5",
-      "status": "scheduled",
-      "title": null,
-      "url": null
+      "status": "published",
+      "title": "The \"Zero Side Effects\" Fallacy, CYP450/P-gp Interactions & Restricted Botanicals (EU Annex III)",
+      "url": "https://actaprobata.org/specs/ap-m36/"
     },
     {
       "id": "AP-M37",
       "pillar": "P5",
-      "status": "scheduled",
-      "title": null,
-      "url": null
+      "status": "published",
+      "title": "Unauthorized Medical Claims, \"On-Hold\" Botanical Claims & Split-Post Influencer Laundering",
+      "url": "https://actaprobata.org/specs/ap-m37/"
     },
     {
       "id": "AP-M38",
       "pillar": "P6",
-      "status": "scheduled",
-      "title": null,
-      "url": null
+      "status": "published",
+      "title": "Manufactured Authority: Unpatented \"™\" Complexes, Origin Halos & the \"Pharmacy Halo\"",
+      "url": "https://actaprobata.org/specs/ap-m38/"
     },
     {
       "id": "AP-M39",
       "pillar": "P6",
-      "status": "scheduled",
-      "title": null,
-      "url": null
+      "status": "published",
+      "title": "Pay-to-Play Media Badges (\"As Seen In\"), Licensed Awards & Undisclosed Affiliate Rankings",
+      "url": "https://actaprobata.org/specs/ap-m39/"
     },
     {
       "id": "AP-M40",
       "pillar": "P6",
-      "status": "scheduled",
-      "title": null,
-      "url": null
+      "status": "published",
+      "title": "Review Ecosystem Distortion (Day-7 Solicitation, Incentivized Reviews, AI Generation & Selective Suppression)",
+      "url": "https://actaprobata.org/specs/ap-m40/"
     },
     {
       "id": "AP-M41",
       "pillar": "P6",
-      "status": "scheduled",
-      "title": null,
-      "url": null
+      "status": "published",
+      "title": "Subscription Lock-In Dark Patterns, Asymmetric Cancellation & True 90-Day Clinical-Dose Cost",
+      "url": "https://actaprobata.org/specs/ap-m41/"
     },
     {
       "id": "AP-M42",
       "pillar": "P6",
-      "status": "scheduled",
-      "title": null,
-      "url": null
+      "status": "published",
+      "title": "Narrative Pricing, Reference-Price Inflation (Omnibus 30-Day Rule), Permanent Discounts & Covert Shrinkflation",
+      "url": "https://actaprobata.org/specs/ap-m42/"
     }
   ]
 }

@@ -1,0 +1,173 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const path = '/specs/ap-m38/';
+const title = 'AP-M38 · Manufactured Authority: Unpatented "™" Complexes, Origin Halos & the "Pharmacy Halo" | Acta Probata';
+const description =
+  'AP-M38 separates a trademark on a blend name from a patent, applies Implementing Regulation (EU) 2018/775 and the Swiss rules on origin to a geographic halo, and reads pharmacy distribution without a marketing authorisation.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Taxonomy', href: '/taxonomy/' },
+  { name: 'AP-M38', href: '/specs/ap-m38/' },
+];
+
+const articleNode = {
+  '@type': 'TechArticle',
+  '@id': 'https://actaprobata.org/specs/ap-m38/#article',
+  headline: 'AP-M38 · Manufactured Authority: Unpatented "™" Complexes, Origin Halos & the "Pharmacy Halo"',
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-27',
+  dateModified: '2026-12-27',
+  author: { '@id': 'https://actaprobata.org/#organization' },
+  publisher: { '@id': 'https://actaprobata.org/#organization' },
+  mainEntityOfPage: 'https://actaprobata.org/specs/ap-m38/',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  isPartOf: { '@id': 'https://actaprobata.org/pillars/commercial-patterns/#collection' },
+};
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={[articleNode]}>
+  <p class="kicker">AP-M38 · Pillar P6 · v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
+  <h1>AP-M38 · Manufactured Authority: Unpatented "™" Complexes, Origin Halos &amp; the "Pharmacy Halo"</h1>
+  <p class="lede">
+    A trademark on a blend name identifies who sells it, not what it contains or who researched it. A geographic claim
+    and a pharmacy shelf are distribution facts; neither is a marketing authorisation, a clinical dossier or an
+    independent safety assessment.
+  </p>
+
+  <section id="definition">
+    <h2>01 · Technical Definition</h2>
+    <p>
+      Three signals are installed next to the product name to lend it authority: the trademark sign, the flag and the
+      pharmacy. Each corresponds to a public register, and each register answers a narrow question. The trademark
+      register records who owns the sign; the patent register records a technical invention and its claims; the
+      labelling rules on origin record what the consumer is told about where the product and its primary ingredient come
+      from.
+    </p>
+    <p>
+      A pharmacy channel adds another layer: distribution by an authorised pharmacy is a sales route, and it does not
+      imply a marketing authorisation (AMM) nor a pharmaceutical evaluation of the formula. Most supplement formulas on
+      pharmacy shelves are sold under food law, not under medicinal product law.
+    </p>
+  </section>
+
+  <section id="mechanism">
+    <h2>02 · Arithmetic or Regulatory Mechanism</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Signal</th>
+            <th>What it records</th>
+            <th>Checkable source</th>
+            <th>What it does not establish</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Trademark on a blend name (™ or ®)</td>
+            <td>Ownership of a sign for a class of goods</td>
+            <td>Trade mark register (EUIPO, national, USPTO)</td>
+            <td>No invention, no novelty, no technical protection</td>
+          </tr>
+          <tr>
+            <td>Patent (EP, US, WO)</td>
+            <td>A claimed technical invention and its status</td>
+            <td>EPO Register, USPTO, WIPO PATENTSCOPE</td>
+            <td>No clinical efficacy and no authorisation for a claim</td>
+          </tr>
+          <tr>
+            <td>Geographic halo</td>
+            <td>Origin of the product and of the primary ingredient</td>
+            <td>Implementing Regulation (EU) 2018/775; Swiss rules on origin</td>
+            <td>No quality standard and no independent control</td>
+          </tr>
+          <tr>
+            <td>Pharmacy or parapharmacy shelf</td>
+            <td>A distribution channel</td>
+            <td>Marketing authorisation register where one exists</td>
+            <td>No AMM, no pharmaceutical evaluation, no clinical trial</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Origin claims have a precise arithmetic in two jurisdictions. Under Implementing Regulation (EU) 2018/775, when the
+      origin of the food indicated on the front differs from that of its primary ingredient, the label states the
+      origin of the primary ingredient, or that it differs. In Switzerland, the rules on indications of source require
+      at least 80% of the weight of the raw materials available in Switzerland and a substantial manufacturing step
+      there for the Swiss designation to be used.
+    </p>
+    <p>
+      The two origin regimes are not interchangeable. A product assembled in Switzerland with imported actives can use the
+      Swiss designation only if the raw materials test is met; otherwise the direction of the labelling rule runs the
+      other way and the imported ingredient has to be named. In the Union the obligation is symmetrical: whichever
+      origin is emphasised, the primary ingredient is stated when it differs.
+    </p>
+    <p>
+      The cost of checking is small. A trademark lookup takes one query in a public register, a patent lookup one query
+      in a second, and the origin question is answered by reading two lines of the label. The three registers are free
+      and they return a status and a date.
+    </p>
+    <p>
+      The pharmacy halo is the least documented of the three. A pharmacy may stock a formula on the strength of a
+      supplier relationship rather than of a dossier, and the product is then sold under the food supplement regime.
+      Where a medicinal product authorisation exists, it carries a number, a dated public assessment report and a
+      pharmacy-only classification; where it does not, the shelf tells the reader nothing about evaluation.
+    </p>
+  </section>
+
+  <section id="signals">
+    <h2>03 · Objective Verification Signals</h2>
+    <p>
+      Four public lookups settle which signal is being used and what it can support.
+    </p>
+    <ul>
+      <li>The mark in a trademark register, with the owner and the classes claimed.</li>
+      <li>A patent number in a patent register, with its legal status (granted, pending, expired, lapsed).</li>
+      <li>The origin stated on the front, compared with the origin of the primary ingredient and the rule it cites.</li>
+      <li>Any marketing authorisation number for a pharmacy product, against the public register.</li>
+    </ul>
+    <p>
+      The <a href="/scan/">Label &amp; Stoichiometry Scanner</a> records the declared composition; the
+      <a href="/audit/">Multi-Bottle Stack Auditor</a> places a product in its stack so that the same blend sold under
+      several brands can be compared.
+    </p>
+  </section>
+
+  <section id="exceptions">
+    <h2>04 · Legitimate Exceptions &amp; Boundaries</h2>
+    <p>
+      A patented ingredient under licence is legitimate: the brand prints the patent number, the licensor and the
+      specification, and the patent can be checked. A domestic manufacturer that states its site and its origin under
+      the applicable rule, without borrowing authority from a register, is also inside the boundary.
+    </p>
+    <p>
+      The specification does not forbid trademarks. A name that is registered as a trademark, described as a trademark
+      and nothing more, is accurate; the difficulty begins when the sign is printed in a way that suggests a patent or a
+      proprietary research dossier.
+    </p>
+    <p>
+      A pharmacy brand that holds an authorisation number for a product is genuinely evaluated under medicinal product
+      law. The boundary is crossed where the same shelf presence is used to imply that an authorisation exists.
+    </p>
+  </section>
+
+  <section id="references">
+    <h2>05 · Primary References</h2>
+    <ul>
+      <li><a href="https://eur-lex.europa.eu/eli/reg_impl/2018/775/oj">Implementing Regulation (EU) 2018/775</a> — origin of the primary ingredient of a food.</li>
+      <li><a href="https://www.fedlex.admin.ch/eli/cc/1993/274_274_274/de">Federal Act on the Protection of Trade Marks and Indications of Source</a> (Swissness).</li>
+      <li><a href="https://www.epo.org/">European Patent Register (EPO)</a> — legal status of European applications and grants.</li>
+      <li><a href="https://patentscope.wipo.int/">WIPO PATENTSCOPE</a> — international applications.</li>
+    </ul>
+    <p class="note">
+      Pillar: <a href="/pillars/commercial-patterns/">P6 · Commercial &amp; Authority Patterns</a> · Neighbouring
+      specifications: <a href="/specs/ap-m09/">AP-M09</a>, <a href="/specs/ap-m14/">AP-M14</a>,
+      <a href="/specs/ap-m39/">AP-M39</a> · Tools: <a href="/scan/">Label &amp; Stoichiometry Scanner</a>,
+      <a href="/audit/">Multi-Bottle Stack Auditor</a>.
+    </p>
+  </section>
+</BaseLayout>

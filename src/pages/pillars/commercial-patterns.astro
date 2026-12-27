@@ -4,7 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 const path = '/pillars/commercial-patterns/';
 const title = 'P6 · Commercial & Authority Patterns | Pillars | Acta Probata';
 const description =
-  'Pillar P6 covers commitment and cancellation practices around recurring supply, and the authority-signalling patterns used to support a formula.';
+  'Pillar P6 covers manufactured authority, paid media badges and awards, review ecosystems, subscription lock-in and reference-price inflation. Five published specifications, AP-M38 to AP-M42.';
 
 const crumbs = [
   { name: 'Home', href: '/' },
@@ -23,7 +23,11 @@ const collectionNode = {
   dateModified: '2026-12-27',
   isPartOf: { '@id': 'https://actaprobata.org/#website' },
   publisher: { '@id': 'https://actaprobata.org/#organization' },
-  hasPart: [],
+  hasPart: ['ap-m38', 'ap-m39', 'ap-m40', 'ap-m41', 'ap-m42'].map((slug) => ({
+    '@type': 'TechArticle',
+    '@id': `https://actaprobata.org/specs/${slug}/#article`,
+    url: `https://actaprobata.org/specs/${slug}/`,
+  })),
 };
 ---
 
@@ -31,60 +35,51 @@ const collectionNode = {
   <p class="kicker">Pillar P6 · v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
   <h1>P6 · Commercial &amp; Authority Patterns</h1>
   <p class="lede">
-    Pillar P6 covers commitment and cancellation practices around recurring supply, and the authority-signalling
-    patterns used to support a formula.
+    Pillar P6 covers the commercial signals that stand in for evidence: a trademark read as a patent, a badge read as a
+    test, a review score read as an outcome, a subscription read as a discount and a struck-through price read as a
+    prior price. Five specifications are published, AP-M38 to AP-M42.
   </p>
 
   <h2>Scope of the pillar</h2>
   <p>
-    A subscription is a contract, and a contract can be read. Pillar P6 holds the specifications that distinguish a
-    transparent supply cycle, priced per day and cancellable at will, from the patterns that bind a buyer without a
-    clear exit: renewal that is not announced, cancellation that requires a telephone call or a letter, a minimum
-    commitment buried after the first screen.
+    A commercial pattern is a practice that is measurable from public material and that changes the reading of a product
+    without changing its composition. The pillar holds the five specifications that describe such patterns and the legal
+    instrument each one meets: trade mark and patent registers, origin labelling, editorial advertising, consumer
+    reviews, subscription contracts and price reduction announcements.
   </p>
   <p>
-    The pillar reads two kinds of public evidence. The terms of service and the checkout flow give the commitment
-    structure: billing period, renewal notice, cancellation route. The price per daily dose gives the commercial
-    comparison between formulas with the same panel. The authority side is documentary too: an endorsement is
-    identified by its author, its qualification and the arrangement behind it.
-  </p>
-  <p>
-    Five specifications, AP-M38 to AP-M42, are reserved and scheduled. They are listed below without a page: a
-    specification is published only when its text, tables and primary references are complete.
-  </p>
-
-
-  <p>
-    The method is documentary and uses public pages. A subscription page states a billing period, a renewal notice
-    and a cancellation route; the same three elements are read on the checkout screen and in the terms of service. A
-    cycle of thirty or ninety days that is announced and freely cancellable is recorded as transparent and stays
-    outside the findings of the pillar.
-  </p>
-  <p>
-    Authority claims follow the same rule: an endorsement has an author, a qualification and an arrangement. An
-    expert statement that discloses its basis is a normal testimonial; an endorsement presented as independent while
-    a payment exists is the pattern the pillar will specify when its text is published.
-  </p>
-  <p>
-    The pillar is the last of the six because it depends on the other five: a price per daily dose needs the
-    stoichiometry and the certificate, and a claim about research needs the clinical pillar. Identifiers AP-M38 to
-    AP-M42 are reserved for the commitment, cancellation, pricing, endorsement and disclosure classes.
-  </p>
-
-
-  <p>
-    The terms of service are part of the record of a supply relationship. Where a renewal clause is described in one
-    line and a cancellation route in another, both are public statements that can be compared with the checkout
-    screen. The pillar compares documents and leaves the intention of the seller outside its scope.
+    All five identifiers, AP-M38 to AP-M42, are published with a full page. The pillar is complete in version 1.0 and no
+    identifier is scheduled.
   </p>
 
   <p>
-    A disclosure is read the way a price is read: as a figure with a date and a source. An endorsement page that
-    names the author, the qualification and the arrangement gives a reader three fields to check; a page that shows a
-    photograph alone gives one. The pillar records those fields with the date of the reading.
+    The first specification separates three signals of authority: the trademark sign on a blend name, the geographic
+    halo of the flag and the pharmacy shelf. Each corresponds to a register or a rule, and none of them is an approval,
+    an invention or a clinical evaluation. Implementing Regulation (EU) 2018/775 and the Swiss rules on indications of
+    source give the origin question an exact arithmetic.
   </p>
+  <p>
+    The second and third specifications treat the mediated forms of endorsement: press badges, licensed awards and
+    affiliate rankings, then the review ecosystem with its solicitation timing, incentives, generated text and selective
+    removal. Directive 2005/29/EC Annex I point 11, Directive (EU) 2019/2161 Annex I points 23b and 23c, the FTC
+    Endorsement Guides and 16 CFR Part 465 provide the tests.
+  </p>
+  <p>
+    The last two specifications are contractual and price-related. AP-M41 reads subscription patterns against Directive
+    2011/83/EU and the national rules on three-click termination; AP-M42 reads price announcements against Directive
+    98/6/EC Article 6a, which requires the lowest price of the preceding thirty days to be stated. The fourth charter
+    guardrail applies to both: a transparent multi-month supply cycle, or a promotion backed by a real prior price, is
+    legitimate and is not a finding.
+  </p>
+  <p>
+    The method is documentary and uses public pages. A subscription page states a billing period, a renewal notice and a
+    termination route; the same three elements are read on the checkout screen and in the terms of service. The pillar
+    records practices, not intentions, and it compares documents and leaves the intention of the seller outside its
+    scope.
+  </p>
+
   <h2>Specifications in this pillar</h2>
-  <p>No specification is published in version 1.0; five identifiers are scheduled.</p>
+  <p>Five specifications are published in version 1.0; the pillar is complete and no identifier is scheduled.</p>
   <div class="table-wrap">
     <table>
       <thead>
@@ -95,11 +90,11 @@ const collectionNode = {
         </tr>
       </thead>
       <tbody>
-        <tr><td class="mono">AP-M38</td><td>Scheduled — identifier reserved</td><td><span class="badge badge-neutral">Scheduled</span></td></tr>
-        <tr><td class="mono">AP-M39</td><td>Scheduled — identifier reserved</td><td><span class="badge badge-neutral">Scheduled</span></td></tr>
-        <tr><td class="mono">AP-M40</td><td>Scheduled — identifier reserved</td><td><span class="badge badge-neutral">Scheduled</span></td></tr>
-        <tr><td class="mono">AP-M41</td><td>Scheduled — identifier reserved</td><td><span class="badge badge-neutral">Scheduled</span></td></tr>
-        <tr><td class="mono">AP-M42</td><td>Scheduled — identifier reserved</td><td><span class="badge badge-neutral">Scheduled</span></td></tr>
+        <tr><td class="mono"><a href="/specs/ap-m38/">AP-M38</a></td><td>Manufactured Authority: Unpatented "™" Complexes, Origin Halos &amp; the "Pharmacy Halo"</td><td><span class="badge badge-pass">Published · v1.0</span></td></tr>
+        <tr><td class="mono"><a href="/specs/ap-m39/">AP-M39</a></td><td>Pay-to-Play Media Badges ("As Seen In"), Licensed Awards &amp; Undisclosed Affiliate Rankings</td><td><span class="badge badge-pass">Published · v1.0</span></td></tr>
+        <tr><td class="mono"><a href="/specs/ap-m40/">AP-M40</a></td><td>Review Ecosystem Distortion (Day-7 Solicitation, Incentivized Reviews, AI Generation &amp; Selective Suppression)</td><td><span class="badge badge-pass">Published · v1.0</span></td></tr>
+        <tr><td class="mono"><a href="/specs/ap-m41/">AP-M41</a></td><td>Subscription Lock-In Dark Patterns, Asymmetric Cancellation &amp; True 90-Day Clinical-Dose Cost</td><td><span class="badge badge-pass">Published · v1.0</span></td></tr>
+        <tr><td class="mono"><a href="/specs/ap-m42/">AP-M42</a></td><td>Narrative Pricing, Reference-Price Inflation (Omnibus 30-Day Rule), Permanent Discounts &amp; Covert Shrinkflation</td><td><span class="badge badge-pass">Published · v1.0</span></td></tr>
       </tbody>
     </table>
   </div>
@@ -107,16 +102,19 @@ const collectionNode = {
   <h2>What the pillar does not cover</h2>
   <p>
     Guardrail 4 of the charter bounds this pillar: a 30-day or 90-day supply cycle that is announced and freely
-    cancellable is not a finding. The specification treats hidden commitment and obstructed cancellation, not the
-    existence of a subscription. Manufacturing arrangements belong to <a href="/pillars/coa-analytics/">P2</a>,
-    claim wording to <a href="/pillars/regulatory/">P5</a>, and the arithmetic of the dose to
-    <a href="/pillars/dosing/">P1</a>.
+    cancellable is not a finding, and the pillar reads hidden commitment and obstructed cancellation rather than the
+    existence of a subscription. Composition and dose arithmetic belong to <a href="/pillars/dosing/">P1</a>, the
+    certificate to <a href="/pillars/coa-analytics/">P2</a>, study design to
+    <a href="/pillars/clinical-evidence/">P3</a>, packaging physics to
+    <a href="/pillars/formulation-physics/">P4</a>, and regulatory status to
+    <a href="/pillars/regulatory/">P5</a>.
   </p>
 
   <h2>Tools</h2>
   <ul>
-    <li><a href="/standards/opencoa/#validator">OpenCOA v1.0 validator</a>.</li>
-    <li><a href="/coa-check/">COA PDF Inspector</a>.</li>
+    <li><a href="/audit/">Multi-Bottle Stack Auditor</a> — cumulative intakes, duplicates and the 90-day cost of a stack.</li>
+    <li><a href="/evidence-check/">Bibliography &amp; Citation Integrity Auditor</a> — evidence tier of a cited study.</li>
+    <li><a href="/scan/">Label &amp; Stoichiometry Scanner</a> — declared composition and dose ratio.</li>
     <li><a href="/taxonomy/">Forensic Taxonomy</a> — the six pillars and the 42 canonical identifiers.</li>
   </ul>
 </BaseLayout>

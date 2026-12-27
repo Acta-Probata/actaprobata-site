@@ -85,6 +85,18 @@
       "url": "https://actaprobata.org/evidence-check/",
       "description": "Bibliography & Citation Integrity Auditor: offline citation parsing plus live Europe PMC / CrossRef metadata lookup, seven evidence tiers and objective signals.",
       "updated_at": "2026-12-27"
+    },
+    {
+      "path": "/stability-calc/",
+      "url": "https://actaprobata.org/stability-calc/",
+      "description": "Stability Screening Calculator: WVTR moisture ingress scaled to ICH storage conditions, desiccant saturation and the Arrhenius acceleration factor.",
+      "updated_at": "2026-12-27"
+    },
+    {
+      "path": "/corrections-log/",
+      "url": "https://actaprobata.org/corrections-log/",
+      "description": "Public correction log: every published change to the specifications, the OpenCOA standard, the API and the tools, with version, date and primary sources.",
+      "updated_at": "2026-12-27"
     }
   ]
 }

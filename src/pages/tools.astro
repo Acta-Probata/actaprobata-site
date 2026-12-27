@@ -91,8 +91,19 @@ const webPageNode = {
     <p><a class="button button-solid" href="/evidence-check/">Open the bibliography auditor</a></p>
   </div>
 
+  <div class="card">
+    <h3>Stability Screening Calculator <span class="badge badge-pass">Live · v1.0</span></h3>
+    <p>
+      Screens water vapour ingress from the WVTR of the container (scaled to ICH Zone II, IVb or the accelerated
+      condition by the partial pressure ratio), estimates the day a desiccant is saturated, and computes the Arrhenius
+      acceleration factor and the equivalent duration at the reference temperature. Screening only: a real-time
+      ICH Q1A(R2) stability study remains the reference.
+    </p>
+    <p><a class="button button-solid" href="/stability-calc/">Open the stability calculator</a></p>
+  </div>
+
   <h2>Roadmap</h2>
-  <p>Five tools are live in version 1.0. No further route is announced until its page is complete.</p>
+  <p>Five tools are live in version 1.0. The public correction log is published at <a href="/corrections-log/">/corrections-log</a> and the governance process at <a href="/charter/">/charter</a>.</p>
   <div class="table-wrap">
     <table>
       <thead>
@@ -126,6 +137,12 @@ const webPageNode = {
           <td class="mono"><a href="/evidence-check/">/evidence-check</a></td>
           <td>Bibliography &amp; Citation Integrity Auditor</td>
           <td>Classifies citations into seven evidence tiers, extracts sample size, registry, preprint, retraction and funding signals, and states the portfolio proportions. Offline paste mode and live Europe PMC / CrossRef lookup.</td>
+          <td><span class="badge badge-pass">Live · v1.0</span></td>
+        </tr>
+        <tr>
+          <td class="mono"><a href="/stability-calc/">/stability-calc</a></td>
+          <td>Stability Screening Calculator</td>
+          <td>WVTR moisture ingress scaled by the water vapour pressure ratio, desiccant saturation against the dated period, and the Arrhenius acceleration factor with its equivalent duration at the reference temperature.</td>
           <td><span class="badge badge-pass">Live · v1.0</span></td>
         </tr>
       </tbody>

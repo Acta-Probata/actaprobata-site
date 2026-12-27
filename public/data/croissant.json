@@ -7,7 +7,7 @@
   },
   "@type": "sc:Dataset",
   "name": "Acta Probata — AP-M forensic taxonomy and OpenCOA v1.0 schema",
-  "description": "Machine-readable distribution of the Acta Probata forensic taxonomy (six pillars, 42 canonical identifiers, 32 published AP-M specifications) and of the OpenCOA v1.0 JSON Schema for dietary supplement certificates of analysis.",
+  "description": "Machine-readable distribution of the Acta Probata forensic taxonomy (six pillars, 42 canonical identifiers, 42 published AP-M specifications) and of the OpenCOA v1.0 JSON Schema for dietary supplement certificates of analysis.",
   "url": "https://actaprobata.org/taxonomy/",
   "version": "1.0.0",
   "datePublished": "2026-12-27",
@@ -42,8 +42,8 @@
       "description": "AP-M taxonomy index: six pillars and the published specifications.",
       "contentUrl": "https://actaprobata.org/data/ap-taxonomy-v1.0.json",
       "encodingFormat": "application/json",
-      "sha256": "06c689b7a49dbe34e34342a9aade2884a24f301f2522ffb68442d7fadce9620e",
-      "contentSize": "26058"
+      "sha256": "650ead3faf7b7cdb9020acadfaf0fdd278b6134b4d6ddddf500f844dae84f8cf",
+      "contentSize": "32321"
     },
     {
       "@type": "cr:FileObject",
@@ -52,8 +52,8 @@
       "description": "Static API export of the AP-M taxonomy with verification signals, legitimate exceptions and primary references.",
       "contentUrl": "https://actaprobata.org/api/v1/taxonomy.json",
       "encodingFormat": "application/json",
-      "sha256": "a2c6849eefce62b1d3607cacbcbb2d3b15cae9cf0a8bd48b54c162da6f8f0b84",
-      "contentSize": "68913"
+      "sha256": "ba4dabe51169e67829a08d4895b9c611706a05b91a83f2a18f3afb0a3cec5bcc",
+      "contentSize": "90522"
     }
   ]
 }

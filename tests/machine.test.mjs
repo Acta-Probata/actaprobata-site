@@ -56,9 +56,9 @@ test('croissant.json: Croissant 1.0 conformsTo, DOI citation, distribution sha25
   }
 });
 
-test('llms-full.txt: 32 AP-M codes, Zenodo DOI and the five numbered sections', () => {
+test('llms-full.txt: 42 AP-M codes, Zenodo DOI and the five numbered sections', () => {
   const text = readText('public/llms-full.txt');
-  for (let index = 1; index <= 32; index += 1) {
+  for (let index = 1; index <= 42; index += 1) {
     const code = `AP-M${String(index).padStart(2, '0')}`;
     assert.ok(text.includes(code), `llms-full missing ${code}`);
     assert.ok(text.includes(`# ${code} · `), `llms-full missing the ${code} section heading`);
@@ -111,8 +111,8 @@ test('six pillar pages exist with CollectionPage JSON-LD and published specifica
     'pillars/coa-analytics': ['ap-m04', 'ap-m05', 'ap-m11', 'ap-m12', 'ap-m13', 'ap-m14', 'ap-m15', 'ap-m16', 'ap-m17'],
     'pillars/clinical-evidence': ['ap-m06', 'ap-m18', 'ap-m19', 'ap-m20', 'ap-m21', 'ap-m22', 'ap-m23', 'ap-m24'],
     'pillars/formulation-physics': ['ap-m25', 'ap-m26', 'ap-m27', 'ap-m28', 'ap-m29', 'ap-m30', 'ap-m31', 'ap-m32'],
-    'pillars/regulatory': [],
-    'pillars/commercial-patterns': [],
+    'pillars/regulatory': ['ap-m33', 'ap-m34', 'ap-m35', 'ap-m36', 'ap-m37'],
+    'pillars/commercial-patterns': ['ap-m38', 'ap-m39', 'ap-m40', 'ap-m41', 'ap-m42'],
   };
   for (const [route, specs] of Object.entries(expected)) {
     const file = `src/pages/${route}.astro`;
@@ -130,7 +130,7 @@ test('six pillar pages exist with CollectionPage JSON-LD and published specifica
   }
 });
 
-test('32 published specification pages exist, with a chunk-ready lede and five numbered headings', () => {
+test('42 published specification pages exist, with a chunk-ready lede and five numbered headings', () => {
   for (const spec of SPECIFICATIONS) {
     const slug = spec.canonical_url.replace('https://actaprobata.org/specs/', '').replace(/\/$/, '');
     const file = `src/pages/specs/${slug}.astro`;

@@ -81,12 +81,11 @@ const ENGINES = [
   },
   {
     id: 'AP-M33, AP-M36',
-    href: '/pillars/regulatory/',
+    href: '/specs/ap-m33/',
     title: 'EU regulatory, novel food & Annex III screening',
     checks:
       'Compares declared amounts with EU Novel Food ceilings (NMN, NR, PQQ, ergothioneine, astaxanthin, citicoline, resveratrol, magnesium L-threonate, spermidine) and Annex III entries.',
-    scheduledNote: 'P5',
-    pillarHref: '/pillars/regulatory/',
+    extraLinks: [{ id: 'AP-M36', href: '/specs/ap-m36/' }],
   },
 ];
 
@@ -246,14 +245,6 @@ const SSR_SALTS = MINERAL_SALTS.filter((salt) => salt.hydration === 'anhydrous')
                       <a href={link.href}>{link.id}</a>
                     </>
                   ))}
-                  {engine.scheduledNote && (
-                    <>
-                      {' '}
-                      <span>
-                        (Scheduled · see <a href={engine.pillarHref}>Pillar {engine.scheduledNote}</a>)
-                      </span>
-                    </>
-                  )}
                 </td>
                 <td>{engine.title}</td>
                 <td>{engine.checks}</td>
@@ -320,7 +311,7 @@ const SSR_SALTS = MINERAL_SALTS.filter((salt) => salt.hydration === 'anhydrous')
 </BaseLayout>
 
 <script>
-  import { analyzeLabel, toScanMarkdownReport, calcStoichiometry, SCHEDULED_PILLARS } from '../lib/scan-engine.mjs';
+  import { analyzeLabel, toScanMarkdownReport, calcStoichiometry } from '../lib/scan-engine.mjs';
 
   const params = new URLSearchParams(window.location.search);
   if (params.get('embed') === '1') {
@@ -357,6 +348,8 @@ const SSR_SALTS = MINERAL_SALTS.filter((salt) => salt.hydration === 'anhydrous')
     'AP-M07': '/specs/ap-m07/',
     'AP-M08': '/specs/ap-m08/',
     'AP-M25': '/specs/ap-m25/',
+    'AP-M33': '/specs/ap-m33/',
+    'AP-M36': '/specs/ap-m36/',
   };
 
   const EXAMPLES = {
@@ -406,15 +399,6 @@ Ashwagandha root extract (Withania somnifera) 300 mg`,
   }
 
   function appendSpec(target, token) {
-    const scheduled = SCHEDULED_PILLARS[token];
-    if (scheduled) {
-      target.append(document.createTextNode(`${token} (`));
-      const link = document.createElement('a');
-      link.href = scheduled.href;
-      link.textContent = `Scheduled · see Pillar ${scheduled.pillar}`;
-      target.append(link, document.createTextNode(')'));
-      return;
-    }
     const href = SPEC_HREF[token];
     if (href) {
       const link = document.createElement('a');

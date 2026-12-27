@@ -4,7 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 const path = '/pillars/regulatory/';
 const title = 'P5 · Regulatory & Cross-Border Safety | Pillars | Acta Probata';
 const description =
-  'Pillar P5 covers jurisdictional labelling adaptation, novel food status and the cross-border marketing of ingredients and claims that are not authorised in the destination market.';
+  'Pillar P5 covers novel food status, facility registration and cGMP instruments, upper-limit accumulation, Annex III restrictions and health claim law. Five published specifications, AP-M33 to AP-M37.';
 
 const crumbs = [
   { name: 'Home', href: '/' },
@@ -23,7 +23,11 @@ const collectionNode = {
   dateModified: '2026-12-27',
   isPartOf: { '@id': 'https://actaprobata.org/#website' },
   publisher: { '@id': 'https://actaprobata.org/#organization' },
-  hasPart: [],
+  hasPart: ['ap-m33', 'ap-m34', 'ap-m35', 'ap-m36', 'ap-m37'].map((slug) => ({
+    '@type': 'TechArticle',
+    '@id': `https://actaprobata.org/specs/${slug}/#article`,
+    url: `https://actaprobata.org/specs/${slug}/`,
+  })),
 };
 ---
 
@@ -31,62 +35,59 @@ const collectionNode = {
   <p class="kicker">Pillar P5 · v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
   <h1>P5 · Regulatory &amp; Cross-Border Safety</h1>
   <p class="lede">
-    Pillar P5 covers jurisdictional labelling adaptation, novel food status and the cross-border marketing of
-    ingredients and claims that are not authorised in the destination market.
+    Pillar P5 covers jurisdictional labelling adaptation, novel food status, the instruments that are mistaken for
+    approvals, upper-limit accumulation, restricted substances and the law of health claims. Five specifications are
+    published, AP-M33 to AP-M37.
   </p>
 
   <h2>Scope of the pillar</h2>
   <p>
-    A lawful label in one jurisdiction can be an unlawful claim in another. Pillar P5 holds the specifications that
-    separate a legitimate adaptation of labelling from an unauthorised claim: the EU list of permitted nutrition
-    and health claims under Regulation (EC) No 1924/2006, the food supplement directive 2002/46/EC with its Annex I
-    and Annex II, and the United States regime of structure and function statements with the disclaimer required
-    by DSHEA and 21 CFR 101.93.
+    A lawful label in one jurisdiction can be an unauthorised claim in another. Pillar P5 holds the specifications
+    that separate a legitimate adaptation of labelling from an unauthorised claim or an unauthorised ingredient: the
+    Union list of novel foods under Regulation (EU) 2015/2283, the health claim regimes of Regulation (EC) No 1924/2006
+    and of the United States, the food supplement directive 2002/46/EC, and the restriction machinery of Regulation
+    (EC) No 1925/2006 Annex III.
   </p>
   <p>
-    The pillar also addresses novel food status. An ingredient with no significant history of consumption in the
-    Union before 15 May 1997 falls under Regulation (EU) 2015/2283 and requires an authorisation before it is placed
-    on the market; the Union list of novel foods records the authorised substances, the conditions and the
-    specifications, including purity criteria such as those set for synthetic beta-NMN by Regulation (EU) 2026/2732
-    or for L-ergothioneine by (EU) 2017/1281.
+    The pillar also reads the instruments that circulate as proof of approval. A facility registration number, a cGMP
+    certificate, a new dietary ingredient notification and the Japanese Foods with Function Claims notification each
+    establish a different and narrower fact; AP-M34 places them in one table so that the wording printed on a product
+    page can be matched to the instrument it invokes.
   </p>
   <p>
-    Five specifications, AP-M33 to AP-M37, are reserved and scheduled. They are listed below without a page: a
-    specification is published only when its text, tables and primary references are complete.
+    All five identifiers, AP-M33 to AP-M37, are published with a full page. The pillar is complete in version 1.0 and no
+    identifier is scheduled.
   </p>
 
-
   <p>
-    Three questions structure the pillar. Which claims are permitted in the destination market, and in what
-    wording; whether the ingredient has the status of a food, a food supplement ingredient, a novel food or an
-    unauthorised substance; and whether the label adaptation consists in translating a wording or in importing a claim
-    with no authorised equivalent.
+    Three questions structure the pillar. Which claims are permitted in the destination market, and in what wording;
+    whether the ingredient has the status of a food, a food supplement ingredient, a novel food or an unauthorised
+    substance; and whether the label adaptation consists in translating a wording or in importing a claim with no
+    authorised equivalent.
   </p>
   <p>
     Novel food status is the narrowest filter. A substance without a significant history of consumption in the Union
-    before 15 May 1997 requires an authorisation under Regulation (EU) 2015/2283, and the Union list records the
-    specification, including purity and manufacturing conditions. A substance outside the list, or sold outside the
-    conditions attached to an authorisation, cannot be regularised by a label.
+    before 15 May 1997 requires an authorisation under Regulation (EU) 2015/2283, and the Union list of Implementing
+    Regulation (EU) 2017/2470 records the specification, the maximum level per day and the conditions of use. A
+    substance outside the list, or sold outside the conditions attached to an authorisation, cannot be regularised by a
+    label. Article 26 adds a five-year data protection window, which is why a second applicant must rely on the first
+    file or produce its own.
   </p>
   <p>
     The pillar keeps the third charter guardrail in view: legal adaptation between jurisdictions, such as rendering a
     United States structure and function statement within an authorised European claim, is a legitimate practice and
-    not a finding.
+    not a finding. What the pillar records is an ingredient or a claim that no regime authorises for the buyer it is
+    served to.
   </p>
-
-
   <p>
-    The Union list of novel foods is a public register: each entry gives the substance, the conditions of use and the
-    specification it must meet. A claim that an ingredient is authorised is therefore checkable in one place, and the
-    specification, not the label, is the reference document.
+    Upper limits form the quantitative side of the pillar. The EU NRV is a labelling reference, the EFSA UL a
+    toxicological ceiling covering every source, and a national figure either a binding maximum or a recommendation;
+    AP-M35 keeps the three apart and totals the intake of a stack, because the accumulation across four bottles is
+    invisible on any single label.
   </p>
 
-  <p>
-    Enforcement notices and border rejections are public and dated: an ingredient that is the subject of a rapid
-    alert is a matter of record, not a matter of opinion, and the pillar treats the record as the reference.
-  </p>
   <h2>Specifications in this pillar</h2>
-  <p>No specification is published in version 1.0; five identifiers are scheduled.</p>
+  <p>Five specifications are published in version 1.0; the pillar is complete and no identifier is scheduled.</p>
   <div class="table-wrap">
     <table>
       <thead>
@@ -97,11 +98,11 @@ const collectionNode = {
         </tr>
       </thead>
       <tbody>
-        <tr><td class="mono">AP-M33</td><td>Scheduled — identifier reserved</td><td><span class="badge badge-neutral">Scheduled</span></td></tr>
-        <tr><td class="mono">AP-M34</td><td>Scheduled — identifier reserved</td><td><span class="badge badge-neutral">Scheduled</span></td></tr>
-        <tr><td class="mono">AP-M35</td><td>Scheduled — identifier reserved</td><td><span class="badge badge-neutral">Scheduled</span></td></tr>
-        <tr><td class="mono">AP-M36</td><td>Scheduled — identifier reserved</td><td><span class="badge badge-neutral">Scheduled</span></td></tr>
-        <tr><td class="mono">AP-M37</td><td>Scheduled — identifier reserved</td><td><span class="badge badge-neutral">Scheduled</span></td></tr>
+        <tr><td class="mono"><a href="/specs/ap-m33/">AP-M33</a></td><td>Cross-Border Regulatory Arbitrage (Unauthorized EU Novel Foods &amp; US Claims Served to EU Buyers)</td><td><span class="badge badge-pass">Published · v1.0</span></td></tr>
+        <tr><td class="mono"><a href="/specs/ap-m34/">AP-M34</a></td><td>"FDA-Registered Facility" Illusions, Warehouse GMP Claims &amp; Self-Notification Loopholes (DSHEA NDI / Japan FFC)</td><td><span class="badge badge-pass">Published · v1.0</span></td></tr>
+        <tr><td class="mono"><a href="/specs/ap-m35/">AP-M35</a></td><td>Silent Multi-Bottle Upper-Limit (UL) Accumulation &amp; the "% NRV" Paradox</td><td><span class="badge badge-pass">Published · v1.0</span></td></tr>
+        <tr><td class="mono"><a href="/specs/ap-m36/">AP-M36</a></td><td>The "Zero Side Effects" Fallacy, CYP450/P-gp Interactions &amp; Restricted Botanicals (EU Annex III)</td><td><span class="badge badge-pass">Published · v1.0</span></td></tr>
+        <tr><td class="mono"><a href="/specs/ap-m37/">AP-M37</a></td><td>Unauthorized Medical Claims, "On-Hold" Botanical Claims &amp; Split-Post Influencer Laundering</td><td><span class="badge badge-pass">Published · v1.0</span></td></tr>
       </tbody>
     </table>
   </div>
@@ -113,12 +114,15 @@ const collectionNode = {
     finding. What the pillar records is a claim that no regime authorises, or an ingredient sold across borders
     that is not permitted in the destination market. Dosing arithmetic belongs to
     <a href="/pillars/dosing/">P1</a>, laboratory evidence to <a href="/pillars/coa-analytics/">P2</a>, study
-    design to <a href="/pillars/clinical-evidence/">P3</a>.
+    design to <a href="/pillars/clinical-evidence/">P3</a>, stability and packaging to
+    <a href="/pillars/formulation-physics/">P4</a>.
   </p>
 
   <h2>Tools</h2>
   <ul>
     <li><a href="/audit/">Multi-Bottle Stack Auditor</a> — cumulative intakes against EFSA UL and binding national ceilings.</li>
+    <li><a href="/scan/">Label &amp; Stoichiometry Scanner</a> — label arithmetic and EU screening of declared actives.</li>
+    <li><a href="/evidence-check/">Bibliography &amp; Citation Integrity Auditor</a> — the study behind a claim.</li>
     <li><a href="/standards/opencoa/#validator">OpenCOA v1.0 validator</a>.</li>
     <li><a href="/coa-check/">COA PDF Inspector</a>.</li>
     <li><a href="/taxonomy/">Forensic Taxonomy</a> — the six pillars and the 42 canonical identifiers.</li>
