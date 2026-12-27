@@ -187,10 +187,22 @@ const webPageNode = {
     </div>
   </section>
 
+  <section id="tools">
+    <h2>06 · Verification tools: local processing &amp; network scope</h2>
+    <p>
+      Five standalone forensic tools and one embedded OpenCOA v1.0 schema validator are published: six interactive
+      client-side utilities in total. User files, label photos, and stacks are processed locally in browser memory and
+      are never uploaded to Acta Probata or any third party. Five of the six utilities operate under strict
+      <code>connect-src 'self'</code> (fetching only same-origin static assets such as self-hosted <code>/ocr/</code>
+      files on demand); <code>/evidence-check</code> runs with zero external requests in Offline mode and queries public
+      Europe PMC and CrossRef APIs directly from the browser only when the user initiates Live Lookup.
+    </p>
+  </section>
+
   <section id="corrections">
     <h2>05 · Corrections Policy &amp; Pre-Publication Protocol</h2>
     <p>
-      Corrections are reported publicly through GitHub Issues or by email at
+      Corrections are reported publicly through GitHub Issues or by email at{' '}
       <a href="mailto:editorial@actaprobata.org">editorial@actaprobata.org</a>. A confirmed correction is published with
       a timestamp within 48 business hours.
     </p>

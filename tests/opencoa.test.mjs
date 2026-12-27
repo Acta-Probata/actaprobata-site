@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync, writeFileSync, rmSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { validateOpenCoa, validateOpenCoaText, toMarkdownReport } from '../src/lib/opencoa-validate.mjs';
+import { OPENCOA_STANDARD } from '../src/data/api-source.mjs';
 
 const readJson = (relative) => JSON.parse(readFileSync(new URL(relative, import.meta.url), 'utf8'));
 
@@ -45,7 +46,27 @@ test('example document: generic identifiers and every OpenCOA field populated', 
   }
 });
 
-test('validator: compliant example returns PASS on all eight rules', () => {
+test('documented rule count equals the rules the validator executes', () => {
+  const text = validateOpenCoaText(JSON.stringify(example));
+  const executedIds = text.checks.map((check) => check.id);
+  const documentedIds = OPENCOA_STANDARD.validation_rules.map((rule) => rule.id);
+  assert.equal(executedIds.length, 9, 'the text validator executes nine rules');
+  assert.equal(executedIds.length, documentedIds.length, 'documented and executed rule counts must match');
+  assert.equal(OPENCOA_STANDARD.validation_rule_count, 9);
+  assert.equal(OPENCOA_STANDARD.validation_rule_count, documentedIds.length);
+  assert.deepEqual([...executedIds].sort(), [...documentedIds].sort());
+  assert.equal(text.checks.length, 9);
+  // every documented rule carries a label, a failure status and a description
+  for (const rule of OPENCOA_STANDARD.validation_rules) {
+    assert.ok(rule.label && rule.description);
+    assert.ok(['FAIL', 'WARN'].includes(rule.status_on_failure));
+  }
+  const page = readFileSync(new URL('../src/pages/standards/opencoa.astro', import.meta.url), 'utf8');
+  assert.ok(page.includes('Nine deterministic rules are applied by the validator below'));
+  for (const id of documentedIds) assert.ok(page.includes(`<code>${id}</code>`), `rule ${id} missing from the page`);
+});
+
+test('validator: compliant example returns PASS on all eight document checks', () => {
   const result = validateOpenCoa(example);
   assert.equal(result.overall, 'PASS');
   assert.equal(result.checks.length, 8);

@@ -172,3 +172,94 @@ test('coherence: the dist tree carries no orphan specification page', () => {
   assert.equal(built.length, 42, 'dist/specs must hold exactly 42 specification pages');
   assert.deepEqual(built.sort(), ALL_IDS.map((id) => id.toLowerCase()));
 });
+
+test('coherence: machine artefacts and llms.txt carry no stale count and the canonical tool count', () => {
+  const artefacts = [
+    'data/croissant.json',
+    'api/v1/openapi.json',
+    'api/v1/index.json',
+    'api/v1/api-catalog.json',
+    'llms.txt',
+  ];
+  const stale = [/\b17\s+published\b/i, /\b24\s+published\b/i, /\b32\s+published\b/i];
+  const wrongToolCounts = [
+    /\b(four|4)\s+(standalone\s+)?(forensic\s+)?tools\b/i,
+    /\b(seven|7)\s+(standalone\s+)?(forensic\s+)?tools\b/i,
+    /Five tools are live/i,
+  ];
+  for (const relative of artefacts) {
+    const full = join(DIST, relative);
+    assert.ok(existsSync(full), `dist/${relative} is missing: run npm run build before the test suite`);
+    const text = readFileSync(full, 'utf8');
+    for (const pattern of stale) {
+      assert.ok(!pattern.test(text), `dist/${relative} still carries a stale count (${pattern})`);
+    }
+    for (const pattern of wrongToolCounts) {
+      assert.ok(!pattern.test(text), `dist/${relative} carries a wrong tool count (${pattern})`);
+    }
+  }
+  const llms = readFileSync(join(DIST, 'llms.txt'), 'utf8');
+  assert.ok(llms.includes('Five standalone forensic tools'), 'llms.txt must state the five standalone tools');
+  assert.ok(llms.includes('six interactive client-side utilities in total'), 'llms.txt must state the six utilities');
+  assert.ok(llms.includes('One embedded OpenCOA') || llms.includes('plus one embedded OpenCOA v1.0 schema validator'));
+});
+
+test('coherence: croissant.json is computed from the taxonomy source (42 published, 0 scheduled, no hard-coded count)', () => {
+  const croissant = readJson('public/data/croissant.json');
+  assert.match(croissant.description, /\b42 published AP-M specifications\b/);
+  assert.match(croissant.description, /\b0 scheduled\b/);
+  assert.match(croissant.description, /\b42 canonical identifiers\b/);
+  assert.match(croissant.description, /\b6 pillars\b/);
+  const index = croissant.distribution.find((entry) => entry.name === 'ap-taxonomy-v1.0.json');
+  assert.ok(index, 'the taxonomy file object must be present');
+  assert.match(index.description, /42 published specifications/);
+  const generator = read('scripts/gen-api.mjs');
+  assert.ok(!/\b17 published specifications\b/.test(generator), 'no hard-coded 17 in the API generator');
+  assert.ok(generator.includes('publishedSpecCount'), 'the published count must be computed');
+  assert.ok(generator.includes('scheduledSpecCount'), 'the scheduled count must be computed');
+});
+
+test('coherence: tool count and network statement are identical on /tools, / and the Charter', () => {
+  const tools = distHtml('tools');
+  const home = distHtml('.');
+  const charter = distHtml('charter');
+  for (const [name, html] of [['tools', tools], ['home', home], ['charter', charter]]) {
+    const text = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+    assert.match(text, /five standalone forensic tools/i, `${name}: the five standalone tools are not stated`);
+    assert.match(text, /six interactive client-side utilities/i, `${name}: the six utilities in total are not stated`);
+  }
+  const statement = 'processed locally in browser memory and are never uploaded to Acta Probata or any third party';
+  for (const [name, html] of [['tools', tools], ['charter', charter]]) {
+    const text = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+    assert.ok(text.includes(statement), `${name}: the local processing statement is missing`);
+    assert.ok(text.includes("connect-src 'self'"), `${name}: the connect-src scope is not stated`);
+    assert.ok(/zero external requests in Offline mode/i.test(text), `${name}: the Offline mode scope is not stated`);
+    assert.ok(text.includes('Europe PMC and CrossRef'), `${name}: the Live Lookup APIs are not named`);
+  }
+  // the old blanket wording is gone
+  assert.ok(!/Every Acta Probata tool runs in the browser: the document stays on the device, no request is sent/i.test(tools));
+});
+
+test('coherence: OpenCOA rule count is nine on the page, in the API and in llms.txt', () => {
+  const standards = readFileSync(join(DIST, 'standards/opencoa/index.html'), 'utf8');
+  assert.ok(standards.includes('Nine deterministic rules are applied by the validator below'));
+  const api = readJson('public/api/v1/standards/opencoa.json');
+  assert.equal(api.validation_rule_count, 9);
+  assert.equal(api.validation_rules.length, 9);
+  const llms = readFileSync(join(DIST, 'llms.txt'), 'utf8');
+  assert.match(llms, /9 deterministic rules|nine deterministic rules/i);
+});
+
+test('coherence: the charter mailto link is not glued to the preceding word', () => {
+  const charter = readFileSync(join(DIST, 'charter/index.html'), 'utf8');
+  assert.ok(!/email at<a /.test(charter), 'missing space before the mailto link');
+  assert.ok(charter.includes('mailto:editorial@actaprobata.org">editorial@actaprobata.org</a>'));
+});
+
+test('coherence: the correction log carries v1.1.3 and the desk review statement', () => {
+  const log = readFileSync(join(DIST, 'corrections-log/index.html'), 'utf8');
+  assert.ok(log.includes('v1.1.3'));
+  const text = log.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  assert.ok(text.includes('external adversarial desk review'));
+  assert.ok(text.includes('being constituted'), 'the review committee status must be stated');
+});

@@ -14,19 +14,21 @@
 
 ## Pillars
 
-- [P1 · Dosing & Stoichiometry](https://actaprobata.org/pillars/dosing/): AP-M01–AP-M03, AP-M07–AP-M10 published (7).
-- [P2 · Analytical & Supply-Chain Integrity](https://actaprobata.org/pillars/coa-analytics/): AP-M04–AP-M05, AP-M11–AP-M17 published (9).
-- [P3 · Clinical Evidence & Scientific Authority](https://actaprobata.org/pillars/clinical-evidence/): AP-M06, AP-M18–AP-M24 published (8).
-- [P4 · Formulation & Packaging Physics](https://actaprobata.org/pillars/formulation-physics/): AP-M25–AP-M32 published (8).
-- [P5 · Regulatory & Cross-Border Safety](https://actaprobata.org/pillars/regulatory/): AP-M33–AP-M37 published (5).
-- [P6 · Commercial & Authority Patterns](https://actaprobata.org/pillars/commercial-patterns/): AP-M38–AP-M42 published (5).
+- [P1 · Dosing & Stoichiometry](https://actaprobata.org/pillars/dosing/): 7 published: AP-M01–AP-M03, AP-M07–AP-M10.
+- [P2 · Analytical & Supply-Chain Integrity](https://actaprobata.org/pillars/coa-analytics/): 9 published: AP-M04–AP-M05, AP-M11–AP-M17.
+- [P3 · Clinical Evidence & Scientific Authority](https://actaprobata.org/pillars/clinical-evidence/): 8 published: AP-M06, AP-M18–AP-M24.
+- [P4 · Formulation & Packaging Physics](https://actaprobata.org/pillars/formulation-physics/): 8 published: AP-M25–AP-M32.
+- [P5 · Regulatory & Cross-Border Safety](https://actaprobata.org/pillars/regulatory/): 5 published: AP-M33–AP-M37.
+- [P6 · Commercial & Authority Patterns](https://actaprobata.org/pillars/commercial-patterns/): 5 published: AP-M38–AP-M42.
 
 ## Tools
+
+Five standalone forensic tools (/coa-check, /scan, /audit, /evidence-check, /stability-calc) plus one embedded OpenCOA v1.0 schema validator (/standards/opencoa): six interactive client-side utilities in total. User files, label photos, and stacks are processed locally in browser memory and are never uploaded to Acta Probata or any third party. Five of the six utilities operate under strict connect-src 'self' (fetching only same-origin static assets such as self-hosted /ocr/ files on demand); /evidence-check runs with zero external requests in Offline mode and queries public Europe PMC and CrossRef APIs directly from the browser only when the user initiates Live Lookup.
 
 - [Label & Stoichiometry Scanner](https://actaprobata.org/scan/): client-side label audit with five deterministic engines (proprietary blend bounds AP-M01, mineral stoichiometry AP-M03/AP-M08, hard-capsule fill volume AP-M02, extraction ratios AP-M07, EU novel food screening AP-M33/AP-M36), a manual stoichiometry calculator and self-hosted OCR served from the same origin.
 - [COA PDF Inspector](https://actaprobata.org/coa-check/): client-side inspection of a PDF certificate of analysis (SHA-256 fingerprint, metadata editing trace, ISO/IEC 17025 signals, assay vs by-input, LOQ sensitivity and left-censored encoding, batch traceability). Files are parsed in the browser and never uploaded. Supports `?embed=1` for embedding.
 - [Multi-Bottle Stack Auditor](https://actaprobata.org/audit/): cumulative micronutrient totals across up to 12 products against EU NRV, EFSA UL v11 (August 2025), France, Germany BfR 006/2024, Luxembourg (binding) and Switzerland VNem (binding), with duplicate detector, interaction screen and 90-day cost.
-- [Bibliography & Citation Integrity Auditor](https://actaprobata.org/evidence-check/): classifies citations into seven evidence tiers (meta-analysis, human RCT, human non-RCT, animal, in vitro, preprint, unclassified), extracts sample size, trial registry, preprint, retraction and funding signals, and states the portfolio proportions. Offline paste mode issues zero network requests; live mode queries public Europe PMC and CrossRef APIs from the browser. Supports `?embed=1`.
+- [Bibliography & Citation Integrity Auditor](https://actaprobata.org/evidence-check/): classifies citations into seven evidence tiers (meta-analysis, human RCT, human non-RCT, animal, in vitro, preprint, unclassified), extracts sample size, trial registry, preprint, retraction and funding signals, and states the portfolio proportions. Offline paste mode runs with zero external requests; Live Lookup queries public Europe PMC and CrossRef APIs directly from the browser only when the user initiates it. Supports `?embed=1`.
 - [Stability Screening Calculator](https://actaprobata.org/stability-calc/): client-side physical screening of water vapour ingress from the WVTR of the container scaled to ICH Zone II, IVb or the accelerated condition, desiccant saturation against the dated period, and the Arrhenius acceleration factor with the equivalent duration at the reference temperature. Screening only; never replaces real-time ICH Q1A(R2) testing. Supports `?embed=1`.
 - [OpenCOA v1.0.0 JSON Validator](https://actaprobata.org/standards/opencoa/#validator): validates an OpenCOA JSON certificate against 9 deterministic rules.
 - [Public Correction Log](https://actaprobata.org/corrections-log/): immutable chronological log of every published change, with version, date, classes of change and primary sources.

@@ -26,6 +26,19 @@ const webPageNode = {
 
 const ENTRIES = [
   {
+    version: 'v1.1.3',
+    date: '2026-12-27',
+    scope: 'Closure of five review findings (P0, P1, P2)',
+    changes: [
+      'Croissant 1.0 descriptor: the description and the file descriptions are computed from the taxonomy source (pillars, identifiers, published specifications, scheduled count) instead of a hard-coded figure, and a test now scans the generated machine files for stale counts.',
+      'Tool count harmonised across /tools, /, llms.txt: five standalone forensic tools (/coa-check, /scan, /audit, /evidence-check, /stability-calc) plus one embedded OpenCOA v1.0 schema validator (/standards/opencoa), six interactive client-side utilities in total.',
+      'Network and privacy statement on /tools and in the Charter: user files, label photos and stacks are processed locally in browser memory and never uploaded; five of the six utilities run under strict connect-src self and /evidence-check issues zero external requests in Offline mode.',
+      'OpenCOA rule count harmonised: nine deterministic rules (one JSON syntax check and eight document checks, of which two were added by the v1.0.1 patch), with a unit test that compares the documented count with the rules the validator executes.',
+      'Charter contact address: spacing fixed so the mailto link reads cleanly; corrections log now states that the v1.0.1 and v1.1.1 corrections came from an external adversarial desk review and that the named independent review committee (reviewers, ORCID) is being constituted.',
+    ],
+    sources: ['MLCommons Croissant 1.0', 'OpenCOA validator rule set', 'Charter section 06'],
+  },
+  {
     version: 'v1.1.2',
     date: '2026-12-27',
     scope: 'France: three texts separated, vitamin K corrected',
@@ -40,7 +53,9 @@ const ENTRIES = [
   {
     version: 'v1.1.1',
     date: '2026-12-27',
-    scope: 'Reliability patch: live control, coherence test, wording',
+    scope: 'Reliability patch after an external adversarial desk review: live control, coherence test, wording',
+    review:
+      'Corrections raised by an external adversarial desk review run outside the editorial team. No named independent scientific review committee has reviewed this entry; the committee (named reviewers, ORCID identifiers) is being constituted.',
     changes: [
       'Live control of the production pages and machine artefacts: 42 identifiers, 42 published, 0 scheduled, and no residual count string from an earlier release in any served page.',
       'New blocking test tests/coherence.test.mjs, executed by npm test and by the deployment workflow: taxonomy.json, ap-taxonomy-v1.0.json, llms-full.txt and the six pillar pages must expose 42 published identifiers and 0 scheduled, and every AP-Mxx cited by a tool must exist as published.',
@@ -66,7 +81,9 @@ const ENTRIES = [
   {
     version: 'v1.0.1',
     date: '2026-12-27',
-    scope: 'Corrections after external technical review',
+    scope: 'Corrections after an external adversarial desk review',
+    review:
+      'Corrections raised by an external adversarial desk review run outside the editorial team. No named independent scientific review committee has reviewed this entry; the committee (named reviewers, ORCID identifiers) is being constituted.',
     changes: [
       'OpenCOA: a left-censored result below the LOQ is encoded as null with qualifier "<LOQ"; numeric zero is flagged and explained.',
       'OpenCOA: the maximum non-excluded exposure E = LOQ x serving is computed and compared with the AP-M05 benchmarks; the generic LOQ >= 0.5 mg/kg heuristic applies only when the daily serving mass is absent.',
@@ -120,9 +137,10 @@ const ENTRIES = [
   <section id="log">
     <h2>Chronological log</h2>
     <p>
-      Five entries at this date: the initial publication, the patch that followed an external technical review, the
-      closure of the taxonomy with six pillars and 42 specifications, the reliability patch that followed the live
-      control, and the France patch that separated the three French texts.
+      Six entries at this date: the initial publication, the patch that followed an external adversarial desk review,
+      the closure of the taxonomy with six pillars and 42 specifications, the reliability patch that followed the live
+      control, the France patch that separated the three French texts, and the closure of five further review
+      findings.
     </p>
     <div class="table-wrap">
       <table>
@@ -145,6 +163,7 @@ const ENTRIES = [
                 </td>
                 <td>{entry.scope}</td>
                 <td>
+                  {entry.review && <p class="small">{entry.review}</p>}
                   <ul>
                     {entry.changes.map((change) => (
                       <li>{change}</li>

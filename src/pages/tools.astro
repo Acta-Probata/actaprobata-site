@@ -32,8 +32,17 @@ const webPageNode = {
   <p class="kicker">Tools · v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
   <h1>Forensic Verification Tools</h1>
   <p class="lede">
-    Every Acta Probata tool runs in the browser: the document stays on the device, no request is sent to a server, and
-    no account is created.
+    Five standalone forensic tools (<a href="/coa-check/">/coa-check</a>, <a href="/scan/">/scan</a>,
+    <a href="/audit/">/audit</a>, <a href="/evidence-check/">/evidence-check</a>,
+    <a href="/stability-calc/">/stability-calc</a>) plus one embedded OpenCOA v1.0 schema validator
+    (<a href="/standards/opencoa/#validator">/standards/opencoa</a>): six interactive client-side utilities in total.
+  </p>
+  <p class="note">
+    User files, label photos, and stacks are processed locally in browser memory and are never uploaded to Acta Probata
+    or any third party. Five of the six utilities operate under strict <code>connect-src 'self'</code> (fetching only
+    same-origin static assets such as self-hosted <code>/ocr/</code> files on demand); <code>/evidence-check</code> runs
+    with zero external requests in Offline mode and queries public Europe PMC and CrossRef APIs directly from the
+    browser only when the user initiates Live Lookup.
   </p>
 
   <h2>Active tools</h2>
@@ -103,7 +112,7 @@ const webPageNode = {
   </div>
 
   <h2>Roadmap</h2>
-  <p>Five tools are live in version 1.0. The public correction log is published at <a href="/corrections-log/">/corrections-log</a> and the governance process at <a href="/charter/">/charter</a>.</p>
+  <p>Five standalone forensic tools and one embedded OpenCOA v1.0 schema validator are live in version 1.0 (six interactive client-side utilities in total). The public correction log is published at <a href="/corrections-log/">/corrections-log</a> and the governance process at <a href="/charter/">/charter</a>.</p>
   <div class="table-wrap">
     <table>
       <thead>

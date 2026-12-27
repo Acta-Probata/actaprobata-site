@@ -144,8 +144,8 @@ writeFile('taxonomy.json', {
   map: buildTaxonomyMap(),
 });
 
-// Single-source dataset served at /data/ap-taxonomy-v1.0.json (same 17 published specifications
-// and 42-identifier map as /api/v1/taxonomy.json; regenerated at every build, never hand-edited).
+// Single-source dataset served at /data/ap-taxonomy-v1.0.json (same published specifications and
+// same 42-identifier map as /api/v1/taxonomy.json; regenerated at every build, never hand-edited).
 writeFile('../../data/ap-taxonomy-v1.0.json', {
   schema: 'ap-taxonomy',
   version: '1.0.0',
@@ -532,6 +532,10 @@ function fileObject(relativePath, { name, description, encodingFormat }) {
   };
 }
 
+const identifierCount = buildTaxonomyMap().length;
+const publishedSpecCount = SPECIFICATIONS.length;
+const scheduledSpecCount = PILLARS.reduce((total, pillar) => total + pillar.scheduled.length, 0);
+
 const croissant = {
   '@context': {
     '@vocab': 'https://schema.org/',
@@ -542,7 +546,7 @@ const croissant = {
   '@type': 'sc:Dataset',
   name: 'Acta Probata — AP-M forensic taxonomy and OpenCOA v1.0 schema',
   description:
-    `Machine-readable distribution of the Acta Probata forensic taxonomy (six pillars, 42 canonical identifiers, ${SPECIFICATIONS.length} published AP-M specifications) and of the OpenCOA v1.0 JSON Schema for dietary supplement certificates of analysis.`,
+    `Machine-readable distribution of the Acta Probata forensic taxonomy (${PILLARS.length} pillars, ${identifierCount} canonical identifiers, ${publishedSpecCount} published AP-M specifications, ${scheduledSpecCount} scheduled) and of the OpenCOA v1.0 JSON Schema for dietary supplement certificates of analysis.`,
   url: `${SITE}/taxonomy/`,
   version: '1.0.0',
   datePublished: UPDATED_AT,
@@ -560,7 +564,7 @@ const croissant = {
     }),
     fileObject('data/ap-taxonomy-v1.0.json', {
       name: 'ap-taxonomy-v1.0.json',
-      description: 'AP-M taxonomy index: six pillars and the published specifications.',
+      description: `AP-M taxonomy index: ${PILLARS.length} pillars, ${publishedSpecCount} published specifications, ${scheduledSpecCount} scheduled.`,
       encodingFormat: 'application/json',
     }),
     fileObject('api/v1/taxonomy.json', {

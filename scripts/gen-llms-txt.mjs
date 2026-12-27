@@ -48,8 +48,8 @@ const pillarLines = PILLARS.map((pillar) => {
   const published = pillar.published.length;
   const scheduled = pillar.scheduled.length;
   const parts = [];
-  if (published > 0) parts.push(`${compressIds(pillar.published)} published (${published})`);
-  if (scheduled > 0) parts.push(`${compressIds(pillar.scheduled)} scheduled (${scheduled})`);
+  if (published > 0) parts.push(`${published} published: ${compressIds(pillar.published)}`);
+  if (scheduled > 0) parts.push(`${scheduled} scheduled: ${compressIds(pillar.scheduled)}`);
   return `- [${pillar.id} · ${pillar.name}](${pillar.url}): ${parts.join('; ')}.`;
 });
 
@@ -78,10 +78,12 @@ const lines = [
   '',
   '## Tools',
   '',
+  `Five standalone forensic tools (/coa-check, /scan, /audit, /evidence-check, /stability-calc) plus one embedded OpenCOA v1.0 schema validator (/standards/opencoa): six interactive client-side utilities in total. User files, label photos, and stacks are processed locally in browser memory and are never uploaded to Acta Probata or any third party. Five of the six utilities operate under strict connect-src 'self' (fetching only same-origin static assets such as self-hosted /ocr/ files on demand); /evidence-check runs with zero external requests in Offline mode and queries public Europe PMC and CrossRef APIs directly from the browser only when the user initiates Live Lookup.`,
+  '',
   `- [Label & Stoichiometry Scanner](${SITE}/scan/): client-side label audit with five deterministic engines (proprietary blend bounds AP-M01, mineral stoichiometry AP-M03/AP-M08, hard-capsule fill volume AP-M02, extraction ratios AP-M07, EU novel food screening AP-M33/AP-M36), a manual stoichiometry calculator and self-hosted OCR served from the same origin.`,
   `- [COA PDF Inspector](${SITE}/coa-check/): client-side inspection of a PDF certificate of analysis (SHA-256 fingerprint, metadata editing trace, ISO/IEC 17025 signals, assay vs by-input, LOQ sensitivity and left-censored encoding, batch traceability). Files are parsed in the browser and never uploaded. Supports \`?embed=1\` for embedding.`,
   `- [Multi-Bottle Stack Auditor](${SITE}/audit/): cumulative micronutrient totals across up to 12 products against EU NRV, EFSA UL v11 (August 2025), France, Germany BfR 006/2024, Luxembourg (binding) and Switzerland VNem (binding), with duplicate detector, interaction screen and 90-day cost.`,
-  `- [Bibliography & Citation Integrity Auditor](${SITE}/evidence-check/): classifies citations into seven evidence tiers (meta-analysis, human RCT, human non-RCT, animal, in vitro, preprint, unclassified), extracts sample size, trial registry, preprint, retraction and funding signals, and states the portfolio proportions. Offline paste mode issues zero network requests; live mode queries public Europe PMC and CrossRef APIs from the browser. Supports \`?embed=1\`.`,
+  `- [Bibliography & Citation Integrity Auditor](${SITE}/evidence-check/): classifies citations into seven evidence tiers (meta-analysis, human RCT, human non-RCT, animal, in vitro, preprint, unclassified), extracts sample size, trial registry, preprint, retraction and funding signals, and states the portfolio proportions. Offline paste mode runs with zero external requests; Live Lookup queries public Europe PMC and CrossRef APIs directly from the browser only when the user initiates it. Supports \`?embed=1\`.`,
   `- [Stability Screening Calculator](${SITE}/stability-calc/): client-side physical screening of water vapour ingress from the WVTR of the container scaled to ICH Zone II, IVb or the accelerated condition, desiccant saturation against the dated period, and the Arrhenius acceleration factor with the equivalent duration at the reference temperature. Screening only; never replaces real-time ICH Q1A(R2) testing. Supports \`?embed=1\`.`,
   `- [OpenCOA v${OPENCOA_STANDARD.version} JSON Validator](${SITE}/standards/opencoa/#validator): validates an OpenCOA JSON certificate against ${rulesCount} deterministic rules.`,
   `- [Public Correction Log](${SITE}/corrections-log/): immutable chronological log of every published change, with version, date, classes of change and primary sources.`,

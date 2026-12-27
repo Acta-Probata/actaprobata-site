@@ -395,16 +395,33 @@ const datasetNode = {
   </div>
 
   <h2>Validation rules</h2>
-  <p>Eight deterministic rules are applied by the validator below; each returns one of three factual statuses.</p>
+  <p>
+    Nine deterministic rules are applied by the validator below: one JSON syntax check and eight document checks. Each
+    returns one of three factual statuses. The six document checks of the v1.0.0 release are completed by two checks
+    added by the v1.0.1 patch (left-censored encoding and exposure at the LOQ).
+  </p>
   <ol>
-    <li><strong>JSON syntax and required fields.</strong> FAIL when <code>schema_version</code>, <code>product.batch_number</code> or <code>laboratory.iso_17025_certificate_number</code> is missing.</li>
-    <li><strong>Scope.</strong> WARN when <code>scope</code> is not <code>finished_product</code>; <code>raw_material</code> means the assembled lot is not covered.</li>
-    <li><strong>Measured assay.</strong> WARN when no <code>assays</code> entry has <code>by_input_only: false</code> with a method.</li>
-    <li><strong>Metal LOQ.</strong> WARN when an LOQ is missing for one of the four metals. The generic heuristic (a <code>below_loq</code> entry at or above 0.5 mg/kg) applies only when the daily serving mass is absent.</li>
-    <li><strong>Left-censored encoding.</strong> WARN when a result below the LOQ is written as numeric zero: it belongs as <code>null</code> with <code>qualifier: "&lt;LOQ"</code>, because <code>&lt; LOQ</code> does not prove zero concentration.</li>
-    <li><strong>Exposure at the LOQ.</strong> With the serving mass in grams, the validator computes the maximum non-excluded exposure E = LOQ (mg/kg) x serving (g/day) in µg/day and compares it with the AP-M05 benchmarks: 0.5 µg/day for lead (Prop 65), 5 µg/day for lead and cadmium (USP &lt;2232&gt;), 15 µg/day for total mercury and inorganic arsenic. WARN when the ceiling exceeds the most protective benchmark.</li>
-    <li><strong>Accreditation scope.</strong> WARN when <code>matrix_method_in_scope</code> is not true or <code>accreditation_scope_url</code> is absent: an ISO/IEC 17025 certificate number alone does not prove that the matrix and the method fall inside the accreditation scope of the laboratory.</li>
-    <li><strong>SHA-256 format.</strong> FAIL when <code>source_integrity.pdf_sha256</code> is provided and is not 64 hexadecimal characters.</li>
+    <li><strong><code>syntax</code> — JSON syntax.</strong> FAIL when the document does not parse as JSON.</li>
+    <li><strong><code>required</code> — required fields.</strong> FAIL when <code>schema_version</code>,
+      <code>product.batch_number</code> or <code>laboratory.iso_17025_certificate_number</code> is missing.</li>
+    <li><strong><code>scope</code> — scope covers the finished product.</strong> WARN when <code>scope</code> is not
+      <code>finished_product</code>; <code>raw_material</code> means the assembled lot is not covered.</li>
+    <li><strong><code>assay</code> — measured assay.</strong> WARN when no <code>assays</code> entry has
+      <code>by_input_only: false</code> with a method.</li>
+    <li><strong><code>loq</code> — metal LOQ.</strong> WARN when an LOQ is missing for one of the four metals. The generic
+      heuristic (a <code>below_loq</code> entry at or above 0.5 mg/kg) applies only when the daily serving mass is absent.</li>
+    <li><strong><code>censored</code> — left-censored encoding.</strong> WARN when a result below the LOQ is written as
+      numeric zero: it belongs as <code>null</code> with <code>qualifier: "&lt;LOQ"</code>, because <code>&lt; LOQ</code>
+      does not prove zero concentration.</li>
+    <li><strong><code>exposure</code> — exposure at the LOQ.</strong> With the serving mass in grams, the validator
+      computes the maximum non-excluded exposure E = LOQ (mg/kg) x serving (g/day) in µg/day and compares it with the
+      AP-M05 benchmarks: 0.5 µg/day for lead (Prop 65), 5 µg/day for lead and cadmium (USP &lt;2232&gt;), 15 µg/day for
+      total mercury and inorganic arsenic. WARN when the ceiling exceeds the most protective benchmark.</li>
+    <li><strong><code>accreditation</code> — accreditation scope.</strong> WARN when <code>matrix_method_in_scope</code>
+      is not true or <code>accreditation_scope_url</code> is absent: an ISO/IEC 17025 certificate number alone does not
+      prove that the matrix and the method fall inside the accreditation scope of the laboratory.</li>
+    <li><strong><code>sha256</code> — SHA-256 format.</strong> FAIL when <code>source_integrity.pdf_sha256</code> is
+      provided and is not 64 hexadecimal characters.</li>
   </ol>
   <p class="note">
     A WARN or a FAIL describes the document, not a product outcome. Statuses are defined in the <a href="/charter/">Charter</a>.
