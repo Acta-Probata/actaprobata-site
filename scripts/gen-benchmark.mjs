@@ -268,8 +268,8 @@ const snapshot = {
     reproducibility_package: {
       path: 'reports/reproducibility_t1_heldout_v1.0',
       files: ['paired_results.jsonl', 'paired_results.csv', 'prompts_and_system_config.json', 'recompute_stats.py', 'verified_metrics.json', 'false_rejections_analysis.md'],
-      url: 'https://github.com/Acta-Probata/nutra-forensics-bench/tree/feat/reproducibility-package-v1.1.2/reports/reproducibility_t1_heldout_v1.0',
-      branch: 'feat/reproducibility-package-v1.1.2',
+      url: 'https://github.com/Acta-Probata/nutra-forensics-bench/tree/main/reports/reproducibility_t1_heldout_v1.0',
+      branch: 'main',
     },
     autopsy: {
       file: 'reports/reproducibility_t1_heldout_v1.0/false_rejections_analysis.md',

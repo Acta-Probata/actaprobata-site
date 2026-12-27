@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T23:24:58Z",
+  "generated_at": "2026-12-27T23:33:20Z",
   "bench": {
     "version": "1.0",
     "repository": "https://github.com/Acta-Probata/nutra-forensics-bench",
@@ -614,8 +614,8 @@
         "verified_metrics.json",
         "false_rejections_analysis.md"
       ],
-      "url": "https://github.com/Acta-Probata/nutra-forensics-bench/tree/feat/reproducibility-package-v1.1.2/reports/reproducibility_t1_heldout_v1.0",
-      "branch": "feat/reproducibility-package-v1.1.2"
+      "url": "https://github.com/Acta-Probata/nutra-forensics-bench/tree/main/reports/reproducibility_t1_heldout_v1.0",
+      "branch": "main"
     },
     "autopsy": {
       "file": "reports/reproducibility_t1_heldout_v1.0/false_rejections_analysis.md",

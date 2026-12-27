@@ -72,8 +72,8 @@
       "description": "Machine mirror of the benchmark page: three-arm Persuasion Flip Rate study, T1 re-run and the NIH ODS DSLD census (on-market and full archive) with Wilson 95% intervals.",
       "contentUrl": "https://actaprobata.org/api/v1/benchmark.json",
       "encodingFormat": "application/json",
-      "sha256": "8524ea5911f2d22693da9950431e8899048ee8d0bbce0b9709f28dea902293fe",
-      "contentSize": "34256"
+      "sha256": "8a826ee98b2b15a645fe00ab9a6aecfcf779914d7b5214e825760ab544415442",
+      "contentSize": "34194"
     }
   ]
 }
