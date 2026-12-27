@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const path = '/';
+const title = 'Acta Probata — Open Forensic Standards for Dietary Supplements';
+const description =
+  'Acta Probata publishes open technical specifications for auditing dietary supplement documentation: the OpenCOA v1.0 certificate-of-analysis schema and the AP-M forensic taxonomy.';
+
+const webPageNode = {
+  '@type': 'WebPage',
+  '@id': 'https://actaprobata.org/#webpage',
+  url: 'https://actaprobata.org/',
+  name: title,
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-27',
+  dateModified: '2026-12-27',
+  isPartOf: { '@id': 'https://actaprobata.org/#website' },
+  about: { '@id': 'https://actaprobata.org/#organization' },
+};
+---
+
+<BaseLayout title={title} description={description} path={path} nodes={[webPageNode]}>
+  <p class="kicker">Release v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
+  <h1>Acta Probata</h1>
+  <p class="lede">
+    Acta Probata publishes open technical specifications for auditing the documentation that accompanies dietary
+    supplements. The standard defines the fields a certificate of analysis must carry, the arithmetic that bounds an
+    undisclosed ingredient amount, and the verification steps that can be performed from public documents alone.
+  </p>
+  <p>
+    Acta Probata is a documentation and standards body. It issues no medical advice, no product recommendation and no
+    purchase guidance. Specifications, schema and data are released under CC BY 4.0 as HTML, JSON Schema and JSON.
+  </p>
+
+  <div class="cta-row">
+    <a class="button button-solid" href="/standards/opencoa/">Read OpenCOA v1.0</a>
+    <a class="button" href="/taxonomy/">Browse AP-M Taxonomy</a>
+  </div>
+
+  <h2>Standard architecture</h2>
+  <p>The standard is published in four components: governance, a certificate schema with a browser-side validator, a forensic taxonomy of six specifications, and a roadmap of client-side tools.</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Component</th>
+          <th>Route</th>
+          <th>Format and license</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Charter &amp; Governance</td>
+          <td><a href="/charter/">/charter</a></td>
+          <td>HTML · CC BY 4.0</td>
+          <td><span class="badge badge-pass">Published · v1.0</span></td>
+        </tr>
+        <tr>
+          <td>OpenCOA v1.0 Schema &amp; Validator</td>
+          <td><a href="/standards/opencoa/">/standards/opencoa</a></td>
+          <td>HTML · JSON Schema · CC BY 4.0</td>
+          <td><span class="badge badge-pass">Published · v1.0</span></td>
+        </tr>
+        <tr>
+          <td>Forensic Taxonomy — AP-M01 to AP-M06</td>
+          <td><a href="/taxonomy/">/taxonomy</a></td>
+          <td>HTML · JSON · CC BY 4.0</td>
+          <td><span class="badge badge-pass">Published · v1.0</span></td>
+        </tr>
+        <tr>
+          <td>Client-Side Verification Tools</td>
+          <td><a href="/tools/">/tools</a></td>
+          <td>HTML · Sprint 1 roadmap</td>
+          <td><span class="badge badge-neutral">Planned</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Three operating principles</h2>
+  <ol>
+    <li>
+      <strong>Primary sources only.</strong> Every requirement and every threshold cites a primary document: EUR-Lex,
+      21 CFR, EFSA, USP, ISO/IEC 17025 or PubMed.
+    </li>
+    <li>
+      <strong>Legality and informational integrity are separate axes.</strong> A document can satisfy the minimum legal
+      disclosure and still leave an amount, a dose or a test result unverifiable. The taxonomy describes the gap without
+      treating legality as sufficient.
+    </li>
+    <li>
+      <strong>Public correction log.</strong> Reported errors are corrected with a timestamp within 48 business hours,
+      as stated in the <a href="/charter/">Charter</a>.
+    </li>
+  </ol>
+
+  <h2>Scope of this release</h2>
+  <p>
+    Version 1.0 covers method statements, schema definitions and taxonomy entries. It names no commercial product: the
+    first registry entries are planned for a later sprint and follow the pre-publication protocol defined in the
+    <a href="/charter/">Charter</a>.
+  </p>
+</BaseLayout>

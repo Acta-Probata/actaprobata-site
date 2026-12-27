@@ -1,0 +1,528 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const path = '/standards/opencoa/';
+const title = 'OpenCOA v1.0 Specification & JSON Validator | Acta Probata';
+const description =
+  'OpenCOA v1.0 is an open JSON schema for a certificate of analysis covering a dietary supplement lot: fields, validation rules and a browser-side validator.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'OpenCOA', href: '/standards/opencoa/' },
+];
+
+const articleNode = {
+  '@type': 'TechArticle',
+  '@id': 'https://actaprobata.org/standards/opencoa/#article',
+  headline: 'OpenCOA v1.0 Specification & JSON Validator',
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-27',
+  dateModified: '2026-12-27',
+  author: { '@id': 'https://actaprobata.org/#organization' },
+  publisher: { '@id': 'https://actaprobata.org/#organization' },
+  mainEntityOfPage: 'https://actaprobata.org/standards/opencoa/',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+};
+
+const datasetNode = {
+  '@type': 'Dataset',
+  '@id': 'https://actaprobata.org/schemas/opencoa-v1.0.schema.json#dataset',
+  name: 'OpenCOA v1.0 JSON Schema',
+  description:
+    'JSON Schema Draft 2020-12 for an OpenCOA v1.0 certificate of analysis, with a generic example document.',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  creator: { '@id': 'https://actaprobata.org/#organization' },
+  datePublished: '2026-12-27',
+  distribution: [
+    {
+      '@type': 'DataDownload',
+      encodingFormat: 'application/schema+json',
+      contentUrl: 'https://actaprobata.org/schemas/opencoa-v1.0.schema.json',
+    },
+    {
+      '@type': 'DataDownload',
+      encodingFormat: 'application/json',
+      contentUrl: 'https://actaprobata.org/schemas/opencoa-v1.0.example.json',
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path={path}
+  breadcrumbs={crumbs}
+  nodes={[articleNode, datasetNode]}
+>
+  <p class="kicker">Standard · v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
+  <h1>OpenCOA v1.0 Specification</h1>
+  <p class="lede">
+    OpenCOA v1.0 is an open JSON schema for a certificate of analysis that covers a dietary supplement lot. It requires
+    the fields that make a measurement checkable: the accredited laboratory and its ISO/IEC 17025 certificate number,
+    the analytical method with its limit of quantification, the declared scope, and a digest of the source PDF.
+  </p>
+
+  <div class="cta-row">
+    <a class="button button-solid" href="#validator">Open the validator</a>
+    <a class="button" href="/schemas/opencoa-v1.0.schema.json">Download JSON Schema</a>
+    <a class="button" href="/schemas/opencoa-v1.0.example.json">Download example</a>
+  </div>
+  <p class="small">
+    Files: <a class="mono" href="/schemas/opencoa-v1.0.schema.json">/schemas/opencoa-v1.0.schema.json</a> (JSON Schema Draft
+    2020-12) and <a class="mono" href="/schemas/opencoa-v1.0.example.json">/schemas/opencoa-v1.0.example.json</a> (generic
+    example, no commercial brand). Both are published under CC BY 4.0.
+  </p>
+
+  <h2>Schema overview</h2>
+  <p>
+    The schema is a single JSON object with ten required top-level members. Field paths below use dots for nesting and
+    brackets for array elements.
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Field path</th>
+          <th>Type</th>
+          <th>Required</th>
+          <th>Definition</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="mono">schema_version</td>
+          <td>string</td>
+          <td>Yes</td>
+          <td>Fixed value <code>1.0.0</code>.</td>
+        </tr>
+        <tr>
+          <td class="mono">document_id</td>
+          <td>string</td>
+          <td>Yes</td>
+          <td>Identifier of this certificate document.</td>
+        </tr>
+        <tr>
+          <td class="mono">issued_at</td>
+          <td>string, ISO 8601 date-time</td>
+          <td>Yes</td>
+          <td>Issuance date of the document.</td>
+        </tr>
+        <tr>
+          <td class="mono">scope</td>
+          <td>enum: <code>finished_product</code>, <code>raw_material</code></td>
+          <td>Yes</td>
+          <td>
+            <code>finished_product</code> covers the assembled lot; <code>raw_material</code> covers an input material
+            only.
+          </td>
+        </tr>
+        <tr>
+          <td class="mono">product.name</td>
+          <td>string</td>
+          <td>Yes</td>
+          <td>Product name as printed on the label.</td>
+        </tr>
+        <tr>
+          <td class="mono">product.brand</td>
+          <td>string</td>
+          <td>Yes</td>
+          <td>Brand name as printed on the label.</td>
+        </tr>
+        <tr>
+          <td class="mono">product.batch_number</td>
+          <td>string</td>
+          <td>Yes</td>
+          <td>Lot or batch number; the sample identification on the laboratory report must match it.</td>
+        </tr>
+        <tr>
+          <td class="mono">product.serving_size_g</td>
+          <td>number</td>
+          <td>Yes</td>
+          <td>Serving size in grams; used for the exposure arithmetic of AP-M05.</td>
+        </tr>
+        <tr>
+          <td class="mono">product.manufacture_date</td>
+          <td>string, date</td>
+          <td>No</td>
+          <td>Manufacture date printed on the lot.</td>
+        </tr>
+        <tr>
+          <td class="mono">product.expiry_date</td>
+          <td>string, date</td>
+          <td>No</td>
+          <td>Expiry date printed on the lot.</td>
+        </tr>
+        <tr>
+          <td class="mono">laboratory.name</td>
+          <td>string</td>
+          <td>Yes</td>
+          <td>Name of the laboratory that issued the report.</td>
+        </tr>
+        <tr>
+          <td class="mono">laboratory.country</td>
+          <td>string</td>
+          <td>Yes</td>
+          <td>Country of the laboratory.</td>
+        </tr>
+        <tr>
+          <td class="mono">laboratory.accreditation_body</td>
+          <td>string</td>
+          <td>Yes</td>
+          <td>Accrediting body, typically a signatory of ILAC or EA.</td>
+        </tr>
+        <tr>
+          <td class="mono">laboratory.iso_17025_certificate_number</td>
+          <td>string</td>
+          <td>Yes</td>
+          <td>Certificate number; the scope of the certificate must cover the methods declared in the report.</td>
+        </tr>
+        <tr>
+          <td class="mono">laboratory.report_reference</td>
+          <td>string</td>
+          <td>Yes</td>
+          <td>Report reference printed on the certificate of analysis.</td>
+        </tr>
+        <tr>
+          <td class="mono">laboratory.analysis_date</td>
+          <td>string, date</td>
+          <td>Yes</td>
+          <td>Date of the analysis; normally on or after the manufacture date.</td>
+        </tr>
+        <tr>
+          <td class="mono">assays[]</td>
+          <td>array of objects</td>
+          <td>Yes, minimum one entry</td>
+          <td>One entry per analyte, with the method, the claim, the measured value and its LOQ.</td>
+        </tr>
+        <tr>
+          <td class="mono">assays[].analyte</td>
+          <td>string</td>
+          <td>Yes</td>
+          <td>Analyte name and chemical form when relevant.</td>
+        </tr>
+        <tr>
+          <td class="mono">assays[].cas_number</td>
+          <td>string, CAS pattern</td>
+          <td>No</td>
+          <td>CAS registry number of the analyte.</td>
+        </tr>
+        <tr>
+          <td class="mono">assays[].method</td>
+          <td>string</td>
+          <td>Yes</td>
+          <td>Analytical method, for example HPLC-UV, UPLC-MS/MS or ICP-MS with the validation standard.</td>
+        </tr>
+        <tr>
+          <td class="mono">assays[].label_claim</td>
+          <td>number</td>
+          <td>Yes</td>
+          <td>Amount declared per serving, expressed in <code>unit</code>.</td>
+        </tr>
+        <tr>
+          <td class="mono">assays[].measured_value</td>
+          <td>number</td>
+          <td>Yes</td>
+          <td>Value measured on the lot, expressed in <code>unit</code>.</td>
+        </tr>
+        <tr>
+          <td class="mono">assays[].loq</td>
+          <td>number</td>
+          <td>Yes</td>
+          <td>Limit of quantification of the method, expressed in <code>unit</code>.</td>
+        </tr>
+        <tr>
+          <td class="mono">assays[].unit</td>
+          <td>string</td>
+          <td>Yes</td>
+          <td>Unit of the claim, the measured value and the LOQ.</td>
+        </tr>
+        <tr>
+          <td class="mono">assays[].by_input_only</td>
+          <td>boolean</td>
+          <td>Yes</td>
+          <td>True when the value is derived from input documents instead of a measurement on the lot (AP-M04).</td>
+        </tr>
+        <tr>
+          <td class="mono">assays[].status</td>
+          <td>enum: <code>PASS</code>, <code>WARN</code>, <code>FAIL</code></td>
+          <td>Yes</td>
+          <td>Status of the laboratory comparison against the label claim.</td>
+        </tr>
+        <tr>
+          <td class="mono">contaminants.lead</td>
+          <td>object</td>
+          <td>Yes</td>
+          <td>Lead entry; the same structure applies to cadmium, mercury and arsenic.</td>
+        </tr>
+        <tr>
+          <td class="mono">contaminants.&#123;metal&#125;.value</td>
+          <td>number</td>
+          <td>Yes</td>
+          <td>Measured concentration, or zero when below the LOQ.</td>
+        </tr>
+        <tr>
+          <td class="mono">contaminants.&#123;metal&#125;.unit</td>
+          <td>enum: <code>mg/kg</code>, <code>ppm</code></td>
+          <td>Yes</td>
+          <td>Both units are numerically identical.</td>
+        </tr>
+        <tr>
+          <td class="mono">contaminants.&#123;metal&#125;.loq</td>
+          <td>number</td>
+          <td>Yes</td>
+          <td>Limit of quantification of the metal method (see AP-M05 for the threshold).</td>
+        </tr>
+        <tr>
+          <td class="mono">contaminants.&#123;metal&#125;.below_loq</td>
+          <td>boolean</td>
+          <td>Yes</td>
+          <td>True when the result is reported below the limit of quantification.</td>
+        </tr>
+        <tr>
+          <td class="mono">contaminants.&#123;metal&#125;.method</td>
+          <td>string</td>
+          <td>Yes</td>
+          <td>Analytical method, typically ICP-MS.</td>
+        </tr>
+        <tr>
+          <td class="mono">contaminants.&#123;metal&#125;.speciation_performed</td>
+          <td>boolean</td>
+          <td>No</td>
+          <td>True when the laboratory reports a speciation (for example inorganic arsenic).</td>
+        </tr>
+        <tr>
+          <td class="mono">microbiology.tamc_cfu_g</td>
+          <td>number</td>
+          <td>Yes</td>
+          <td>Total aerobic microbial count, colony-forming units per gram.</td>
+        </tr>
+        <tr>
+          <td class="mono">microbiology.tymc_cfu_g</td>
+          <td>number</td>
+          <td>Yes</td>
+          <td>Total yeast and mould count, colony-forming units per gram.</td>
+        </tr>
+        <tr>
+          <td class="mono">microbiology.e_coli</td>
+          <td>string</td>
+          <td>Yes</td>
+          <td>Result expressed against a declared sample mass.</td>
+        </tr>
+        <tr>
+          <td class="mono">microbiology.salmonella</td>
+          <td>string</td>
+          <td>Yes</td>
+          <td>Result expressed against a declared sample mass.</td>
+        </tr>
+        <tr>
+          <td class="mono">microbiology.staphylococcus_aureus</td>
+          <td>string</td>
+          <td>Yes</td>
+          <td>Result expressed against a declared sample mass.</td>
+        </tr>
+        <tr>
+          <td class="mono">microbiology.method</td>
+          <td>string</td>
+          <td>Yes</td>
+          <td>Microbiological method reference.</td>
+        </tr>
+        <tr>
+          <td class="mono">source_integrity.pdf_sha256</td>
+          <td>string, 64 hex characters</td>
+          <td>Yes</td>
+          <td>SHA-256 digest of the source PDF; a later change to the file changes the digest.</td>
+        </tr>
+        <tr>
+          <td class="mono">source_integrity.redactions_disclosed</td>
+          <td>boolean</td>
+          <td>Yes</td>
+          <td>True when the published document carries redactions that are declared.</td>
+        </tr>
+        <tr>
+          <td class="mono">source_integrity.redaction_notes</td>
+          <td>string</td>
+          <td>No</td>
+          <td>Description of each redaction.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Validation rules</h2>
+  <p>Five deterministic rules are applied by the validator below; each returns one of three factual statuses.</p>
+  <ol>
+    <li><strong>JSON syntax and required fields.</strong> FAIL when <code>schema_version</code>, <code>product.batch_number</code> or <code>laboratory.iso_17025_certificate_number</code> is missing.</li>
+    <li><strong>Scope.</strong> WARN when <code>scope</code> is not <code>finished_product</code>; <code>raw_material</code> means the assembled lot is not covered.</li>
+    <li><strong>Measured assay.</strong> WARN when no <code>assays</code> entry has <code>by_input_only: false</code> with a method.</li>
+    <li><strong>Metal LOQ.</strong> WARN when an LOQ is missing, or when <code>below_loq</code> is true with an LOQ at or above 0.5 mg/kg (ppm): that limit cannot demonstrate compliance on a high serving (AP-M05).</li>
+    <li><strong>SHA-256 format.</strong> FAIL when <code>source_integrity.pdf_sha256</code> is provided and is not 64 hexadecimal characters.</li>
+  </ol>
+  <p class="note">
+    A WARN or a FAIL describes the document, not a product outcome. Statuses are defined in the <a href="/charter/">Charter</a>.
+  </p>
+
+  <section id="validator">
+    <h2>Validator</h2>
+    <p>
+      The validator runs entirely in this browser tab: the document is read locally, nothing is uploaded, and no request
+      leaves the device.
+    </p>
+    <label for="opencoa-json">OpenCOA JSON document</label>
+    <textarea id="opencoa-json" spellcheck="false" aria-describedby="validator-summary"></textarea>
+    <div class="btn-row">
+      <button type="button" class="btn" id="btn-load-compliant">Load compliant example</button>
+      <button type="button" class="btn" id="btn-load-noncompliant">Load non-compliant example</button>
+      <button type="button" class="btn btn-primary" id="btn-validate">Validate OpenCOA JSON</button>
+      <button type="button" class="btn" id="btn-hash">Compute SHA-256 hash</button>
+      <button type="button" class="btn" id="btn-copy">Copy Markdown report</button>
+    </div>
+    <p id="validator-summary" class="small" role="status" aria-live="polite">No validation run yet.</p>
+    <p id="hash-output" class="small mono"></p>
+    <div class="table-wrap">
+      <table id="validator-table">
+        <thead>
+          <tr>
+            <th>Rule</th>
+            <th>Check</th>
+            <th>Status</th>
+            <th>Detail</th>
+          </tr>
+        </thead>
+        <tbody id="validator-results"></tbody>
+      </table>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { validateOpenCoaText, toMarkdownReport } from '../../lib/opencoa-validate.mjs';
+
+  const NON_COMPLIANT_EXAMPLE = `{
+  "schema_version": "1.0.0",
+  "document_id": "EX-COA-2026-0002",
+  "issued_at": "2026-12-10T09:00:00Z",
+  "scope": "raw_material",
+  "product": {
+    "name": "Example Raw Ingredient",
+    "brand": "Example Brand",
+    "batch_number": "EX-RM-2026-0002",
+    "serving_size_g": 12.0
+  },
+  "laboratory": {
+    "name": "Example Analytical Laboratory",
+    "country": "Ireland",
+    "accreditation_body": "INAB",
+    "report_reference": "EXLAB-2026-0413",
+    "analysis_date": "2026-12-01"
+  },
+  "assays": [
+    {
+      "analyte": "Example dry extract",
+      "method": "By input",
+      "label_claim": 500,
+      "measured_value": 500,
+      "loq": 1,
+      "unit": "mg/serving",
+      "by_input_only": true,
+      "status": "WARN"
+    }
+  ],
+  "contaminants": {
+    "lead": { "value": 0, "unit": "mg/kg", "loq": 0.5, "below_loq": true, "method": "ICP-MS" },
+    "cadmium": { "value": 0, "unit": "mg/kg", "loq": 0.5, "below_loq": true, "method": "ICP-MS" },
+    "mercury": { "value": 0, "unit": "mg/kg", "loq": 0.5, "below_loq": true, "method": "ICP-MS" },
+    "arsenic": { "value": 0, "unit": "mg/kg", "loq": 0.5, "below_loq": true, "method": "ICP-MS" }
+  },
+  "microbiology": {
+    "tamc_cfu_g": 1000,
+    "tymc_cfu_g": 100,
+    "e_coli": "absent in 1 g",
+    "salmonella": "absent in 10 g",
+    "staphylococcus_aureus": "absent in 1 g",
+    "method": "Ph. Eur. 2.6.12"
+  },
+  "source_integrity": {
+    "pdf_sha256": "abc123",
+    "redactions_disclosed": true,
+    "redaction_notes": "Supplier name withheld."
+  }
+}`;
+
+  const textarea = document.getElementById('opencoa-json');
+  const summary = document.getElementById('validator-summary');
+  const resultsBody = document.getElementById('validator-results');
+  const hashOutput = document.getElementById('hash-output');
+
+  let lastResult = null;
+
+  const badgeClass = (status) =>
+    status === 'PASS' ? 'badge badge-pass' : status === 'WARN' ? 'badge badge-warn' : 'badge badge-fail';
+
+  function renderResult(result) {
+    if (!resultsBody) return;
+    resultsBody.replaceChildren();
+    for (const check of result.checks) {
+      const row = document.createElement('tr');
+      const rule = document.createElement('td');
+      rule.className = 'mono';
+      rule.textContent = check.id;
+      const label = document.createElement('td');
+      label.textContent = check.label;
+      const statusCell = document.createElement('td');
+      const badge = document.createElement('span');
+      badge.className = badgeClass(check.status);
+      badge.textContent = check.status;
+      statusCell.appendChild(badge);
+      const detail = document.createElement('td');
+      detail.textContent = check.detail;
+      row.append(rule, label, statusCell, detail);
+      resultsBody.appendChild(row);
+    }
+    if (summary) {
+      summary.textContent = `Overall result: ${result.overall} (${result.checks.length} rules evaluated).`;
+    }
+  }
+
+  document.getElementById('btn-load-compliant')?.addEventListener('click', async () => {
+    const response = await fetch('/schemas/opencoa-v1.0.example.json');
+    const text = await response.text();
+    if (textarea) textarea.value = JSON.stringify(JSON.parse(text), null, 2);
+    if (summary) summary.textContent = 'Compliant example loaded.';
+  });
+
+  document.getElementById('btn-load-noncompliant')?.addEventListener('click', () => {
+    if (textarea) textarea.value = NON_COMPLIANT_EXAMPLE;
+    if (summary) summary.textContent = 'Non-compliant example loaded.';
+  });
+
+  document.getElementById('btn-validate')?.addEventListener('click', () => {
+    if (!textarea) return;
+    lastResult = validateOpenCoaText(textarea.value);
+    renderResult(lastResult);
+  });
+
+  document.getElementById('btn-hash')?.addEventListener('click', async () => {
+    if (!textarea || !hashOutput) return;
+    const bytes = new TextEncoder().encode(textarea.value);
+    const digest = await crypto.subtle.digest('SHA-256', bytes);
+    const hex = Array.from(new Uint8Array(digest))
+      .map((byte) => byte.toString(16).padStart(2, '0'))
+      .join('');
+    hashOutput.textContent = `SHA-256 of the text area content: ${hex}`;
+  });
+
+  document.getElementById('btn-copy')?.addEventListener('click', async () => {
+    if (!lastResult) {
+      if (summary) summary.textContent = 'Run a validation first.';
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(toMarkdownReport(lastResult));
+      if (summary) summary.textContent = 'Markdown report copied to the clipboard.';
+    } catch {
+      if (summary) summary.textContent = 'Clipboard access was refused by the browser.';
+    }
+  });
+</script>

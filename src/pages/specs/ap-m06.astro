@@ -1,0 +1,155 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const path = '/specs/ap-m06/';
+const title = 'AP-M06 · Citation Laundering (Preclinical Inflation & Borrowed Ingredient Claims) | Acta Probata';
+const description =
+  'AP-M06 classifies each cited study by design, dose and chemical form, and computes the ratio between the declared dose and the studied dose.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Taxonomy', href: '/taxonomy/' },
+  { name: 'AP-M06', href: '/specs/ap-m06/' },
+];
+
+const articleNode = {
+  '@type': 'TechArticle',
+  '@id': 'https://actaprobata.org/specs/ap-m06/#article',
+  headline: 'AP-M06 · Citation Laundering (Preclinical Inflation & Borrowed Ingredient Claims)',
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-27',
+  dateModified: '2026-12-27',
+  author: { '@id': 'https://actaprobata.org/#organization' },
+  publisher: { '@id': 'https://actaprobata.org/#organization' },
+  mainEntityOfPage: 'https://actaprobata.org/specs/ap-m06/',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  isPartOf: { '@id': 'https://actaprobata.org/data/ap-taxonomy-v1.0.json#dataset' },
+};
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={[articleNode]}>
+  <p class="kicker">AP-M06 · Pillar P3 · v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
+  <h1>AP-M06 · Citation Laundering (Preclinical Inflation &amp; Borrowed Ingredient Claims)</h1>
+  <p class="lede">
+    AP-M06 defines citation laundering as the use of a study whose design, dose or chemical form does not support the
+    claim made for the finished product, and gives a classification that tests each cited reference.
+  </p>
+
+  <section id="definition">
+    <h2>01 · Technical Definition</h2>
+    <p>
+      Citation laundering is the citation of a study whose design, dose or chemical form does not support the claim made
+      for the finished product, presented as if it did. The specification classifies each cited reference by its design
+      class and by the ratio between the declared dose and the studied dose.
+    </p>
+    <p>
+      A citation carries three attributes that must match the product: the study population and design, the dose and
+      duration administered, and the chemical form or botanical grade tested. A match on one attribute alone does not
+      support the claim.
+    </p>
+  </section>
+
+  <section id="mechanism">
+    <h2>02 · Arithmetic or Regulatory Mechanism</h2>
+    <p>
+      Each cited study falls into one of five design classes, and each class supports a different statement about the
+      finished product.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Design class</th>
+            <th>What it can support</th>
+            <th>Typical mismatch with the finished product</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>In vitro</td><td>A mechanism hypothesis</td><td>No dose, no human exposure, sometimes a supraphysiological concentration</td></tr>
+          <tr><td>Animal</td><td>A toxicological or mechanistic signal</td><td>Species scaling; a dose far above a human serving</td></tr>
+          <tr><td>Uncontrolled human questionnaire</td><td>A self-reported association</td><td>No control arm; no product assay on the batch</td></tr>
+          <tr><td>Randomised trial on an ingredient</td><td>A cause-and-effect relation for that ingredient, at the studied dose and form</td><td>Dose, chemical form, species or grade different from the label</td></tr>
+          <tr><td>Randomised trial on the finished product</td><td>The product, at the tested dose and batch</td><td>Batch and dose scope only; not other lots</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      The dose ratio is R = declared daily dose / studied dose. A ratio below one states the fraction of the studied
+      dose that the label delivers; a form mismatch is recorded separately because it cannot be expressed as a ratio.
+    </p>
+    <p>
+      A second axis is the study population. A trial in adults under 50 years does not describe an older population,
+      and a trial in trained athletes does not describe sedentary adults. The duration axis follows the same rule: a
+      four-week trial supports a four-week claim, not a twelve-month claim. The specification records the population
+      and the duration beside the ratio R, so the three axes can be read together.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Studied dose</th>
+            <th>Declared dose</th>
+            <th>Ratio R</th>
+            <th>Reading</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">300 mg</td><td class="mono">30 mg</td><td class="mono">0.10</td><td>One tenth of the studied dose</td></tr>
+          <tr><td class="mono">300 mg</td><td class="mono">300 mg</td><td class="mono">1.00</td><td>Aligned on dose</td></tr>
+          <tr><td>300 mg bisglycinate</td><td>300 mg oxide</td><td>not comparable</td><td>Chemical form mismatch: 14.10% against 60.30% elemental share (AP-M03)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="signals">
+    <h2>03 · Objective Verification Signals</h2>
+    <p>
+      Five elements of a citation can be checked from the public record: an identifier, the design, the population, the
+      dose and the form.
+    </p>
+    <ul>
+      <li>An identifier for the study: a DOI or a PubMed identifier; a claim without one is unverifiable on its face.</li>
+      <li>The design stated in the abstract: randomised, controlled, blinded, number of participants, duration.</li>
+      <li>The dose and the chemical form or botanical grade administered, compared with the label in the same units.</li>
+      <li>The product tested: the trial concerns an ingredient, a combination, or the finished branded product.</li>
+      <li>The ratio R and any form mismatch, recorded for each citation line.</li>
+    </ul>
+  </section>
+
+  <section id="exceptions">
+    <h2>04 · Legitimate Exceptions &amp; Boundaries</h2>
+    <p>
+      A multi-ingredient formula without a randomised trial on the finished product is not invalid. A transparent
+      formula may legitimately rely on published human randomised trials on its ingredients when the species or grade,
+      the chemical form and the dose match the published study exactly; the citation then states the ingredient, the
+      dose and the ratio R.
+    </p>
+    <p>
+      The recommendation is limited to the attribute that matches: an ingredient trial at the same dose does not
+      establish an effect for a combination, and a trial on a different chemical form does not support the form on the
+      label. The specification describes the citation, not the intent of the author.
+    </p>
+    <p>
+      When the citation is an ingredient trial, the card states the ingredient and the ratio R on the same line; the
+      reader can verify the match without opening the paper. A citation with no identifier is recorded as unverifiable
+      rather than as absent.
+    </p>
+  </section>
+
+  <section id="references">
+    <h2>05 · Primary References</h2>
+    <ul>
+      <li>
+        <a href="https://eur-lex.europa.eu/eli/reg/1924/2006/oj">Regulation (EC) No 1924/2006</a> on nutrition and health
+        claims made on foods.
+      </li>
+      <li>
+        <a href="https://www.equator-network.org/reporting-guidelines/consort/">CONSORT 2010 statement</a> — reporting
+        standard for randomised trials.
+      </li>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/">PubMed</a> — bibliographic index for trials and their identifiers.</li>
+    </ul>
+  </section>
+</BaseLayout>

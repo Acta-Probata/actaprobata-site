@@ -1,0 +1,74 @@
+{
+  "schema": "ap-taxonomy",
+  "version": "1.0.0",
+  "published": "2026-12-27",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "publisher": {
+    "name": "Acta Probata",
+    "url": "https://actaprobata.org"
+  },
+  "pillars": [
+    { "id": "P1", "name": "Dosing & Stoichiometry" },
+    { "id": "P2", "name": "Analytical & COA Integrity" },
+    { "id": "P3", "name": "Clinical Citation Integrity" },
+    { "id": "P4", "name": "Formulation & Packaging Physics" },
+    { "id": "P5", "name": "Regulatory & Cross-Border Claims" },
+    { "id": "P6", "name": "Commercial & Subscription Patterns" }
+  ],
+  "specifications": [
+    {
+      "id": "AP-M01",
+      "pillar": "P1",
+      "title": "Opaque Proprietary Blends & Minimum-Bound Concentration",
+      "summary": "A blend of total weight W and N ingredients listed in descending order bounds the k-th ingredient at W/k and leaves no positive lower bound.",
+      "route": "/specs/ap-m01/",
+      "status": "published",
+      "version": "1.0.0"
+    },
+    {
+      "id": "AP-M02",
+      "pillar": "P1",
+      "title": "Sub-Clinical Dosing & Capsule Fill-Volume Physics",
+      "summary": "Capsule volume times tapped density sets the maximum powder mass per capsule, and the declared dose is compared with the dose used in published human trials.",
+      "route": "/specs/ap-m02/",
+      "status": "published",
+      "version": "1.0.0"
+    },
+    {
+      "id": "AP-M03",
+      "pillar": "P1",
+      "title": "Buffered & Oxide-Spiked Chelated Minerals (Stoichiometric Inflation)",
+      "summary": "The elemental share implied by a claimed chelate mass cannot exceed the theoretical share of the named compound (14.10% for anhydrous magnesium bisglycinate).",
+      "route": "/specs/ap-m03/",
+      "status": "published",
+      "version": "1.0.0"
+    },
+    {
+      "id": "AP-M04",
+      "pillar": "P2",
+      "title": "Assay Omission & Unverified By-Input Certificates of Analysis",
+      "summary": "A finished-lot analytical assay, a contaminant-only report and a by-input confirmation are three distinct evidence classes with different identifiers.",
+      "route": "/specs/ap-m04/",
+      "status": "published",
+      "version": "1.0.0"
+    },
+    {
+      "id": "AP-M05",
+      "pillar": "P2",
+      "title": "Insensitive Contaminant LOQ Thresholds (Unprovable Heavy-Metal Compliance)",
+      "summary": "A limit of quantification converts into a maximum possible daily intake: concentration in mg/kg times serving in g/day, compared with the applicable exposure limit.",
+      "route": "/specs/ap-m05/",
+      "status": "published",
+      "version": "1.0.0"
+    },
+    {
+      "id": "AP-M06",
+      "pillar": "P3",
+      "title": "Citation Laundering (Preclinical Inflation & Borrowed Ingredient Claims)",
+      "summary": "A citation is classified by design, dose and chemical form, and a dose ratio below one shows a borrowed claim that the finished product does not test.",
+      "route": "/specs/ap-m06/",
+      "status": "published",
+      "version": "1.0.0"
+    }
+  ]
+}

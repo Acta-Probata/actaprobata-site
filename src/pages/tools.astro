@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const path = '/tools/';
+const title = 'Forensic Verification Tools | Acta Probata';
+const description =
+  'Browser-side verification tools published by Acta Probata: OpenCOA v1.0 JSON validator, with the Sprint 1 roadmap.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Tools', href: '/tools/' },
+];
+
+const webPageNode = {
+  '@type': 'WebPage',
+  '@id': 'https://actaprobata.org/tools/#webpage',
+  url: 'https://actaprobata.org/tools/',
+  name: title,
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-27',
+  dateModified: '2026-12-27',
+  isPartOf: { '@id': 'https://actaprobata.org/#website' },
+};
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={[webPageNode]}>
+  <p class="kicker">Tools · v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
+  <h1>Forensic Verification Tools</h1>
+  <p class="lede">
+    Every Acta Probata tool runs in the browser: the document stays on the device, no request is sent to a server, and
+    no account is created.
+  </p>
+
+  <h2>Active tool</h2>
+  <div class="card">
+    <h3>OpenCOA v1.0 JSON Validator</h3>
+    <p>
+      Validates an OpenCOA v1.0 certificate document against the published rules: required fields, declared scope,
+      measured assays, LOQ values for the four metals, and SHA-256 format. Results use three factual statuses: PASS,
+      WARN and FAIL, each with a technical detail line.
+    </p>
+    <p><a class="button button-solid" href="/standards/opencoa/#validator">Open the validator</a></p>
+  </div>
+
+  <h2>Sprint 1 roadmap</h2>
+  <p>Three additional tools are planned for Sprint 1; each row describes the intended verification and carries no live link until the page exists.</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Route</th>
+          <th>Tool</th>
+          <th>Function</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="mono">/coa-check</td>
+          <td>Client-Side PDF COA Metadata &amp; Structure Inspector</td>
+          <td>Reads the metadata and structure of a certificate PDF in the browser: sample identification, dates, certificate number, page count and digest.</td>
+          <td><span class="badge badge-neutral">Planned · Sprint 1</span></td>
+        </tr>
+        <tr>
+          <td class="mono">/scan</td>
+          <td>Label &amp; Stoichiometry Scanner</td>
+          <td>Applies the AP-M01, AP-M02 and AP-M03 arithmetic to a label entered by hand: blend bounds, capsule capacity, elemental share of a named chelate.</td>
+          <td><span class="badge badge-neutral">Planned · Sprint 1</span></td>
+        </tr>
+        <tr>
+          <td class="mono">/audit</td>
+          <td>Multi-Bottle Stack Auditor</td>
+          <td>Aggregates declared intakes across several products and compares the total with published upper intake levels and exposure limits.</td>
+          <td><span class="badge badge-neutral">Planned · Sprint 1</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="note">No tool on this site computes a health recommendation. Output is a documentary status, not medical advice.</p>
+</BaseLayout>

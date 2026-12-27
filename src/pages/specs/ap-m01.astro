@@ -1,0 +1,176 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const path = '/specs/ap-m01/';
+const title = 'AP-M01 · Opaque Proprietary Blends & Minimum-Bound Concentration | Acta Probata';
+const description =
+  'AP-M01 defines how the declared total weight and the descending order of a proprietary blend bound each ingredient amount arithmetically.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Taxonomy', href: '/taxonomy/' },
+  { name: 'AP-M01', href: '/specs/ap-m01/' },
+];
+
+const articleNode = {
+  '@type': 'TechArticle',
+  '@id': 'https://actaprobata.org/specs/ap-m01/#article',
+  headline: 'AP-M01 · Opaque Proprietary Blends & Minimum-Bound Concentration',
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-27',
+  dateModified: '2026-12-27',
+  author: { '@id': 'https://actaprobata.org/#organization' },
+  publisher: { '@id': 'https://actaprobata.org/#organization' },
+  mainEntityOfPage: 'https://actaprobata.org/specs/ap-m01/',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  isPartOf: { '@id': 'https://actaprobata.org/data/ap-taxonomy-v1.0.json#dataset' },
+};
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={[articleNode]}>
+  <p class="kicker">AP-M01 · Pillar P1 · v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
+  <h1>AP-M01 · Opaque Proprietary Blends &amp; Minimum-Bound Concentration</h1>
+  <p class="lede">
+    AP-M01 defines how an undeclared quantitative distribution inside a proprietary blend is bounded arithmetically, and
+    what a reader can conclude from the declared total weight and the descending order of ingredients.
+  </p>
+
+  <section id="definition">
+    <h2>01 · Technical Definition</h2>
+    <p>
+      A proprietary blend declares the total weight of a group of dietary ingredients and lists the ingredient names in
+      descending order of predominance by weight, without individual quantities. In the United States the format is
+      defined by 21 CFR 101.36(c): the amount printed for the blend is the total weight of all other dietary ingredients
+      in the blend, and those ingredients are listed in descending order of predominance by weight under the term
+      Proprietary Blend.
+    </p>
+    <p>
+      In the European Union, Directive 2002/46/EC requires the declared amount, per daily dose, of the vitamins and
+      minerals listed in its Annex I; Regulation (EU) No 1169/2011 sets the general food information rules. Other
+      substances, such as many botanical extracts, carry no mandatory individual quantitative declaration under either
+      regime.
+    </p>
+    <p>
+      AP-M01 treats the blend as a partial disclosure. The total mass W is known, the number of ingredients N is known,
+      the order is known, and the individual amounts are bounded but not stated. The specification calls the result a
+      minimum-bound concentration because the lower end of the interval is zero and only the upper end can be computed
+      from the label.
+    </p>
+  </section>
+
+  <section id="mechanism">
+    <h2>02 · Arithmetic or Regulatory Mechanism</h2>
+    <p>
+      Let W be the blend weight and a1 ≥ a2 ≥ … ≥ aN ≥ 0 the ingredient weights, with the sum of all a_i equal to W.
+      Because the first k ingredients are each at least a_k, their partial sum is at least k·a_k; that partial sum cannot
+      exceed W, so the bound a_k ≤ W/k follows. No positive lower bound exists for any ingredient: any a_k can approach
+      zero while the order is preserved.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Position k</th>
+            <th>Upper bound on a_k</th>
+            <th>Bound for W = 1,200 mg, N = 12</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td class="mono">W</td><td class="mono">1,200 mg</td></tr>
+          <tr><td>2</td><td class="mono">W / 2</td><td class="mono">600 mg</td></tr>
+          <tr><td>3</td><td class="mono">W / 3</td><td class="mono">400 mg</td></tr>
+          <tr><td>6</td><td class="mono">W / 6</td><td class="mono">200 mg</td></tr>
+          <tr><td>12</td><td class="mono">W / 12</td><td class="mono">100 mg</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      A blend of 1,200 mg that contains 12 names is consistent with a distribution in which the first ingredient carries
+      1,199 mg and the remaining eleven carry about 0.09 mg each; the same label is also consistent with an even
+      distribution of 100 mg per ingredient. Both distributions satisfy the declared total and the printed order, so the
+      label alone cannot distinguish them.
+    </p>
+    <p>
+      When the position of an ingredient is known and a published human trial used a daily dose D of the same ingredient,
+      the comparison is direct: the largest amount the label can deliver is W/k, and the ratio (W/k)/D states the
+      fraction of the studied dose that the label can reach at most.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Blend weight W</th>
+            <th>Position k</th>
+            <th>Maximum amount W/k</th>
+            <th>Trial dose D</th>
+            <th>Maximum share of D</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">1,200 mg</td><td>3</td><td class="mono">400 mg</td><td class="mono">500 mg</td><td class="mono">80%</td></tr>
+          <tr><td class="mono">1,200 mg</td><td>6</td><td class="mono">200 mg</td><td class="mono">500 mg</td><td class="mono">40%</td></tr>
+          <tr><td class="mono">1,500 mg</td><td>10</td><td class="mono">150 mg</td><td class="mono">600 mg</td><td class="mono">25%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="signals">
+    <h2>03 · Objective Verification Signals</h2>
+    <p>
+      Three label elements are sufficient to compute the bound: the blend total weight, the number of ingredient names it
+      contains, and their printed order. All three are required in a compliant United States supplement facts panel for
+      dietary ingredients listed under a proprietary blend.
+    </p>
+    <ul>
+      <li>The blend total weight in mg or g, printed on the same line as the blend name.</li>
+      <li>The count and order of the ingredient names listed under the blend.</li>
+      <li>
+        Any individual quantity stated elsewhere by the same seller (product page, certificate, press material): a value
+        above W/k contradicts the printed order and the declared total.
+      </li>
+      <li>
+        For an ingredient with a published human dose D, the ratio (W/k)/D, computable from the label alone, without
+        any assay.
+      </li>
+    </ul>
+    <p>
+      A second check uses the serving mass S: the largest share of the daily serving that a position-k ingredient can
+      occupy is (W/k)/S. When the label recommends several servings per day, the same fraction applies to the total
+      daily blend weight.
+    </p>
+  </section>
+
+  <section id="exceptions">
+    <h2>04 · Legitimate Exceptions &amp; Boundaries</h2>
+    <p>
+      A proprietary blend is not, by itself, a finding of misleading disclosure. The format is lawful in the United
+      States and serves legitimate purposes in three situations: botanical or multi-component extracts that have no
+      single reference standard; supplier-defined mixtures sold under a trade-secret composition; and flavour or
+      excipient blends that carry no dose claim.
+    </p>
+    <p>
+      In each of these cases the total weight and the descending order remain verifiable, and the bound of section 02
+      still applies. The specification sets two limits on what a reader may conclude. A blend does not demonstrate that
+      an ingredient is present at the studied dose, and a blend does not demonstrate that an ingredient is absent. Both
+      statements require either a measured assay or a published quantitative formula.
+    </p>
+  </section>
+
+  <section id="references">
+    <h2>05 · Primary References</h2>
+    <ul>
+      <li>
+        <a href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-C/section-101.36"
+          >21 CFR 101.36 — Nutrition labeling of dietary supplements</a
+        >, paragraph (c) on proprietary blends.
+      </li>
+      <li><a href="https://eur-lex.europa.eu/eli/dir/2002/46/oj">Directive 2002/46/EC</a> on food supplements, Annex I.</li>
+      <li>
+        <a href="https://eur-lex.europa.eu/eli/reg/2011/1169/oj">Regulation (EU) No 1169/2011</a> on the provision of
+        food information to consumers.
+      </li>
+    </ul>
+  </section>
+</BaseLayout>

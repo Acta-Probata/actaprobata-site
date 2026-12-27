@@ -1,0 +1,127 @@
+---
+import '../styles/global.css';
+
+interface Crumb {
+  name: string;
+  href: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  breadcrumbs?: Crumb[];
+  nodes?: Record<string, unknown>[];
+}
+
+const { title, description, path, breadcrumbs = [], nodes = [] } = Astro.props;
+
+const SITE = 'https://actaprobata.org';
+const canonical = `${SITE}${path}`;
+
+const organization = {
+  '@type': 'Organization',
+  '@id': `${SITE}/#organization`,
+  name: 'Acta Probata',
+  url: SITE,
+  email: 'editorial@actaprobata.org',
+  publishingPrinciples: `${SITE}/charter`,
+  sameAs: ['https://github.com/acta-probata'],
+  funder: {
+    '@type': 'Organization',
+    '@id': 'https://xix.maison/#organisation',
+    name: 'Maison XIX',
+    url: 'https://xix.maison',
+  },
+};
+
+const website = {
+  '@type': 'WebSite',
+  '@id': `${SITE}/#website`,
+  url: SITE,
+  inLanguage: 'en',
+  publisher: { '@id': `${SITE}/#organization` },
+};
+
+const graph: Record<string, unknown>[] = [organization, website, ...nodes];
+
+if (breadcrumbs.length > 0) {
+  graph.push({
+    '@type': 'BreadcrumbList',
+    '@id': `${canonical}#breadcrumb`,
+    itemListElement: breadcrumbs.map((crumb, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: crumb.name,
+      item: `${SITE}${crumb.href}`,
+    })),
+  });
+}
+
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="application/ld+json" set:html={jsonLd}></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="inner">
+        <a class="brand" href="/">ACTA PROBATA</a>
+        <nav class="primary" aria-label="Primary">
+          <a href="/charter/">Charter</a>
+          <a href="/standards/opencoa/">OpenCOA</a>
+          <a href="/taxonomy/">Taxonomy</a>
+          <a href="/tools/">Tools</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      {
+        breadcrumbs.length > 0 && (
+          <nav aria-label="Breadcrumb">
+            <ol>
+              {breadcrumbs.map((crumb, index) => (
+                <li>
+                  {index < breadcrumbs.length - 1 ? (
+                    <a href={crumb.href}>{crumb.name}</a>
+                  ) : (
+                    <span aria-current="page">{crumb.name}</span>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )
+      }
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="inner">
+        <p>License: CC BY 4.0 (specifications, taxonomy, JSON schemas)</p>
+        <p>
+          Contact &amp; corrections: <a href="mailto:editorial@actaprobata.org">editorial@actaprobata.org</a>
+        </p>
+        <p>
+          Source &amp; issue tracker: <a href="https://github.com/acta-probata/actaprobata-site"
+            >github.com/acta-probata/actaprobata-site</a
+          >
+        </p>
+        <p>
+          Open-source forensic documentation standard initiated and funded by <a href="https://xix.maison">Maison XIX</a>.
+          Zero advertising, zero affiliate links, zero paid seals.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

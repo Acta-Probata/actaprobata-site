@@ -1,0 +1,164 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const path = '/specs/ap-m02/';
+const title = 'AP-M02 · Sub-Clinical Dosing & Capsule Fill-Volume Physics | Acta Probata';
+const description =
+  'AP-M02 defines how capsule fill volume constrains the powder mass per serving and how a declared dose is compared with published human trial doses.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Taxonomy', href: '/taxonomy/' },
+  { name: 'AP-M02', href: '/specs/ap-m02/' },
+];
+
+const articleNode = {
+  '@type': 'TechArticle',
+  '@id': 'https://actaprobata.org/specs/ap-m02/#article',
+  headline: 'AP-M02 · Sub-Clinical Dosing & Capsule Fill-Volume Physics',
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-27',
+  dateModified: '2026-12-27',
+  author: { '@id': 'https://actaprobata.org/#organization' },
+  publisher: { '@id': 'https://actaprobata.org/#organization' },
+  mainEntityOfPage: 'https://actaprobata.org/specs/ap-m02/',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  isPartOf: { '@id': 'https://actaprobata.org/data/ap-taxonomy-v1.0.json#dataset' },
+};
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={[articleNode]}>
+  <p class="kicker">AP-M02 · Pillar P1 · v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
+  <h1>AP-M02 · Sub-Clinical Dosing &amp; Capsule Fill-Volume Physics</h1>
+  <p class="lede">
+    AP-M02 defines how a declared daily dose and a capsule count are checked against each other using the fill-volume
+    range of hard capsules, and when a dose qualifies as sub-clinical relative to the published human trial intake.
+  </p>
+
+  <section id="definition">
+    <h2>01 · Technical Definition</h2>
+    <p>
+      A sub-clinical dose is a declared daily intake of an ingredient that sits below the dose used in published human
+      trials for the same ingredient, grade and chemical form, while the label repeats the vocabulary of the trial.
+      Capsule fill-volume physics is the geometric constraint that bounds the total powder mass a single hard capsule
+      can contain: the fill mass equals the internal capsule volume multiplied by the tapped density of the powder
+      blend.
+    </p>
+    <p>
+      The two notions meet in one inequality. The total mass of a serving cannot exceed the number of capsules it
+      declares multiplied by the capacity of one capsule, and an ingredient inside a blend of total weight W with N
+      names cannot exceed W/k at position k (AP-M01). Either bound can fall below a published trial dose without any
+      laboratory measurement.
+    </p>
+  </section>
+
+  <section id="mechanism">
+    <h2>02 · Arithmetic or Regulatory Mechanism</h2>
+    <p>
+      For one capsule of internal volume V and a blend of tapped density ρ, the fill mass is m = V·ρ. For a serving of c
+      capsules, the total powder mass M satisfies c ≥ M / (V·ρ). Typical capsule volumes and the resulting mass range at
+      a tapped density between 0.55 and 0.80 g/mL are given below; excipients are counted in M.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Capsule size</th>
+            <th>Internal volume (mL)</th>
+            <th>Mass at 0.55 g/mL</th>
+            <th>Mass at 0.80 g/mL</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>000</td><td class="mono">1.37</td><td class="mono">0.75 g</td><td class="mono">1.10 g</td></tr>
+          <tr><td>00</td><td class="mono">0.95</td><td class="mono">0.52 g</td><td class="mono">0.76 g</td></tr>
+          <tr><td>0</td><td class="mono">0.68</td><td class="mono">0.37 g</td><td class="mono">0.54 g</td></tr>
+          <tr><td>1</td><td class="mono">0.50</td><td class="mono">0.28 g</td><td class="mono">0.40 g</td></tr>
+          <tr><td>2</td><td class="mono">0.37</td><td class="mono">0.20 g</td><td class="mono">0.30 g</td></tr>
+          <tr><td>3</td><td class="mono">0.30</td><td class="mono">0.17 g</td><td class="mono">0.24 g</td></tr>
+          <tr><td>4</td><td class="mono">0.21</td><td class="mono">0.12 g</td><td class="mono">0.17 g</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      A serving declared as two size 0 capsules can hold at most about 1.1 g of powder at the upper density. A serving
+      that lists 3 g of gram-level ingredients in two size 0 capsules is therefore not fillable, and a 30-ingredient
+      blend at 100 mg each totals 3,000 mg, which requires at least six size 0 capsules at 0.54 g per capsule.
+    </p>
+    <p>
+      The dose ratio compares the declared daily dose with the dose D of a published human trial on the same ingredient:
+      R = declared dose / D. R below 0.25 places the declared dose below one quarter of the studied dose; R between
+      0.25 and 0.75 places it in a partial range; R at or above 1 matches the studied dose or exceeds it.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Trial dose D</th>
+            <th>Declared daily dose</th>
+            <th>Ratio R</th>
+            <th>Classification</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">300 mg</td><td class="mono">30 mg</td><td class="mono">0.10</td><td>Below the studied dose</td></tr>
+          <tr><td class="mono">500 mg</td><td class="mono">250 mg</td><td class="mono">0.50</td><td>Partial range</td></tr>
+          <tr><td class="mono">100 mg</td><td class="mono">100 mg</td><td class="mono">1.00</td><td>Aligned with the studied dose</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="signals">
+    <h2>03 · Objective Verification Signals</h2>
+    <p>
+      Capsule size or capsule count and the declared serving mass are the two label elements that make the geometric
+      check possible; the dose ratio needs only the cited trial.
+    </p>
+    <ul>
+      <li>The serving line: number of capsules or tablets per serving, and the capsule size when printed.</li>
+      <li>The total powder mass per serving, from the supplement facts panel (blend totals plus individual actives).</li>
+      <li>Any gram-level ingredient (for example 3 g of a single amino acid) against c × V × ρ: a mass above capacity cannot fit.</li>
+      <li>The trial dose cited for the ingredient, and the ratio R computed from the declared dose.</li>
+      <li>In OpenCOA v1.0, the field <code>product.serving_size_g</code> records the serving mass used by this arithmetic.</li>
+    </ul>
+  </section>
+
+  <section id="exceptions">
+    <h2>04 · Legitimate Exceptions &amp; Boundaries</h2>
+    <p>
+      A low declared dose is not by itself a finding. Several situations justify a dose far below the gram range:
+      vitamins declared in micrograms, minerals limited by a tolerable upper intake level, and standardised botanical
+      extracts where the extract mass is not the mass of the marker compound. A dose may also be split across several
+      servings, in which case the daily total is the sum of all servings.
+    </p>
+    <p>
+      Capsule volumes vary with the fill technique and with powder flow; the specification uses the range of section 02
+      and allows for excipients rather than a single point value. The sub-clinical classification applies only when the
+      label connects the ingredient to a trial claim, by language or by citation; a declared dose below a trial dose,
+      stated without such a claim, is simply a declared dose.
+    </p>
+  </section>
+
+  <section id="references">
+    <h2>05 · Primary References</h2>
+    <ul>
+      <li>
+        <a href="https://www.efsa.europa.eu/en/topics/topic/tolerable-upper-intake-levels"
+          >EFSA — Tolerable upper intake levels for vitamins and minerals</a
+        >.
+      </li>
+      <li>
+        <a href="https://eur-lex.europa.eu/eli/reg/2011/1169/oj">Regulation (EU) No 1169/2011</a> — nutrient reference
+        values in Annex XIII.
+      </li>
+      <li>
+        <a href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-C/section-101.36"
+          >21 CFR 101.36 — Nutrition labeling of dietary supplements</a
+        >.
+      </li>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/">PubMed</a> — bibliographic index used to retrieve the trial dose D.</li>
+    </ul>
+  </section>
+</BaseLayout>

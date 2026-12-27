@@ -1,0 +1,158 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const path = '/specs/ap-m03/';
+const title = 'AP-M03 · Buffered & Oxide-Spiked Chelated Minerals (Stoichiometric Inflation) | Acta Probata';
+const description =
+  'AP-M03 defines the maximum theoretical share of an element in a named chelate and the arithmetic that flags a claimed elemental amount above that share.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Taxonomy', href: '/taxonomy/' },
+  { name: 'AP-M03', href: '/specs/ap-m03/' },
+];
+
+const articleNode = {
+  '@type': 'TechArticle',
+  '@id': 'https://actaprobata.org/specs/ap-m03/#article',
+  headline: 'AP-M03 · Buffered & Oxide-Spiked Chelated Minerals (Stoichiometric Inflation)',
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-27',
+  dateModified: '2026-12-27',
+  author: { '@id': 'https://actaprobata.org/#organization' },
+  publisher: { '@id': 'https://actaprobata.org/#organization' },
+  mainEntityOfPage: 'https://actaprobata.org/specs/ap-m03/',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  isPartOf: { '@id': 'https://actaprobata.org/data/ap-taxonomy-v1.0.json#dataset' },
+};
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={[articleNode]}>
+  <p class="kicker">AP-M03 · Pillar P1 · v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
+  <h1>AP-M03 · Buffered &amp; Oxide-Spiked Chelated Minerals (Stoichiometric Inflation)</h1>
+  <p class="lede">
+    AP-M03 defines the maximum theoretical share of an element in a named chelate, and how a declared elemental amount
+    that exceeds that share is identified arithmetically as inconsistent with the named compound.
+  </p>
+
+  <section id="definition">
+    <h2>01 · Technical Definition</h2>
+    <p>
+      Stoichiometric inflation is the declaration of an elemental amount attributed to a named chelate whose implied
+      elemental share exceeds the theoretical share of that compound. Magnesium bisglycinate (magnesium diglycinate) has
+      the anhydrous formula C4H8MgN2O4 and a molar mass of 172.42 g/mol; the magnesium mass fraction is 24.305 / 172.42,
+      or 14.10%. No magnesium bisglycinate grade, buffered or not, can deliver more than 14.10% elemental magnesium per
+      gram of anhydrous compound.
+    </p>
+    <p>
+      When a label states both the elemental amount and the compound mass, the implied share is computed directly. An
+      implied share above the theoretical maximum means the claimed mass cannot be pure bisglycinate; the excess
+      requires a compound with a higher elemental share, typically magnesium oxide, which supplies 60.30% magnesium.
+    </p>
+  </section>
+
+  <section id="mechanism">
+    <h2>02 · Arithmetic or Regulatory Mechanism</h2>
+    <p>
+      The implied share is S = (declared elemental amount / declared compound mass) × 100. The same value can be read
+      the other way: the compound mass needed for a declared elemental amount is M = elemental amount / S_max.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Magnesium compound</th>
+            <th>Formula</th>
+            <th>Molar mass (g/mol)</th>
+            <th>Elemental share</th>
+            <th>Compound mass for 100 mg Mg</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Bisglycinate, anhydrous</td><td class="mono">C4H8MgN2O4</td><td class="mono">172.42</td><td class="mono">14.10%</td><td class="mono">709 mg</td></tr>
+          <tr><td>Bisglycinate, dihydrate</td><td class="mono">C4H12MgN2O6</td><td class="mono">208.45</td><td class="mono">11.66%</td><td class="mono">858 mg</td></tr>
+          <tr><td>Oxide</td><td class="mono">MgO</td><td class="mono">40.30</td><td class="mono">60.30%</td><td class="mono">166 mg</td></tr>
+          <tr><td>Carbonate</td><td class="mono">MgCO3</td><td class="mono">84.31</td><td class="mono">28.83%</td><td class="mono">347 mg</td></tr>
+          <tr><td>Citrate, tribasic</td><td class="mono">Mg3(C6H5O7)2</td><td class="mono">451.11</td><td class="mono">16.16%</td><td class="mono">619 mg</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      A label stating 200 mg of magnesium from 1,000 mg of magnesium bisglycinate implies a share of 20.0%. Pure
+      anhydrous bisglycinate at 1,000 mg delivers at most 141 mg of magnesium, so at least 59 mg must come from a source
+      with a higher share: 98 mg of magnesium oxide would supply 59 mg of magnesium.
+    </p>
+    <p>
+      The mixture can also be solved for any declared pair. With 800 mg of bisglycinate at 14.10% the chelate supplies
+      112.8 mg of magnesium; reaching a declared 200 mg then requires 87.2 mg from another source, which is 144.6 mg of
+      magnesium oxide at 60.30%. A label that states buffered magnesium bisglycinate without printing the oxide mass
+      leaves the implied share as the only available figure.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Declared Mg</th>
+            <th>Claimed bisglycinate mass</th>
+            <th>Implied share</th>
+            <th>Reading against the theoretical maximum</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">200 mg</td><td class="mono">1,000 mg</td><td class="mono">20.0%</td><td>Above 14.10%: inconsistent with pure bisglycinate</td></tr>
+          <tr><td class="mono">140 mg</td><td class="mono">1,000 mg</td><td class="mono">14.0%</td><td>Consistent with the anhydrous grade</td></tr>
+          <tr><td class="mono">110 mg</td><td class="mono">1,000 mg</td><td class="mono">11.0%</td><td>Consistent with the dihydrate grade</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="signals">
+    <h2>03 · Objective Verification Signals</h2>
+    <p>
+      The pair of figures printed on the label — elemental amount and compound mass — is sufficient to test the share
+      without a laboratory; the qualifiers around the compound name tell which mass is being claimed.
+    </p>
+    <ul>
+      <li>The elemental amount declared per serving and the compound mass placed in the same line or in parentheses.</li>
+      <li>The qualifier buffered, which denotes an admixture; when both masses are printed, the share of each can be solved.</li>
+      <li>The hydration state when named (anhydrous against dihydrate); when it is omitted, the comparison uses the 14.10% ceiling.</li>
+      <li>An assay of magnesium by ICP-MS, when a certificate of analysis is published, gives the measured elemental value against the claim.</li>
+      <li>The molar mass printed on a supplier specification, when available, allows the implied share to be recomputed from the formula.</li>
+    </ul>
+  </section>
+
+  <section id="exceptions">
+    <h2>04 · Legitimate Exceptions &amp; Boundaries</h2>
+    <p>
+      A buffered or blended magnesium product is lawful when the mixture is disclosed. When the label names both the
+      bisglycinate mass and the oxide mass, the elemental total is the sum of each compound at its own share and no
+      inconsistency arises. Carrier materials such as maltodextrin lower the elemental share and never raise it, so a
+      carrier cannot explain an implied share above 14.10%.
+    </p>
+    <p>
+      The ceiling depends on the compound named. Magnesium lysinate glycinate has a different formula and a different
+      share, and the atomic-weight rounding of the reference tables moves the bisglycinate figure by a fraction of a
+      point. The specification therefore flags a share above 14.10% as inconsistent with the named compound, not as a
+      statement about the product's safety or its lab results.
+    </p>
+  </section>
+
+  <section id="references">
+    <h2>05 · Primary References</h2>
+    <ul>
+      <li><a href="https://www.ciaaw.org/atomic-weights.htm">CIAAW — Standard atomic weights</a> (magnesium, carbon, hydrogen, nitrogen, oxygen).</li>
+      <li><a href="https://pubchem.ncbi.nlm.nih.gov/">PubChem</a> — compound identifiers and molecular formulas.</li>
+      <li>
+        <a href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-C/section-101.36"
+          >21 CFR 101.36 — Nutrition labeling of dietary supplements</a
+        >.
+      </li>
+      <li>
+        <a href="https://eur-lex.europa.eu/eli/reg/2011/1169/oj">Regulation (EU) No 1169/2011</a> — Annex I and Annex XIII
+        (nutrient reference values).
+      </li>
+    </ul>
+  </section>
+</BaseLayout>

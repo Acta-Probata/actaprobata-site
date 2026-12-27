@@ -1,0 +1,184 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const path = '/specs/ap-m05/';
+const title = 'AP-M05 · Insensitive Contaminant LOQ Thresholds (Unprovable Heavy-Metal Compliance) | Acta Probata';
+const description =
+  'AP-M05 converts a limit of quantification into a maximum possible daily metal intake and compares it with the applicable exposure limit.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Taxonomy', href: '/taxonomy/' },
+  { name: 'AP-M05', href: '/specs/ap-m05/' },
+];
+
+const articleNode = {
+  '@type': 'TechArticle',
+  '@id': 'https://actaprobata.org/specs/ap-m05/#article',
+  headline: 'AP-M05 · Insensitive Contaminant LOQ Thresholds (Unprovable Heavy-Metal Compliance)',
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-27',
+  dateModified: '2026-12-27',
+  author: { '@id': 'https://actaprobata.org/#organization' },
+  publisher: { '@id': 'https://actaprobata.org/#organization' },
+  mainEntityOfPage: 'https://actaprobata.org/specs/ap-m05/',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  isPartOf: { '@id': 'https://actaprobata.org/data/ap-taxonomy-v1.0.json#dataset' },
+};
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={[articleNode]}>
+  <p class="kicker">AP-M05 · Pillar P2 · v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
+  <h1>AP-M05 · Insensitive Contaminant LOQ Thresholds (Unprovable Heavy-Metal Compliance)</h1>
+  <p class="lede">
+    AP-M05 defines the limit-of-quantification threshold above which a heavy-metal certificate cannot demonstrate
+    compliance with a daily exposure limit, and gives the arithmetic that converts a concentration into a daily intake.
+  </p>
+
+  <section id="definition">
+    <h2>01 · Technical Definition</h2>
+    <p>
+      A limit of quantification (LOQ) is the lowest concentration a method can quantify with a stated precision. A
+      result reported below the LOQ states only that the true concentration lies between zero and the LOQ. An
+      insensitive LOQ is a limit whose value, multiplied by the daily serving, exceeds the applicable exposure limit, so
+      the certificate cannot demonstrate compliance whatever the true value.
+    </p>
+    <p>
+      Compliance with a daily exposure limit is provable when LOQ ≤ L / S, where L is the exposure limit in µg/day and S
+      is the daily serving in g/day. The formula is exact because 1 mg/kg equals 1 µg/g.
+    </p>
+  </section>
+
+  <section id="mechanism">
+    <h2>02 · Arithmetic or Regulatory Mechanism</h2>
+    <p>
+      The daily intake implied by a below-LOQ result is at most concentration × serving, with concentration in mg/kg and
+      serving in g/day, the product being in µg/day. The table below fixes the ceiling for an LOQ of 0.5 mg/kg.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Serving (g/day)</th>
+            <th class="mono">1</th>
+            <th class="mono">3</th>
+            <th class="mono">6</th>
+            <th class="mono">12</th>
+            <th class="mono">30</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Maximum intake at LOQ 0.5 mg/kg (µg/day)</td>
+            <td class="mono">0.5</td>
+            <td class="mono">1.5</td>
+            <td class="mono">3.0</td>
+            <td class="mono">6.0</td>
+            <td class="mono">15.0</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Three reference limits apply to lead and the other metals; they answer different questions. California
+      Proposition 65 sets a maximum allowable dose level of 0.5 µg/day for lead. USP &lt;2232&gt; sets permitted daily
+      exposures of 5 µg/day for lead and cadmium, 15 µg/day for inorganic arsenic and total mercury, and 2 µg/day for
+      methylmercury. Regulation (EU) 2023/915 sets concentration caps in food supplements, not daily intakes.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Benchmark</th>
+            <th>Element</th>
+            <th>Value</th>
+            <th>Unit and basis</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>California Prop 65 (OEHHA)</td><td>Lead</td><td class="mono">0.5</td><td>µg/day, maximum allowable dose level</td></tr>
+          <tr><td>USP &lt;2232&gt;</td><td>Lead / cadmium</td><td class="mono">5</td><td>µg/day, permitted daily exposure</td></tr>
+          <tr><td>USP &lt;2232&gt;</td><td>Inorganic arsenic / total mercury</td><td class="mono">15</td><td>µg/day, permitted daily exposure</td></tr>
+          <tr><td>Regulation (EU) 2023/915</td><td>Lead in food supplements</td><td class="mono">3.0</td><td>mg/kg, concentration cap</td></tr>
+          <tr><td>Regulation (EU) 2023/915</td><td>Mercury in food supplements</td><td class="mono">0.10</td><td>mg/kg, concentration cap</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      The required LOQ follows from the same formula. For the USP lead limit of 5 µg/day, a 12 g/day serving requires LOQ
+      ≤ 0.42 mg/kg and a 30 g/day serving requires LOQ ≤ 0.17 mg/kg. For the Prop 65 lead level of 0.5 µg/day, a 12 g/day
+      serving requires LOQ ≤ 0.04 mg/kg.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Exposure limit L</th>
+            <th>Serving S</th>
+            <th>Maximum LOQ (L / S)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">5 µg/day</td><td class="mono">12 g/day</td><td class="mono">0.42 mg/kg</td></tr>
+          <tr><td class="mono">5 µg/day</td><td class="mono">30 g/day</td><td class="mono">0.17 mg/kg</td></tr>
+          <tr><td class="mono">0.5 µg/day</td><td class="mono">12 g/day</td><td class="mono">0.04 mg/kg</td></tr>
+          <tr><td class="mono">0.5 µg/day</td><td class="mono">1 g/day</td><td class="mono">0.50 mg/kg</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      A certificate that reports below 0.5 mg/kg can therefore demonstrate the 5 µg/day lead limit at servings up to
+      10 g/day, and the 0.5 µg/day lead level at servings up to 1 g/day. Above those servings the LOQ, not the result,
+      carries the finding.
+    </p>
+  </section>
+
+  <section id="signals">
+    <h2>03 · Objective Verification Signals</h2>
+    <p>
+      Five fields on the certificate decide whether the LOQ question can be answered: the LOQ, its unit, the measurement
+      method, the qualifier below the limit, and the serving size it is compared with.
+    </p>
+    <ul>
+      <li>An LOQ column for each of lead, cadmium, mercury and arsenic, with the unit ppm or mg/kg printed.</li>
+      <li>The qualifier below the limit, or a result expressed as a number with its LOQ; a blank cell is not a result.</li>
+      <li>The method (ICP-MS, ICP-OES) and any speciation performed, for example inorganic arsenic.</li>
+      <li>The serving size or daily dose printed on the same document or the label it refers to.</li>
+      <li>The recomputation: LOQ × serving (g/day) compared with the limit L from the table above.</li>
+    </ul>
+  </section>
+
+  <section id="exceptions">
+    <h2>04 · Legitimate Exceptions &amp; Boundaries</h2>
+    <p>
+      An LOQ of 0.5 mg/kg is sufficient when the daily serving is small: at 1 g/day it bounds the intake at 0.5 µg/day.
+      The finding applies to the pair (LOQ, serving), never to the LOQ alone. Speciation qualifies the same reading:
+      total arsenic and inorganic arsenic are different analytes with different limits, and methylmercury is reported
+      against a lower value than total mercury.
+    </p>
+    <p>
+      Regulation (EU) 2023/915 sets no specific maximum level for arsenic in food supplements, and it sets concentration
+      caps rather than daily exposures; a concentration below the European cap can still imply a daily intake above a
+      United States permitted daily exposure for a botanic-heavy serving. The specification states both readings and
+      leaves the choice of limit to the reader's jurisdiction.
+    </p>
+  </section>
+
+  <section id="references">
+    <h2>05 · Primary References</h2>
+    <ul>
+      <li>
+        <a href="https://eur-lex.europa.eu/eli/reg/2023/915/oj">Commission Regulation (EU) 2023/915</a> — maximum levels
+        for lead, cadmium and mercury in food, including food supplements.
+      </li>
+      <li><a href="https://oehha.ca.gov/proposition-65/proposition-65-list">OEHHA — California Proposition 65 list and safe harbor levels</a>.</li>
+      <li><a href="https://doi.usp.org/USPNF/USPNF_M5291_02_01.html">USP &lt;2232&gt; Elemental Contaminants in Dietary Supplements</a>.</li>
+      <li>
+        A conversion aid for certificate values is maintained separately at
+        <a href="https://xix.maison/en/tools/coa-heavy-metals-calculator">xix.maison/en/tools/coa-heavy-metals-calculator</a>
+        (EU thresholds, ppm to µg/day).
+      </li>
+    </ul>
+  </section>
+</BaseLayout>
