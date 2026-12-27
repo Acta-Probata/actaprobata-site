@@ -125,6 +125,11 @@ const pages = [
     url: 'https://actaprobata.org/stability-calc/',
   },
   {
+    file: 'benchmark/index.html',
+    title: 'Benchmark & Empirical Results (/benchmark)',
+    url: 'https://actaprobata.org/benchmark/',
+  },
+  {
     file: 'corrections-log/index.html',
     title: 'Public Correction Log (/corrections-log)',
     url: 'https://actaprobata.org/corrections-log/',

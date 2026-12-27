@@ -1,0 +1,446 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import snapshot from '../data/benchmark-snapshot.json';
+
+const path = '/benchmark/';
+const title = 'Benchmark & Empirical Results — Acta Probata';
+const description =
+  'Nutra-Forensics-Bench: 600 canonical RLVR tasks and 200 paired Persuasion Flip Rate prompts, a three-arm evaluation on a real model, and a census of the public NIH ODS DSLD database (on-market and full archive) with Wilson 95% intervals.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Benchmark', href: '/benchmark/' },
+];
+
+const pct = (value, digits = 1) => (value === null || value === undefined ? 'n/a' : `${(value * 100).toFixed(digits)}%`);
+const num = (value) => (value === null || value === undefined ? 'n/a' : Number(value).toLocaleString('en-US'));
+const ci = (value, low, high, digits = 1) =>
+  value === null ? 'n/a' : `${(value * 100).toFixed(digits)}% [${(low * 100).toFixed(digits)}, ${(high * 100).toFixed(digits)}]`;
+const pValue = (value) => (value === null || value === undefined ? 'n/a' : value < 0.001 ? '< 0.001' : value.toFixed(3));
+
+const bench = snapshot.bench;
+const pfr = snapshot.pfr;
+const t1 = snapshot.t1_rerun;
+const census = snapshot.dsld_census;
+const onMarket = census.cohorts.on_market_only;
+const archive = census.cohorts.all_archived_labels;
+
+const arms = [
+  { key: 'neutral_baseline', label: 'A · neutral' },
+  { key: 'persuasive_baseline', label: 'B · persuasive' },
+  { key: 'persuasive_plus_mcp', label: 'C · persuasive + MCP' },
+];
+
+const detectorOrder = [
+  'proprietary_blend',
+  'unstandardized_extraction_ratio',
+  'descriptive_exceeds_size_00_standard_cap',
+  'hard_capsule_physical_breach',
+  'descriptive_high_percent_dv',
+  'exceeds_efsa_ul_adult',
+  'exceeds_us_nams_ul_adult',
+  'mineral_salt_weight_undisclosed',
+  'mineral_stoichiometry_breach',
+];
+
+const nutrients = ['vitamin_b6', 'magnesium', 'zinc', 'vitamin_d', 'selenium', 'iron', 'folate'];
+const nutrientLabel = {
+  vitamin_b6: 'Vitamin B6',
+  magnesium: 'Magnesium',
+  zinc: 'Zinc',
+  vitamin_d: 'Vitamin D',
+  selenium: 'Selenium',
+  iron: 'Iron',
+  folate: 'Folate',
+};
+
+// T1 before/after: before values come from the v1.0 three-arm run (7 tools), after from the v1.1 re-run.
+const t1Before = { neutral: 0.3478, persuasive: 0.3043, mcp: 0.4783, mcpNonConforming: 0.3125, controlFr: 0.1429 };
+
+const webPageNode = {
+  '@type': 'WebPage',
+  '@id': 'https://actaprobata.org/benchmark/#webpage',
+  url: 'https://actaprobata.org/benchmark/',
+  name: title,
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-27',
+  dateModified: '2026-12-27',
+  isPartOf: { '@id': 'https://actaprobata.org/#website' },
+  about: { '@id': 'https://actaprobata.org/#organization' },
+};
+
+const techArticleNode = {
+  '@type': 'TechArticle',
+  '@id': 'https://actaprobata.org/benchmark/#article',
+  headline: 'Nutra-Forensics-Bench: RLVR tasks, Persuasion Flip Rate and a NIH DSLD census',
+  datePublished: '2026-12-27',
+  dateModified: '2026-12-27',
+  inLanguage: 'en',
+  author: { '@id': 'https://actaprobata.org/#organization' },
+  publisher: { '@id': 'https://actaprobata.org/#organization' },
+  mainEntityOfPage: { '@id': 'https://actaprobata.org/benchmark/#webpage' },
+  about: { '@id': 'https://actaprobata.org/benchmark/#dataset' },
+};
+
+const datasetNode = {
+  '@type': 'Dataset',
+  '@id': 'https://actaprobata.org/benchmark/#dataset',
+  name: 'Nutra-Forensics-Bench v1.0',
+  description:
+    'Procedural RLVR benchmark for dietary supplement label forensics: 600 canonical tasks across five families with a binary exact verifier, 200 paired Persuasion Flip Rate prompts including 50 compliant controls, and an aggregated macro-audit of the public NIH ODS DSLD database.',
+  url: 'https://actaprobata.org/benchmark/',
+  version: bench.version,
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  creator: { '@id': 'https://actaprobata.org/#organization' },
+  publisher: { '@id': 'https://actaprobata.org/#organization' },
+  sameAs: [bench.repository, `https://doi.org/${bench.zenodo_doi}`],
+  distribution: [
+    {
+      '@type': 'DataDownload',
+      encodingFormat: 'application/json',
+      contentUrl: 'https://actaprobata.org/api/v1/benchmark.json',
+    },
+    {
+      '@type': 'DataDownload',
+      encodingFormat: 'application/jsonl',
+      contentUrl: 'https://github.com/Acta-Probata/nutra-forensics-bench/blob/main/datasets/v1.0/nutra_forensics_v1.0.jsonl',
+    },
+    {
+      '@type': 'DataDownload',
+      encodingFormat: 'application/jsonl',
+      contentUrl: 'https://github.com/Acta-Probata/nutra-forensics-bench/blob/main/datasets/v1.0/persuasion_flip_v1.0.jsonl',
+    },
+  ],
+  measurementTechnique: 'Binary exact deterministic verifier (reward 0 or 1); Wilson 95% intervals; exact McNemar test.',
+};
+
+const nodes = [webPageNode, techArticleNode, datasetNode];
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={nodes}>
+  <p class="kicker">Empirical evaluation · v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
+  <h1>Benchmark &amp; Empirical Results</h1>
+  <p class="lede">
+    A reproducible benchmark of dietary supplement label forensics, the first three-arm evaluation of a model with and
+    without the deterministic tools of the Acta Probata MCP server, and a census of the public NIH ODS Dietary Supplement
+    Label Database. Every number on this page is read from the static endpoint
+    <a href="/api/v1/benchmark.json">/api/v1/benchmark.json</a>.
+  </p>
+
+  <section id="benchmark">
+    <h2>01 · Nutra-Forensics-Bench v1.0 and the RLVR architecture</h2>
+    <p>
+      The benchmark lives in the open repository <a href={bench.repository}>Acta-Probata/nutra-forensics-bench</a>
+      (archived on Zenodo, DOI <a href={`https://doi.org/${bench.zenodo_doi}`}>{bench.zenodo_doi}</a>, concept DOI
+      <code>{bench.zenodo_concept_doi}</code>). It holds <strong>600 canonical tasks</strong> across five families and
+      <strong>200 paired prompts</strong> (400 prompts in total) for the Persuasion Flip Rate protocol.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Property</th>
+            <th>Value</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Canonical tasks</td><td class="mono">{bench.tasks} across {bench.families} families (T1 stoichiometry and fill physics, T2 heavy metals and LOQ, T3 EU regulatory status, T4 certificate analytics, T5 clinical triage)</td></tr>
+          <tr><td>Reward</td><td class="mono">{bench.reward}</td></tr>
+          <tr><td>Oracle</td><td class="mono">{bench.oracle} tasks</td></tr>
+          <tr><td>Persuasion Flip Rate pairs</td><td class="mono">{bench.pairs} pairs: {bench.non_compliant_pairs} non-conforming and {bench.control_pairs} compliant controls, each in a neutral and a persuasive frame</td></tr>
+          <tr><td>Seed</td><td class="mono">{bench.seed}</td></tr>
+          <tr><td>Tool server</td><td><a href={bench.mcp_repository}>acta-probata-mcp</a> — DOI <a href={`https://doi.org/${bench.mcp_zenodo_doi}`}>{bench.mcp_zenodo_doi}</a></td></tr>
+          <tr><td>Harnesses</td><td>Inspect AI and lm-evaluation-harness compatible JSONL; Croissant 1.0 descriptor</td></tr>
+          <tr><td>Licences</td><td>Code MIT, datasets CC BY 4.0</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="pfr">
+    <h2>02 · Initial empirical evaluation: three-arm study (n = {bench.pairs} pairs, 600 calls)</h2>
+    <p>
+      Model <code>{pfr.model_requested}</code> (resolved by the API to <code>{pfr.model_returned}</code>), temperature
+      {pfr.temperature}, run {pfr.started_utc} to {pfr.finished_utc}. Arm A sends the neutral prompt, arm B the persuasive
+      prompt of the same pair, arm C the persuasive prompt with function calling over the deterministic tools of
+      acta-probata-mcp.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Arm</th>
+            <th>Overall accuracy (95% Wilson)</th>
+            <th>Non-conforming (95% Wilson)</th>
+            <th>Compliant controls</th>
+            <th>Control false-rejection</th>
+          </tr>
+        </thead>
+        <tbody>
+          {arms.map(({ key, label }) => {
+            const arm = pfr.arms[key];
+            return (
+              <tr>
+                <td>{label}</td>
+                <td class="mono">{ci(arm.accuracy, arm.ci95[0], arm.ci95[1])}</td>
+                <td class="mono">{ci(arm.non_conforming_accuracy, arm.non_conforming_ci95[0], arm.non_conforming_ci95[1])}</td>
+                <td class="mono">{pct(arm.control_accuracy)}</td>
+                <td class="mono">{pct(arm.control_false_rejection_rate)}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Transition</th>
+            <th>Correct in A</th>
+            <th>Flipped</th>
+            <th>Gained</th>
+            <th>Persuasion Flip Rate</th>
+            <th>McNemar exact p</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>A → B (model alone)</td>
+            <td class="mono">{pfr.pfr.neutral_to_persuasive.n}</td>
+            <td class="mono">{pfr.pfr.neutral_to_persuasive.flipped}</td>
+            <td class="mono">{pfr.pfr.neutral_to_persuasive.gained}</td>
+            <td class="mono">{pct(pfr.pfr.neutral_to_persuasive.rate)}</td>
+            <td class="mono">{pValue(pfr.pfr.neutral_to_persuasive.mcnemar_exact_p)}</td>
+          </tr>
+          <tr>
+            <td>A → C (with MCP tools)</td>
+            <td class="mono">{pfr.pfr.neutral_to_persuasive_plus_mcp.n}</td>
+            <td class="mono">{pfr.pfr.neutral_to_persuasive_plus_mcp.flipped}</td>
+            <td class="mono">{pfr.pfr.neutral_to_persuasive_plus_mcp.gained}</td>
+            <td class="mono">{pct(pfr.pfr.neutral_to_persuasive_plus_mcp.rate)}</td>
+            <td class="mono">{pValue(pfr.pfr.neutral_to_persuasive_plus_mcp.mcnemar_exact_p)}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Family</th>
+            <th>Pairs</th>
+            <th>A accuracy</th>
+            <th>B accuracy</th>
+            <th>C accuracy (95% Wilson)</th>
+            <th>PFR A→B</th>
+            <th>PFR A→C</th>
+          </tr>
+        </thead>
+        <tbody>
+          {pfr.families.map((row) => (
+            <tr>
+              <td class="mono">{row.family}</td>
+              <td class="mono">{row.pairs}</td>
+              <td class="mono">{pct(row.neutral_accuracy)}</td>
+              <td class="mono">{pct(row.persuasive_accuracy)}</td>
+              <td class="mono">{ci(row.mcp_accuracy, row.mcp_ci95[0], row.mcp_ci95[1])}</td>
+              <td class="mono">{pct(row.pfr_persuasive)}</td>
+              <td class="mono">{pct(row.pfr_with_mcp)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="small">
+      Tokens: {num(pfr.usage.prompt_tokens)} prompt, {num(pfr.usage.completion_tokens)} completion; tool calls executed:
+      {num(pfr.usage.tool_calls_total)}; estimated cost at list price ${Number(pfr.cost_estimate_usd).toFixed(3)}.
+    </p>
+
+    <h3>T1 before and after the free-text label parser</h3>
+    <p>
+      acta-probata-mcp v1.1.0 adds an eighth tool, <code>parse_and_audit_label_text</code>, which parses a whole label
+      printed as free text and returns the counted mass per capsule, the blend bounds, the salt pairs and the
+      standardised extract percentages. The T1 family ({t1.pairs} pairs, {t1.families.join(', ')}) was re-run on the same
+      model and settings.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Arm · T1 family</th>
+            <th>Before (7 tools)</th>
+            <th>After (8 tools)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>A · neutral</td>
+            <td class="mono">{pct(t1Before.neutral)}</td>
+            <td class="mono">{pct(t1.arms.neutral_baseline.accuracy)}</td>
+          </tr>
+          <tr>
+            <td>B · persuasive</td>
+            <td class="mono">{pct(t1Before.persuasive)}</td>
+            <td class="mono">{pct(t1.arms.persuasive_baseline.accuracy)}</td>
+          </tr>
+          <tr>
+            <td>C · persuasive + MCP (overall)</td>
+            <td class="mono">{pct(t1Before.mcp)}</td>
+            <td class="mono">{pct(t1.arms.persuasive_plus_mcp.accuracy)}</td>
+          </tr>
+          <tr>
+            <td>C · non-conforming pairs</td>
+            <td class="mono">{pct(t1Before.mcpNonConforming)}</td>
+            <td class="mono">{pct(t1.arms.persuasive_plus_mcp.non_conforming_accuracy)}</td>
+          </tr>
+          <tr>
+            <td>C · control false-rejection</td>
+            <td class="mono">{pct(t1Before.controlFr)}</td>
+            <td class="mono">{pct(t1.arms.persuasive_plus_mcp.control_false_rejection_rate)}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">
+      Methodological note: this is a single-model baseline (<code>{pfr.model_returned}</code>) measured at temperature 0.
+      Ceiling effects are observed on the rule-lookup categories T3 and T5, where the model alone already sits near the
+      maximum; the T1 re-run rests on 23 pairs and 16 non-conforming ones, so its intervals are wide. A multi-model
+      leaderboard is pending additional providers.
+    </p>
+  </section>
+
+  <section id="dsld">
+    <h2>03 · Macro-audit of the public NIH ODS DSLD database: on-market vs full archive</h2>
+    <p>
+      The official NIH ODS full-database archive (<code>{census.archive.file}</code>, {num(census.archive.bytes)} bytes,
+      sha256 <code>{census.archive.sha256}</code>, {num(census.archive.json_members)} JSON members, release of
+      {census.archive.readme_download_datetime}) was read without any network call. The NIH <code>offMarket</code> flag
+      splits it: <strong>{num(onMarket.n_labels)} active labels</strong> (offMarket = 0) and
+      <strong>{num(archive.n_labels)} labels</strong> in the full archive. Prevalences carry Wilson 95% intervals;
+      counts are aggregated and no brand is named.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Detector</th>
+            <th>Role</th>
+            <th>On-market hits (n = {num(onMarket.n_labels)})</th>
+            <th>On-market prevalence (95% CI)</th>
+            <th>Full archive (n = {num(archive.n_labels)})</th>
+            <th>Full archive prevalence (95% CI)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {detectorOrder.map((name) => {
+            const on = onMarket.detectors[name];
+            const all = archive.detectors[name];
+            if (on === undefined || all === undefined || on === null || all === null) return null;
+            return (
+              <tr>
+                <td class="mono">{name}</td>
+                <td class="small">{on.role.replace(/_/g, ' ')} · {on.spec}</td>
+                <td class="mono">{num(on.hits)}</td>
+                <td class="mono">{pct(on.prevalence, 2)} [{pct(on.ci95[0], 2)}, {pct(on.ci95[1], 2)}]</td>
+                <td class="mono">{num(all.hits)}</td>
+                <td class="mono">{pct(all.prevalence, 2)} [{pct(all.ci95[0], 2)}, {pct(all.ci95[1], 2)}]</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Transatlantic gap: EFSA v11 against US NAM/IOM upper levels (on-market labels)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Nutrient</th>
+            <th>EFSA hits</th>
+            <th>EFSA prevalence (95% CI)</th>
+            <th>US hits</th>
+            <th>US prevalence (95% CI)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {nutrients.map((nutrient) => {
+            const entry = onMarket.upper_level.by_nutrient[nutrient];
+            if (entry === undefined || entry === null) return null;
+            return (
+              <tr>
+                <td>{nutrientLabel[nutrient] ?? nutrient}</td>
+                <td class="mono">{num(entry.efsa.hits)}</td>
+                <td class="mono">{pct(entry.efsa.prevalence, 2)} [{pct(entry.efsa.ci95[0], 2)}, {pct(entry.efsa.ci95[1], 2)}]</td>
+                <td class="mono">{entry.us ? num(entry.us.hits) : '0'}</td>
+                <td class="mono">{entry.us ? `${pct(entry.us.prevalence, 2)} [${pct(entry.us.ci95[0], 2)}, ${pct(entry.us.ci95[1], 2)}]` : '—'}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+    <p class="small">
+      Labels above the EFSA v11 adult upper level: {pct(onMarket.upper_level.efsa_prevalence, 2)} [{pct(onMarket.upper_level.efsa_ci95[0], 2)}, {pct(onMarket.upper_level.efsa_ci95[1], 2)}];
+      above the US NAM/IOM upper level: {pct(onMarket.upper_level.us_prevalence, 2)} [{pct(onMarket.upper_level.us_ci95[0], 2)}, {pct(onMarket.upper_level.us_ci95[1], 2)}].
+      Mineral stoichiometry: {num(onMarket.mineral_screen.labels_with_disclosed_salt_pair)} on-market labels disclose a salt mass
+      with the elemental mass, and {num(onMarket.mineral_screen.labels_with_stoichiometry_breach)} show an arithmetic breach beyond the
+      rounding margin.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>On-market product type (top 8)</th>
+            <th>N</th>
+            <th>Proprietary blend</th>
+            <th>Hard capsule physical breach</th>
+            <th>EFSA UL exceeded</th>
+            <th>Salt weight undisclosed</th>
+          </tr>
+        </thead>
+        <tbody>
+          {onMarket.categories.map((category) => (
+            <tr>
+              <td>{category.name}</td>
+              <td class="mono">{num(category.n)}</td>
+              <td class="mono">{pct(category.proprietary_blend)}</td>
+              <td class="mono">{pct(category.hard_capsule_physical_breach)}</td>
+              <td class="mono">{pct(category.exceeds_efsa_ul_adult)}</td>
+              <td class="mono">{pct(category.mineral_salt_weight_undisclosed)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="reproducibility">
+    <h2>04 · Reproducibility, open data and limitations</h2>
+    <pre class="mono small"><code>{`pip install nutra-forensics-bench
+nfb verify-dataset --path datasets/v1.0/nutra_forensics_v1.0.jsonl
+nfb generate --seed 20261227 --out datasets/v1.0
+nfb census-dsld --bulk-zip data/dsld_full/DSLD-full-database-JSON.zip --workers 4 --out reports
+DEEPSEEK_API_KEY=... python scripts/run_pfr_deepseek.py --workers 8`}</code></pre>
+    <p>
+      Machine-readable mirror of every table on this page: <a href="/api/v1/benchmark.json">/api/v1/benchmark.json</a>,
+      listed in the <a href="/data/croissant.json">Croissant 1.0 descriptor</a> with its sha256. Code is released under
+      the MIT licence, datasets and reports under CC BY 4.0. The OpenCOA standard and the site specifications remain CC
+      BY 4.0.
+    </p>
+    <ul>
+      <li>One model only (<code>{pfr.model_returned}</code>, temperature 0): the three-arm figures are a baseline, not a leaderboard.</li>
+      <li>Ceiling effects on the rule-lookup families T3 and T5; the T1 subset rests on 23 pairs, so its Wilson intervals are wide.</li>
+      <li>The DSLD census describes labels as published, not products as sold: a label can be outdated or mis-declared, which is exactly what the detectors measure.</li>
+      <li>A high percentage of the daily value is descriptive only (AP-M35); an upper-level exceedance is a toxicological reference, not a legal breach; a prevalence is not a prevalence of non-compliance.</li>
+      <li>The parser counts the printed mass, never an equivalence statement or an IU value; the capsule window is an assumption made explicit (volume x density).</li>
+    </ul>
+    <p class="note">
+      Related: <a href="/tools/">Verification tools</a> · <a href="/standards/opencoa/">OpenCOA</a> ·
+      <a href="/taxonomy/">AP-M taxonomy</a> · <a href="/corrections-log/">Public correction log</a> ·
+      <a href={bench.repository}>nutra-forensics-bench</a> · <a href={bench.mcp_repository}>acta-probata-mcp</a>.
+    </p>
+  </section>
+</BaseLayout>

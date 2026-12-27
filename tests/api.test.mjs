@@ -32,6 +32,7 @@ test('api index manifest: version, license, openapi link and endpoint list', () 
   assert.deepEqual(paths, [
     '/.well-known/api-catalog.json',
     '/api/v1/api-catalog.json',
+    '/api/v1/benchmark.json',
     '/api/v1/index.json',
     '/api/v1/openapi.json',
     '/api/v1/registry.json',
@@ -161,11 +162,13 @@ test('api openapi: valid OpenAPI 3.1.0 covering every static endpoint', () => {
   assert.equal(openapi.servers[0].url, 'https://actaprobata.org');
   const paths = Object.keys(openapi.paths).sort();
   assert.deepEqual(paths, [
+    '/api/v1/benchmark.json',
     '/api/v1/index.json',
     '/api/v1/registry.json',
     '/api/v1/standards/opencoa.json',
     '/api/v1/taxonomy.json',
     '/audit/',
+    '/benchmark/',
     '/corrections-log/',
     '/evidence-check/',
     '/scan/',
@@ -176,7 +179,7 @@ test('api openapi: valid OpenAPI 3.1.0 covering every static endpoint', () => {
     assert.ok(operation, `missing get on ${path}`);
     assert.ok(operation.operationId, `missing operationId on ${path}`);
     assert.ok(operation.responses?.['200'], `missing 200 response on ${path}`);
-    if (['/scan/', '/audit/', '/evidence-check/', '/stability-calc/', '/corrections-log/'].includes(path)) {
+    if (['/scan/', '/audit/', '/evidence-check/', '/stability-calc/', '/corrections-log/', '/benchmark/'].includes(path)) {
       assert.ok(operation.responses['200'].content['text/html'], `${path} must declare text/html`);
       continue;
     }

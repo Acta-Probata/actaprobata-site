@@ -142,7 +142,7 @@ test('coherence: every AP-Mxx cited by a tool exists as published in taxonomy.js
 
 test('coherence: croissant.json hashes and sizes match the built files byte for byte', () => {
   const croissant = readJson('public/data/croissant.json');
-  assert.equal(croissant.distribution.length, 3, 'croissant distribution must list three files');
+  assert.equal(croissant.distribution.length, 4, 'croissant distribution must list four files');
   for (const entry of croissant.distribution) {
     const url = new URL(entry.contentUrl);
     const relative = url.pathname.replace(/^\//, '');

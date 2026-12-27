@@ -328,3 +328,30 @@ test('OpenCOA: value 0 with a <LOQ qualifier is still flagged as numeric zero', 
   assert.equal(check.status, 'WARN');
   assert.match(check.detail, /numeric zero/);
 });
+
+
+// ---------------------------------------------------------------------------
+// 6. /benchmark page and its static mirror
+// ---------------------------------------------------------------------------
+
+test('benchmark: the built page carries the four sections, the tables and the mirror link', () => {
+  const html = readFileSync(new URL('../dist/benchmark/index.html', import.meta.url), 'utf8');
+  for (const heading of ['Nutra-Forensics-Bench v1.0', 'three-arm study', 'NIH ODS DSLD', 'Reproducibility, open data and limitations']) {
+    assert.ok(html.includes(heading), `missing section: ${heading}`);
+  }
+  assert.ok(html.includes('/api/v1/benchmark.json'), 'the mirror endpoint must be linked');
+  assert.ok((html.match(/<table/g) ?? []).length >= 6, 'expected the study and census tables');
+  assert.equal((html.match(/<script type="application\/ld\+json">/g) ?? []).length, 1, 'one JSON-LD block');
+  assert.ok(html.includes('"@type":"TechArticle"') || html.includes('TechArticle'));
+  assert.ok(html.includes('"@type":"Dataset"') || html.includes('Dataset'));
+  assert.ok(html.includes('10.5281/zenodo.25699908'), 'the benchmark Zenodo DOI must be cited');
+  assert.ok(!/17 published|24 published|32 published/.test(html));
+
+  const mirror = JSON.parse(readFileSync(new URL('../dist/api/v1/benchmark.json', import.meta.url), 'utf8'));
+  assert.equal(mirror.benchmark.tasks, 600);
+  assert.equal(mirror.persuasion_flip_rate.arms.neutral_baseline.accuracy, 0.875);
+  assert.equal(mirror.persuasion_flip_rate.arms.persuasive_plus_mcp.control_false_rejection_rate, 0.04);
+  assert.ok(mirror.dsld_census.cohorts.on_market_only.n_labels > 100000);
+  assert.ok(mirror.dsld_census.cohorts.all_archived_labels.n_labels > mirror.dsld_census.cohorts.on_market_only.n_labels);
+  assert.ok(mirror.dsld_census.archive.sha256.length === 64);
+});

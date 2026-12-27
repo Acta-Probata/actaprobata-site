@@ -26,6 +26,17 @@ const webPageNode = {
 
 const ENTRIES = [
   {
+    version: 'v1.2.0',
+    date: '2026-12-27',
+    scope: 'New page /benchmark and static mirror /api/v1/benchmark.json: benchmark, three-arm study, NIH DSLD census',
+    changes: [
+      'New page /benchmark (four sections): Nutra-Forensics-Bench v1.0 and its RLVR architecture (600 canonical tasks T1-T5, binary exact verifier, 200 paired Persuasion Flip Rate prompts with 50 compliant controls, Inspect AI and lm-evaluation-harness compatible, Zenodo DOI 10.5281/zenodo.25699908); the first three-arm evaluation on a real model (neutral 87.5%, persuasive 87.5%, persuasive with the MCP tools 91.0%; control false rejection 8.0% to 16.0% to 4.0%) with Wilson 95% intervals and exact McNemar p; the T1 re-run with the eighth MCP tool parse_and_audit_label_text (47.8% to 95.7%); and the census of the public NIH ODS DSLD database split on the official offMarket flag (121,959 active labels against 214,780 archived ones) with the EFSA v11 versus US NAM/IOM gap per nutrient.',
+      'Static mirror /api/v1/benchmark.json generated from the bench reports by scripts/gen-benchmark.mjs and scripts/gen-api.mjs, listed in /api/v1/index.json, the OpenAPI description, the api-catalog and the Croissant 1.0 descriptor with its sha256; the page is linked from the primary navigation, the home page, /tools, llms.txt and llms-full.txt.',
+      'JSON-LD @graph on /benchmark: WebPage, TechArticle and Dataset with the repository, both Zenodo DOIs and the data downloads; connect-src self unchanged.',
+    ],
+    sources: ['nutra-forensics-bench v1.1.1 (DOI 10.5281/zenodo.25699908)', 'acta-probata-mcp v1.1.0 (DOI 10.5281/zenodo.25699826)', 'NIH ODS DSLD full-database JSON archive (sha256 cac90002…2e9f1)'],
+  },
+  {
     version: 'v1.1.4',
     date: '2026-12-27',
     scope: 'White-box hardening: strict input validation in the four browsers engines, OpenCOA bounds and rule count aligned',
@@ -152,10 +163,10 @@ const ENTRIES = [
   <section id="log">
     <h2>Chronological log</h2>
     <p>
-      Seven entries at this date: the initial publication, the patch that followed an external adversarial desk
+      Eight entries at this date: the initial publication, the patch that followed an external adversarial desk
       review, the closure of the taxonomy with six pillars and 42 specifications, the reliability patch that followed
       the live control, the France patch that separated the three French texts, the closure of five further review
-      findings, and the white-box hardening of the four engines.
+      findings, the white-box hardening of the four engines, and the publication of the benchmark page.
     </p>
     <div class="table-wrap">
       <table>

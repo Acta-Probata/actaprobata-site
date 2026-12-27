@@ -30,6 +30,10 @@
           "type": "text/html"
         },
         {
+          "href": "https://actaprobata.org/benchmark/",
+          "type": "text/html"
+        },
+        {
           "href": "https://actaprobata.org/corrections-log/",
           "type": "text/html"
         }
@@ -45,6 +49,10 @@
         },
         {
           "href": "https://actaprobata.org/data/croissant.json",
+          "type": "application/json"
+        },
+        {
+          "href": "https://actaprobata.org/api/v1/benchmark.json",
           "type": "application/json"
         }
       ]

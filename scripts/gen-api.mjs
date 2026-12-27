@@ -28,6 +28,24 @@ function writeFile(relativePath, data) {
   return target;
 }
 
+const benchmarkSnapshot = JSON.parse(readFileSync(join(ROOT, 'src', 'data', 'benchmark-snapshot.json'), 'utf8'));
+
+const benchmarkPayload = {
+  schema_version: '1.0.0',
+  title: 'Nutra-Forensics-Bench and NIH DSLD census — machine mirror',
+  description:
+    'Machine mirror of the tables published on /benchmark/: the three-arm Persuasion Flip Rate run on a real model, the T1 re-run with the free-text label parser, and the NIH ODS DSLD census split on the official offMarket flag.',
+  url: `${SITE}/benchmark/`,
+  license: {'@type': 'https://creativecommons.org/licenses/by/4.0/', note: 'CC BY 4.0 (reports and aggregates), MIT (benchmark code)'},
+  generated_from: benchmarkSnapshot.generated_at,
+  benchmark: benchmarkSnapshot.bench,
+  persuasion_flip_rate: benchmarkSnapshot.pfr,
+  t1_rerun: benchmarkSnapshot.t1_rerun,
+  dsld_census: benchmarkSnapshot.dsld_census,
+};
+
+writeFile('benchmark.json', benchmarkPayload);
+
 const endpoints = [
   {
     path: '/api/v1/index.json',
@@ -51,6 +69,12 @@ const endpoints = [
     path: '/api/v1/registry.json',
     url: `${SITE}/api/v1/registry.json`,
     description: 'Pre-launch data schema of the Public Evidence Ledger (entries empty by design).',
+    updated_at: UPDATED_AT,
+  },
+  {
+    path: '/api/v1/benchmark.json',
+    url: `${SITE}/api/v1/benchmark.json`,
+    description: 'Machine mirror of /benchmark/: three-arm Persuasion Flip Rate study, T1 re-run and the NIH DLSD census (on-market and full archive).',
     updated_at: UPDATED_AT,
   },
   {
@@ -265,6 +289,18 @@ const openapi = {
         },
       },
     },
+    '/api/v1/benchmark.json': {
+      get: {
+        operationId: 'getBenchmark',
+        tags: ['benchmark'],
+        summary: 'Benchmark and empirical results mirror',
+        description:
+          'Three-arm Persuasion Flip Rate study, T1 re-run with the free-text label parser and the NIH ODS DSLD census split on the offMarket flag, with Wilson 95% intervals.',
+        responses: {
+          200: jsonResponse('#/components/schemas/Benchmark', 'Benchmark and empirical results mirror.'),
+        },
+      },
+    },
     '/api/v1/registry.json': {
       get: {
         operationId: 'getRegistrySchema',
@@ -273,6 +309,21 @@ const openapi = {
         description: 'Pre-launch data schema of the future registry; the entries array is empty by design.',
         responses: {
           200: jsonResponse('#/components/schemas/RegistrySchema', 'Registry schema document.'),
+        },
+      },
+    },
+    '/benchmark/': {
+      get: {
+        operationId: 'getBenchmarkPage',
+        tags: ['benchmark'],
+        summary: 'Benchmark & Empirical Results (HTML page)',
+        description:
+          'Static HTML page: Nutra-Forensics-Bench v1.0, the three-arm Persuasion Flip Rate study, the T1 re-run and the NIH ODS DSLD census (on-market against full archive) with Wilson 95% intervals.',
+        responses: {
+          200: {
+            description: 'HTML page of the benchmark and empirical results.',
+            content: { 'text/html': { schema: { type: 'string' } } },
+          },
         },
       },
     },
@@ -353,6 +404,21 @@ const openapi = {
   },
   components: {
     schemas: {
+      Benchmark: {
+        type: 'object',
+        required: ['schema_version', 'benchmark', 'persuasion_flip_rate', 'dsld_census'],
+        properties: {
+          schema_version: { type: 'string' },
+          title: { type: 'string' },
+          description: { type: 'string' },
+          url: { type: 'string', format: 'uri' },
+          generated_from: { type: 'string', format: 'date-time' },
+          benchmark: { type: 'object' },
+          persuasion_flip_rate: { type: 'object' },
+          t1_rerun: { type: 'object' },
+          dsld_census: { type: 'object' },
+        },
+      },
       ApiIndex: {
         type: 'object',
         required: ['name', 'api_version', 'license', 'endpoints'],
@@ -572,6 +638,11 @@ const croissant = {
       description: 'Static API export of the AP-M taxonomy with verification signals, legitimate exceptions and primary references.',
       encodingFormat: 'application/json',
     }),
+    fileObject('api/v1/benchmark.json', {
+      name: 'benchmark.json',
+      description: 'Machine mirror of the benchmark page: three-arm Persuasion Flip Rate study, T1 re-run and the NIH ODS DSLD census (on-market and full archive) with Wilson 95% intervals.',
+      encodingFormat: 'application/json',
+    }),
   ],
 };
 
@@ -593,12 +664,14 @@ const apiCatalog = {
         { href: `${SITE}/audit/`, type: 'text/html' },
         { href: `${SITE}/evidence-check/`, type: 'text/html' },
         { href: `${SITE}/stability-calc/`, type: 'text/html' },
+        { href: `${SITE}/benchmark/`, type: 'text/html' },
         { href: `${SITE}/corrections-log/`, type: 'text/html' },
       ],
       'service-meta': [
         { href: `${SITE}/api/v1/index.json`, type: 'application/json' },
         { href: `${SITE}/llms-full.txt`, type: 'text/markdown' },
         { href: `${SITE}/data/croissant.json`, type: 'application/json' },
+        { href: `${SITE}/api/v1/benchmark.json`, type: 'application/json' },
       ],
     },
   ],

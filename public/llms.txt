@@ -31,6 +31,7 @@ Five standalone forensic tools (/coa-check, /scan, /audit, /evidence-check, /sta
 - [Bibliography & Citation Integrity Auditor](https://actaprobata.org/evidence-check/): classifies citations into seven evidence tiers (meta-analysis, human RCT, human non-RCT, animal, in vitro, preprint, unclassified), extracts sample size, trial registry, preprint, retraction and funding signals, and states the portfolio proportions. Offline paste mode runs with zero external requests; Live Lookup queries public Europe PMC and CrossRef APIs directly from the browser only when the user initiates it. Supports `?embed=1`.
 - [Stability Screening Calculator](https://actaprobata.org/stability-calc/): client-side physical screening of water vapour ingress from the WVTR of the container scaled to ICH Zone II, IVb or the accelerated condition, desiccant saturation against the dated period, and the Arrhenius acceleration factor with the equivalent duration at the reference temperature. Screening only; never replaces real-time ICH Q1A(R2) testing. Supports `?embed=1`.
 - [OpenCOA v1.0.0 JSON Validator](https://actaprobata.org/standards/opencoa/#validator): validates an OpenCOA JSON certificate against 9 deterministic rules.
+- [Benchmark & Empirical Results](https://actaprobata.org/benchmark/): Nutra-Forensics-Bench v1.0 (600 canonical RLVR tasks, 200 paired Persuasion Flip Rate prompts including 50 compliant controls, binary exact verifier), the three-arm evaluation of a real model (neutral, persuasive, persuasive with the acta-probata-mcp tools) with Wilson 95% intervals and exact McNemar p, and the census of the public NIH ODS DSLD database split on the official offMarket flag (on-market and full archive).
 - [Public Correction Log](https://actaprobata.org/corrections-log/): immutable chronological log of every published change, with version, date, classes of change and primary sources.
 
 ## Machine-readable API
@@ -38,6 +39,7 @@ Five standalone forensic tools (/coa-check, /scan, /audit, /evidence-check, /sta
 - [API root manifest](https://actaprobata.org/api/v1/index.json)
 - [OpenAPI 3.1.0 description](https://actaprobata.org/api/v1/openapi.json)
 - [AP-M taxonomy JSON](https://actaprobata.org/api/v1/taxonomy.json)
+- [Benchmark mirror JSON](https://actaprobata.org/api/v1/benchmark.json)
 - [OpenCOA v1.0.0 metadata JSON](https://actaprobata.org/api/v1/standards/opencoa.json)
 - [Public Evidence Ledger schema (pre-launch, entries empty)](https://actaprobata.org/api/v1/registry.json)
 - [RFC 9727 api-catalog linkset](https://actaprobata.org/api/v1/api-catalog.json) (also at https://actaprobata.org/.well-known/api-catalog.json)

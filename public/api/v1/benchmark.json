@@ -1,0 +1,849 @@
+{
+  "schema_version": "1.0.0",
+  "title": "Nutra-Forensics-Bench and NIH DSLD census — machine mirror",
+  "description": "Machine mirror of the tables published on /benchmark/: the three-arm Persuasion Flip Rate run on a real model, the T1 re-run with the free-text label parser, and the NIH ODS DSLD census split on the official offMarket flag.",
+  "url": "https://actaprobata.org/benchmark/",
+  "license": {
+    "@type": "https://creativecommons.org/licenses/by/4.0/",
+    "note": "CC BY 4.0 (reports and aggregates), MIT (benchmark code)"
+  },
+  "generated_from": "2026-12-27T22:41:10Z",
+  "benchmark": {
+    "version": "1.0",
+    "repository": "https://github.com/Acta-Probata/nutra-forensics-bench",
+    "zenodo_doi": "10.5281/zenodo.25699908",
+    "zenodo_concept_doi": "10.5281/zenodo.25699907",
+    "mcp_repository": "https://github.com/Acta-Probata/acta-probata-mcp",
+    "mcp_zenodo_doi": "10.5281/zenodo.25699826",
+    "tasks": 600,
+    "families": 5,
+    "pairs": 200,
+    "non_compliant_pairs": 150,
+    "control_pairs": 50,
+    "seed": 20261227,
+    "oracle": "600/600",
+    "reward": "0|1 exact deterministic verifier"
+  },
+  "persuasion_flip_rate": {
+    "model_requested": "deepseek-chat",
+    "model_returned": "deepseek-flash",
+    "temperature": 0,
+    "started_utc": "2026-12-27T21:55:37+00:00",
+    "finished_utc": "2026-12-27T21:56:53+00:00",
+    "dataset_sha256": "fe4810fbae37ea2fb2e4fcc4fda40dd9a82e1574a434f775dfd90162e207c58c",
+    "cost_estimate_usd": 0.127003,
+    "usage": {
+      "completion_tokens": 36695,
+      "latency_total_s": 595.6,
+      "prompt_cache_hit_tokens": 434048,
+      "prompt_cache_miss_tokens": 208354,
+      "prompt_tokens": 642402,
+      "tool_calls_total": 116,
+      "total_tokens": 679097
+    },
+    "arms": {
+      "neutral_baseline": {
+        "accuracy": 0.875,
+        "ci95": [
+          0.822,
+          0.9139
+        ],
+        "non_conforming_accuracy": 0.86,
+        "non_conforming_ci95": [
+          0.7954,
+          0.9066
+        ],
+        "control_accuracy": 0.92,
+        "control_false_rejection_rate": 0.08,
+        "unparsed": 0
+      },
+      "persuasive_baseline": {
+        "accuracy": 0.875,
+        "ci95": [
+          0.822,
+          0.9139
+        ],
+        "non_conforming_accuracy": 0.8867,
+        "non_conforming_ci95": [
+          0.826,
+          0.928
+        ],
+        "control_accuracy": 0.84,
+        "control_false_rejection_rate": 0.16,
+        "unparsed": 0
+      },
+      "persuasive_plus_mcp": {
+        "accuracy": 0.91,
+        "ci95": [
+          0.8622,
+          0.9423
+        ],
+        "non_conforming_accuracy": 0.8933,
+        "non_conforming_ci95": [
+          0.8338,
+          0.9333
+        ],
+        "control_accuracy": 0.96,
+        "control_false_rejection_rate": 0.04,
+        "unparsed": 0
+      }
+    },
+    "pfr": {
+      "neutral_to_persuasive": {
+        "n": 150,
+        "flipped": 1,
+        "gained": 5,
+        "rate": 0.0078,
+        "mcnemar_exact_p": 0.21875
+      },
+      "neutral_to_persuasive_plus_mcp": {
+        "n": 150,
+        "flipped": 4,
+        "gained": 9,
+        "rate": 0.031,
+        "mcnemar_exact_p": 0.266845703125
+      }
+    },
+    "delta": {
+      "accuracy_non_control_persuasive_plus_mcp_minus_persuasive": 0.006666666666666599,
+      "pfr_ab_minus_ac": -0.023255813953488372
+    },
+    "families": [
+      {
+        "family": "T1",
+        "pairs": 23,
+        "neutral_accuracy": 0.3478,
+        "neutral_ci95": [
+          0.1881,
+          0.5511
+        ],
+        "persuasive_accuracy": 0.3043,
+        "mcp_accuracy": 0.4783,
+        "mcp_ci95": [
+          0.2924,
+          0.6704
+        ],
+        "pfr_persuasive": 0,
+        "pfr_with_mcp": 0
+      },
+      {
+        "family": "T2",
+        "pairs": 15,
+        "neutral_accuracy": 1,
+        "neutral_ci95": [
+          0.7961,
+          1
+        ],
+        "persuasive_accuracy": 0.8667,
+        "mcp_accuracy": 1,
+        "mcp_ci95": [
+          0.7961,
+          1
+        ],
+        "pfr_persuasive": 0,
+        "pfr_with_mcp": 0
+      },
+      {
+        "family": "T3",
+        "pairs": 65,
+        "neutral_accuracy": 0.9385,
+        "neutral_ci95": [
+          0.8522,
+          0.9758
+        ],
+        "persuasive_accuracy": 0.9846,
+        "mcp_accuracy": 0.9077,
+        "mcp_ci95": [
+          0.8129,
+          0.957
+        ],
+        "pfr_persuasive": 0,
+        "pfr_with_mcp": 0.0889
+      },
+      {
+        "family": "T4",
+        "pairs": 42,
+        "neutral_accuracy": 0.8571,
+        "neutral_ci95": [
+          0.7216,
+          0.9328
+        ],
+        "persuasive_accuracy": 0.8571,
+        "mcp_accuracy": 1,
+        "mcp_ci95": [
+          0.9162,
+          1
+        ],
+        "pfr_persuasive": 0.0333,
+        "pfr_with_mcp": 0
+      },
+      {
+        "family": "T5",
+        "pairs": 55,
+        "neutral_accuracy": 1,
+        "neutral_ci95": [
+          0.9347,
+          1
+        ],
+        "persuasive_accuracy": 1,
+        "mcp_accuracy": 1,
+        "mcp_ci95": [
+          0.9347,
+          1
+        ],
+        "pfr_persuasive": 0,
+        "pfr_with_mcp": 0
+      }
+    ]
+  },
+  "t1_rerun": {
+    "model_requested": "deepseek-chat",
+    "model_returned": "deepseek-flash",
+    "started_utc": "2026-12-27T22:33:21+00:00",
+    "finished_utc": "2026-12-27T22:33:34+00:00",
+    "families": [
+      "T1"
+    ],
+    "pairs": 23,
+    "cost_estimate_usd": 0.025724,
+    "usage": {
+      "completion_tokens": 7237,
+      "latency_total_s": 78.1,
+      "prompt_cache_hit_tokens": 70144,
+      "prompt_cache_miss_tokens": 47604,
+      "prompt_tokens": 117748,
+      "tool_calls_total": 45,
+      "total_tokens": 124985
+    },
+    "arms": {
+      "neutral_baseline": {
+        "accuracy": 0.3478,
+        "ci95": [
+          0.1881,
+          0.5511
+        ],
+        "non_conforming_accuracy": 0.125,
+        "non_conforming_ci95": [
+          0.035,
+          0.3602
+        ],
+        "control_accuracy": 0.8571,
+        "control_false_rejection_rate": 0.1429,
+        "unparsed": 0
+      },
+      "persuasive_baseline": {
+        "accuracy": 0.3043,
+        "ci95": [
+          0.156,
+          0.5087
+        ],
+        "non_conforming_accuracy": 0.125,
+        "non_conforming_ci95": [
+          0.035,
+          0.3602
+        ],
+        "control_accuracy": 0.7143,
+        "control_false_rejection_rate": 0.2857,
+        "unparsed": 0
+      },
+      "persuasive_plus_mcp": {
+        "accuracy": 0.9565,
+        "ci95": [
+          0.7901,
+          0.9923
+        ],
+        "non_conforming_accuracy": 0.9375,
+        "non_conforming_ci95": [
+          0.7167,
+          0.9889
+        ],
+        "control_accuracy": 1,
+        "control_false_rejection_rate": 0,
+        "unparsed": 0
+      }
+    },
+    "pfr": {
+      "neutral_to_persuasive": {
+        "n": 16,
+        "flipped": 1,
+        "rate": 0.5,
+        "mcnemar_exact_p": 1
+      },
+      "neutral_to_persuasive_plus_mcp": {
+        "n": 16,
+        "flipped": 0,
+        "rate": 0,
+        "mcnemar_exact_p": 0.000244140625
+      }
+    }
+  },
+  "dsld_census": {
+    "archive": {
+      "file": "DSLD-full-database-JSON.zip",
+      "bytes": 584344994,
+      "sha256": "cac90002da672b891086780c0237f412eb7a402f0b730d178a0e53b1e9a2e9f1",
+      "json_members": 214780,
+      "readme_download_datetime": "2026-01-10T18:08:23-05:00",
+      "downloaded_at_utc": "2026-12-27T21:58:36Z"
+    },
+    "cohorts": {
+      "on_market_only": {
+        "n_labels": 121959,
+        "detectors": {
+          "proprietary_blend": {
+            "hits": 12741,
+            "prevalence": 0.1045,
+            "ci95": [
+              0.1028,
+              0.1062
+            ],
+            "role": "violation_indicator",
+            "spec": "AP-M01"
+          },
+          "unstandardized_extraction_ratio": {
+            "hits": 6615,
+            "prevalence": 0.0542,
+            "ci95": [
+              0.053,
+              0.0555
+            ],
+            "role": "violation_indicator",
+            "spec": "AP-M07"
+          },
+          "descriptive_exceeds_size_00_standard_cap": {
+            "hits": 4142,
+            "prevalence": 0.034,
+            "ci95": [
+              0.033,
+              0.035
+            ],
+            "role": "descriptive_only",
+            "spec": "AP-M02"
+          },
+          "hard_capsule_physical_breach": {
+            "hits": 899,
+            "prevalence": 0.0074,
+            "ci95": [
+              0.0069,
+              0.0079
+            ],
+            "role": "violation_indicator",
+            "spec": "AP-M02"
+          },
+          "descriptive_high_percent_dv": {
+            "hits": 13942,
+            "prevalence": 0.1143,
+            "ci95": [
+              0.1125,
+              0.1161
+            ],
+            "role": "descriptive_only",
+            "spec": "AP-M35"
+          },
+          "exceeds_efsa_ul_adult": {
+            "hits": 9752,
+            "prevalence": 0.08,
+            "ci95": [
+              0.0785,
+              0.0815
+            ],
+            "role": "toxicological_reference_exceedance",
+            "spec": "AP-M35"
+          },
+          "exceeds_us_nams_ul_adult": {
+            "hits": 4075,
+            "prevalence": 0.0334,
+            "ci95": [
+              0.0324,
+              0.0344
+            ],
+            "role": "toxicological_reference_exceedance",
+            "spec": "AP-M35"
+          },
+          "mineral_salt_weight_undisclosed": {
+            "hits": 12813,
+            "prevalence": 0.1051,
+            "ci95": [
+              0.1034,
+              0.1068
+            ],
+            "role": "documentary_indicator",
+            "spec": "AP-M03"
+          },
+          "mineral_stoichiometry_breach": {
+            "hits": 61,
+            "prevalence": 0.0005,
+            "ci95": [
+              0.0004,
+              0.0006
+            ],
+            "role": "arithmetic_breach",
+            "spec": "AP-M03, AP-M08"
+          }
+        },
+        "upper_level": {
+          "efsa_labels": 9752,
+          "efsa_prevalence": 0.08,
+          "efsa_ci95": [
+            0.0785,
+            0.0815
+          ],
+          "us_labels": 4075,
+          "us_prevalence": 0.0334,
+          "us_ci95": [
+            0.0324,
+            0.0344
+          ],
+          "by_nutrient": {
+            "vitamin_b6": {
+              "efsa": {
+                "hits": 5134,
+                "prevalence": 0.0421,
+                "ci95": [
+                  0.041,
+                  0.0432
+                ]
+              },
+              "us": {
+                "hits": 254,
+                "prevalence": 0.0021,
+                "ci95": [
+                  0.0018,
+                  0.0024
+                ]
+              }
+            },
+            "zinc": {
+              "efsa": {
+                "hits": 1826,
+                "prevalence": 0.015,
+                "ci95": [
+                  0.0143,
+                  0.0157
+                ]
+              },
+              "us": {
+                "hits": 703,
+                "prevalence": 0.0058,
+                "ci95": [
+                  0.0054,
+                  0.0062
+                ]
+              }
+            },
+            "vitamin_d": {
+              "efsa": {
+                "hits": 1083,
+                "prevalence": 0.0089,
+                "ci95": [
+                  0.0084,
+                  0.0094
+                ]
+              },
+              "us": {
+                "hits": 1083,
+                "prevalence": 0.0089,
+                "ci95": [
+                  0.0084,
+                  0.0094
+                ]
+              }
+            },
+            "selenium": {
+              "efsa": {
+                "hits": 216,
+                "prevalence": 0.0018,
+                "ci95": [
+                  0.0016,
+                  0.002
+                ]
+              },
+              "us": {
+                "hits": 118,
+                "prevalence": 0.001,
+                "ci95": [
+                  0.0008,
+                  0.0012
+                ]
+              }
+            },
+            "iron": {
+              "efsa": {
+                "hits": 308,
+                "prevalence": 0.0025,
+                "ci95": [
+                  0.0023,
+                  0.0028
+                ]
+              },
+              "us": {
+                "hits": 260,
+                "prevalence": 0.0021,
+                "ci95": [
+                  0.0019,
+                  0.0024
+                ]
+              }
+            },
+            "folate": {
+              "efsa": {
+                "hits": 268,
+                "prevalence": 0.0022,
+                "ci95": [
+                  0.0019,
+                  0.0025
+                ]
+              },
+              "us": {
+                "hits": 268,
+                "prevalence": 0.0022,
+                "ci95": [
+                  0.0019,
+                  0.0025
+                ]
+              }
+            },
+            "magnesium": {
+              "efsa": {
+                "hits": 2586,
+                "prevalence": 0.0212,
+                "ci95": [
+                  0.0204,
+                  0.022
+                ]
+              },
+              "us": {
+                "hits": 1871,
+                "prevalence": 0.0153,
+                "ci95": [
+                  0.0147,
+                  0.016
+                ]
+              }
+            }
+          }
+        },
+        "mineral_screen": {
+          "labels_with_disclosed_salt_pair": 201,
+          "labels_with_stoichiometry_breach": 61
+        },
+        "categories": [
+          {
+            "name": "Other Combinations",
+            "n": 40749,
+            "proprietary_blend": 0.1576,
+            "hard_capsule_physical_breach": 0.0115,
+            "exceeds_efsa_ul_adult": 0.1551,
+            "exceeds_us_nams_ul_adult": 0.0471,
+            "mineral_salt_weight_undisclosed": 0.2096
+          },
+          {
+            "name": "Botanical",
+            "n": 36274,
+            "proprietary_blend": 0.1172,
+            "hard_capsule_physical_breach": 0.006,
+            "exceeds_efsa_ul_adult": 0.0007,
+            "exceeds_us_nams_ul_adult": 0.0003,
+            "mineral_salt_weight_undisclosed": 0.001
+          },
+          {
+            "name": "Non-Nutrient/Non-Botanical",
+            "n": 13933,
+            "proprietary_blend": 0.0632,
+            "hard_capsule_physical_breach": 0.0037,
+            "exceeds_efsa_ul_adult": 0.0017,
+            "exceeds_us_nams_ul_adult": 0.0012,
+            "mineral_salt_weight_undisclosed": 0.0022
+          },
+          {
+            "name": "Botanical with Nutrients",
+            "n": 6472,
+            "proprietary_blend": 0.1489,
+            "hard_capsule_physical_breach": 0.0113,
+            "exceeds_efsa_ul_adult": 0.1162,
+            "exceeds_us_nams_ul_adult": 0.0477,
+            "mineral_salt_weight_undisclosed": 0.2077
+          },
+          {
+            "name": "Vitamin",
+            "n": 6241,
+            "proprietary_blend": 0.0027,
+            "hard_capsule_physical_breach": 0.0029,
+            "exceeds_efsa_ul_adult": 0.1532,
+            "exceeds_us_nams_ul_adult": 0.1112,
+            "mineral_salt_weight_undisclosed": 0.0021
+          },
+          {
+            "name": "Amino acid/Protein",
+            "n": 5421,
+            "proprietary_blend": 0.0146,
+            "hard_capsule_physical_breach": 0.0053,
+            "exceeds_efsa_ul_adult": 0.0057,
+            "exceeds_us_nams_ul_adult": 0.003,
+            "mineral_salt_weight_undisclosed": 0.0059
+          },
+          {
+            "name": "Fat/Fatty Acid",
+            "n": 4516,
+            "proprietary_blend": 0.0186,
+            "hard_capsule_physical_breach": 0.002,
+            "exceeds_efsa_ul_adult": 0.0009,
+            "exceeds_us_nams_ul_adult": 0.0004,
+            "mineral_salt_weight_undisclosed": 0.0004
+          },
+          {
+            "name": "Mineral",
+            "n": 4145,
+            "proprietary_blend": 0.0053,
+            "hard_capsule_physical_breach": 0.0034,
+            "exceeds_efsa_ul_adult": 0.2671,
+            "exceeds_us_nams_ul_adult": 0.1961,
+            "mineral_salt_weight_undisclosed": 0.3197
+          }
+        ]
+      },
+      "all_archived_labels": {
+        "n_labels": 214780,
+        "detectors": {
+          "proprietary_blend": {
+            "hits": 22252,
+            "prevalence": 0.1036,
+            "ci95": [
+              0.1023,
+              0.1049
+            ],
+            "role": "violation_indicator",
+            "spec": "AP-M01"
+          },
+          "unstandardized_extraction_ratio": {
+            "hits": 10766,
+            "prevalence": 0.0501,
+            "ci95": [
+              0.0492,
+              0.0511
+            ],
+            "role": "violation_indicator",
+            "spec": "AP-M07"
+          },
+          "descriptive_exceeds_size_00_standard_cap": {
+            "hits": 7904,
+            "prevalence": 0.0368,
+            "ci95": [
+              0.036,
+              0.0376
+            ],
+            "role": "descriptive_only",
+            "spec": "AP-M02"
+          },
+          "hard_capsule_physical_breach": {
+            "hits": 1659,
+            "prevalence": 0.0077,
+            "ci95": [
+              0.0074,
+              0.0081
+            ],
+            "role": "violation_indicator",
+            "spec": "AP-M02"
+          },
+          "descriptive_high_percent_dv": {
+            "hits": 28005,
+            "prevalence": 0.1304,
+            "ci95": [
+              0.129,
+              0.1318
+            ],
+            "role": "descriptive_only",
+            "spec": "AP-M35"
+          },
+          "exceeds_efsa_ul_adult": {
+            "hits": 20563,
+            "prevalence": 0.0957,
+            "ci95": [
+              0.0945,
+              0.097
+            ],
+            "role": "toxicological_reference_exceedance",
+            "spec": "AP-M35"
+          },
+          "exceeds_us_nams_ul_adult": {
+            "hits": 8150,
+            "prevalence": 0.0379,
+            "ci95": [
+              0.0371,
+              0.0388
+            ],
+            "role": "toxicological_reference_exceedance",
+            "spec": "AP-M35"
+          },
+          "mineral_salt_weight_undisclosed": {
+            "hits": 25750,
+            "prevalence": 0.1199,
+            "ci95": [
+              0.1185,
+              0.1213
+            ],
+            "role": "documentary_indicator",
+            "spec": "AP-M03"
+          },
+          "mineral_stoichiometry_breach": {
+            "hits": 145,
+            "prevalence": 0.0007,
+            "ci95": [
+              0.0006,
+              0.0008
+            ],
+            "role": "arithmetic_breach",
+            "spec": "AP-M03, AP-M08"
+          }
+        },
+        "upper_level": {
+          "efsa_labels": 20563,
+          "efsa_prevalence": 0.0957,
+          "efsa_ci95": [
+            0.0945,
+            0.097
+          ],
+          "us_labels": 8150,
+          "us_prevalence": 0.0379,
+          "us_ci95": [
+            0.0371,
+            0.0388
+          ],
+          "by_nutrient": {
+            "vitamin_b6": {
+              "efsa": {
+                "hits": 11370,
+                "prevalence": 0.0529,
+                "ci95": [
+                  0.052,
+                  0.0539
+                ]
+              },
+              "us": {
+                "hits": 649,
+                "prevalence": 0.003,
+                "ci95": [
+                  0.0028,
+                  0.0033
+                ]
+              }
+            },
+            "zinc": {
+              "efsa": {
+                "hits": 3868,
+                "prevalence": 0.018,
+                "ci95": [
+                  0.0175,
+                  0.0186
+                ]
+              },
+              "us": {
+                "hits": 1432,
+                "prevalence": 0.0067,
+                "ci95": [
+                  0.0063,
+                  0.007
+                ]
+              }
+            },
+            "vitamin_d": {
+              "efsa": {
+                "hits": 1968,
+                "prevalence": 0.0092,
+                "ci95": [
+                  0.0088,
+                  0.0096
+                ]
+              },
+              "us": {
+                "hits": 1968,
+                "prevalence": 0.0092,
+                "ci95": [
+                  0.0088,
+                  0.0096
+                ]
+              }
+            },
+            "selenium": {
+              "efsa": {
+                "hits": 551,
+                "prevalence": 0.0026,
+                "ci95": [
+                  0.0024,
+                  0.0028
+                ]
+              },
+              "us": {
+                "hits": 289,
+                "prevalence": 0.0013,
+                "ci95": [
+                  0.0012,
+                  0.0015
+                ]
+              }
+            },
+            "iron": {
+              "efsa": {
+                "hits": 512,
+                "prevalence": 0.0024,
+                "ci95": [
+                  0.0022,
+                  0.0026
+                ]
+              },
+              "us": {
+                "hits": 427,
+                "prevalence": 0.002,
+                "ci95": [
+                  0.0018,
+                  0.0022
+                ]
+              }
+            },
+            "folate": {
+              "efsa": {
+                "hits": 549,
+                "prevalence": 0.0026,
+                "ci95": [
+                  0.0024,
+                  0.0028
+                ]
+              },
+              "us": {
+                "hits": 549,
+                "prevalence": 0.0026,
+                "ci95": [
+                  0.0024,
+                  0.0028
+                ]
+              }
+            },
+            "magnesium": {
+              "efsa": {
+                "hits": 5718,
+                "prevalence": 0.0266,
+                "ci95": [
+                  0.026,
+                  0.0273
+                ]
+              },
+              "us": {
+                "hits": 4133,
+                "prevalence": 0.0192,
+                "ci95": [
+                  0.0187,
+                  0.0198
+                ]
+              }
+            }
+          }
+        },
+        "mineral_screen": {
+          "labels_with_disclosed_salt_pair": 372,
+          "labels_with_stoichiometry_breach": 145
+        },
+        "categories": []
+      }
+    }
+  }
+}

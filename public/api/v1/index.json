@@ -39,6 +39,12 @@
       "updated_at": "2026-12-27"
     },
     {
+      "path": "/api/v1/benchmark.json",
+      "url": "https://actaprobata.org/api/v1/benchmark.json",
+      "description": "Machine mirror of /benchmark/: three-arm Persuasion Flip Rate study, T1 re-run and the NIH DLSD census (on-market and full archive).",
+      "updated_at": "2026-12-27"
+    },
+    {
       "path": "/api/v1/openapi.json",
       "url": "https://actaprobata.org/api/v1/openapi.json",
       "description": "OpenAPI 3.1.0 description of every read-only endpoint on this site.",

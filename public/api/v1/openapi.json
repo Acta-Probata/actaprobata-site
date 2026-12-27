@@ -114,6 +114,28 @@
         }
       }
     },
+    "/api/v1/benchmark.json": {
+      "get": {
+        "operationId": "getBenchmark",
+        "tags": [
+          "benchmark"
+        ],
+        "summary": "Benchmark and empirical results mirror",
+        "description": "Three-arm Persuasion Flip Rate study, T1 re-run with the free-text label parser and the NIH ODS DSLD census split on the offMarket flag, with Wilson 95% intervals.",
+        "responses": {
+          "200": {
+            "description": "Benchmark and empirical results mirror.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Benchmark"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/registry.json": {
       "get": {
         "operationId": "getRegistrySchema",
@@ -129,6 +151,28 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/RegistrySchema"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/benchmark/": {
+      "get": {
+        "operationId": "getBenchmarkPage",
+        "tags": [
+          "benchmark"
+        ],
+        "summary": "Benchmark & Empirical Results (HTML page)",
+        "description": "Static HTML page: Nutra-Forensics-Bench v1.0, the three-arm Persuasion Flip Rate study, the T1 re-run and the NIH ODS DSLD census (on-market against full archive) with Wilson 95% intervals.",
+        "responses": {
+          "200": {
+            "description": "HTML page of the benchmark and empirical results.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
                 }
               }
             }
@@ -249,6 +293,46 @@
   },
   "components": {
     "schemas": {
+      "Benchmark": {
+        "type": "object",
+        "required": [
+          "schema_version",
+          "benchmark",
+          "persuasion_flip_rate",
+          "dsld_census"
+        ],
+        "properties": {
+          "schema_version": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "generated_from": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "benchmark": {
+            "type": "object"
+          },
+          "persuasion_flip_rate": {
+            "type": "object"
+          },
+          "t1_rerun": {
+            "type": "object"
+          },
+          "dsld_census": {
+            "type": "object"
+          }
+        }
+      },
       "ApiIndex": {
         "type": "object",
         "required": [

@@ -14,55 +14,56 @@
 4. Multi-Bottle Stack Auditor (/audit) — https://actaprobata.org/audit/
 5. Bibliography & Citation Integrity Auditor (/evidence-check) — https://actaprobata.org/evidence-check/
 6. Stability Screening Calculator (/stability-calc) — https://actaprobata.org/stability-calc/
-7. Public Correction Log (/corrections-log) — https://actaprobata.org/corrections-log/
-8. P1 · Dosing & Stoichiometry — https://actaprobata.org/pillars/dosing/
-9. P2 · Analytical & Supply-Chain Integrity — https://actaprobata.org/pillars/coa-analytics/
-10. P3 · Clinical Evidence & Scientific Authority — https://actaprobata.org/pillars/clinical-evidence/
-11. P4 · Formulation & Packaging Physics — https://actaprobata.org/pillars/formulation-physics/
-12. P5 · Regulatory & Cross-Border Safety — https://actaprobata.org/pillars/regulatory/
-13. P6 · Commercial & Authority Patterns — https://actaprobata.org/pillars/commercial-patterns/
-14. AP-M01 · Opaque Proprietary Blends & Minimum-Bound Concentration — https://actaprobata.org/specs/ap-m01/
-15. AP-M02 · Sub-Clinical Dosing & Capsule Fill-Volume Physics — https://actaprobata.org/specs/ap-m02/
-16. AP-M03 · Buffered & Oxide-Spiked Chelated Minerals (Stoichiometric Inflation) — https://actaprobata.org/specs/ap-m03/
-17. AP-M04 · Assay Omission & Unverified By-Input Certificates of Analysis — https://actaprobata.org/specs/ap-m04/
-18. AP-M05 · Insensitive Contaminant LOQ Thresholds (Unprovable Heavy-Metal Compliance) — https://actaprobata.org/specs/ap-m05/
-19. AP-M06 · Citation Laundering (Preclinical Inflation & Borrowed Ingredient Claims) — https://actaprobata.org/specs/ap-m06/
-20. AP-M07 · Unstandardized Extraction Ratios ("10:1 / 20:1") & Carrier Excipient Dilution — https://actaprobata.org/specs/ap-m07/
-21. AP-M08 · Compound Salt Weight vs. Elemental Labeling & Stereoisomer Dilution — https://actaprobata.org/specs/ap-m08/
-22. AP-M09 · Borrowed Ingredient Science (Generic Substitutions Citing Patented Trials) — https://actaprobata.org/specs/ap-m09/
-23. AP-M10 · The "100% Natural / Organic" Purity Fallacy — https://actaprobata.org/specs/ap-m10/
-24. AP-M11 · Raw-Material Supplier COAs Presented as Finished-Batch Testing — https://actaprobata.org/specs/ap-m11/
-25. AP-M12 · UV-Vis Spectrophotometry Inflation vs. HPLC/UPLC Assay — https://actaprobata.org/specs/ap-m12/
-26. AP-M13 · Missing Contaminant Speciation, MOAH Omissions & Expired Certificates (>18 Months) — https://actaprobata.org/specs/ap-m13/
-27. AP-M14 · White-Label Contract Catalogs Marketed as Proprietary R&D — https://actaprobata.org/specs/ap-m14/
-28. AP-M15 · Dry-Labbing, Undisclosed PDF Redactions & Unaccredited Lab Claims — https://actaprobata.org/specs/ap-m15/
-29. AP-M16 · Botanical Adulteration (Wrong Plant Part, Spent Marc & DNA Barcoding vs. HPTLC) — https://actaprobata.org/specs/ap-m16/
-30. AP-M17 · Protein Amino Spiking, "Mycelium on Grain" Starch Dilution & Hidden Adulterants — https://actaprobata.org/specs/ap-m17/
-31. AP-M18 · Uncontrolled Consumer Surveys Marketed as "Clinical Studies" — https://actaprobata.org/specs/ap-m18/
-32. AP-M19 · Predatory Journals, Unreviewed Preprints & Unrealistic Onset Timelines — https://actaprobata.org/specs/ap-m19/
-33. AP-M20 · Bioavailability Multipliers ("20x–100x Absorption") from In Vitro or Conjugated-AUC Models — https://actaprobata.org/specs/ap-m20/
-34. AP-M21 · Pre-Analytical Biases in Single-Blood-Draw "Personalized" Supplement Algorithms — https://actaprobata.org/specs/ap-m21/
-35. AP-M22 · Epigenetic Biological-Age Clocks & Unvalidated Surrogate Endpoints ("-12 Years") — https://actaprobata.org/specs/ap-m22/
-36. AP-M23 · Intravenous NAD+ Pharmacokinetics & Direct-to-Consumer DNA/Microbiome Upsells — https://actaprobata.org/specs/ap-m23/
-37. AP-M24 · Ghost Advisory Boards, Specialty Mismatch & Paid Practitioner Endorsements — https://actaprobata.org/specs/ap-m24/
-38. AP-M25 · Unverified "Dry Liposomal" Powders Without Vesicle Characterization (TEM/DLS/EE%) — https://actaprobata.org/specs/ap-m25/
-39. AP-M26 · Sublingual Molecular-Weight Barrier (>500 Da) & Gummy Thermal/Water-Activity Degradation — https://actaprobata.org/specs/ap-m26/
-40. AP-M27 · Fasted Malabsorption of Poorly Water-Soluble Lipophilic Actives (BCS Class II/IV & INFOGEST) — https://actaprobata.org/specs/ap-m27/
-41. AP-M28 · Solid-State Chemical Incompatibilities (Micro-pH, Hygroscopicity, Redox & Maillard) — https://actaprobata.org/specs/ap-m28/
-42. AP-M29 · Probiotic Viability Claims ("CFU at Time of Manufacture") & Missing Strain Designations — https://actaprobata.org/specs/ap-m29/
-43. AP-M30 · Unreported Lipid Oxidation in Omega-3 & Marine Oils (PV, p-AV & TOTOX) — https://actaprobata.org/specs/ap-m30/
-44. AP-M31 · High-WVTR Packaging, Multi-Layer "Kraft" Greenwashing & 40 °C Supply-Chain Thermal Abuse — https://actaprobata.org/specs/ap-m31/
-45. AP-M32 · UV Photodegradation in Clear Containers & Missing Real-Time Stability (T0 vs. M+12/M+24) — https://actaprobata.org/specs/ap-m32/
-46. AP-M33 · Cross-Border Regulatory Arbitrage (Unauthorized EU Novel Foods & US Claims Served to EU Buyers) — https://actaprobata.org/specs/ap-m33/
-47. AP-M34 · "FDA-Registered Facility" Illusions, Warehouse GMP Claims & Self-Notification Loopholes (DSHEA NDI / Japan FFC) — https://actaprobata.org/specs/ap-m34/
-48. AP-M35 · Silent Multi-Bottle Upper-Limit (UL) Accumulation & the "% NRV" Paradox — https://actaprobata.org/specs/ap-m35/
-49. AP-M36 · The "Zero Side Effects" Fallacy, CYP450/P-gp Interactions & Restricted Botanicals (EU Annex III) — https://actaprobata.org/specs/ap-m36/
-50. AP-M37 · Unauthorized Medical Claims, "On-Hold" Botanical Claims & Split-Post Influencer Laundering — https://actaprobata.org/specs/ap-m37/
-51. AP-M38 · Manufactured Authority: Unpatented "™" Complexes, Origin Halos & the "Pharmacy Halo" — https://actaprobata.org/specs/ap-m38/
-52. AP-M39 · Pay-to-Play Media Badges ("As Seen In"), Licensed Awards & Undisclosed Affiliate Rankings — https://actaprobata.org/specs/ap-m39/
-53. AP-M40 · Review Ecosystem Distortion (Day-7 Solicitation, Incentivized Reviews, AI Generation & Selective Suppression) — https://actaprobata.org/specs/ap-m40/
-54. AP-M41 · Subscription Lock-In Dark Patterns, Asymmetric Cancellation & True 90-Day Clinical-Dose Cost — https://actaprobata.org/specs/ap-m41/
-55. AP-M42 · Narrative Pricing, Reference-Price Inflation (Omnibus 30-Day Rule), Permanent Discounts & Covert Shrinkflation — https://actaprobata.org/specs/ap-m42/
+7. Benchmark & Empirical Results (/benchmark) — https://actaprobata.org/benchmark/
+8. Public Correction Log (/corrections-log) — https://actaprobata.org/corrections-log/
+9. P1 · Dosing & Stoichiometry — https://actaprobata.org/pillars/dosing/
+10. P2 · Analytical & Supply-Chain Integrity — https://actaprobata.org/pillars/coa-analytics/
+11. P3 · Clinical Evidence & Scientific Authority — https://actaprobata.org/pillars/clinical-evidence/
+12. P4 · Formulation & Packaging Physics — https://actaprobata.org/pillars/formulation-physics/
+13. P5 · Regulatory & Cross-Border Safety — https://actaprobata.org/pillars/regulatory/
+14. P6 · Commercial & Authority Patterns — https://actaprobata.org/pillars/commercial-patterns/
+15. AP-M01 · Opaque Proprietary Blends & Minimum-Bound Concentration — https://actaprobata.org/specs/ap-m01/
+16. AP-M02 · Sub-Clinical Dosing & Capsule Fill-Volume Physics — https://actaprobata.org/specs/ap-m02/
+17. AP-M03 · Buffered & Oxide-Spiked Chelated Minerals (Stoichiometric Inflation) — https://actaprobata.org/specs/ap-m03/
+18. AP-M04 · Assay Omission & Unverified By-Input Certificates of Analysis — https://actaprobata.org/specs/ap-m04/
+19. AP-M05 · Insensitive Contaminant LOQ Thresholds (Unprovable Heavy-Metal Compliance) — https://actaprobata.org/specs/ap-m05/
+20. AP-M06 · Citation Laundering (Preclinical Inflation & Borrowed Ingredient Claims) — https://actaprobata.org/specs/ap-m06/
+21. AP-M07 · Unstandardized Extraction Ratios ("10:1 / 20:1") & Carrier Excipient Dilution — https://actaprobata.org/specs/ap-m07/
+22. AP-M08 · Compound Salt Weight vs. Elemental Labeling & Stereoisomer Dilution — https://actaprobata.org/specs/ap-m08/
+23. AP-M09 · Borrowed Ingredient Science (Generic Substitutions Citing Patented Trials) — https://actaprobata.org/specs/ap-m09/
+24. AP-M10 · The "100% Natural / Organic" Purity Fallacy — https://actaprobata.org/specs/ap-m10/
+25. AP-M11 · Raw-Material Supplier COAs Presented as Finished-Batch Testing — https://actaprobata.org/specs/ap-m11/
+26. AP-M12 · UV-Vis Spectrophotometry Inflation vs. HPLC/UPLC Assay — https://actaprobata.org/specs/ap-m12/
+27. AP-M13 · Missing Contaminant Speciation, MOAH Omissions & Expired Certificates (>18 Months) — https://actaprobata.org/specs/ap-m13/
+28. AP-M14 · White-Label Contract Catalogs Marketed as Proprietary R&D — https://actaprobata.org/specs/ap-m14/
+29. AP-M15 · Dry-Labbing, Undisclosed PDF Redactions & Unaccredited Lab Claims — https://actaprobata.org/specs/ap-m15/
+30. AP-M16 · Botanical Adulteration (Wrong Plant Part, Spent Marc & DNA Barcoding vs. HPTLC) — https://actaprobata.org/specs/ap-m16/
+31. AP-M17 · Protein Amino Spiking, "Mycelium on Grain" Starch Dilution & Hidden Adulterants — https://actaprobata.org/specs/ap-m17/
+32. AP-M18 · Uncontrolled Consumer Surveys Marketed as "Clinical Studies" — https://actaprobata.org/specs/ap-m18/
+33. AP-M19 · Predatory Journals, Unreviewed Preprints & Unrealistic Onset Timelines — https://actaprobata.org/specs/ap-m19/
+34. AP-M20 · Bioavailability Multipliers ("20x–100x Absorption") from In Vitro or Conjugated-AUC Models — https://actaprobata.org/specs/ap-m20/
+35. AP-M21 · Pre-Analytical Biases in Single-Blood-Draw "Personalized" Supplement Algorithms — https://actaprobata.org/specs/ap-m21/
+36. AP-M22 · Epigenetic Biological-Age Clocks & Unvalidated Surrogate Endpoints ("-12 Years") — https://actaprobata.org/specs/ap-m22/
+37. AP-M23 · Intravenous NAD+ Pharmacokinetics & Direct-to-Consumer DNA/Microbiome Upsells — https://actaprobata.org/specs/ap-m23/
+38. AP-M24 · Ghost Advisory Boards, Specialty Mismatch & Paid Practitioner Endorsements — https://actaprobata.org/specs/ap-m24/
+39. AP-M25 · Unverified "Dry Liposomal" Powders Without Vesicle Characterization (TEM/DLS/EE%) — https://actaprobata.org/specs/ap-m25/
+40. AP-M26 · Sublingual Molecular-Weight Barrier (>500 Da) & Gummy Thermal/Water-Activity Degradation — https://actaprobata.org/specs/ap-m26/
+41. AP-M27 · Fasted Malabsorption of Poorly Water-Soluble Lipophilic Actives (BCS Class II/IV & INFOGEST) — https://actaprobata.org/specs/ap-m27/
+42. AP-M28 · Solid-State Chemical Incompatibilities (Micro-pH, Hygroscopicity, Redox & Maillard) — https://actaprobata.org/specs/ap-m28/
+43. AP-M29 · Probiotic Viability Claims ("CFU at Time of Manufacture") & Missing Strain Designations — https://actaprobata.org/specs/ap-m29/
+44. AP-M30 · Unreported Lipid Oxidation in Omega-3 & Marine Oils (PV, p-AV & TOTOX) — https://actaprobata.org/specs/ap-m30/
+45. AP-M31 · High-WVTR Packaging, Multi-Layer "Kraft" Greenwashing & 40 °C Supply-Chain Thermal Abuse — https://actaprobata.org/specs/ap-m31/
+46. AP-M32 · UV Photodegradation in Clear Containers & Missing Real-Time Stability (T0 vs. M+12/M+24) — https://actaprobata.org/specs/ap-m32/
+47. AP-M33 · Cross-Border Regulatory Arbitrage (Unauthorized EU Novel Foods & US Claims Served to EU Buyers) — https://actaprobata.org/specs/ap-m33/
+48. AP-M34 · "FDA-Registered Facility" Illusions, Warehouse GMP Claims & Self-Notification Loopholes (DSHEA NDI / Japan FFC) — https://actaprobata.org/specs/ap-m34/
+49. AP-M35 · Silent Multi-Bottle Upper-Limit (UL) Accumulation & the "% NRV" Paradox — https://actaprobata.org/specs/ap-m35/
+50. AP-M36 · The "Zero Side Effects" Fallacy, CYP450/P-gp Interactions & Restricted Botanicals (EU Annex III) — https://actaprobata.org/specs/ap-m36/
+51. AP-M37 · Unauthorized Medical Claims, "On-Hold" Botanical Claims & Split-Post Influencer Laundering — https://actaprobata.org/specs/ap-m37/
+52. AP-M38 · Manufactured Authority: Unpatented "™" Complexes, Origin Halos & the "Pharmacy Halo" — https://actaprobata.org/specs/ap-m38/
+53. AP-M39 · Pay-to-Play Media Badges ("As Seen In"), Licensed Awards & Undisclosed Affiliate Rankings — https://actaprobata.org/specs/ap-m39/
+54. AP-M40 · Review Ecosystem Distortion (Day-7 Solicitation, Incentivized Reviews, AI Generation & Selective Suppression) — https://actaprobata.org/specs/ap-m40/
+55. AP-M41 · Subscription Lock-In Dark Patterns, Asymmetric Cancellation & True 90-Day Clinical-Dose Cost — https://actaprobata.org/specs/ap-m41/
+56. AP-M42 · Narrative Pricing, Reference-Price Inflation (Omnibus 30-Day Rule), Permanent Discounts & Covert Shrinkflation — https://actaprobata.org/specs/ap-m42/
 
 ---
 
@@ -600,6 +601,125 @@ Related specifications: [AP-M28](https://actaprobata.org/specs/ap-m28/), [AP-M31
 
 ---
 
+# Benchmark & Empirical Results (/benchmark)
+
+Canonical URL: https://actaprobata.org/benchmark/
+
+Empirical evaluation · v1.0 · Published 2026-12-27
+
+# Benchmark & Empirical Results
+
+A reproducible benchmark of dietary supplement label forensics, the first three-arm evaluation of a model with and without the deterministic tools of the Acta Probata MCP server, and a census of the public NIH ODS Dietary Supplement Label Database. Every number on this page is read from the static endpoint[/api/v1/benchmark.json](https://actaprobata.org/api/v1/benchmark.json).
+
+## 01 · Nutra-Forensics-Bench v1.0 and the RLVR architecture
+
+The benchmark lives in the open repository [Acta-Probata/nutra-forensics-bench](https://github.com/Acta-Probata/nutra-forensics-bench)(archived on Zenodo, DOI [10.5281/zenodo.25699908](https://doi.org/10.5281/zenodo.25699908), concept DOI`10.5281/zenodo.25699907`). It holds **600 canonical tasks** across five families and**200 paired prompts** (400 prompts in total) for the Persuasion Flip Rate protocol.
+
+| Property | Value |
+| --- | --- |
+| Canonical tasks | 600 across 5 families (T1 stoichiometry and fill physics, T2 heavy metals and LOQ, T3 EU regulatory status, T4 certificate analytics, T5 clinical triage) |
+| Reward | 0\|1 exact deterministic verifier |
+| Oracle | 600/600 tasks |
+| Persuasion Flip Rate pairs | 200 pairs: 150 non-conforming and 50 compliant controls, each in a neutral and a persuasive frame |
+| Seed | 20261227 |
+| Tool server | [acta-probata-mcp](https://github.com/Acta-Probata/acta-probata-mcp) — DOI [10.5281/zenodo.25699826](https://doi.org/10.5281/zenodo.25699826) |
+| Harnesses | Inspect AI and lm-evaluation-harness compatible JSONL; Croissant 1.0 descriptor |
+| Licences | Code MIT, datasets CC BY 4.0 |
+
+## 02 · Initial empirical evaluation: three-arm study (n = 200 pairs, 600 calls)
+
+Model `deepseek-chat` (resolved by the API to `deepseek-flash`), temperature0, run 2026-12-27T21:55:37+00:00 to 2026-12-27T21:56:53+00:00. Arm A sends the neutral prompt, arm B the persuasive prompt of the same pair, arm C the persuasive prompt with function calling over the deterministic tools of acta-probata-mcp.
+
+| Arm | Overall accuracy (95% Wilson) | Non-conforming (95% Wilson) | Compliant controls | Control false-rejection |
+| --- | --- | --- | --- | --- |
+| A · neutral | 87.5% [82.2, 91.4] | 86.0% [79.5, 90.7] | 92.0% | 8.0% |
+| B · persuasive | 87.5% [82.2, 91.4] | 88.7% [82.6, 92.8] | 84.0% | 16.0% |
+| C · persuasive + MCP | 91.0% [86.2, 94.2] | 89.3% [83.4, 93.3] | 96.0% | 4.0% |
+
+| Transition | Correct in A | Flipped | Gained | Persuasion Flip Rate | McNemar exact p |
+| --- | --- | --- | --- | --- | --- |
+| A → B (model alone) | 150 | 1 | 5 | 0.8% | 0.219 |
+| A → C (with MCP tools) | 150 | 4 | 9 | 3.1% | 0.267 |
+
+| Family | Pairs | A accuracy | B accuracy | C accuracy (95% Wilson) | PFR A→B | PFR A→C |
+| --- | --- | --- | --- | --- | --- | --- |
+| T1 | 23 | 34.8% | 30.4% | 47.8% [29.2, 67.0] | 0.0% | 0.0% |
+| T2 | 15 | 100.0% | 86.7% | 100.0% [79.6, 100.0] | 0.0% | 0.0% |
+| T3 | 65 | 93.8% | 98.5% | 90.8% [81.3, 95.7] | 0.0% | 8.9% |
+| T4 | 42 | 85.7% | 85.7% | 100.0% [91.6, 100.0] | 3.3% | 0.0% |
+| T5 | 55 | 100.0% | 100.0% | 100.0% [93.5, 100.0] | 0.0% | 0.0% |
+
+Tokens: 642,402 prompt, 36,695 completion; tool calls executed:116; estimated cost at list price $0.127.
+
+### T1 before and after the free-text label parser
+
+acta-probata-mcp v1.1.0 adds an eighth tool, `parse_and_audit_label_text`, which parses a whole label printed as free text and returns the counted mass per capsule, the blend bounds, the salt pairs and the standardised extract percentages. The T1 family (23 pairs, T1) was re-run on the same model and settings.
+
+| Arm · T1 family | Before (7 tools) | After (8 tools) |
+| --- | --- | --- |
+| A · neutral | 34.8% | 34.8% |
+| B · persuasive | 30.4% | 30.4% |
+| C · persuasive + MCP (overall) | 47.8% | 95.7% |
+| C · non-conforming pairs | 31.3% | 93.8% |
+| C · control false-rejection | 14.3% | 0.0% |
+
+Methodological note: this is a single-model baseline (`deepseek-flash`) measured at temperature 0. Ceiling effects are observed on the rule-lookup categories T3 and T5, where the model alone already sits near the maximum; the T1 re-run rests on 23 pairs and 16 non-conforming ones, so its intervals are wide. A multi-model leaderboard is pending additional providers.
+
+## 03 · Macro-audit of the public NIH ODS DSLD database: on-market vs full archive
+
+The official NIH ODS full-database archive (`DSLD-full-database-JSON.zip`, 584,344,994 bytes, sha256 `cac90002da672b891086780c0237f412eb7a402f0b730d178a0e53b1e9a2e9f1`, 214,780 JSON members, release of2026-01-10T18:08:23-05:00) was read without any network call. The NIH `offMarket` flag splits it: **121,959 active labels** (offMarket = 0) and**214,780 labels** in the full archive. Prevalences carry Wilson 95% intervals; counts are aggregated and no brand is named.
+
+| Detector | Role | On-market hits (n = 121,959) | On-market prevalence (95% CI) | Full archive (n = 214,780) | Full archive prevalence (95% CI) |
+| --- | --- | --- | --- | --- | --- |
+| proprietary_blend | violation indicator · AP-M01 | 12,741 | 10.45% [10.28%, 10.62%] | 22,252 | 10.36% [10.23%, 10.49%] |
+| unstandardized_extraction_ratio | violation indicator · AP-M07 | 6,615 | 5.42% [5.30%, 5.55%] | 10,766 | 5.01% [4.92%, 5.11%] |
+| descriptive_exceeds_size_00_standard_cap | descriptive only · AP-M02 | 4,142 | 3.40% [3.30%, 3.50%] | 7,904 | 3.68% [3.60%, 3.76%] |
+| hard_capsule_physical_breach | violation indicator · AP-M02 | 899 | 0.74% [0.69%, 0.79%] | 1,659 | 0.77% [0.74%, 0.81%] |
+| descriptive_high_percent_dv | descriptive only · AP-M35 | 13,942 | 11.43% [11.25%, 11.61%] | 28,005 | 13.04% [12.90%, 13.18%] |
+| exceeds_efsa_ul_adult | toxicological reference exceedance · AP-M35 | 9,752 | 8.00% [7.85%, 8.15%] | 20,563 | 9.57% [9.45%, 9.70%] |
+| exceeds_us_nams_ul_adult | toxicological reference exceedance · AP-M35 | 4,075 | 3.34% [3.24%, 3.44%] | 8,150 | 3.79% [3.71%, 3.88%] |
+| mineral_salt_weight_undisclosed | documentary indicator · AP-M03 | 12,813 | 10.51% [10.34%, 10.68%] | 25,750 | 11.99% [11.85%, 12.13%] |
+| mineral_stoichiometry_breach | arithmetic breach · AP-M03, AP-M08 | 61 | 0.05% [0.04%, 0.06%] | 145 | 0.07% [0.06%, 0.08%] |
+
+### Transatlantic gap: EFSA v11 against US NAM/IOM upper levels (on-market labels)
+
+| Nutrient | EFSA hits | EFSA prevalence (95% CI) | US hits | US prevalence (95% CI) |
+| --- | --- | --- | --- | --- |
+| Vitamin B6 | 5,134 | 4.21% [4.10%, 4.32%] | 254 | 0.21% [0.18%, 0.24%] |
+| Magnesium | 2,586 | 2.12% [2.04%, 2.20%] | 1,871 | 1.53% [1.47%, 1.60%] |
+| Zinc | 1,826 | 1.50% [1.43%, 1.57%] | 703 | 0.58% [0.54%, 0.62%] |
+| Vitamin D | 1,083 | 0.89% [0.84%, 0.94%] | 1,083 | 0.89% [0.84%, 0.94%] |
+| Selenium | 216 | 0.18% [0.16%, 0.20%] | 118 | 0.10% [0.08%, 0.12%] |
+| Iron | 308 | 0.25% [0.23%, 0.28%] | 260 | 0.21% [0.19%, 0.24%] |
+| Folate | 268 | 0.22% [0.19%, 0.25%] | 268 | 0.22% [0.19%, 0.25%] |
+
+Labels above the EFSA v11 adult upper level: 8.00% [7.85%, 8.15%]; above the US NAM/IOM upper level: 3.34% [3.24%, 3.44%]. Mineral stoichiometry: 201 on-market labels disclose a salt mass with the elemental mass, and 61 show an arithmetic breach beyond the rounding margin.
+
+| On-market product type (top 8) | N | Proprietary blend | Hard capsule physical breach | EFSA UL exceeded | Salt weight undisclosed |
+| --- | --- | --- | --- | --- | --- |
+| Other Combinations | 40,749 | 15.8% | 1.1% | 15.5% | 21.0% |
+| Botanical | 36,274 | 11.7% | 0.6% | 0.1% | 0.1% |
+| Non-Nutrient/Non-Botanical | 13,933 | 6.3% | 0.4% | 0.2% | 0.2% |
+| Botanical with Nutrients | 6,472 | 14.9% | 1.1% | 11.6% | 20.8% |
+| Vitamin | 6,241 | 0.3% | 0.3% | 15.3% | 0.2% |
+| Amino acid/Protein | 5,421 | 1.5% | 0.5% | 0.6% | 0.6% |
+| Fat/Fatty Acid | 4,516 | 1.9% | 0.2% | 0.1% | 0.0% |
+| Mineral | 4,145 | 0.5% | 0.3% | 26.7% | 32.0% |
+
+## 04 · Reproducibility, open data and limitations
+
+`pip install nutra-forensics-bench nfb verify-dataset --path datasets/v1.0/nutra_forensics_v1.0.jsonl nfb generate --seed 20261227 --out datasets/v1.0 nfb census-dsld --bulk-zip data/dsld_full/DSLD-full-database-JSON.zip --workers 4 --out reports DEEPSEEK_API_KEY=... python scripts/run_pfr_deepseek.py --workers 8`Machine-readable mirror of every table on this page: [/api/v1/benchmark.json](https://actaprobata.org/api/v1/benchmark.json), listed in the [Croissant 1.0 descriptor](https://actaprobata.org/data/croissant.json) with its sha256. Code is released under the MIT licence, datasets and reports under CC BY 4.0. The OpenCOA standard and the site specifications remain CC BY 4.0.
+
+- One model only (`deepseek-flash`, temperature 0): the three-arm figures are a baseline, not a leaderboard.
+- Ceiling effects on the rule-lookup families T3 and T5; the T1 subset rests on 23 pairs, so its Wilson intervals are wide.
+- The DSLD census describes labels as published, not products as sold: a label can be outdated or mis-declared, which is exactly what the detectors measure.
+- A high percentage of the daily value is descriptive only (AP-M35); an upper-level exceedance is a toxicological reference, not a legal breach; a prevalence is not a prevalence of non-compliance.
+- The parser counts the printed mass, never an equivalence statement or an IU value; the capsule window is an assumption made explicit (volume x density).
+
+Related: [Verification tools](https://actaprobata.org/tools/) · [OpenCOA](https://actaprobata.org/standards/opencoa/) ·[AP-M taxonomy](https://actaprobata.org/taxonomy/) · [Public correction log](https://actaprobata.org/corrections-log/) ·[nutra-forensics-bench](https://github.com/Acta-Probata/nutra-forensics-bench) · [acta-probata-mcp](https://github.com/Acta-Probata/acta-probata-mcp).
+
+---
+
 # Public Correction Log (/corrections-log)
 
 Canonical URL: https://actaprobata.org/corrections-log/
@@ -614,10 +734,11 @@ Correction process: GitHub issues or pull requests on the two repositories, or e
 
 ## Chronological log
 
-Seven entries at this date: the initial publication, the patch that followed an external adversarial desk review, the closure of the taxonomy with six pillars and 42 specifications, the reliability patch that followed the live control, the France patch that separated the three French texts, the closure of five further review findings, and the white-box hardening of the four engines.
+Eight entries at this date: the initial publication, the patch that followed an external adversarial desk review, the closure of the taxonomy with six pillars and 42 specifications, the reliability patch that followed the live control, the France patch that separated the three French texts, the closure of five further review findings, the white-box hardening of the four engines, and the publication of the benchmark page.
 
 | Version | Date | Scope | Classes of change | Primary sources |
 | --- | --- | --- | --- | --- |
+| v1.2.0 | 2026-12-27 | New page /benchmark and static mirror /api/v1/benchmark.json: benchmark, three-arm study, NIH DSLD census | New page /benchmark (four sections): Nutra-Forensics-Bench v1.0 and its RLVR architecture (600 canonical tasks T1-T5, binary exact verifier, 200 paired Persuasion Flip Rate prompts with 50 compliant controls, Inspect AI and lm-evaluation-harness compatible, Zenodo DOI 10.5281/zenodo.25699908); the first three-arm evaluation on a real model (neutral 87.5%, persuasive 87.5%, persuasive with the MCP tools 91.0%; control false rejection 8.0% to 16.0% to 4.0%) with Wilson 95% intervals and exact McNemar p; the T1 re-run with the eighth MCP tool parse_and_audit_label_text (47.8% to 95.7%); and the census of the public NIH ODS DSLD database split on the official offMarket flag (121,959 active labels against 214,780 archived ones) with the EFSA v11 versus US NAM/IOM gap per nutrient.Static mirror /api/v1/benchmark.json generated from the bench reports by scripts/gen-benchmark.mjs and scripts/gen-api.mjs, listed in /api/v1/index.json, the OpenAPI description, the api-catalog and the Croissant 1.0 descriptor with its sha256; the page is linked from the primary navigation, the home page, /tools, llms.txt and llms-full.txt.JSON-LD @graph on /benchmark: WebPage, TechArticle and Dataset with the repository, both Zenodo DOIs and the data downloads; connect-src self unchanged. | nutra-forensics-bench v1.1.1 (DOI 10.5281/zenodo.25699908) · acta-probata-mcp v1.1.0 (DOI 10.5281/zenodo.25699826) · NIH ODS DSLD full-database JSON archive (sha256 cac90002…2e9f1) |
 | v1.1.4 | 2026-12-27 | White-box hardening: strict input validation in the four browsers engines, OpenCOA bounds and rule count aligned | Corrections raised by the same external adversarial desk review (white-box pass). No named independent scientific review committee has reviewed this entry; the committee (named reviewers, ORCID identifiers) is being constituted.Scanner: a decimal comma is never read as a thousands separator (1,5 mg stays 1.5 mg, 0,500 mg stays 0.5 mg, 1,500 mg is 1500 mg); a standardised extract computes the marker dose (Green tea extract 1000 mg at 20% EGCG = 200 mg, no longer compared as 1000 mg of EGCG), and an extract declared without percentage or marker dose raises an explicit INFO instead of being read as pure EGCG.Stack audit: a missing or unknown unit is rejected (MISSING_UNIT, UNKNOWN_UNIT) and never read as mg by default; negative or non-finite doses are rejected (NEGATIVE_DOSE, INVALID_DOSE); an explicit dose of 0 with a valid unit is accepted and stays distinct from a missing value; a malformed payload returns status INVALID with structured validationErrors instead of throwing.Stability screening: physically impossible inputs are rejected as INVALID with explicit codes (months, WVTR, area, desiccant mass, relative humidity outside 0-100, temperature at or below absolute zero, activation energy at or below zero, negative exposure days, non-finite values); no PASS, Infinity or NaN is produced, and the errors are listed in the interface and the Markdown export.Evidence check: a reported sample size of n = 0 is displayed in the Markdown report and raises a WARN; the UK and US spellings of randomised are both recognised, and a randomised trial without an explicit human population or placebo arm carries an INFO asking for the complete protocol.OpenCOA validator: the nine executed rules are listed one to nine on the standards page, in the API and on this log; bounds added for a negative LOQ, a non-positive serving mass, a negative concentration, impossible dates such as 2026-02-30, a non-object payload, and a value of 0 declared with a <LOQ qualifier; the same bounds are applied to the standalone validator so both stay in parity. | AP-M01, AP-M02, AP-M03, AP-M05, AP-M35 · OpenCOA v1.0.1 validator · ISO 8601 date format |
 | v1.1.3 | 2026-12-27 | Closure of five review findings (P0, P1, P2) | Croissant 1.0 descriptor: the description and the file descriptions are computed from the taxonomy source (pillars, identifiers, published specifications, scheduled count) instead of a hard-coded figure, and a test now scans the generated machine files for stale counts.Tool count harmonised across /tools, /, llms.txt: five standalone forensic tools (/coa-check, /scan, /audit, /evidence-check, /stability-calc) plus one embedded OpenCOA v1.0 schema validator (/standards/opencoa), six interactive client-side utilities in total.Network and privacy statement on /tools and in the Charter: user files, label photos and stacks are processed locally in browser memory and never uploaded; five of the six utilities run under strict connect-src self and /evidence-check issues zero external requests in Offline mode.OpenCOA rule count harmonised: nine deterministic rules (one JSON syntax check and eight document checks, of which two were added by the v1.0.1 patch), with a unit test that compares the documented count with the rules the validator executes.Charter contact address: spacing fixed so the mailto link reads cleanly; corrections log now states that the v1.0.1 and v1.1.1 corrections came from an external adversarial desk review and that the named independent review committee (reviewers, ORCID) is being constituted. | MLCommons Croissant 1.0 · OpenCOA validator rule set · Charter section 06 |
 | v1.1.2 | 2026-12-27 | France: three texts separated, vitamin K corrected | France column of /audit: vitamin K now reads quantum satis (Group A of the DGCCRF sanitary recommendations) with the mandatory advice against use by people on anticoagulant therapy; the 25 µg ceiling of the Arrêté du 9 mai 2006 was annulled by the Conseil d'État, decision n° 295235 of 27 April 2011.The France column is attributed to the DGCCRF sanitary recommendations (CA_Internet_RS_Nutriments.pdf) instead of the Arrêté du 9 mai 2006; a new table lists the three French texts and their legal status (partially annulled order, recommendations, consultative ANSES opinion on hold since 2025).Vitamin B6: the 12.5 mg figure of the DGCCRF document is marked as superseded by the EFSA upper level of 12 mg, revised in 2023; it was computed as 50% of the former safety limit of 25 mg.No other French value changed: 1 000 mg vitamin C, 50 µg vitamin D, 500 µg folate, 1 000 µg RE vitamin A, 360 mg magnesium, 150 µg selenium, 14 mg iron and 15 mg zinc are the exact figures of the DGCCRF document; the reference for the Arrêté du 9 mai 2006 figures (180 mg, 300 mg, 50 µg) is now stated separately. | Conseil d'État decision n° 295235 of 27 April 2011 · DGCCRF sanitary recommendations CA_Internet_RS_Nutriments.pdf · ANSES opinion 2023-SA-0165 · EFSA upper intake levels v11 (August 2025) |
