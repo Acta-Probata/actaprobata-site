@@ -91,6 +91,24 @@ export const REFERENCE_LINKS = {
  * Nutrient table. `limits` holds the national ceilings; `null` means no ceiling established.
  * Units are canonical per nutrient: mg for C, B5, B6, zinc, magnesium, iron; µg (or µg RE) otherwise.
  */
+export const REFERENCE_CHECKED_AT = '2026-12-27';
+
+const PROVENANCE = {
+  'vitamin-c': 'EFSA UL summary v11 (Aug 2025); DGCCRF CA_Internet_RS_Nutriments.pdf; BfR 006/2024; LU Règlement grand-ducal (Aug 2026); VNem SR 817.022.14',
+  'vitamin-d': 'EFSA UL summary v11 (Aug 2025); DGCCRF CA_Internet_RS_Nutriments.pdf; BfR 006/2024; LU Règlement grand-ducal (Aug 2026); VNem SR 817.022.14',
+  'vitamin-k': 'DGCCRF Groupe A (quantum satis); CE n° 295235 (27 Apr 2011); BfR 006/2024; LU (Aug 2026); VNem SR 817.022.14',
+  'vitamin-b5': 'EFSA UL summary v11 (Aug 2025, no UL); DGCCRF Groupe A; BfR 006/2024; LU (Aug 2026); VNem SR 817.022.14',
+  'vitamin-b6': 'DGCCRF CA_Internet_RS_Nutriments.pdf (legacy 12.5 mg); EFSA UL 2023 (12 mg); BfR 006/2024; LU (Aug 2026); VNem SR 817.022.14',
+  folate: 'EFSA UL summary v11 (Aug 2025); DGCCRF CA_Internet_RS_Nutriments.pdf; BfR 006/2024; LU (Aug 2026); VNem SR 817.022.14',
+  'vitamin-b12': 'DGCCRF Groupe A; BfR 006/2024; LU (Aug 2026); VNem SR 817.022.14 (no EFSA UL)',
+  'vitamin-a': 'EFSA UL summary v11 (Aug 2025); DGCCRF CA_Internet_RS_Nutriments.pdf; BfR 006/2024; LU (Aug 2026); VNem SR 817.022.14',
+  'beta-carotene': 'DGCCRF CA_Internet_RS_Nutriments.pdf (non-binding advisory, smoker precaution); VNem SR 817.022.14 (1 µg RE = 6 µg, Dir. 2008/100/EC); EFSA 2012; ANSES 2023',
+  zinc: 'EFSA UL summary v11 (Aug 2025); DGCCRF CA_Internet_RS_Nutriments.pdf; BfR 006/2024; LU (Aug 2026); VNem SR 817.022.14',
+  magnesium: 'EFSA UL summary v11 (Aug 2025, supplemental salts only); DGCCRF CA_Internet_RS_Nutriments.pdf; BfR 006/2024; LU (Aug 2026); VNem SR 817.022.14',
+  selenium: 'EFSA UL summary v11 (Aug 2025); DGCCRF CA_Internet_RS_Nutriments.pdf; BfR 006/2024; LU (Aug 2026); VNem SR 817.022.14',
+  iron: 'EFSA safe level 40 mg (2024); DGCCRF CA_Internet_RS_Nutriments.pdf; BfR 006/2024; LU (Aug 2026); VNem SR 817.022.14',
+};
+
 export const NUTRIENTS = [
   {
     id: 'vitamin-c',
@@ -175,14 +193,16 @@ export const NUTRIENTS = [
     nrv: null,
     efsaUl: null,
     limits: { fr: 7, de: null, lu: null, ch: 8.16 },
-    fr_label: '7 mg (DGCCRF info, smokers advisory)',
-    ch_label: '8.16 mg (1 360 µg RE equivalent)',
+    fr_label: '7 mg — non-binding advisory (smoker precaution)',
+    fr_status: 'Non-binding advisory — smoker precaution',
+    ch_label: '8.16 mg (1 360 µg RE, UE factor 1 µg RE = 6 µg)',
+    ch_status: 'Binding statutory maximum (VNem, SR 817.022.14)',
     iuNote:
       'Beta-carotene in IU is ambiguous: the RE and RAE conversion factors vary by matrix (oil versus food). Enter beta-carotene in mg or µg.',
     advisory:
-      'Beta-carotene at or above 7 mg/day (DGCCRF reference): advisory for smokers and former smokers (EFSA 2012 and ANSES advise against high-dose beta-carotene supplements in this group).',
+      'Beta-carotene at or above 7 mg/day (DGCCRF reference): non-binding advisory for smokers and former smokers (EFSA 2012 and ANSES advise against high-dose beta-carotene supplements in this group).',
     notes:
-      'Provitamin A carotenoid: excluded from the EFSA 3 000 µg RE retinol UL and from the Swiss retinol prohibition. France: DGCCRF recommends at most 7 mg/day with a smokers advisory; EFSA and ANSES advise against high-dose beta-carotene supplements in smokers and former smokers. Switzerland: VNem caps provitamin A carotenoids at 1 360 µg RE equivalent (~8.16 mg beta-carotene). No EFSA UL for beta-carotene itself.',
+      'Provitamin A carotenoid: excluded from the EFSA 3 000 µg RE retinol UL and from the Swiss retinol prohibition. France: DGCCRF recommends at most 7 mg/day, a non-binding advisory with a smoker precaution; EFSA and ANSES advise against high-dose beta-carotene supplements in smokers and former smokers. Switzerland: VNem caps provitamin A carotenoids at 1 360 µg RE equivalent, i.e. 8.16 mg with the European conversion factor 1 µg RE = 6 µg beta-carotene (Directive 2008/100/EC), distinct from the US RAE factors. No EFSA UL for beta-carotene itself.',
   },
   {
     id: 'zinc',
@@ -259,6 +279,11 @@ const UNIT_ALIASES = {
   ug: 'µg',
   iu: 'IU',
 };
+
+for (const nutrient of NUTRIENTS) {
+  nutrient.provenance = PROVENANCE[nutrient.id] ?? '';
+  nutrient.checked_at = REFERENCE_CHECKED_AT;
+}
 
 export function findNutrient(name) {
   const text = String(name ?? '');
@@ -558,7 +583,7 @@ export function auditStack(stack) {
   if (betaCarotene >= 7) {
     interactions.push({
       status: 'INFO',
-      text: `Beta-carotene ${formatAmount(betaCarotene, 'mg')} per day: France DGCCRF reference is 7 mg/day, with the smokers advisory — EFSA (2012) and ANSES advise against high-dose beta-carotene supplements in smokers and former smokers. Provitamin A is excluded from the EFSA retinol UL of 3 000 µg RE.`,
+      text: `Beta-carotene ${formatAmount(betaCarotene, 'mg')} per day: France DGCCRF 7 mg/day is a non-binding advisory (smoker precaution), never a statutory ceiling — EFSA (2012) and ANSES advise against high-dose beta-carotene supplements in smokers and former smokers. Provitamin A is excluded from the EFSA retinol UL of 3 000 µg RE.`,
     });
   }
 

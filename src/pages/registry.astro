@@ -1,12 +1,22 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { GRID_FIELDS, FIELD_STATES, PROTOCOL, DISCOVERY, REGISTRY_VERSION, UPDATED_AT, SITE } from '../data/registry-grid.mjs';
+import {
+  GRID_FIELDS,
+  GRID_FAMILIES,
+  FIELD_STATES,
+  PROTOCOL,
+  DISCOVERY,
+  DISCLOSURE_STATEMENT,
+  REGISTRY_VERSION,
+  UPDATED_AT,
+  SITE,
+} from '../data/registry-grid.mjs';
 import brands from '../data/brands/index.json';
 
 const path = '/registry/';
-const title = 'Brand Registry — Acta Probata';
+const title = 'Documented Brands — Documentary Disclosure Profile — Acta Probata';
 const description =
-  'Public brand registry: the twelve-field binary documentary grid (VERIFIED, NOT_DISCLOSED, NOT_APPLICABLE with a dated proof for each field), the seven-day contradictory notice and right-of-reply protocol, and the /.well-known/opencoa.json discovery manifest for the Wave 1.';
+  'Documented Brands: a documentary disclosure profile in three families never merged into one score (Analytical Evidence, Label & Regulatory Documentation, Commercial & Access Disclosures), each of the twelve fields being VERIFIED, NOT_DISCLOSED or NOT_APPLICABLE with a dated proof. Acta Probata verifies published documentary disclosures; it does not certify product quality, efficacy, or clinical safety.';
 
 const crumbs = [
   { name: 'Home', href: '/' },
@@ -14,6 +24,7 @@ const crumbs = [
 ];
 
 const entries = Array.isArray(brands.brands) ? brands.brands : [];
+const byFamily = Object.fromEntries(GRID_FAMILIES.map((family) => [family.key, GRID_FIELDS.filter((field) => field.family === family.key)]));
 
 const STATE_DEFINITION = {
   VERIFIED: 'The document exists, is public, was archived on the date shown, and answers the question as stated.',
@@ -36,8 +47,9 @@ const webPageNode = {
 const datasetNode = {
   '@type': 'Dataset',
   '@id': `${SITE}/registry/#dataset`,
-  name: `Public brand registry (grid v${REGISTRY_VERSION})`,
-  description: 'Twelve-field binary documentary grid applied to each brand entry, with the dated proof of each state. Entries are listed alphabetically; there is no score.',
+  name: `Documented Brands — Documentary Disclosure Profile (grid v${REGISTRY_VERSION})`,
+  description:
+    'Twelve-field binary documentary disclosure profile in three families (Analytical Evidence, Label & Regulatory Documentation, Commercial & Access Disclosures), with the dated proof of each state. Verifies published documentary disclosures; does not certify product quality, efficacy, or clinical safety. No score.',
   url: `${SITE}/registry/`,
   license: 'https://creativecommons.org/licenses/by/4.0/',
   creator: { '@id': `${SITE}/#organization` },
@@ -52,36 +64,47 @@ const nodes = [webPageNode, datasetNode];
 ---
 
 <BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={nodes}>
-  <p class="kicker">Registry infrastructure · Grid v{REGISTRY_VERSION} · <time datetime={UPDATED_AT}>{UPDATED_AT}</time></p>
-  <h1>Brand Registry</h1>
+  <p class="kicker">Documented Brands · Documentary Disclosure Profile · Grid v{REGISTRY_VERSION} · <time datetime={UPDATED_AT}>{UPDATED_AT}</time></p>
+  <h1>Documented Brands</h1>
   <p class="lede">
-    The public registry applies one <strong>twelve-field binary documentary grid</strong> to each brand entry. Every
-    field is <code>VERIFIED</code>, <code>NOT_DISCLOSED</code> or <code>NOT_APPLICABLE</code>, with a dated proof
-    archived. There is no score, no star and no adjective. The registry is <strong>open for Wave 1</strong> and holds
-    <strong>{entries.length} {entries.length === 1 ? 'entry' : 'entries'} today</strong>: no brand is listed until its audit follows the contradictory protocol
-    below and its documents are archived.
+    <strong>{DISCLOSURE_STATEMENT}</strong> The Documentary Disclosure Profile applies twelve binary fields, grouped in
+    three families that are never aggregated into one figure: every field is <code>VERIFIED</code>,
+    <code>NOT_DISCLOSED</code> or <code>NOT_APPLICABLE</code>, with a dated proof archived. There is no score, no star, no
+    adjective and no overall quality rating. The registry is <strong>open for Wave 1</strong> and holds <strong>{entries.length} {entries.length === 1 ? 'entry' : 'entries'} today</strong>: no brand is listed until its
+    documentary review follows the contradictory protocol below and its documents are archived.
   </p>
 
   <section id="grid">
-    <h2>01 · The twelve-field documentary grid</h2>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th>#</th><th>Field</th><th>Question answered by the document</th><th>AP-M</th><th>Proof archived</th></tr>
-        </thead>
-        <tbody>
-          {GRID_FIELDS.map((field, index) => (
-            <tr>
-              <td class="mono">{index + 1}</td>
-              <td><code>{field.key}</code><br /><span class="small">{field.label}</span></td>
-              <td class="small">{field.question}</td>
-              <td class="mono">{field.ap_codes.join(', ')}</td>
-              <td class="small">{field.proof}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <h2>01 · The twelve-field documentary grid, in three families</h2>
+    <p>
+      The three families answer three different questions: what a laboratory measured, what the label and the regulatory
+      mapping disclose, and how claim provenance and commercial terms are presented. They are published side by side and
+      are never summed, averaged or turned into a single number.
+    </p>
+    {GRID_FAMILIES.map((family) => (
+      <div class="family">
+        <h3>{family.label} ({family.fields} fields)</h3>
+        <p class="small">{family.note}</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>#</th><th>Field</th><th>Question answered by the document</th><th>AP-M</th><th>Proof archived</th></tr>
+            </thead>
+            <tbody>
+              {byFamily[family.key].map((field, index) => (
+                <tr>
+                  <td class="mono">{index + 1}</td>
+                  <td><code>{field.key}</code><br /><span class="small">{field.label}</span></td>
+                  <td class="small">{field.question}</td>
+                  <td class="mono">{field.ap_codes.join(', ')}</td>
+                  <td class="small">{field.proof}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    ))}
     <div class="table-wrap">
       <table>
         <thead>
@@ -99,10 +122,14 @@ const nodes = [webPageNode, datasetNode];
   <section id="protocol">
     <h2>02 · Contradictory protocol J-7 and right of reply</h2>
     <p>
-      Any audit is notified in writing <strong>{PROTOCOL.notice_days} working days</strong> before publication. The brand
-      receives the twelve-field grid, the proof collected and the source URL of every item. Its factual reply, or the
+      The <strong>{PROTOCOL.notice_days} working days</strong> notice applies to planned contradictory audits: the brand
+      receives the twelve-field grid, the proof collected and the source URL of every item. A factual reply, or the
       missing document, is integrated within <strong>{PROTOCOL.reply_integration_hours} working hours</strong> through a
-      GitHub pull request or by e-mail at <a href="mailto:editorial@actaprobata.org">editorial@actaprobata.org</a>.
+      GitHub pull request or by e-mail at <a href="mailto:editorial@actaprobata.org">editorial@actaprobata.org</a>. When
+      no reply is received within the seven working days, the entry records it neutrally as
+      <em>{PROTOCOL.no_reply_statement}</em>; silence does not block the publication of verified public facts. Official
+      alerts issued by a health authority are reported without delay in <a href="/signals/">/signals</a>, with no notice
+      period, and the right of reply remains open permanently, before and after publication.
     </p>
     <ol>
       {PROTOCOL.steps.map((step) => (
@@ -137,22 +164,25 @@ const nodes = [webPageNode, datasetNode];
     <h2>04 · Entries ({entries.length})</h2>
     {entries.length === 0 ? (
       <p class="note">
-        <strong>No entry has been published yet.</strong> The registry exposes its grid, its protocol and its machine-readable
-        endpoints ahead of any entry, so that the rules existed before the first audit. The first entries of Wave 1 are
-        published in alphabetical order of brand slug, each with its twelve dated states.
+        <strong>No entry has been published yet.</strong> The registry exposes its grid, its three families, its protocol
+        and its machine-readable endpoints ahead of any entry, so that the rules existed before the first review. The
+        first entries of Wave 1 are published in alphabetical order of brand slug, each with its twelve dated states in
+        their three families.
       </p>
     ) : (
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>Brand slug</th><th>Jurisdiction</th><th>Fields VERIFIED</th><th>Entry</th></tr>
+            <tr><th>Brand slug</th><th>Jurisdiction</th><th>Analytical</th><th>Documentation</th><th>Commercial</th><th>Entry</th></tr>
           </thead>
           <tbody>
             {entries.map((entry) => (
               <tr>
                 <td class="mono">{entry.brand_slug}</td>
                 <td class="mono">{entry.jurisdiction}</td>
-                <td class="mono">{entry.fields_verified} / {GRID_FIELDS.length}</td>
+                <td class="mono">{(entry.fields_verified_by_family ?? {}).analytical_evidence ?? 0} / {GRID_FAMILIES[0].fields}</td>
+                <td class="mono">{(entry.fields_verified_by_family ?? {}).label_regulatory ?? 0} / {GRID_FAMILIES[1].fields}</td>
+                <td class="mono">{(entry.fields_verified_by_family ?? {}).commercial_access ?? 0} / {GRID_FAMILIES[2].fields}</td>
                 <td class="mono"><a href={`/registry/${entry.brand_slug}/`}>/registry/{entry.brand_slug}/</a> · <a href={`/api/v1/brands/${entry.brand_slug}.json`}>JSON</a></td>
               </tr>
             ))}
@@ -161,8 +191,8 @@ const nodes = [webPageNode, datasetNode];
       </div>
     )}
     <p class="small">
-      Machine-readable: <a href="/api/v1/registry.json">/api/v1/registry.json</a> carries the grid, the protocol and the
-      entries array (empty while no entry is published). Each published entry has its own
+      Machine-readable: <a href="/api/v1/registry.json">/api/v1/registry.json</a> carries the grid with its three families,
+      the protocol and the entries array (empty while no entry is published). Each published entry has its own
       <code>/registry/&lt;slug&gt;/</code> page and its <code>/api/v1/brands/&lt;slug&gt;.json</code> document.
     </p>
   </section>

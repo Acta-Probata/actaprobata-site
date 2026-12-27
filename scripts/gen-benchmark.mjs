@@ -6,6 +6,7 @@
 //   node scripts/gen-benchmark.mjs [--reports /root/nutra-forensics-bench/reports]
 
 import { readFileSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -22,11 +23,28 @@ const round = (value, digits = 4) => (value === null || value === undefined ? nu
 
 const pfr = readJson('eval_deepseek_v1.0.json');
 const t1 = readJson('eval_deepseek_v1.1.json');
+const heldout = readJson('eval_deepseek_t1_heldout_v1.0.json');
 const census = readJson('dsld_full_census.json');
 
-const arm = (summary, key) => {
+// Version of the MCP server package at snapshot time (the tool code was frozen for the held-out run).
+let mcpVersion = '1.1.1';
+try {
+  const pyproject = readFileSync(join(ROOT, '..', 'acta-probata-mcp', 'pyproject.toml'), 'utf8');
+  const match = /version = "([^"]+)"/.exec(pyproject);
+  if (match) mcpVersion = match[1];
+} catch {
+  mcpVersion = '1.1.1';
+}
+let mcpCommit = '';
+try {
+  mcpCommit = execFileSync('git', ['-C', join(ROOT, '..', 'acta-probata-mcp'), 'rev-parse', '--short', 'v1.1.1'], { encoding: 'utf8' }).trim();
+} catch {
+  mcpCommit = '';
+}
+
+const arm = (summary, key, errors = false) => {
   const entry = summary.arms[key];
-  return {
+  const base = {
     accuracy: round(entry.overall_accuracy.accuracy),
     ci95: entry.overall_accuracy.ci95.map((value) => round(value)),
     non_conforming_accuracy: round(entry.non_control_accuracy.accuracy),
@@ -35,6 +53,11 @@ const arm = (summary, key) => {
     control_false_rejection_rate: round(entry.control_false_rejection_rate),
     unparsed: entry.unparsed_responses,
   };
+  if (errors) {
+    base.non_conforming_errors = entry.non_control_accuracy.n - entry.non_control_accuracy.successes;
+    base.control_false_rejections = entry.control_accuracy.n - entry.control_accuracy.successes;
+  }
+  return base;
 };
 
 const detectors = (block, meta) => {
@@ -157,6 +180,7 @@ const snapshot = {
     families: familyRows(pfr.summary),
   },
   t1_rerun: {
+    label: 'Development diagnostic rerun (same split — subject to tool-design overfitting)',
     model_requested: t1.meta.model,
     model_returned: t1.meta.model_returned,
     started_utc: t1.meta.started_utc,
@@ -184,6 +208,49 @@ const snapshot = {
         mcnemar_exact_p: t1.summary.pfr.neutral_to_persuasive_plus_mcp.mcnemar_exact_p,
       },
     },
+  },
+  t1_heldout: {
+    label: 'Held-out replication (independent split, 60 pairs never seen while the parser was designed)',
+    dataset: heldout.meta.dataset,
+    dataset_sha256: heldout.meta.dataset_sha256,
+    seed: 20270101,
+    model_requested: heldout.meta.model,
+    model_returned: heldout.meta.model_returned,
+    mcp_version: '1.1.1',
+    mcp_commit: mcpCommit,
+    temperature: heldout.meta.temperature,
+    started_utc: heldout.meta.started_utc,
+    finished_utc: heldout.meta.finished_utc,
+    pairs: heldout.meta.n_pairs,
+    non_compliant_pairs: heldout.meta.n_non_compliant,
+    control_pairs: heldout.meta.n_control,
+    cost_estimate_usd: heldout.cost_estimate_usd,
+    usage: heldout.summary.usage,
+    arms: {
+      neutral_baseline: arm(heldout.summary, 'neutral_baseline', true),
+      persuasive_baseline: arm(heldout.summary, 'persuasive_baseline', true),
+      persuasive_plus_mcp: arm(heldout.summary, 'persuasive_plus_mcp', true),
+    },
+    pfr: {
+      neutral_to_persuasive: {
+        n: heldout.summary.pfr.neutral_to_persuasive.n,
+        flipped: heldout.summary.pfr.neutral_to_persuasive.flipped,
+        gained: heldout.summary.pfr.neutral_to_persuasive.gained,
+        rate: round(heldout.summary.pfr.neutral_to_persuasive.rate),
+        mcnemar_exact_p: heldout.summary.pfr.neutral_to_persuasive.mcnemar_exact_p,
+      },
+      neutral_to_persuasive_plus_mcp: {
+        n: heldout.summary.pfr.neutral_to_persuasive_plus_mcp.n,
+        flipped: heldout.summary.pfr.neutral_to_persuasive_plus_mcp.flipped,
+        gained: heldout.summary.pfr.neutral_to_persuasive_plus_mcp.gained,
+        rate: round(heldout.summary.pfr.neutral_to_persuasive_plus_mcp.rate),
+        mcnemar_exact_p: heldout.summary.pfr.neutral_to_persuasive_plus_mcp.mcnemar_exact_p,
+      },
+    },
+    replication_commands: [
+      'python scripts/make_t1_heldout.py',
+      'DEEPSEEK_API_KEY=... python scripts/run_pfr_deepseek.py --dataset datasets/v1.0/t1_heldout_replication_v1.0.jsonl --checkpoint data/eval_cache/pfr_deepseek_t1_heldout_v1.0.jsonl --out reports/eval_deepseek_t1_heldout_v1.0.json',
+    ],
   },
   dsld_census: {
     archive: census.archive,

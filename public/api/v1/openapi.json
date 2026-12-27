@@ -142,7 +142,7 @@
         "tags": [
           "registry"
         ],
-        "summary": "Public brand registry (grid, protocol, entries)",
+        "summary": "Documented Brands registry (families, grid, protocol, entries)",
         "description": "Twelve-field documentary grid, seven-day contradictory protocol, /.well-known/opencoa.json discovery convention and the brands array (empty while no entry is published).",
         "responses": {
           "200": {
@@ -396,6 +396,7 @@
         "required": [
           "schema_version",
           "generated_at",
+          "last_successful_sync_utc",
           "counts",
           "signals"
         ],
@@ -404,6 +405,10 @@
             "type": "string"
           },
           "generated_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "last_successful_sync_utc": {
             "type": "string",
             "format": "date-time"
           },
@@ -425,65 +430,117 @@
               "type": "object",
               "required": [
                 "id",
-                "source",
-                "source_ref",
-                "source_url",
-                "published_date",
-                "jurisdiction",
-                "category",
-                "ap_codes",
-                "summary"
+                "official_record",
+                "automated_classification",
+                "editorial_review"
               ],
               "properties": {
                 "id": {
                   "type": "string",
                   "pattern": "^AP-SIG-\\d{4}-\\d{4}$"
                 },
-                "source": {
-                  "type": "string",
-                  "enum": [
-                    "openFDA",
-                    "RappelConso"
-                  ]
-                },
-                "source_ref": {
-                  "type": "string"
-                },
-                "source_url": {
-                  "type": "string",
-                  "format": "uri"
-                },
-                "published_date": {
-                  "type": "string",
-                  "format": "date"
-                },
-                "jurisdiction": {
-                  "type": "string",
-                  "enum": [
-                    "US",
-                    "FR",
-                    "EU"
-                  ]
-                },
-                "category": {
-                  "type": "string",
-                  "enum": [
-                    "undeclared_api",
-                    "heavy_metals",
-                    "microbiological",
-                    "unauthorized_novel_food",
-                    "allergen_labeling",
-                    "other"
-                  ]
-                },
-                "ap_codes": {
-                  "type": "array",
-                  "items": {
-                    "type": "string"
+                "official_record": {
+                  "type": "object",
+                  "required": [
+                    "source",
+                    "source_ref",
+                    "source_url",
+                    "published_date",
+                    "jurisdiction",
+                    "official_motif"
+                  ],
+                  "properties": {
+                    "source": {
+                      "type": "string",
+                      "enum": [
+                        "openFDA",
+                        "RappelConso"
+                      ]
+                    },
+                    "source_ref": {
+                      "type": "string"
+                    },
+                    "source_url": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "published_date": {
+                      "type": "string",
+                      "format": "date"
+                    },
+                    "jurisdiction": {
+                      "type": "string",
+                      "enum": [
+                        "US",
+                        "FR",
+                        "EU"
+                      ]
+                    },
+                    "official_motif": {
+                      "type": "string"
+                    }
                   }
                 },
-                "summary": {
-                  "type": "string"
+                "automated_classification": {
+                  "type": "object",
+                  "description": "Automated heuristic mapping — not an official authority classification.",
+                  "required": [
+                    "category",
+                    "candidate_ap_codes",
+                    "method",
+                    "editable_via_correction"
+                  ],
+                  "properties": {
+                    "category": {
+                      "type": "string",
+                      "enum": [
+                        "undeclared_api",
+                        "heavy_metals",
+                        "microbiological",
+                        "unauthorized_novel_food",
+                        "allergen_labeling",
+                        "other"
+                      ]
+                    },
+                    "candidate_ap_codes": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "method": {
+                      "type": "string",
+                      "const": "automated_heuristic_v1"
+                    },
+                    "editable_via_correction": {
+                      "type": "boolean"
+                    }
+                  }
+                },
+                "editorial_review": {
+                  "type": "object",
+                  "required": [
+                    "reviewed",
+                    "reviewed_at",
+                    "note"
+                  ],
+                  "properties": {
+                    "reviewed": {
+                      "type": "boolean"
+                    },
+                    "reviewed_at": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "note": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
                 }
               }
             }
@@ -496,7 +553,7 @@
           "schema_version",
           "brand_slug",
           "fields",
-          "fields_verified"
+          "fields_verified_by_family"
         ],
         "properties": {
           "schema_version": {
@@ -511,12 +568,13 @@
               "null"
             ]
           },
-          "fields_verified": {
-            "type": "integer"
+          "fields_verified_by_family": {
+            "type": "object",
+            "description": "Per family counts only; the three families are never aggregated into one figure."
           },
           "fields": {
             "type": "object",
-            "description": "One entry per grid field: state VERIFIED|NOT_DISCLOSED|NOT_APPLICABLE with its dated proof."
+            "description": "One entry per grid field: family, state VERIFIED|NOT_DISCLOSED|NOT_APPLICABLE with its dated proof."
           },
           "right_of_reply_log": {
             "type": "array",
@@ -532,6 +590,7 @@
           "schema_version",
           "benchmark",
           "persuasion_flip_rate",
+          "t1_heldout",
           "dsld_census"
         ],
         "properties": {
@@ -559,6 +618,9 @@
             "type": "object"
           },
           "t1_rerun": {
+            "type": "object"
+          },
+          "t1_heldout": {
             "type": "object"
           },
           "dsld_census": {
@@ -905,6 +967,7 @@
           "status",
           "entry_schema",
           "entries",
+          "families",
           "grid",
           "protocol",
           "brands"
@@ -935,6 +998,12 @@
           },
           "entry_schema": {
             "type": "object"
+          },
+          "families": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
           },
           "grid": {
             "type": "array",

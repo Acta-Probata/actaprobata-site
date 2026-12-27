@@ -19,24 +19,27 @@ const CATEGORY_LABELS = {
 };
 
 export function GET() {
-  const signals = [...(signalsData.signals ?? [])].sort((a, b) => (a.published_date < b.published_date ? 1 : -1));
+  const signals = [...(signalsData.signals ?? [])].sort((a, b) => (a.official_record.published_date < b.official_record.published_date ? 1 : -1));
   const updated = signalsData.generated_at ?? new Date().toISOString();
   const entries = signals
     .map((signal) => {
-      const stamp = `${signal.published_date}T00:00:00Z`;
-      const title = `${signal.id} · ${signal.jurisdiction} · ${CATEGORY_LABELS[signal.category] ?? signal.category} · ${signal.source_ref}`;
+      const record = signal.official_record;
+      const heuristic = signal.automated_classification;
+      const stamp = `${record.published_date}T00:00:00Z`;
+      const title = `${signal.id} · ${record.jurisdiction} · ${record.source_ref} · heuristic: ${CATEGORY_LABELS[heuristic.category] ?? heuristic.category}`;
       const link = `${SITE}/signals/#${signal.id}`;
       return [
         '  <entry>',
-        `    <id>tag:actaprobata.org,${signal.published_date.slice(0, 4)}:signal:${escapeXml(signal.id)}</id>`,
+        `    <id>tag:actaprobata.org,${record.published_date.slice(0, 4)}:signal:${escapeXml(signal.id)}</id>`,
         `    <title>${escapeXml(title)}</title>`,
         `    <updated>${stamp}</updated>`,
         `    <published>${stamp}</published>`,
         `    <link rel="alternate" type="text/html" href="${escapeXml(link)}"/>`,
-        `    <link rel="related" href="${escapeXml(signal.source_url)}"/>`,
-        `    <summary>${escapeXml(signal.summary)}</summary>`,
-        `    <category term="${escapeXml(signal.category)}"/>`,
-        ...signal.ap_codes.map((code) => `    <category term="${escapeXml(code)}"/>`),
+        `    <link rel="related" href="${escapeXml(record.source_url)}"/>`,
+        `    <summary>${escapeXml(`${record.source} ${record.source_ref} (${record.jurisdiction}): ${record.official_motif}`)}</summary>`,
+        `    <category term="${escapeXml(record.jurisdiction)}"/>`,
+        `    <category term="heuristic:${escapeXml(heuristic.category)}"/>`,
+        ...heuristic.candidate_ap_codes.map((code) => `    <category term="candidate:${escapeXml(code)}"/>`),
         '  </entry>',
       ].join('\n');
     })

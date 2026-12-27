@@ -120,10 +120,16 @@ test('api OpenCOA standard metadata: schema links and normative rules', () => {
 
 test('api registry: grid, protocol and empty entries (wave 1 open, no brand published)', () => {
   const registry = readApi('registry.json');
-  assert.equal(registry.schema_version, '1.1.0');
+  assert.equal(registry.schema_version, '1.2.0');
   assert.equal(registry.status, 'wave_1_open_no_entries');
   assert.equal(registry.grid.length, 12);
   assert.deepEqual(registry.brands, []);
+  assert.deepEqual(registry.families.map((family) => [family.key, family.fields]), [
+    ['analytical_evidence', 4],
+    ['label_regulatory', 6],
+    ['commercial_access', 2],
+  ]);
+  assert.ok(registry.disclosure_statement.includes('does not certify product quality'));
   assert.equal(registry.methodology_url, 'https://actaprobata.org/charter/');
   assert.equal(registry.pre_publication_notice_days, 7);
   assert.deepEqual(registry.entries, []);

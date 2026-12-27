@@ -1,6 +1,8 @@
 import {
+  DISCLOSURE_STATEMENT,
   DISCOVERY,
   FIELD_STATES,
+  GRID_FAMILIES,
   GRID_FIELDS,
   PROTOCOL,
   REGISTRY_VERSION,
@@ -1317,17 +1319,19 @@ export const OPENCOA_STANDARD = {
 };
 
 export const REGISTRY_SCHEMA = {
-  schema_version: '1.1.0',
+  schema_version: '1.2.0',
   status: 'wave_1_open_no_entries',
-  name: 'Public Evidence Ledger',
+  name: 'Documented Brands — Documentary Disclosure Profile',
   description:
-    'Public data schema of the future Acta Probata registry. Published ahead of any entry so that any later audit applies a public specification that existed beforehand.',
+    'Documentary disclosure profile of the Acta Probata registry: twelve binary fields in three families never merged into one score, each state carrying a dated proof. Verifies published documentary disclosures; does not certify product quality, efficacy, or clinical safety.',
+  disclosure_statement: DISCLOSURE_STATEMENT,
   methodology_url: 'https://actaprobata.org/charter/',
   registry_url: 'https://actaprobata.org/registry/',
   pre_publication_notice_days: PROTOCOL.notice_days,
   license: LICENSE_URL,
   updated_at: UPDATED_AT,
   grid_version: REGISTRY_VERSION,
+  families: GRID_FAMILIES,
   grid: GRID_FIELDS,
   field_states: FIELD_STATES,
   protocol: PROTOCOL,

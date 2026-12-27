@@ -121,16 +121,23 @@ async function fromOpenFda() {
       const motif = sanitizeMotif(row.reason_for_recall ?? '', [row.recalling_firm]);
       const { category, ap_codes } = categorize(row.reason_for_recall ?? '');
       return {
-        source: 'openFDA',
-        source_ref: String(row.recall_number),
-        source_url: `https://api.fda.gov/food/enforcement.json?search=recall_number:%22${encodeURIComponent(row.recall_number)}%22`,
-        published_date: isoDate(row.report_date) ?? isoDate(row.recall_initiation_date),
-        jurisdiction: 'US',
-        category,
-        ap_codes,
-        summary: `FDA enforcement report ${row.recall_number} (${row.classification ?? 'unclassified'}): ${motif}`,
-        summary_language: 'en',
-        official_motif: motif,
+        official_record: {
+          source: 'openFDA',
+          source_ref: String(row.recall_number),
+          source_url: `https://api.fda.gov/food/enforcement.json?search=recall_number:%22${encodeURIComponent(row.recall_number)}%22`,
+          published_date: isoDate(row.report_date) ?? isoDate(row.recall_initiation_date),
+          jurisdiction: 'US',
+          official_classification: row.classification ?? null,
+          language: 'en',
+          official_motif: motif,
+        },
+        automated_classification: {
+          category,
+          candidate_ap_codes: ap_codes,
+          method: 'automated_heuristic_v1',
+          editable_via_correction: true,
+        },
+        editorial_review: { reviewed: false, reviewed_at: null, note: null },
       };
     });
   return { source: 'openFDA', ok: true, status: result.status, total: result.payload?.meta?.results?.total ?? rows.length, records };
@@ -156,18 +163,25 @@ async function fromRappelConso() {
       const { category, ap_codes } = categorize(motifSource);
       const fiche = String(row.numero_fiche);
       return {
-        source: 'RappelConso',
-        source_ref: fiche,
-        source_url: /^https:\/\/rappel\.conso\.gouv\.fr\/fiche-rappel\/\d+\/[a-z]+$/.test(String(row.lien_vers_la_fiche_rappel ?? ''))
-          ? row.lien_vers_la_fiche_rappel
-          : `https://rappel.conso.gouv.fr/fiche-rappel/${encodeURIComponent(fiche)}`,
-        published_date: isoDate(row.date_publication),
-        jurisdiction: 'FR',
-        category,
-        ap_codes,
-        summary: `DGCCRF RappelConso notice ${fiche} (${row.nature_juridique_rappel ?? 'voluntary'}): ${motif}`,
-        summary_language: 'fr',
-        official_motif: motif,
+        official_record: {
+          source: 'RappelConso',
+          source_ref: fiche,
+          source_url: /^https:\/\/rappel\.conso\.gouv\.fr\/fiche-rappel\/\d+\/[a-z]+$/.test(String(row.lien_vers_la_fiche_rappel ?? ''))
+            ? row.lien_vers_la_fiche_rappel
+            : `https://rappel.conso.gouv.fr/fiche-rappel/${encodeURIComponent(fiche)}`,
+          published_date: isoDate(row.date_publication),
+          jurisdiction: 'FR',
+          official_classification: row.nature_juridique_rappel ?? null,
+          language: 'fr',
+          official_motif: motif,
+        },
+        automated_classification: {
+          category,
+          candidate_ap_codes: ap_codes,
+          method: 'automated_heuristic_v1',
+          editable_via_correction: true,
+        },
+        editorial_review: { reviewed: false, reviewed_at: null, note: null },
       };
     });
   return { source: 'RappelConso', ok: true, status: result.status, total: result.payload?.total_count ?? rows.length, records };
@@ -235,60 +249,71 @@ if (CHECK_ONLY) {
   process.exit(0);
 }
 
-const fetched = results.flatMap((entry) => entry.records).filter((record) => record.published_date && record.source_ref);
+const fetched = results.flatMap((entry) => entry.records).filter((record) => record.official_record?.published_date && record.official_record?.source_ref);
 const available = results.some((entry) => entry.ok);
 
 // Old signals stay untouched; a source that fails keeps its archived entries.
-const byRef = new Map(archive.signals.map((entry) => [`${entry.source}|${entry.source_ref}`, entry]));
+const refOf = (entry) => `${entry.official_record?.source ?? 'unknown'}|${entry.official_record?.source_ref ?? 'unknown'}`;
+const byRef = new Map(archive.signals.map((entry) => [refOf(entry), entry]));
 let newCount = 0;
 for (const record of fetched) {
-  const key = `${record.source}|${record.source_ref}`;
+  const key = refOf(record);
   const previous = byRef.get(key);
-  if (previous) {
-    byRef.set(key, { ...previous, ...record, id: previous.id, first_seen: previous.first_seen ?? previous.published_date });
-  } else {
-    byRef.set(key, { id: null, first_seen: today.toISOString().slice(0, 10), ...record });
-    newCount += 1;
-  }
+  const identity = previous
+    ? { id: previous.id, first_seen: previous.first_seen ?? previous.official_record?.published_date ?? record.official_record.published_date }
+    : { id: null, first_seen: today.toISOString().slice(0, 10) };
+  const review = previous?.editorial_review ?? record.editorial_review;
+  byRef.set(key, { ...identity, ...record, editorial_review: review });
+  if (!previous) newCount += 1;
 }
 
-const ranked = [...byRef.values()].sort((a, b) => (a.published_date < b.published_date ? 1 : a.published_date > b.published_date ? -1 : a.id && b.id ? (a.id < b.id ? 1 : -1) : a.source_ref < b.source_ref ? 1 : -1));
+const dateOf = (entry) => entry.official_record.published_date;
+const ranked = [...byRef.values()].sort((a, b) => {
+  if (dateOf(a) !== dateOf(b)) return dateOf(a) < dateOf(b) ? 1 : -1;
+  if (a.id && b.id) return a.id < b.id ? 1 : -1;
+  return refOf(a) < refOf(b) ? 1 : -1;
+});
 const kept = ranked.slice(0, WINDOW).reverse();
 // ids are assigned once, in publication order, to the records that entered the archive
 for (const entry of kept) {
   if (entry.id === null) {
-    const publishedYear = Number(entry.published_date.slice(0, 4));
+    const publishedYear = Number(entry.official_record.published_date.slice(0, 4));
     entry.id = nextId(publishedYear >= 2000 ? publishedYear : year);
   }
 }
 const added = kept.filter((entry) => entry.first_seen === today.toISOString().slice(0, 10)).map((entry) => entry.id);
 kept.reverse();
 
-const count = (field) => {
+const count = (getter) => {
   const out = {};
   for (const entry of kept) {
-    const values = Array.isArray(entry[field]) ? entry[field] : [entry[field]];
+    const raw = getter(entry);
+    const values = Array.isArray(raw) ? raw : [raw];
     for (const value of values) out[value] = (out[value] ?? 0) + 1;
   }
   return Object.fromEntries(Object.entries(out).sort((a, b) => b[1] - a[1]));
 };
 
+const stamp = today.toISOString().replace(/\.\d+Z$/, 'Z');
+const previousStamp = (() => {
+  try {
+    return JSON.parse(readFileSync(TARGET, 'utf8')).last_successful_sync_utc ?? null;
+  } catch {
+    return null;
+  }
+})();
+
 const payload = {
-  schema_version: '1.0.0',
-  generated_at: today.toISOString().replace(/\.\d+Z$/, 'Z'),
+  schema_version: '1.1.0',
+  generated_at: stamp,
+  last_successful_sync_utc: available ? stamp : previousStamp,
   window: { limit: WINDOW, since: sixMonthsAgo },
-  redaction: 'Firm and brand names present in the official record are replaced by [withheld]; the official reference number and the official URL are kept so the record stays verifiable.',
-  fields: {
-    id: 'immutable identifier AP-SIG-YYYY-xxxx',
-    source: 'openFDA | RappelConso',
-    source_ref: 'official recall or notice number',
-    source_url: 'official record URL',
-    published_date: 'ISO date of the official publication',
-    jurisdiction: 'US | FR | EU',
-    category: 'undeclared_api | heavy_metals | microbiological | unauthorized_novel_food | allergen_labeling | other',
-    ap_codes: 'AP-M specifications concerned by the motif',
-    summary: 'factual sentence built from the official motif, verbatim language of the source',
+  layers: {
+    official_record: 'Verbatim facts and direct URL published by the authority (openFDA or RappelConso). Firm and brand names are replaced by [withheld]; nothing is added.',
+    automated_classification: 'Automated heuristic mapping — not an official authority classification. category and candidate_ap_codes are produced by a published keyword rule (method automated_heuristic_v1) and may be corrected: any reader may open a correction and it is recorded in editorial_review.',
+    editorial_review: 'Human review state of the entry. reviewed=false means no human has reviewed the automated classification yet; the official_record is never modified by a review.',
   },
+  redaction: 'Firm and brand names present in the official record are replaced by [withheld]; the official reference number and the official URL are kept so the record stays verifiable.',
   sources: results.map((entry) => ({
     id: entry.source,
     name:
@@ -310,10 +335,10 @@ const payload = {
   })),
   counts: {
     total: kept.length,
-    by_jurisdiction: count('jurisdiction'),
-    by_category: count('category'),
-    by_source: count('source'),
-    by_ap_code: count('ap_codes'),
+    by_jurisdiction: count((entry) => entry.official_record.jurisdiction),
+    by_category: count((entry) => entry.automated_classification.category),
+    by_source: count((entry) => entry.official_record.source),
+    by_ap_code: count((entry) => entry.automated_classification.candidate_ap_codes),
   },
   signals: kept,
 };
@@ -321,20 +346,6 @@ const payload = {
 if (!available && archive.signals.length > 0) {
   console.log('signals: every source unavailable, archive left as is');
   process.exit(0);
-}
-
-// A run that changes neither a signal nor a count must not rewrite the file: the weekly cron would
-// otherwise commit a new timestamp every week.
-let previousPayload = null;
-try {
-  previousPayload = JSON.parse(readFileSync(TARGET, 'utf8'));
-} catch {
-  previousPayload = null;
-}
-const signature = (value) => JSON.stringify({ counts: value?.counts, signals: value?.signals });
-if (previousPayload && signature(previousPayload) === signature(payload)) {
-  payload.generated_at = previousPayload.generated_at;
-  payload.sources = previousPayload.sources;
 }
 
 mkdirSync(dirname(TARGET), { recursive: true });

@@ -62,8 +62,8 @@
       "description": "Rolling window of the last 50 government recall notices on dietary supplements (openFDA Food Enforcement and DGCCRF RappelConso), normalised as immutable AP-SIG records with the official motif quoted verbatim.",
       "contentUrl": "https://actaprobata.org/api/v1/signals.json",
       "encodingFormat": "application/json",
-      "sha256": "8fbe1df8469b16faf401610b197a6c77bb6e0ba46f470f23074fd508fd1fda5a",
-      "contentSize": "38203"
+      "sha256": "62bc179b29f5ab16839f5eefcf78ae4132c9e6cf28b112668c1b55256d3e0b3b",
+      "contentSize": "47744"
     },
     {
       "@type": "cr:FileObject",
@@ -72,8 +72,8 @@
       "description": "Machine mirror of the benchmark page: three-arm Persuasion Flip Rate study, T1 re-run and the NIH ODS DSLD census (on-market and full archive) with Wilson 95% intervals.",
       "contentUrl": "https://actaprobata.org/api/v1/benchmark.json",
       "encodingFormat": "application/json",
-      "sha256": "ca3dd4e6818eb57923ee1c431c690a8422eb53bec535ab85dc699e11e475edaf",
-      "contentSize": "22403"
+      "sha256": "5e2f76f496bef846063ac74e9c7795e07ef69960513be3c711d8f7ee701590d5",
+      "contentSize": "25428"
     }
   ]
 }

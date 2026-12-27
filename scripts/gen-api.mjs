@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, readdirSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { GRID_FIELDS as REGISTRY_GRID } from '../src/data/registry-grid.mjs';
 import {
   API_VERSION,
   LICENSE_URL,
@@ -41,6 +42,7 @@ const benchmarkPayload = {
   benchmark: benchmarkSnapshot.bench,
   persuasion_flip_rate: benchmarkSnapshot.pfr,
   t1_rerun: benchmarkSnapshot.t1_rerun,
+  t1_heldout: benchmarkSnapshot.t1_heldout,
   dsld_census: benchmarkSnapshot.dsld_census,
 };
 
@@ -67,7 +69,16 @@ const brandEntries = brandFiles.map((name) => {
     brand_slug: entry.brand_slug,
     jurisdiction: entry.jurisdiction ?? null,
     published_at: entry.published_at ?? null,
-    fields_verified: Object.values(entry.fields ?? {}).filter((field) => field.state === 'VERIFIED').length,
+    fields_verified_by_family: (() => {
+      const counts = {};
+      for (const field of REGISTRY_GRID) {
+        const family = counts[field.family] ?? { fields: 0, verified: 0 };
+        family.fields += 1;
+        if (entry.fields?.[field.key]?.state === 'VERIFIED') family.verified += 1;
+        counts[field.family] = family;
+      }
+      return counts;
+    })(),
     entry_page: `${SITE}/registry/${entry.brand_slug}/`,
     api_url: `${SITE}/api/v1/brands/${entry.brand_slug}.json`,
   };
@@ -339,7 +350,7 @@ const openapi = {
       get: {
         operationId: 'getRegistrySchema',
         tags: ['registry'],
-        summary: 'Public brand registry (grid, protocol, entries)',
+        summary: 'Documented Brands registry (families, grid, protocol, entries)',
         description:
           'Twelve-field documentary grid, seven-day contradictory protocol, /.well-known/opencoa.json discovery convention and the brands array (empty while no entry is published).',
         responses: {
@@ -483,10 +494,11 @@ const openapi = {
     schemas: {
       Signals: {
         type: 'object',
-        required: ['schema_version', 'generated_at', 'counts', 'signals'],
+        required: ['schema_version', 'generated_at', 'last_successful_sync_utc', 'counts', 'signals'],
         properties: {
           schema_version: { type: 'string' },
           generated_at: { type: 'string', format: 'date-time' },
+          last_successful_sync_utc: { type: 'string', format: 'date-time' },
           window: { type: 'object' },
           sources: { type: 'array', items: { type: 'object' } },
           counts: { type: 'object' },
@@ -494,17 +506,41 @@ const openapi = {
             type: 'array',
             items: {
               type: 'object',
-              required: ['id', 'source', 'source_ref', 'source_url', 'published_date', 'jurisdiction', 'category', 'ap_codes', 'summary'],
+              required: ['id', 'official_record', 'automated_classification', 'editorial_review'],
               properties: {
                 id: { type: 'string', pattern: '^AP-SIG-\\d{4}-\\d{4}$' },
-                source: { type: 'string', enum: ['openFDA', 'RappelConso'] },
-                source_ref: { type: 'string' },
-                source_url: { type: 'string', format: 'uri' },
-                published_date: { type: 'string', format: 'date' },
-                jurisdiction: { type: 'string', enum: ['US', 'FR', 'EU'] },
-                category: { type: 'string', enum: ['undeclared_api', 'heavy_metals', 'microbiological', 'unauthorized_novel_food', 'allergen_labeling', 'other'] },
-                ap_codes: { type: 'array', items: { type: 'string' } },
-                summary: { type: 'string' },
+                official_record: {
+                  type: 'object',
+                  required: ['source', 'source_ref', 'source_url', 'published_date', 'jurisdiction', 'official_motif'],
+                  properties: {
+                    source: { type: 'string', enum: ['openFDA', 'RappelConso'] },
+                    source_ref: { type: 'string' },
+                    source_url: { type: 'string', format: 'uri' },
+                    published_date: { type: 'string', format: 'date' },
+                    jurisdiction: { type: 'string', enum: ['US', 'FR', 'EU'] },
+                    official_motif: { type: 'string' },
+                  },
+                },
+                automated_classification: {
+                  type: 'object',
+                  description: 'Automated heuristic mapping — not an official authority classification.',
+                  required: ['category', 'candidate_ap_codes', 'method', 'editable_via_correction'],
+                  properties: {
+                    category: { type: 'string', enum: ['undeclared_api', 'heavy_metals', 'microbiological', 'unauthorized_novel_food', 'allergen_labeling', 'other'] },
+                    candidate_ap_codes: { type: 'array', items: { type: 'string' } },
+                    method: { type: 'string', const: 'automated_heuristic_v1' },
+                    editable_via_correction: { type: 'boolean' },
+                  },
+                },
+                editorial_review: {
+                  type: 'object',
+                  required: ['reviewed', 'reviewed_at', 'note'],
+                  properties: {
+                    reviewed: { type: 'boolean' },
+                    reviewed_at: { type: ['string', 'null'] },
+                    note: { type: ['string', 'null'] },
+                  },
+                },
               },
             },
           },
@@ -512,19 +548,19 @@ const openapi = {
       },
       BrandEntry: {
         type: 'object',
-        required: ['schema_version', 'brand_slug', 'fields', 'fields_verified'],
+        required: ['schema_version', 'brand_slug', 'fields', 'fields_verified_by_family'],
         properties: {
           schema_version: { type: 'string' },
           brand_slug: { type: 'string' },
           jurisdiction: { type: ['string', 'null'] },
-          fields_verified: { type: 'integer' },
-          fields: { type: 'object', description: 'One entry per grid field: state VERIFIED|NOT_DISCLOSED|NOT_APPLICABLE with its dated proof.' },
+          fields_verified_by_family: { type: 'object', description: 'Per family counts only; the three families are never aggregated into one figure.' },
+          fields: { type: 'object', description: 'One entry per grid field: family, state VERIFIED|NOT_DISCLOSED|NOT_APPLICABLE with its dated proof.' },
           right_of_reply_log: { type: 'array', items: { type: 'object' } },
         },
       },
       Benchmark: {
         type: 'object',
-        required: ['schema_version', 'benchmark', 'persuasion_flip_rate', 'dsld_census'],
+        required: ['schema_version', 'benchmark', 'persuasion_flip_rate', 't1_heldout', 'dsld_census'],
         properties: {
           schema_version: { type: 'string' },
           title: { type: 'string' },
@@ -534,6 +570,7 @@ const openapi = {
           benchmark: { type: 'object' },
           persuasion_flip_rate: { type: 'object' },
           t1_rerun: { type: 'object' },
+          t1_heldout: { type: 'object' },
           dsld_census: { type: 'object' },
         },
       },
@@ -679,7 +716,7 @@ const openapi = {
       },
       RegistrySchema: {
         type: 'object',
-        required: ['schema_version', 'status', 'entry_schema', 'entries', 'grid', 'protocol', 'brands'],
+        required: ['schema_version', 'status', 'entry_schema', 'entries', 'families', 'grid', 'protocol', 'brands'],
         properties: {
           schema_version: { type: 'string' },
           status: { type: 'string' },
@@ -689,6 +726,7 @@ const openapi = {
           pre_publication_notice_days: { type: 'integer' },
           license: { type: 'string', format: 'uri' },
           entry_schema: { type: 'object' },
+          families: { type: 'array', items: { type: 'object' } },
           grid: { type: 'array', items: { type: 'object' } },
           protocol: { type: 'object' },
           discovery: { type: 'object' },

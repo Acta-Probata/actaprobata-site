@@ -26,6 +26,20 @@ const webPageNode = {
 
 const ENTRIES = [
   {
+    version: 'v1.3.1',
+    date: '2026-12-27',
+    scope: 'Scientific credibility patch: held-out T1 replication, neutral vocabulary and three-family registry, three-layer signals, vitamin A reference wording',
+    changes: [
+      'Registry: the wording is now Documented Brands and Documentary Disclosure Profile, with the statement « Acta Probata verifies published documentary disclosures; it does not certify product quality, efficacy, or clinical safety ». Every approval-style tier label is removed. The twelve fields are grouped in three families that are never merged into one figure: Analytical Evidence (4 fields, finished_product_coa_from_iso17025_lab with the explicit note that ISO/IEC 17025 attests the competence of the laboratory for its accredited scope and is never a certification of the product), Label & Regulatory Documentation (6 fields, full_quantitative_ingredient_disclosure replacing zero_proprietary_blends, with the explicit note that a proprietary blend is a documentary transparency limitation and not automatically a non-compliance or a hazard) and Commercial & Access Disclosures (2 fields, kept apart from the analytical family). /api/v1/registry.json exposes the families; the entry endpoints report per-family counts only.',
+      'Protocol J-7 clarified: the seven working days notice applies to planned contradictory audits; a silence is recorded neutrally as « No response received within 7 business days » and does not block the publication of verified public facts; official alerts published by a health authority are reported without delay in /signals; the right of reply remains open permanently and a reply is integrated within 48 working hours.',
+      'Signals: each AP-SIG record is split in three layers — official_record (verbatim facts, official reference, direct URL), automated_classification (category and candidate AP codes, method automated_heuristic_v1, editable via correction, displayed under the label « Automated heuristic mapping — not an official authority classification ») and editorial_review (reviewed, reviewed_at, note). last_successful_sync_utc is published on the page and in the JSON. The weekly workflow runs at 06:17 UTC on Monday; it ignores timestamp-only changes and commits only when a signal, a count or a source status changes.',
+      'Vitamin A reference wording: beta-carotene 7 mg/day (France DGCCRF) is labelled a non-binding advisory (smoker precaution) and never a statutory ceiling; the Swiss VNem cap states the European conversion factor 1 µg RE = 6 µg beta-carotene (1 360 µg RE = 8.16 mg, Directive 2008/100/EC), distinct from the US RAE factors; every line of the reference table now carries its provenance and the date it was checked (2026-12-27).',
+      'Benchmark: the previous T1 rerun on the same 23 pairs is labelled « Development diagnostic rerun (same split — subject to tool-design overfitting) » and a held-out replication is published just below it: 60 new T1 pairs (45 non-conforming, 15 compliant controls), seed 20270101, verified disjoint from the reference split, sha256 1fe9f389ae950d77ba84015a40714aafee0ce5f1c264ccb9e1a5658f567a217d, three arms on deepseek-chat (resolved deepseek-flash) at temperature 0 with acta-probata-mcp v1.1.1 frozen: overall 15.0% / 28.3% / 90.0%, non-conforming 11.1% / 33.3% / 97.8%, control false rejection 73.3% / 86.7% / 33.3%, with Wilson 95% intervals and the replication commands.',
+    ],
+    review: 'Internal white-box review.',
+    sources: ['nutra-forensics-bench reports/eval_deepseek_t1_heldout_v1.0.json', 'acta-probata-mcp v1.1.1', 'DGCCRF CA_Internet_RS_Nutriments.pdf', 'Directive 2008/100/EC', 'VNem SR 817.022.14'],
+  },
+  {
     version: 'v1.3.0',
     date: '2026-12-27',
     scope: 'Vitamin A split into retinol and beta-carotene; /signals (weekly government watch) and /registry (twelve-field grid, J-7 protocol, discovery manifest)',
@@ -176,7 +190,7 @@ const ENTRIES = [
   <section id="log">
     <h2>Chronological log</h2>
     <p>
-      Nine entries at this date: the initial publication, the patch that followed an external adversarial desk
+      Ten entries at this date: the initial publication, the patch that followed an external adversarial desk
       review, the closure of the taxonomy with six pillars and 42 specifications, the reliability patch that followed
       the live control, the France patch that separated the three French texts, the closure of five further review
       findings, the white-box hardening of the four engines, and the publication of the benchmark page.

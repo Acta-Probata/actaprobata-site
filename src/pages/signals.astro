@@ -5,7 +5,7 @@ import signalsData from '../data/signals.json';
 const path = '/signals/';
 const title = 'Regulatory Signals — Acta Probata';
 const description =
-  'Weekly watch of official government recall notices on dietary supplements: U.S. FDA enforcement reports and French DGCCRF RappelConso notices, each normalised as an immutable AP-SIG record with its official reference number and the AP-M specifications concerned.';
+  'Weekly watch of official government recall notices on dietary supplements: U.S. FDA enforcement reports and French DGCCRF RappelConso notices, each immutable AP-SIG record kept in three separate layers (official record verbatim, automated heuristic classification, editorial review state).';
 
 const crumbs = [
   { name: 'Home', href: '/' },
@@ -16,6 +16,7 @@ const SITE = 'https://actaprobata.org';
 const signals = signalsData.signals ?? [];
 const sources = signalsData.sources ?? [];
 const counts = signalsData.counts ?? { total: signals.length, by_jurisdiction: {}, by_category: {}, by_source: {}, by_ap_code: {} };
+const lastSync = signalsData.last_successful_sync_utc ?? signalsData.generated_at ?? null;
 
 const CATEGORY_LABELS = {
   undeclared_api: 'Undeclared active substance',
@@ -26,6 +27,7 @@ const CATEGORY_LABELS = {
   other: 'Other',
 };
 const categories = Object.keys(CATEGORY_LABELS);
+const HEURISTIC_LABEL = 'Automated heuristic mapping — not an official authority classification';
 
 const grid = { '@id': `${SITE}/signals/#webpage` };
 const collectionNode = {
@@ -45,7 +47,7 @@ const datasetNode = {
   '@id': `${SITE}/signals/#dataset`,
   name: 'Acta Probata regulatory signals (AP-SIG)',
   description:
-    'Rolling window of the last 50 government recall notices on dietary supplements, normalised from the U.S. FDA openFDA Food Enforcement database and the French DGCCRF RappelConso open dataset, with the official reference number and the AP-M specifications concerned.',
+    'Rolling window of the last 50 government recall notices on dietary supplements, taken from the U.S. FDA openFDA Food Enforcement database and the French DGCCRF RappelConso open dataset. Each record separates the official record (verbatim, official reference and URL), the automated heuristic classification (category and candidate AP-M codes) and the editorial review state.',
   url: `${SITE}/signals/`,
   license: 'https://creativecommons.org/licenses/by/4.0/',
   creator: { '@id': `${SITE}/#organization` },
@@ -61,18 +63,24 @@ const nodes = [collectionNode, datasetNode];
 ---
 
 <BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={nodes} feed="/signals/feed.xml">
-  <p class="kicker">Official sources only · Updated <time datetime={signalsData.generated_at}>{signalsData.generated_at.slice(0, 10)}</time></p>
+  <p class="kicker">Official sources only · Last successful sync <time datetime={lastSync}>{lastSync}</time></p>
   <h1>Regulatory Signals</h1>
   <p class="lede">
     A weekly watch of <strong>government recall notices</strong> concerning dietary supplements, normalised as immutable
-    <code>AP-SIG</code> records. Nothing on this page is an alert written by Acta Probata: every row quotes the official
-    motif of a published notice, keeps its official reference number and links to the official record. Machine-readable
-    copies: <a href="/api/v1/signals.json">/api/v1/signals.json</a> and the Atom feed
-    <a href="/signals/feed.xml">/signals/feed.xml</a>.
+    <code>AP-SIG</code> records. Each record is kept in <strong>three separate layers</strong>: the
+    <em>official record</em> (verbatim facts, official reference and direct URL), the <em>automated classification</em>
+    (a keyword heuristic, explicitly not an authority classification) and the <em>editorial review</em> state. Nothing on
+    this page is an alert written by Acta Probata. Machine-readable copies:
+    <a href="/api/v1/signals.json">/api/v1/signals.json</a> and the Atom feed <a href="/signals/feed.xml">/signals/feed.xml</a>.
   </p>
 
   <section id="counters">
     <h2>Rolling window ({signals.length} signals)</h2>
+    <p class="small">
+      Counts below use the automated heuristic layer (category, candidate AP-M codes); they are descriptive of the window
+      and are never an official classification nor a market rate. Last successful sync:
+      <code>{lastSync}</code>.
+    </p>
     <div class="table-wrap">
       <table>
         <thead>
@@ -83,10 +91,10 @@ const nodes = [collectionNode, datasetNode];
             <tr><td>Jurisdiction</td><td class="mono">{key}</td><td class="mono">{value}</td></tr>
           ))}
           {Object.entries(counts.by_category).map(([key, value]) => (
-            <tr><td>Category</td><td>{CATEGORY_LABELS[key] ?? key}</td><td class="mono">{value}</td></tr>
+            <tr><td>Category (heuristic)</td><td>{CATEGORY_LABELS[key] ?? key}</td><td class="mono">{value}</td></tr>
           ))}
           {Object.entries(counts.by_ap_code).map(([key, value]) => (
-            <tr><td>AP-M code</td><td class="mono">{key}</td><td class="mono">{value}</td></tr>
+            <tr><td>Candidate AP-M code (heuristic)</td><td class="mono">{key}</td><td class="mono">{value}</td></tr>
           ))}
         </tbody>
       </table>
@@ -106,7 +114,7 @@ const nodes = [collectionNode, datasetNode];
         </select>
       </label>
       <label>
-        Category
+        Category (heuristic)
         <select id="filter-category">
           <option value="">All</option>
           {categories
@@ -131,30 +139,47 @@ const nodes = [collectionNode, datasetNode];
       </label>
     </div>
     <p class="small" id="signals-count" role="status">Showing {signals.length} of {signals.length} signals.</p>
+    <p class="note small"><strong>{HEURISTIC_LABEL}.</strong> The category and the candidate AP-M codes come from a published keyword rule (method <code>automated_heuristic_v1</code>); they may be corrected and the state of each correction is recorded in the editorial-review layer.</p>
     <div class="table-wrap">
       <table id="signals-table">
         <thead>
           <tr>
             <th>Record</th>
-            <th>Published</th>
-            <th>Jurisdiction</th>
-            <th>Source</th>
-            <th>Category</th>
-            <th>AP-M</th>
+            <th>Official record (authority, reference, jurisdiction)</th>
+            <th>Published date</th>
             <th>Official motif (verbatim, original language)</th>
+            <th>Automated classification — heuristic only</th>
+            <th>Editorial review</th>
           </tr>
         </thead>
         <tbody>
           {signals.map((signal) => (
-            <tr data-jurisdiction={signal.jurisdiction} data-category={signal.category} data-source={signal.source}>
+            <tr
+              data-jurisdiction={signal.official_record.jurisdiction}
+              data-category={signal.automated_classification.category}
+              data-source={signal.official_record.source}
+            >
               <td class="mono">{signal.id}</td>
-              <td class="mono">{signal.published_date}</td>
-              <td class="mono">{signal.jurisdiction}</td>
-              <td class="mono">{signal.source}</td>
-              <td class="small">{CATEGORY_LABELS[signal.category] ?? signal.category}</td>
-              <td class="mono">{signal.ap_codes.join(', ') || '—'}</td>
               <td class="small">
-                <a href={signal.source_url} rel="nofollow noopener" target="_blank">{signal.summary}</a>
+                <span class="mono">{signal.official_record.source}</span> · <span class="mono">{signal.official_record.source_ref}</span>
+                {signal.official_record.official_classification ? <span> · {signal.official_record.official_classification}</span> : null}
+                <br /><span class="mono">{signal.official_record.jurisdiction}</span>
+              </td>
+              <td class="mono">{signal.official_record.published_date}</td>
+              <td class="small">
+                <a href={signal.official_record.source_url} rel="nofollow noopener" target="_blank">{signal.official_record.official_motif}</a>
+              </td>
+              <td class="small">
+                {CATEGORY_LABELS[signal.automated_classification.category] ?? signal.automated_classification.category}
+                <br /><span class="mono">{signal.automated_classification.candidate_ap_codes.join(', ') || '—'}</span>
+                <br /><span class="small mono">{signal.automated_classification.method}</span>
+              </td>
+              <td class="small">
+                {signal.editorial_review.reviewed ? (
+                  <span><span class="mono">{signal.editorial_review.reviewed_at}</span>{signal.editorial_review.note ? ` — ${signal.editorial_review.note}` : ''}</span>
+                ) : (
+                  <span>not reviewed yet</span>
+                )}
               </td>
             </tr>
           ))}
@@ -195,10 +220,9 @@ const nodes = [collectionNode, datasetNode];
     <ol>
       <li><strong>Two open government feeds.</strong> The U.S. FDA openFDA Food Enforcement database (no key needed) is queried on recent reports whose product description mentions a dietary supplement, capsules, vitamins or minerals. The French DGCCRF RappelConso open dataset is queried on its « aliments diététiques et nutrition » subcategory. A third source, the EU RASFF Window, publishes no open JSON feed: it is probed, reported as such, and never scraped.</li>
       <li><strong>One record per official notice.</strong> The official reference number (<code>recall_number</code> for the FDA, <code>numero_fiche</code> for RappelConso) is the identity key: a notice already archived is never duplicated and keeps its identifier <code>AP-SIG-YYYY-xxxx</code>. The identifier is assigned once, in publication order, and never changes.</li>
-      <li><strong>No brand is named.</strong> The firm or brand present in the official record is replaced by <code>[withheld]</code>; the official reference and the official URL are kept so that a reader can verify the notice at its source.</li>
-      <li><strong>The category comes from the official motif</strong> through a published keyword rule (heavy metals, microbiological, undeclared active substance, unauthorised novel food or plant, allergen or label accuracy, other). No interpretation, no score, no accusation is added; the motive text is quoted verbatim in its original language.</li>
-      <li><strong>AP-M codes</strong> attach the specifications concerned by the motif: AP-M05 (contaminant limits of quantification), AP-M17 (hidden adulterants and label accuracy), AP-M33 (unauthorised novel foods), AP-M36 (restricted botanicals and interactions).</li>
-      <li><strong>Rolling window of {signalsData.window.limit} signals</strong>, refreshed by a weekly GitHub Actions schedule (Monday 06:00 UTC) and on manual dispatch. If a source is unavailable the archived signals are kept untouched; the run only commits when a signal or a count changes.</li>
+      <li><strong>Three layers, never mixed.</strong> <code>official_record</code> holds the verbatim facts and the direct URL of the authority; firm and brand names are replaced by <code>[withheld]</code>, the official reference and URL are kept. <code>automated_classification</code> holds the category and the candidate AP-M codes from the keyword rule: it is explicitly <em>not an official authority classification</em> and it is editable through a correction. <code>editorial_review</code> records whether a human has reviewed the entry (<code>reviewed</code>, <code>reviewed_at</code>, <code>note</code>); a review never alters the official record.</li>
+      <li><strong>AP-M candidate codes</strong> attach the specifications concerned by the motif: AP-M05 (contaminant limits of quantification), AP-M17 (hidden adulterants and label accuracy), AP-M33 (unauthorised novel foods), AP-M36 (restricted botanicals and interactions).</li>
+      <li><strong>Rolling window of {signalsData.window.limit} signals</strong>, refreshed by a weekly GitHub Actions schedule (Monday 06:17 UTC) and on manual dispatch. If a source is unavailable the archived signals are kept untouched; the workflow only commits when a signal, a count or a source status changes.</li>
     </ol>
     <p class="note small">
       A recall notice is a fact published by an authority; it is neither a finding of this project nor a prevalence. The

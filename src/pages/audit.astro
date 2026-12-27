@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { NUTRIENTS, JURISDICTIONS, REFERENCE_LINKS, ANSES_NOTE } from '../lib/audit-engine.mjs';
+import { NUTRIENTS, JURISDICTIONS, REFERENCE_LINKS, ANSES_NOTE, REFERENCE_CHECKED_AT } from '../lib/audit-engine.mjs';
 
 const path = '/audit/';
 const title = 'Multi-Bottle Stack Auditor — Cumulative Intake & Cost Audit | Acta Probata';
@@ -210,6 +210,7 @@ const INTERACTIONS = [
             <th>Germany (BfR 006/2024 · rec.)</th>
             <th>Luxembourg (Aug 2026 · binding)</th>
             <th>Switzerland (VNem · binding)</th>
+            <th>Provenance &amp; status (checked {REFERENCE_CHECKED_AT})</th>
           </tr>
         </thead>
         <tbody>
@@ -222,7 +223,8 @@ const INTERACTIONS = [
                 <td class="mono">{nutrient.fr_label ?? fmt(nutrient.limits.fr, nutrient.unit)}</td>
                 <td class="mono">{fmt(nutrient.limits.de, nutrient.unit)}</td>
                 <td class="mono">{fmt(nutrient.limits.lu, nutrient.unit)}</td>
-                <td class="mono">{fmt(nutrient.limits.ch, nutrient.unit)}</td>
+                <td class="mono">{nutrient.ch_label ?? fmt(nutrient.limits.ch, nutrient.unit)}</td>
+                <td class="small">{nutrient.provenance} — checked {nutrient.checked_at}</td>
               </tr>
             ))
           }

@@ -294,30 +294,41 @@ test('coherence: the OpenCOA validation-rules list has exactly the number of rul
 
 const SIGNAL_CATEGORIES = ['undeclared_api', 'heavy_metals', 'microbiological', 'unauthorized_novel_food', 'allergen_labeling', 'other'];
 
-test('coherence: signals.json holds at most 50 unique immutable AP-SIG records, newest first, with consistent counts', () => {
+test('coherence: signals.json holds at most 50 unique immutable AP-SIG records in three separate layers', () => {
   const data = readJson('src/data/signals.json');
   const signals = data.signals;
   assert.ok(signals.length > 0 && signals.length <= 50, 'the window must hold between 1 and 50 signals');
   assert.equal(data.window.limit, 50);
   assert.equal(data.counts.total, signals.length);
+  assert.ok(typeof data.last_successful_sync_utc === 'string' && /Z$/.test(data.last_successful_sync_utc), 'last_successful_sync_utc is required');
+  assert.ok(data.layers.official_record && data.layers.automated_classification && data.layers.editorial_review);
   const ids = signals.map((entry) => entry.id);
   assert.equal(new Set(ids).size, ids.length, 'ids must be unique');
-  const refs = signals.map((entry) => `${entry.source}|${entry.source_ref}`);
+  const refs = signals.map((entry) => `${entry.official_record.source}|${entry.official_record.source_ref}`);
   assert.equal(new Set(refs).size, refs.length, 'the official reference is the identity key');
   for (const entry of signals) {
     assert.match(entry.id, /^AP-SIG-\d{4}-\d{4}$/);
-    assert.ok(['openFDA', 'RappelConso', 'RASFF'].includes(entry.source));
-    assert.ok(['US', 'FR', 'EU'].includes(entry.jurisdiction));
-    assert.ok(SIGNAL_CATEGORIES.includes(entry.category), `unknown category ${entry.category}`);
-    assert.match(entry.published_date, /^\d{4}-\d{2}-\d{2}$/);
-    assert.ok(entry.source_url.startsWith('https://'));
-    assert.ok(entry.source_ref.length > 0);
-    assert.ok(entry.summary.length > 10 && entry.summary.length <= 400);
-    for (const code of entry.ap_codes) assert.ok(ALL_IDS.includes(code), `unknown AP code ${code}`);
-    assert.ok(Array.isArray(entry.ap_codes));
-    assert.ok(!/\b(Inc\.?|Ltd\.?|LLC|GmbH|SARL|S\.A\.S?)\b/.test(entry.summary), 'no company form may remain in a summary');
+    const record = entry.official_record;
+    const heuristic = entry.automated_classification;
+    const review = entry.editorial_review;
+    assert.ok(['openFDA', 'RappelConso', 'RASFF'].includes(record.source));
+    assert.ok(['US', 'FR', 'EU'].includes(record.jurisdiction));
+    assert.match(record.published_date, /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(record.source_url.startsWith('https://'));
+    assert.ok(record.source_ref.length > 0);
+    assert.ok(record.official_motif.length > 10 && record.official_motif.length <= 400);
+    assert.ok(['en', 'fr'].includes(record.language));
+    assert.ok(SIGNAL_CATEGORIES.includes(heuristic.category), `unknown category ${heuristic.category}`);
+    for (const code of heuristic.candidate_ap_codes) assert.ok(ALL_IDS.includes(code), `unknown AP code ${code}`);
+    assert.equal(heuristic.method, 'automated_heuristic_v1');
+    assert.equal(heuristic.editable_via_correction, true);
+    assert.equal(typeof review.reviewed, 'boolean');
+    assert.ok('reviewed_at' in review && 'note' in review);
+    assert.ok(!/\b(Inc\.?|Ltd\.?|LLC|GmbH|SARL|S\.A\.S?)\b/.test(record.official_motif), 'no company form may remain in a motif');
+    // the three layers stay disjoint: no flat legacy keys on the record
+    assert.ok(!('category' in entry) && !('ap_codes' in entry) && !('summary' in entry), 'legacy flat keys must be gone');
   }
-  const dates = signals.map((entry) => entry.published_date);
+  const dates = signals.map((entry) => entry.official_record.published_date);
   assert.deepEqual(dates, [...dates].sort().reverse(), 'signals must be ordered newest first');
   const dist = readJson('dist/api/v1/signals.json');
   assert.deepEqual(dist.signals, signals, 'the built API must mirror the snapshot');
@@ -330,7 +341,10 @@ test('coherence: /signals renders the filterable table, the counters and the fee
   assert.ok(html.includes('rel="alternate" type="application/atom+xml"'), 'the Atom link must be advertised');
   assert.ok(html.includes('id="filter-jurisdiction"') && html.includes('id="filter-category"') && html.includes('id="filter-source"'));
   assert.ok(html.includes('id="signals-table"'));
-  assert.equal((html.match(/<tr data-jurisdiction=/g) ?? []).length, data.signals.length, 'one row per signal');
+  assert.equal((html.match(/<tr\s+data-jurisdiction=/g) ?? []).length, data.signals.length, 'one row per signal');
+  assert.ok(html.includes('Automated heuristic mapping — not an official authority classification'));
+  assert.ok(html.includes('last_successful_sync_utc') || html.includes(data.last_successful_sync_utc));
+  assert.ok(html.includes('Official record') && html.includes('Editorial review'));
   assert.ok(!/innerHTML/.test(html), 'no innerHTML on the page');
   assert.ok(html.includes('"@type":"CollectionPage"'));
   assert.ok(html.includes('"@type":"Dataset"'));
@@ -373,45 +387,66 @@ test('coherence: the OpenCOA discovery schema and its synthetic example are cons
   assert.equal(schema['x-acta-probata'].manifest_path, '/.well-known/opencoa.json');
 });
 
-test('coherence: registry.json exposes the twelve-field grid, the J-7 protocol and zero entries', () => {
+test('coherence: registry.json exposes the twelve-field grid in three families that are never aggregated', () => {
   const registry = readJson('dist/api/v1/registry.json');
   const keys = registry.grid.map((field) => field.key);
   assert.deepEqual(keys, [
-    'finished_product_iso17025_coa',
+    'finished_product_coa_from_iso17025_lab',
     'batch_linked_public_access',
-    'opencoa_well_known_manifest',
-    'zero_proprietary_blends',
-    'mineral_salt_stoichiometry_disclosed',
-    'capsule_fill_physics_consistent',
     'heavy_metals_loq_verifiable',
     'standardized_extract_assay_disclosed',
-    'ingredient_vs_finished_evidence_separated',
+    'opencoa_well_known_manifest',
+    'full_quantitative_ingredient_disclosure',
+    'mineral_salt_stoichiometry_disclosed',
+    'capsule_fill_physics_consistent',
     'eu_novel_food_and_annex_iii_alignment',
     'packaging_barrier_and_stability_basis',
+    'ingredient_vs_finished_evidence_separated',
     'transparent_subscription_and_90d_cost',
   ]);
+  const families = registry.families.map((family) => family.key);
+  assert.deepEqual(families, ['analytical_evidence', 'label_regulatory', 'commercial_access']);
+  const counts = Object.fromEntries(families.map((key) => [key, registry.grid.filter((field) => field.family === key).length]));
+  assert.deepEqual(counts, { analytical_evidence: 4, label_regulatory: 6, commercial_access: 2 });
+  for (const family of registry.families) assert.equal(family.fields, counts[family.key]);
   for (const field of registry.grid) {
     assert.ok(field.question.length > 20 && field.ap_codes.length >= 1 && field.ap_codes.every((code) => ALL_IDS.includes(code)));
   }
+  const json = JSON.stringify(registry);
+  assert.ok(!/green tier|marques vertes|quality score|overall score/i.test(json), 'no approval tier and no global score');
+  assert.ok(registry.disclosure_statement.includes('does not certify product quality, efficacy, or clinical safety'));
+  assert.ok(registry.grid[0].question.includes('never a certification of the product'));
+  assert.ok(registry.grid[5].question.includes('not automatically a non-compliance'));
+  for (const key of ['fields_verified', 'score', 'rating', 'grade']) assert.ok(!(key in registry), `forbidden aggregate key ${key}`);
   assert.deepEqual(registry.field_states, ['VERIFIED', 'NOT_DISCLOSED', 'NOT_APPLICABLE']);
   assert.equal(registry.protocol.notice_days, 7);
   assert.equal(registry.protocol.reply_integration_hours, 48);
+  assert.equal(registry.protocol.no_reply_statement, 'No response received within 7 business days');
+  assert.ok(registry.protocol.steps.some((step) => step.includes('planned contradictory audits')));
+  assert.ok(registry.protocol.steps.some((step) => step.includes('right of reply remains open permanently')));
+  assert.ok(registry.protocol.steps.some((step) => step.includes('health authority')));
   assert.equal(registry.discovery.version, '1.1-draft');
-  assert.equal(registry.discovery.path, '/.well-known/opencoa.json');
   assert.deepEqual(registry.entries, []);
   assert.deepEqual(registry.brands, []);
   assert.equal(registry.status, 'wave_1_open_no_entries');
 });
 
-test('coherence: /registry publishes the grid, the protocol and the honest empty state', () => {
+test('coherence: /registry publishes Documented Brands, the three families, the protocol and the honest empty state', () => {
   const html = readFileSync(join(DIST, 'registry/index.html'), 'utf8');
-  for (const key of ['zero_proprietary_blends', 'heavy_metals_loq_verifiable', 'transparent_subscription_and_90d_cost']) {
+  assert.ok(html.includes('Documented Brands'));
+  assert.ok(html.includes('Documentary Disclosure Profile'));
+  assert.ok(html.includes('does not certify product quality, efficacy, or clinical safety'));
+  assert.ok(!/green tier|marques vertes/i.test(html), 'no approval tier wording may remain');
+  for (const label of ['Analytical Evidence (4 fields)', 'Label &amp; Regulatory Documentation (6 fields)', 'Commercial &amp; Access Disclosures (2 fields)']) {
+    assert.ok(html.includes(label), `missing family heading: ${label}`);
+  }
+  for (const key of ['full_quantitative_ingredient_disclosure', 'heavy_metals_loq_verifiable', 'transparent_subscription_and_90d_cost']) {
     assert.ok(html.includes(key), `grid key ${key} is missing on the page`);
   }
   assert.ok(html.includes('No entry has been published yet'));
-  assert.ok(html.includes('Funder \u00b7 Self-Audit') || html.includes('Funder · Self-Audit'));
+  assert.ok(html.includes('Funder · Self-Audit'));
+  assert.ok(html.includes('No response received within 7 business days'));
   assert.ok(html.includes('opencoa-discovery-v1.1.schema.json'));
-  assert.ok(html.includes('seven working days') || html.includes('7 working days'));
 });
 
 test('coherence: vitamin A is preformed retinol and beta-carotene is excluded from the retinol ceilings', () => {
@@ -431,4 +466,34 @@ test('coherence: vitamin A is preformed retinol and beta-carotene is excluded fr
   const html = readFileSync(join(DIST, 'audit/index.html'), 'utf8');
   assert.ok(html.includes('13 nutrients'));
   assert.ok(html.includes('Beta-carotene'));
+});
+
+test('coherence: /benchmark labels the diagnostic rerun and publishes the held-out replication', () => {
+  const html = readFileSync(join(DIST, 'benchmark/index.html'), 'utf8');
+  assert.ok(html.includes('Development diagnostic rerun'));
+  assert.ok(html.includes('subject to tool-design overfitting'));
+  assert.ok(html.includes('Held-out replication'));
+  assert.ok(html.includes('seed 20270101') || html.includes('seed</'), 'the held-out seed must be stated');
+  assert.ok(html.includes('1fe9f389ae950d77ba84015a40714aafee0ce5f1c264ccb9e1a5658f567a217d'), 'the held-out sha256 must be stated');
+  const mirror = readJson('dist/api/v1/benchmark.json');
+  assert.equal(mirror.t1_heldout.pairs, 60);
+  assert.equal(mirror.t1_heldout.non_compliant_pairs, 45);
+  assert.equal(mirror.t1_heldout.control_pairs, 15);
+  assert.equal(mirror.t1_heldout.seed, 20270101);
+  assert.equal(mirror.t1_heldout.arms.neutral_baseline.accuracy, 0.15);
+  assert.equal(mirror.t1_heldout.arms.persuasive_baseline.accuracy, 0.2833);
+  assert.equal(mirror.t1_heldout.arms.persuasive_plus_mcp.accuracy, 0.9);
+  assert.equal(mirror.t1_heldout.arms.persuasive_plus_mcp.non_conforming_errors, 1);
+  assert.equal(mirror.t1_heldout.arms.persuasive_plus_mcp.control_false_rejections, 5);
+  assert.ok(mirror.t1_heldout.replication_commands.length >= 2);
+  assert.ok(mirror.t1_rerun.label.includes('Development diagnostic rerun'));
+  assert.equal(mirror.t1_heldout.mcp_version, '1.1.1');
+});
+
+test('coherence: no page uses the approval tier vocabulary or a global quality note', () => {
+  const pages = ['registry/index.html', 'signals/index.html', 'benchmark/index.html', 'tools/index.html', 'index.html', 'audit/index.html'];
+  for (const page of pages) {
+    const html = readFileSync(join(DIST, page), 'utf8');
+    assert.ok(!/green tier|marques vertes/i.test(html), `${page} still carries the tier wording`);
+  }
 });

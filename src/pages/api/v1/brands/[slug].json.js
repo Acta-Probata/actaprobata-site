@@ -14,10 +14,16 @@ export function getStaticPaths() {
 export function GET({ props }) {
   const entry = props.entry;
   const fields = {};
+  const byFamily = {};
   for (const field of GRID_FIELDS) {
     const value = entry.fields?.[field.key] ?? {};
+    const state = FIELD_STATES.includes(value.state) ? value.state : 'NOT_DISCLOSED';
+    byFamily[field.family] = byFamily[field.family] ?? { fields: 0, verified: 0 };
+    byFamily[field.family].fields += 1;
+    if (state === 'VERIFIED') byFamily[field.family].verified += 1;
     fields[field.key] = {
-      state: FIELD_STATES.includes(value.state) ? value.state : 'NOT_DISCLOSED',
+      family: field.family,
+      state,
       proof_url: value.proof_url ?? null,
       verified_at: value.verified_at ?? null,
       ap_codes: field.ap_codes,
@@ -36,7 +42,7 @@ export function GET({ props }) {
     published_at: entry.published_at ?? null,
     right_of_reply: { notice_days: PROTOCOL.notice_days, integration_hours: PROTOCOL.reply_integration_hours, channel: PROTOCOL.channel },
     discovery: DISCOVERY,
-    fields_verified: Object.values(fields).filter((field) => field.state === 'VERIFIED').length,
+    fields_verified_by_family: byFamily,
     fields,
     right_of_reply_log: Array.isArray(entry.right_of_reply_log) ? entry.right_of_reply_log : [],
   };
