@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://actaprobata.org/schemas/opencoa-discovery-v1.1.schema.json",
+  "title": "OpenCOA discovery manifest (v1.1-draft)",
+  "description": "Decentralised discovery convention: a brand that publishes OpenCOA certificates exposes this manifest at https://<domain>/.well-known/opencoa.json. Each entry links a SKU and a batch number to the public certificate URL and its sha256. Acta Probata reads the manifest; it never stores credentials and adds no score.",
+  "type": "object",
+  "required": ["schema_version", "organization", "products"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.1-draft",
+      "description": "Version of this discovery convention."
+    },
+    "organization": {
+      "type": "object",
+      "required": ["name", "url"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "url": { "type": "string", "format": "uri", "pattern": "^https://" },
+        "contact_email": { "type": "string", "format": "email" }
+      }
+    },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "license": { "type": "string", "description": "SPDX identifier or URL of the licence of the manifest." },
+    "products": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 5000,
+      "items": {
+        "type": "object",
+        "required": ["sku", "batch_number", "opencoa_url", "sha256", "issued_at"],
+        "additionalProperties": false,
+        "properties": {
+          "sku": { "type": "string", "minLength": 1, "maxLength": 80 },
+          "product_name": { "type": "string", "minLength": 1, "maxLength": 200 },
+          "batch_number": { "type": "string", "minLength": 1, "maxLength": 80 },
+          "opencoa_url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://",
+            "description": "Public URL of the OpenCOA document for this batch."
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "description": "Lowercase hex sha256 of the OpenCOA document served at opencoa_url."
+          },
+          "issued_at": { "type": "string", "format": "date-time" },
+          "laboratory": { "type": "string", "maxLength": 120 },
+          "accreditation": { "type": "string", "maxLength": 60, "description": "Accreditation reference, for example ISO/IEC 17025." }
+        }
+      }
+    }
+  },
+  "x-acta-probata": {
+    "manifest_path": "/.well-known/opencoa.json",
+    "discovery": "https://actaprobata.org/standards/opencoa/",
+    "registry": "https://actaprobata.org/registry/",
+    "document_schema": "https://actaprobata.org/schemas/opencoa-v1.0.schema.json",
+    "status": "draft: 1.1-draft is published for comment; the 1.0 discovery convention covers the same fields without the optional laboratory and accreditation properties"
+  }
+}

@@ -14,9 +14,11 @@ interface Props {
   nodes?: Record<string, unknown>[];
   /** Extra origins appended to connect-src. Empty by default: every page keeps connect-src 'self'. */
   cspConnectExtra?: string;
+  /** Optional Atom/RSS feed advertised through <link rel="alternate">. */
+  feed?: string;
 }
 
-const { title, description, path, breadcrumbs = [], nodes = [], cspConnectExtra = '' } = Astro.props;
+const { title, description, path, breadcrumbs = [], nodes = [], cspConnectExtra = '', feed = '' } = Astro.props;
 
 const SITE = 'https://actaprobata.org';
 const canonical = `${SITE}${path}`;
@@ -79,6 +81,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {feed ? <link rel="alternate" type="application/atom+xml" title="Acta Probata Signals" href={feed} /> : null}
     <script type="application/ld+json" set:html={jsonLd}></script>
   </head>
   <body>
@@ -91,6 +94,8 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
           <a href="/taxonomy/">Taxonomy</a>
           <a href="/tools/">Tools</a>
           <a href="/benchmark/">Benchmark</a>
+          <a href="/signals/">Signals</a>
+          <a href="/registry/">Registry</a>
         </nav>
       </div>
     </header>
@@ -136,7 +141,8 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
           <a href="/stability-calc/">Stability Screening Calculator</a> · <a href="/api/v1/index.json">Static API</a>
         </p>
         <p>
-          Benchmark: <a href="/benchmark/">Empirical evaluation</a> · <a href="/api/v1/benchmark.json">benchmark.json</a>
+          Benchmark: <a href="/benchmark/">Empirical evaluation</a> · <a href="/api/v1/benchmark.json">benchmark.json</a><br />
+          Regulatory signals: <a href="/signals/">/signals</a> · <a href="/signals/feed.xml">Atom feed</a> · Brand registry: <a href="/registry/">/registry</a>
         </p>
         <p>
           Governance: <a href="/corrections-log/">Public Correction Log</a> ·

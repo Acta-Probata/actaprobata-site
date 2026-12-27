@@ -1,0 +1,866 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-27T22:55:00Z",
+  "window": {
+    "limit": 50,
+    "since": "2025-11-02"
+  },
+  "redaction": "Firm and brand names present in the official record are replaced by [withheld]; the official reference number and the official URL are kept so the record stays verifiable.",
+  "fields": {
+    "id": "immutable identifier AP-SIG-YYYY-xxxx",
+    "source": "openFDA | RappelConso",
+    "source_ref": "official recall or notice number",
+    "source_url": "official record URL",
+    "published_date": "ISO date of the official publication",
+    "jurisdiction": "US | FR | EU",
+    "category": "undeclared_api | heavy_metals | microbiological | unauthorized_novel_food | allergen_labeling | other",
+    "ap_codes": "AP-M specifications concerned by the motif",
+    "summary": "factual sentence built from the official motif, verbatim language of the source"
+  },
+  "sources": [
+    {
+      "id": "openFDA",
+      "name": "openFDA Food Enforcement (U.S. Food and Drug Administration)",
+      "jurisdiction": "US",
+      "endpoint": "https://api.fda.gov/food/enforcement.json",
+      "open_json_feed": true,
+      "status": "ok"
+    },
+    {
+      "id": "RappelConso",
+      "name": "RappelConso (DGCCRF, data.economie.gouv.fr)",
+      "jurisdiction": "FR",
+      "endpoint": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/rappelconso-v2-gtin-espaces/records",
+      "open_json_feed": true,
+      "status": "ok"
+    },
+    {
+      "id": "RASFF",
+      "name": "RASFF Window (European Commission)",
+      "jurisdiction": "EU",
+      "endpoint": "https://webgate.ec.europa.eu/rasff-window/screen/search",
+      "open_json_feed": false,
+      "status": "unreachable",
+      "note": "The European Commission RASFF Window exposes a session-based search screen and no open JSON feed; no scraping is performed and no signal is derived from it."
+    }
+  ],
+  "counts": {
+    "total": 50,
+    "by_jurisdiction": {
+      "US": 30,
+      "FR": 20
+    },
+    "by_category": {
+      "other": 15,
+      "allergen_labeling": 11,
+      "undeclared_api": 11,
+      "microbiological": 10,
+      "heavy_metals": 2,
+      "unauthorized_novel_food": 1
+    },
+    "by_source": {
+      "openFDA": 30,
+      "RappelConso": 20
+    },
+    "by_ap_code": {
+      "AP-M17": 32,
+      "AP-M05": 12,
+      "AP-M33": 12,
+      "AP-M36": 1
+    }
+  },
+  "signals": [
+    {
+      "id": "AP-SIG-2026-0050",
+      "first_seen": "2026-12-27",
+      "source": "openFDA",
+      "source_ref": "H-0289-2027",
+      "source_url": "https://api.fda.gov/food/enforcement.json?search=recall_number:%22H-0289-2027%22",
+      "published_date": "2026-12-16",
+      "jurisdiction": "US",
+      "category": "allergen_labeling",
+      "ap_codes": [
+        "AP-M17"
+      ],
+      "summary": "FDA enforcement report H-0289-2027 (Class III): Calcium stearate and sucralose are not listed in the ingredients statement.",
+      "summary_language": "en",
+      "official_motif": "Calcium stearate and sucralose are not listed in the ingredients statement."
+    },
+    {
+      "id": "AP-SIG-2026-0049",
+      "first_seen": "2026-12-27",
+      "source": "openFDA",
+      "source_ref": "H-0230-2027",
+      "source_url": "https://api.fda.gov/food/enforcement.json?search=recall_number:%22H-0230-2027%22",
+      "published_date": "2026-11-25",
+      "jurisdiction": "US",
+      "category": "allergen_labeling",
+      "ap_codes": [
+        "AP-M17"
+      ],
+      "summary": "FDA enforcement report H-0230-2027 (Class I): Dietary supplement contains undeclared Milk",
+      "summary_language": "en",
+      "official_motif": "Dietary supplement contains undeclared Milk"
+    },
+    {
+      "id": "AP-SIG-2026-0048",
+      "first_seen": "2026-12-27",
+      "source": "openFDA",
+      "source_ref": "H-0214-2027",
+      "source_url": "https://api.fda.gov/food/enforcement.json?search=recall_number:%22H-0214-2027%22",
+      "published_date": "2026-11-25",
+      "jurisdiction": "US",
+      "category": "other",
+      "ap_codes": [],
+      "summary": "FDA enforcement report H-0214-2027 (Class I): Products appear to contain toxic yellow oleander",
+      "summary_language": "en",
+      "official_motif": "Products appear to contain toxic yellow oleander"
+    },
+    {
+      "id": "AP-SIG-2026-0047",
+      "first_seen": "2026-12-27",
+      "source": "openFDA",
+      "source_ref": "H-0213-2027",
+      "source_url": "https://api.fda.gov/food/enforcement.json?search=recall_number:%22H-0213-2027%22",
+      "published_date": "2026-11-25",
+      "jurisdiction": "US",
+      "category": "allergen_labeling",
+      "ap_codes": [
+        "AP-M17"
+      ],
+      "summary": "FDA enforcement report H-0213-2027 (Class I): Undeclared allergen ingredient (Milk)",
+      "summary_language": "en",
+      "official_motif": "Undeclared allergen ingredient (Milk)"
+    },
+    {
+      "id": "AP-SIG-2026-0046",
+      "first_seen": "2026-12-27",
+      "source": "openFDA",
+      "source_ref": "H-0204-2027",
+      "source_url": "https://api.fda.gov/food/enforcement.json?search=recall_number:%22H-0204-2027%22",
+      "published_date": "2026-11-11",
+      "jurisdiction": "US",
+      "category": "microbiological",
+      "ap_codes": [
+        "AP-M05",
+        "AP-M17"
+      ],
+      "summary": "FDA enforcement report H-0204-2027 (Class I): Possible Salmonella contamination.",
+      "summary_language": "en",
+      "official_motif": "Possible Salmonella contamination."
+    },
+    {
+      "id": "AP-SIG-2026-0045",
+      "first_seen": "2026-12-27",
+      "source": "openFDA",
+      "source_ref": "H-0170-2027",
+      "source_url": "https://api.fda.gov/food/enforcement.json?search=recall_number:%22H-0170-2027%22",
+      "published_date": "2026-10-28",
+      "jurisdiction": "US",
+      "category": "allergen_labeling",
+      "ap_codes": [
+        "AP-M17"
+      ],
+      "summary": "FDA enforcement report H-0170-2027 (Class II): The product is mislabeled and fails to declare fish oil.",
+      "summary_language": "en",
+      "official_motif": "The product is mislabeled and fails to declare fish oil."
+    },
+    {
+      "id": "AP-SIG-2026-0044",
+      "first_seen": "2026-12-27",
+      "source": "openFDA",
+      "source_ref": "H-0168-2027",
+      "source_url": "https://api.fda.gov/food/enforcement.json?search=recall_number:%22H-0168-2027%22",
+      "published_date": "2026-10-28",
+      "jurisdiction": "US",
+      "category": "other",
+      "ap_codes": [],
+      "summary": "FDA enforcement report H-0168-2027 (Class II): Adulterated (elevated levels of alcohol) infant dietary supplement",
+      "summary_language": "en",
+      "official_motif": "Adulterated (elevated levels of alcohol) infant dietary supplement"
+    },
+    {
+      "id": "AP-SIG-2026-0043",
+      "first_seen": "2026-12-27",
+      "source": "openFDA",
+      "source_ref": "H-1401-2026",
+      "source_url": "https://api.fda.gov/food/enforcement.json?search=recall_number:%22H-1401-2026%22",
+      "published_date": "2026-10-07",
+      "jurisdiction": "US",
+      "category": "allergen_labeling",
+      "ap_codes": [
+        "AP-M17"
+      ],
+      "summary": "FDA enforcement report H-1401-2026 (Class II): Undeclared shellfish (crab shell): source of ingredient Glucosamine sulfate",
+      "summary_language": "en",
+      "official_motif": "Undeclared shellfish (crab shell): source of ingredient Glucosamine sulfate"
+    },
+    {
+      "id": "AP-SIG-2026-0042",
+      "first_seen": "2026-12-27",
+      "source": "openFDA",
+      "source_ref": "H-0006-2027",
+      "source_url": "https://api.fda.gov/food/enforcement.json?search=recall_number:%22H-0006-2027%22",
+      "published_date": "2026-09-23",
+      "jurisdiction": "US",
+      "category": "undeclared_api",
+      "ap_codes": [
+        "AP-M17",
+        "AP-M33"
+      ],
+      "summary": "FDA enforcement report H-0006-2027 (Class I): FDA discovered presence of 1,3-dimethylamylamine (DMAA) in the product during product testing.",
+      "summary_language": "en",
+      "official_motif": "FDA discovered presence of 1,3-dimethylamylamine (DMAA) in the product during product testing."
+    },
+    {
+      "id": "AP-SIG-2026-0041",
+      "first_seen": "2026-12-27",
+      "source": "openFDA",
+      "source_ref": "H-0005-2027",
+      "source_url": "https://api.fda.gov/food/enforcement.json?search=recall_number:%22H-0005-2027%22",
+      "published_date": "2026-09-23",
+      "jurisdiction": "US",
+      "category": "undeclared_api",
+      "ap_codes": [
+        "AP-M17",
+        "AP-M33"
+      ],
+      "summary": "FDA enforcement report H-0005-2027 (Class I): FDA discovered presence of 1,3-dimethylamylamine (DMAA) in the product during product testing.",
+      "summary_language": "en",
+      "official_motif": "FDA discovered presence of 1,3-dimethylamylamine (DMAA) in the product during product testing."
+    },
+    {
+      "id": "AP-SIG-2026-0040",
+      "first_seen": "2026-12-27",
+      "source": "openFDA",
+      "source_ref": "H-0004-2027",
+      "source_url": "https://api.fda.gov/food/enforcement.json?search=recall_number:%22H-0004-2027%22",
+      "published_date": "2026-09-23",
+      "jurisdiction": "US",
+      "category": "undeclared_api",
+      "ap_codes": [
+        "AP-M17",
+        "AP-M33"
+      ],
+      "summary": "FDA enforcement report H-0004-2027 (Class I): FDA discovered presence of 1,3-dimethylamylamine (DMAA) in the product during product testing.",
+      "summary_language": "en",
+      "official_motif": "FDA discovered presence of 1,3-dimethylamylamine (DMAA) in the product during product testing."
+    },
+    {
+      "id": "AP-SIG-2026-0039",
+      "first_seen": "2026-12-27",
+      "source": "RappelConso",
+      "source_ref": "2026-09-0203",
+      "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/23583/interne",
+      "published_date": "2026-09-22",
+      "jurisdiction": "FR",
+      "category": "undeclared_api",
+      "ap_codes": [
+        "AP-M17",
+        "AP-M33"
+      ],
+      "summary": "DGCCRF RappelConso notice 2026-09-0203 (volontaire (sans arrêté préfectoral)): Composition contenant une plante absente de la liste des plantes autorisées, à hauteur de 10g/l. — présence de substance interdite",
+      "summary_language": "fr",
+      "official_motif": "Composition contenant une plante absente de la liste des plantes autorisées, à hauteur de 10g/l. — présence de substance interdite"
+    },
+    {
+      "id": "AP-SIG-2026-0038",
+      "first_seen": "2026-12-27",
+      "source": "RappelConso",
+      "source_ref": "2026-09-0117",
+      "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/23492/interne",
+      "published_date": "2026-09-10",
+      "jurisdiction": "FR",
+      "category": "unauthorized_novel_food",
+      "ap_codes": [
+        "AP-M33",
+        "AP-M36"
+      ],
+      "summary": "DGCCRF RappelConso notice 2026-09-0117 (volontaire (sans arrêté préfectoral)): Non conformité des produits dù à un taux de thc trop élevé conduisant à un dépassement de la dose de référence aiguë en delta 9 thc — autres contaminants chimiques",
+      "summary_language": "fr",
+      "official_motif": "Non conformité des produits dù à un taux de thc trop élevé conduisant à un dépassement de la dose de référence aiguë en delta 9 thc — autres contaminants chimiques"
+    },
+    {
+      "id": "AP-SIG-2026-0037",
+      "first_seen": "2026-12-27",
+      "source": "RappelConso",
+      "source_ref": "2026-09-0066",
+      "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/23439/interne",
+      "published_date": "2026-09-03",
+      "jurisdiction": "FR",
+      "category": "other",
+      "ap_codes": [],
+      "summary": "DGCCRF RappelConso notice 2026-09-0066 (volontaire (sans arrêté préfectoral)): Suite à un contrôle ecocert de la matière première, le lot de [withheld] cbbg1976 utilisé n’est pas conforme à cause d’un dépassement du seuil en anthraquinone — dépassement des limites autorisées de pesticides",
+      "summary_language": "fr",
+      "official_motif": "Suite à un contrôle ecocert de la matière première, le lot de [withheld] cbbg1976 utilisé n’est pas conforme à cause d’un dépassement du seuil en anthraquinone — dépassement des limites autorisées de pesticides"
+    },
+    {
+      "id": "AP-SIG-2026-0036",
+      "first_seen": "2026-12-27",
+      "source": "openFDA",
+      "source_ref": "H-1263-2026",
+      "source_url": "https://api.fda.gov/food/enforcement.json?search=recall_number:%22H-1263-2026%22",
+      "published_date": "2026-09-02",
+      "jurisdiction": "US",
+      "category": "undeclared_api",
+      "ap_codes": [
+        "AP-M17",
+        "AP-M33"
+      ],
+      "summary": "FDA enforcement report H-1263-2026 (Class I): The product contains 1,4-DMAA, Phenylethylamine and Phenibut.",
+      "summary_language": "en",
+      "official_motif": "The product contains 1,4-DMAA, Phenylethylamine and Phenibut."
+    },
+    {
+      "id": "AP-SIG-2026-0035",
+      "first_seen": "2026-12-27",
+      "source": "RappelConso",
+      "source_ref": "2026-08-0161",
+      "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/23269/interne",
+      "published_date": "2026-08-19",
+      "jurisdiction": "FR",
+      "category": "undeclared_api",
+      "ap_codes": [
+        "AP-M17",
+        "AP-M33"
+      ],
+      "summary": "DGCCRF RappelConso notice 2026-08-0161 (imposé par arrêté préfectoral): Présence de cuivre, de molybdène et de sulfate. — présence de substance interdite",
+      "summary_language": "fr",
+      "official_motif": "Présence de cuivre, de molybdène et de sulfate. — présence de substance interdite"
+    },
+    {
+      "id": "AP-SIG-2026-0034",
+      "first_seen": "2026-12-27",
+      "source": "RappelConso",
+      "source_ref": "2026-08-0160",
+      "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/23268/interne",
+      "published_date": "2026-08-19",
+      "jurisdiction": "FR",
+      "category": "undeclared_api",
+      "ap_codes": [
+        "AP-M17",
+        "AP-M33"
+      ],
+      "summary": "DGCCRF RappelConso notice 2026-08-0160 (imposé par arrêté préfectoral): Présence de cuivre, de molybdène et de sulfate. — présence de substance interdite",
+      "summary_language": "fr",
+      "official_motif": "Présence de cuivre, de molybdène et de sulfate. — présence de substance interdite"
+    },
+    {
+      "id": "AP-SIG-2026-0033",
+      "first_seen": "2026-12-27",
+      "source": "RappelConso",
+      "source_ref": "2026-08-0159",
+      "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/23267/interne",
+      "published_date": "2026-08-19",
+      "jurisdiction": "FR",
+      "category": "undeclared_api",
+      "ap_codes": [
+        "AP-M17",
+        "AP-M33"
+      ],
+      "summary": "DGCCRF RappelConso notice 2026-08-0159 (imposé par arrêté préfectoral): Présence de cuivre, de molybdène et de sulfate. — présence de substance interdite",
+      "summary_language": "fr",
+      "official_motif": "Présence de cuivre, de molybdène et de sulfate. — présence de substance interdite"
+    },
+    {
+      "id": "AP-SIG-2026-0032",
+      "first_seen": "2026-12-27",
+      "source": "openFDA",
+      "source_ref": "H-1222-2026",
+      "source_url": "https://api.fda.gov/food/enforcement.json?search=recall_number:%22H-1222-2026%22",
+      "published_date": "2026-08-12",
+      "jurisdiction": "US",
+      "category": "microbiological",
+      "ap_codes": [
+        "AP-M05",
+        "AP-M17"
+      ],
+      "summary": "FDA enforcement report H-1222-2026 (Class I): Possible Salmonella in Moringa Leaf Powder product.",
+      "summary_language": "en",
+      "official_motif": "Possible Salmonella in Moringa Leaf Powder product."
+    },
+    {
+      "id": "AP-SIG-2026-0031",
+      "first_seen": "2026-12-27",
+      "source": "openFDA",
+      "source_ref": "H-1190-2026",
+      "source_url": "https://api.fda.gov/food/enforcement.json?search=recall_number:%22H-1190-2026%22",
+      "published_date": "2026-08-05",
+      "jurisdiction": "US",
+      "category": "other",
+      "ap_codes": [],
+      "summary": "FDA enforcement report H-1190-2026 (Class II): Firm's finished product label does not declare the source of marine collagen which was determined to be fish.",
+      "summary_language": "en",
+      "official_motif": "Firm's finished product label does not declare the source of marine collagen which was determined to be fish."
+    },
+    {
+      "id": "AP-SIG-2026-0030",
+      "first_seen": "2026-12-27",
+      "source": "openFDA",
+      "source_ref": "H-1185-2026",
+      "source_url": "https://api.fda.gov/food/enforcement.json?search=recall_number:%22H-1185-2026%22",
+      "published_date": "2026-07-29",
+      "jurisdiction": "US",
+      "category": "microbiological",
+      "ap_codes": [
+        "AP-M05",
+        "AP-M17"
+      ],
+      "summary": "FDA enforcement report H-1185-2026 (Class I): Contaminated with Salmonella",
+      "summary_language": "en",
+      "official_motif": "Contaminated with Salmonella"
+    },
+    {
+      "id": "AP-SIG-2026-0029",
+      "first_seen": "2026-12-27",
+      "source": "openFDA",
+      "source_ref": "H-1178-2026",
+      "source_url": "https://api.fda.gov/food/enforcement.json?search=recall_number:%22H-1178-2026%22",
+      "published_date": "2026-07-29",
+      "jurisdiction": "US",
+      "category": "undeclared_api",
+      "ap_codes": [
+        "AP-M17",
+        "AP-M33"
+      ],
+      "summary": "FDA enforcement report H-1178-2026 (Class I): FDA analysis revealed the presence of unapproved ingredients including tianeptine, 1,4 DMAA, and aniracetam.",
+      "summary_language": "en",
+      "official_motif": "FDA analysis revealed the presence of unapproved ingredients including tianeptine, 1,4 DMAA, and aniracetam."
+    },
+    {
+      "id": "AP-SIG-2026-0028",
+      "first_seen": "2026-12-27",
+      "source": "openFDA",
+      "source_ref": "H-1135-2026",
+      "source_url": "https://api.fda.gov/food/enforcement.json?search=recall_number:%22H-1135-2026%22",
+      "published_date": "2026-07-08",
+      "jurisdiction": "US",
+      "category": "allergen_labeling",
+      "ap_codes": [
+        "AP-M17"
+      ],
+      "summary": "FDA enforcement report H-1135-2026 (Class II): Dietary supplement product Vista MAX contains undeclared Yellow#5.",
+      "summary_language": "en",
+      "official_motif": "Dietary supplement product Vista MAX contains undeclared Yellow#5."
+    },
+    {
+      "id": "AP-SIG-2026-0027",
+      "first_seen": "2026-12-27",
+      "source": "openFDA",
+      "source_ref": "H-1134-2026",
+      "source_url": "https://api.fda.gov/food/enforcement.json?search=recall_number:%22H-1134-2026%22",
+      "published_date": "2026-07-08",
+      "jurisdiction": "US",
+      "category": "allergen_labeling",
+      "ap_codes": [
+        "AP-M17"
+      ],
+      "summary": "FDA enforcement report H-1134-2026 (Class II): Dietary supplement product Ocular Plus contains undeclared Yellow#5.",
+      "summary_language": "en",
+      "official_motif": "Dietary supplement product Ocular Plus contains undeclared Yellow#5."
+    },
+    {
+      "id": "AP-SIG-2026-0026",
+      "first_seen": "2026-12-27",
+      "source": "openFDA",
+      "source_ref": "H-1128-2026",
+      "source_url": "https://api.fda.gov/food/enforcement.json?search=recall_number:%22H-1128-2026%22",
+      "published_date": "2026-07-08",
+      "jurisdiction": "US",
+      "category": "microbiological",
+      "ap_codes": [
+        "AP-M05",
+        "AP-M17"
+      ],
+      "summary": "FDA enforcement report H-1128-2026 (Class I): Product may be contaminated with Salmonella Typhimurium",
+      "summary_language": "en",
+      "official_motif": "Product may be contaminated with Salmonella Typhimurium"
+    },
+    {
+      "id": "AP-SIG-2026-0025",
+      "first_seen": "2026-12-27",
+      "source": "RappelConso",
+      "source_ref": "2026-07-0016",
+      "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/22708/interne",
+      "published_date": "2026-07-02",
+      "jurisdiction": "FR",
+      "category": "other",
+      "ap_codes": [],
+      "summary": "DGCCRF RappelConso notice 2026-07-0016 (volontaire (sans arrêté préfectoral)): Cuillère doseuse non conforme au niveau de la quantité délivrée — défaut de fabrication, défaut d'étanchéité (ex: micro fuites, thermoscellage défectueux) ou anomalies de conditionnement",
+      "summary_language": "fr",
+      "official_motif": "Cuillère doseuse non conforme au niveau de la quantité délivrée — défaut de fabrication, défaut d'étanchéité (ex: micro fuites, thermoscellage défectueux) ou anomalies de conditionnement"
+    },
+    {
+      "id": "AP-SIG-2026-0024",
+      "first_seen": "2026-12-27",
+      "source": "RappelConso",
+      "source_ref": "2026-06-0186",
+      "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/22616/interne",
+      "published_date": "2026-06-22",
+      "jurisdiction": "FR",
+      "category": "allergen_labeling",
+      "ap_codes": [
+        "AP-M17"
+      ],
+      "summary": "DGCCRF RappelConso notice 2026-06-0186 (volontaire (sans arrêté préfectoral)): Absence de mention sur l'étiquetage :  contient naturellement des sulfites . ¤notre fournisseur vient de nous avertir que la poudre d’ail contient naturellement des sulfites et qu'il convient d'inscrire cette mention sur l'étiquetage. — substances allergisantes non déclarées",
+      "summary_language": "fr",
+      "official_motif": "Absence de mention sur l'étiquetage :  contient naturellement des sulfites . ¤notre fournisseur vient de nous avertir que la poudre d’ail contient naturellement des sulfites et qu'il convient d'inscrire cette mention sur l'étiquetage. — substances allergisantes non déclarées"
+    },
+    {
+      "id": "AP-SIG-2026-0023",
+      "first_seen": "2026-12-27",
+      "source": "openFDA",
+      "source_ref": "H-1109-2026",
+      "source_url": "https://api.fda.gov/food/enforcement.json?search=recall_number:%22H-1109-2026%22",
+      "published_date": "2026-06-17",
+      "jurisdiction": "US",
+      "category": "other",
+      "ap_codes": [],
+      "summary": "FDA enforcement report H-1109-2026 (Class II): Premature lipid oxidation causing quality issue potentially causing product to have an off odor and bitter taste.",
+      "summary_language": "en",
+      "official_motif": "Premature lipid oxidation causing quality issue potentially causing product to have an off odor and bitter taste."
+    },
+    {
+      "id": "AP-SIG-2026-0022",
+      "first_seen": "2026-12-27",
+      "source": "openFDA",
+      "source_ref": "H-0942-2026",
+      "source_url": "https://api.fda.gov/food/enforcement.json?search=recall_number:%22H-0942-2026%22",
+      "published_date": "2026-06-17",
+      "jurisdiction": "US",
+      "category": "microbiological",
+      "ap_codes": [
+        "AP-M05",
+        "AP-M17"
+      ],
+      "summary": "FDA enforcement report H-0942-2026 (Class I): Product may be contaminated with Salmonella.",
+      "summary_language": "en",
+      "official_motif": "Product may be contaminated with Salmonella."
+    },
+    {
+      "id": "AP-SIG-2026-0021",
+      "first_seen": "2026-12-27",
+      "source": "RappelConso",
+      "source_ref": "2026-06-0098",
+      "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/22527/interne",
+      "published_date": "2026-06-11",
+      "jurisdiction": "FR",
+      "category": "allergen_labeling",
+      "ap_codes": [
+        "AP-M17"
+      ],
+      "summary": "DGCCRF RappelConso notice 2026-06-0098 (volontaire (sans arrêté préfectoral)): Absence de la présence de sulfites sur l'étiquetage — substances allergisantes non déclarées",
+      "summary_language": "fr",
+      "official_motif": "Absence de la présence de sulfites sur l'étiquetage — substances allergisantes non déclarées"
+    },
+    {
+      "id": "AP-SIG-2026-0020",
+      "first_seen": "2026-12-27",
+      "source": "openFDA",
+      "source_ref": "H-0892-2026",
+      "source_url": "https://api.fda.gov/food/enforcement.json?search=recall_number:%22H-0892-2026%22",
+      "published_date": "2026-06-10",
+      "jurisdiction": "US",
+      "category": "other",
+      "ap_codes": [],
+      "summary": "FDA enforcement report H-0892-2026 (Class III): Product does not meet label claim for Vitamin E.",
+      "summary_language": "en",
+      "official_motif": "Product does not meet label claim for Vitamin E."
+    },
+    {
+      "id": "AP-SIG-2026-0019",
+      "first_seen": "2026-12-27",
+      "source": "RappelConso",
+      "source_ref": "2026-06-0013",
+      "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/22438/interne",
+      "published_date": "2026-06-01",
+      "jurisdiction": "FR",
+      "category": "allergen_labeling",
+      "ap_codes": [
+        "AP-M17"
+      ],
+      "summary": "DGCCRF RappelConso notice 2026-06-0013 (volontaire (sans arrêté préfectoral)): Présence d'un allergène non déclarée : soja — substances allergisantes non déclarées",
+      "summary_language": "fr",
+      "official_motif": "Présence d'un allergène non déclarée : soja — substances allergisantes non déclarées"
+    },
+    {
+      "id": "AP-SIG-2026-0018",
+      "first_seen": "2026-12-27",
+      "source": "openFDA",
+      "source_ref": "H-0809-2026",
+      "source_url": "https://api.fda.gov/food/enforcement.json?search=recall_number:%22H-0809-2026%22",
+      "published_date": "2026-05-27",
+      "jurisdiction": "US",
+      "category": "other",
+      "ap_codes": [],
+      "summary": "FDA enforcement report H-0809-2026 (Class II): Foreign object: black particulate matter",
+      "summary_language": "en",
+      "official_motif": "Foreign object: black particulate matter"
+    },
+    {
+      "id": "AP-SIG-2026-0017",
+      "first_seen": "2026-12-27",
+      "source": "RappelConso",
+      "source_ref": "2026-05-0141",
+      "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/22327/interne",
+      "published_date": "2026-05-21",
+      "jurisdiction": "FR",
+      "category": "microbiological",
+      "ap_codes": [
+        "AP-M05",
+        "AP-M17"
+      ],
+      "summary": "DGCCRF RappelConso notice 2026-05-0141 (volontaire (sans arrêté préfectoral)): Présence possible de salmonella — salmonella spp (agent responsable de la salmonellose)",
+      "summary_language": "fr",
+      "official_motif": "Présence possible de salmonella — salmonella spp (agent responsable de la salmonellose)"
+    },
+    {
+      "id": "AP-SIG-2026-0016",
+      "first_seen": "2026-12-27",
+      "source": "RappelConso",
+      "source_ref": "2026-05-0108",
+      "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/22291/interne",
+      "published_date": "2026-05-18",
+      "jurisdiction": "FR",
+      "category": "microbiological",
+      "ap_codes": [
+        "AP-M05",
+        "AP-M17"
+      ],
+      "summary": "DGCCRF RappelConso notice 2026-05-0108 (volontaire (sans arrêté préfectoral)): Présence possible de salmonella — salmonella spp (agent responsable de la salmonellose)",
+      "summary_language": "fr",
+      "official_motif": "Présence possible de salmonella — salmonella spp (agent responsable de la salmonellose)"
+    },
+    {
+      "id": "AP-SIG-2026-0015",
+      "first_seen": "2026-12-27",
+      "source": "RappelConso",
+      "source_ref": "2026-05-0046",
+      "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/22226/interne",
+      "published_date": "2026-05-11",
+      "jurisdiction": "FR",
+      "category": "other",
+      "ap_codes": [],
+      "summary": "DGCCRF RappelConso notice 2026-05-0046 (volontaire (sans arrêté préfectoral)): Teneur en vitamine d supérieure à la valeur indiquée — autre risque",
+      "summary_language": "fr",
+      "official_motif": "Teneur en vitamine d supérieure à la valeur indiquée — autre risque"
+    },
+    {
+      "id": "AP-SIG-2026-0014",
+      "first_seen": "2026-12-27",
+      "source": "RappelConso",
+      "source_ref": "2026-04-0296",
+      "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/22136/interne",
+      "published_date": "2026-05-11",
+      "jurisdiction": "FR",
+      "category": "other",
+      "ap_codes": [],
+      "summary": "DGCCRF RappelConso notice 2026-04-0296 (volontaire (sans arrêté préfectoral)): Taux de caféine trop élevé risques encourus par le consommateur — autre risque",
+      "summary_language": "fr",
+      "official_motif": "Taux de caféine trop élevé risques encourus par le consommateur — autre risque"
+    },
+    {
+      "id": "AP-SIG-2026-0013",
+      "first_seen": "2026-12-27",
+      "source": "RappelConso",
+      "source_ref": "2026-05-0011",
+      "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/22188/interne",
+      "published_date": "2026-05-05",
+      "jurisdiction": "FR",
+      "category": "microbiological",
+      "ap_codes": [
+        "AP-M05",
+        "AP-M17"
+      ],
+      "summary": "DGCCRF RappelConso notice 2026-05-0011 (volontaire (sans arrêté préfectoral)): Présence possible de salmonella — salmonella spp (agent responsable de la salmonellose)",
+      "summary_language": "fr",
+      "official_motif": "Présence possible de salmonella — salmonella spp (agent responsable de la salmonellose)"
+    },
+    {
+      "id": "AP-SIG-2026-0012",
+      "first_seen": "2026-12-27",
+      "source": "RappelConso",
+      "source_ref": "2026-04-0229",
+      "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/22062/interne",
+      "published_date": "2026-04-20",
+      "jurisdiction": "FR",
+      "category": "undeclared_api",
+      "ap_codes": [
+        "AP-M17",
+        "AP-M33"
+      ],
+      "summary": "DGCCRF RappelConso notice 2026-04-0229 (volontaire (sans arrêté préfectoral)): Complément alimentaire non autorisé en france, du à la présence de dmae (dimethylaminoethanol). — présence de substance interdite",
+      "summary_language": "fr",
+      "official_motif": "Complément alimentaire non autorisé en france, du à la présence de dmae (dimethylaminoethanol). — présence de substance interdite"
+    },
+    {
+      "id": "AP-SIG-2026-0011",
+      "first_seen": "2026-12-27",
+      "source": "RappelConso",
+      "source_ref": "2026-03-0355",
+      "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/21811/interne",
+      "published_date": "2026-04-09",
+      "jurisdiction": "FR",
+      "category": "heavy_metals",
+      "ap_codes": [
+        "AP-M05"
+      ],
+      "summary": "DGCCRF RappelConso notice 2026-03-0355 (volontaire (sans arrêté préfectoral)): Détection d'une quantité anormale de plomb dans une matière première contenue dans ce produit — eléments traces métalliques (métaux lourds : plomb, mercure, cadmium..)",
+      "summary_language": "fr",
+      "official_motif": "Détection d'une quantité anormale de plomb dans une matière première contenue dans ce produit — eléments traces métalliques (métaux lourds : plomb, mercure, cadmium..)"
+    },
+    {
+      "id": "AP-SIG-2026-0010",
+      "first_seen": "2026-12-27",
+      "source": "openFDA",
+      "source_ref": "H-0660-2026",
+      "source_url": "https://api.fda.gov/food/enforcement.json?search=recall_number:%22H-0660-2026%22",
+      "published_date": "2026-04-08",
+      "jurisdiction": "US",
+      "category": "other",
+      "ap_codes": [],
+      "summary": "FDA enforcement report H-0660-2026 (Class II): Product is potentially under-processed.",
+      "summary_language": "en",
+      "official_motif": "Product is potentially under-processed."
+    },
+    {
+      "id": "AP-SIG-2026-0009",
+      "first_seen": "2026-12-27",
+      "source": "openFDA",
+      "source_ref": "H-0647-2026",
+      "source_url": "https://api.fda.gov/food/enforcement.json?search=recall_number:%22H-0647-2026%22",
+      "published_date": "2026-04-01",
+      "jurisdiction": "US",
+      "category": "other",
+      "ap_codes": [],
+      "summary": "FDA enforcement report H-0647-2026 (Class I): Product contains yellow oleander",
+      "summary_language": "en",
+      "official_motif": "Product contains yellow oleander"
+    },
+    {
+      "id": "AP-SIG-2026-0008",
+      "first_seen": "2026-12-27",
+      "source": "RappelConso",
+      "source_ref": "2026-03-0356",
+      "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/21812/interne",
+      "published_date": "2026-03-30",
+      "jurisdiction": "FR",
+      "category": "heavy_metals",
+      "ap_codes": [
+        "AP-M05"
+      ],
+      "summary": "DGCCRF RappelConso notice 2026-03-0356 (volontaire (sans arrêté préfectoral)): Détection d'une quantité anormale de plomb dans une matière première contenue dans ce produit — eléments traces métalliques (métaux lourds : plomb, mercure, cadmium..)",
+      "summary_language": "fr",
+      "official_motif": "Détection d'une quantité anormale de plomb dans une matière première contenue dans ce produit — eléments traces métalliques (métaux lourds : plomb, mercure, cadmium..)"
+    },
+    {
+      "id": "AP-SIG-2026-0007",
+      "first_seen": "2026-12-27",
+      "source": "openFDA",
+      "source_ref": "H-1108-2026",
+      "source_url": "https://api.fda.gov/food/enforcement.json?search=recall_number:%22H-1108-2026%22",
+      "published_date": "2026-03-25",
+      "jurisdiction": "US",
+      "category": "other",
+      "ap_codes": [],
+      "summary": "FDA enforcement report H-1108-2026 (Class I): A sample of the product revealed the active ingredient is in a quantity greater than the labeled specification.",
+      "summary_language": "en",
+      "official_motif": "A sample of the product revealed the active ingredient is in a quantity greater than the labeled specification."
+    },
+    {
+      "id": "AP-SIG-2026-0006",
+      "first_seen": "2026-12-27",
+      "source": "openFDA",
+      "source_ref": "H-1107-2026",
+      "source_url": "https://api.fda.gov/food/enforcement.json?search=recall_number:%22H-1107-2026%22",
+      "published_date": "2026-03-25",
+      "jurisdiction": "US",
+      "category": "other",
+      "ap_codes": [],
+      "summary": "FDA enforcement report H-1107-2026 (Class I): A sample of the product had the active ingredient in a quantity greater than the labeled specification.",
+      "summary_language": "en",
+      "official_motif": "A sample of the product had the active ingredient in a quantity greater than the labeled specification."
+    },
+    {
+      "id": "AP-SIG-2026-0005",
+      "first_seen": "2026-12-27",
+      "source": "openFDA",
+      "source_ref": "H-0546-2026",
+      "source_url": "https://api.fda.gov/food/enforcement.json?search=recall_number:%22H-0546-2026%22",
+      "published_date": "2026-03-18",
+      "jurisdiction": "US",
+      "category": "microbiological",
+      "ap_codes": [
+        "AP-M05",
+        "AP-M17"
+      ],
+      "summary": "FDA enforcement report H-0546-2026 (Class I): Product may be contaminated with Salmonella",
+      "summary_language": "en",
+      "official_motif": "Product may be contaminated with Salmonella"
+    },
+    {
+      "id": "AP-SIG-2026-0004",
+      "first_seen": "2026-12-27",
+      "source": "RappelConso",
+      "source_ref": "2026-03-0095",
+      "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/21534/interne",
+      "published_date": "2026-03-06",
+      "jurisdiction": "FR",
+      "category": "other",
+      "ap_codes": [],
+      "summary": "DGCCRF RappelConso notice 2026-03-0095 (volontaire (sans arrêté préfectoral)): Dépassement de la valeur maximale autorisée en alcaloïdes pyrrolizidiniques dans les compléments alimentaires — autres contaminants chimiques",
+      "summary_language": "fr",
+      "official_motif": "Dépassement de la valeur maximale autorisée en alcaloïdes pyrrolizidiniques dans les compléments alimentaires — autres contaminants chimiques"
+    },
+    {
+      "id": "AP-SIG-2026-0003",
+      "first_seen": "2026-12-27",
+      "source": "openFDA",
+      "source_ref": "H-0537-2026",
+      "source_url": "https://api.fda.gov/food/enforcement.json?search=recall_number:%22H-0537-2026%22",
+      "published_date": "2026-02-25",
+      "jurisdiction": "US",
+      "category": "allergen_labeling",
+      "ap_codes": [
+        "AP-M17"
+      ],
+      "summary": "FDA enforcement report H-0537-2026 (Class II): Label declares bovine colostrum but does not declare milk allergen.",
+      "summary_language": "en",
+      "official_motif": "Label declares bovine colostrum but does not declare milk allergen."
+    },
+    {
+      "id": "AP-SIG-2026-0002",
+      "first_seen": "2026-12-27",
+      "source": "openFDA",
+      "source_ref": "H-0510-2026",
+      "source_url": "https://api.fda.gov/food/enforcement.json?search=recall_number:%22H-0510-2026%22",
+      "published_date": "2026-02-25",
+      "jurisdiction": "US",
+      "category": "microbiological",
+      "ap_codes": [
+        "AP-M05",
+        "AP-M17"
+      ],
+      "summary": "FDA enforcement report H-0510-2026 (Class I): Potential to be contaminated with Salmonella",
+      "summary_language": "en",
+      "official_motif": "Potential to be contaminated with Salmonella"
+    },
+    {
+      "id": "AP-SIG-2026-0001",
+      "first_seen": "2026-12-27",
+      "source": "RappelConso",
+      "source_ref": "2026-02-0241",
+      "source_url": "https://rappel.conso.gouv.fr/fiche-rappel/21372/interne",
+      "published_date": "2026-02-24",
+      "jurisdiction": "FR",
+      "category": "undeclared_api",
+      "ap_codes": [
+        "AP-M17",
+        "AP-M33"
+      ],
+      "summary": "DGCCRF RappelConso notice 2026-02-0241 (volontaire (sans arrêté préfectoral)): Présence de sibutramine (substance active médicamenteuse interdite dans les aliments). — autre risque",
+      "summary_language": "fr",
+      "official_motif": "Présence de sibutramine (substance active médicamenteuse interdite dans les aliments). — autre risque"
+    }
+  ]
+}

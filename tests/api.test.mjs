@@ -36,6 +36,7 @@ test('api index manifest: version, license, openapi link and endpoint list', () 
     '/api/v1/index.json',
     '/api/v1/openapi.json',
     '/api/v1/registry.json',
+    '/api/v1/signals.json',
     '/api/v1/standards/opencoa.json',
     '/api/v1/taxonomy.json',
     '/audit/',
@@ -117,10 +118,12 @@ test('api OpenCOA standard metadata: schema links and normative rules', () => {
   );
 });
 
-test('api registry: pre-launch schema with the documented entry fields and empty entries', () => {
+test('api registry: grid, protocol and empty entries (wave 1 open, no brand published)', () => {
   const registry = readApi('registry.json');
-  assert.equal(registry.schema_version, '1.0.0');
-  assert.equal(registry.status, 'pre_launch_schema_only');
+  assert.equal(registry.schema_version, '1.1.0');
+  assert.equal(registry.status, 'wave_1_open_no_entries');
+  assert.equal(registry.grid.length, 12);
+  assert.deepEqual(registry.brands, []);
   assert.equal(registry.methodology_url, 'https://actaprobata.org/charter/');
   assert.equal(registry.pre_publication_notice_days, 7);
   assert.deepEqual(registry.entries, []);
@@ -163,15 +166,19 @@ test('api openapi: valid OpenAPI 3.1.0 covering every static endpoint', () => {
   const paths = Object.keys(openapi.paths).sort();
   assert.deepEqual(paths, [
     '/api/v1/benchmark.json',
+    '/api/v1/brands/{slug}.json',
     '/api/v1/index.json',
     '/api/v1/registry.json',
+    '/api/v1/signals.json',
     '/api/v1/standards/opencoa.json',
     '/api/v1/taxonomy.json',
     '/audit/',
     '/benchmark/',
     '/corrections-log/',
     '/evidence-check/',
+    '/registry/',
     '/scan/',
+    '/signals/',
     '/stability-calc/',
   ]);
   for (const path of paths) {
@@ -179,7 +186,7 @@ test('api openapi: valid OpenAPI 3.1.0 covering every static endpoint', () => {
     assert.ok(operation, `missing get on ${path}`);
     assert.ok(operation.operationId, `missing operationId on ${path}`);
     assert.ok(operation.responses?.['200'], `missing 200 response on ${path}`);
-    if (['/scan/', '/audit/', '/evidence-check/', '/stability-calc/', '/corrections-log/', '/benchmark/'].includes(path)) {
+    if (['/scan/', '/audit/', '/evidence-check/', '/stability-calc/', '/corrections-log/', '/benchmark/', '/signals/', '/registry/'].includes(path)) {
       assert.ok(operation.responses['200'].content['text/html'], `${path} must declare text/html`);
       continue;
     }

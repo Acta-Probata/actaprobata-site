@@ -6,7 +6,7 @@ import { DEMO_STACKS, JURISDICTIONS, NUTRIENTS } from '../src/lib/audit-engine.m
 const ROOT = new URL('..', import.meta.url);
 const read = (relative) => readFileSync(new URL(relative, ROOT), 'utf8');
 
-test('audit page: SSR reference table of 12 nutrients, interactions table and limitations', () => {
+test('audit page: SSR reference table of 13 nutrients, interactions table and limitations', () => {
   const source = read('src/pages/audit.astro');
   assert.match(source, /NUTRIENTS\.map/);
   assert.match(source, /Deterministic interaction screen/);
@@ -16,7 +16,7 @@ test('audit page: SSR reference table of 12 nutrients, interactions table and li
   assert.match(source, /Export JSON Stack/);
   assert.match(source, /100% client-side analysis/);
   assert.ok((source.match(/<table/g) ?? []).length >= 3, 'expected reference and interaction tables');
-  assert.equal(NUTRIENTS.length, 12);
+  assert.equal(NUTRIENTS.length, 13);
   assert.equal(JURISDICTIONS.length, 5);
 });
 

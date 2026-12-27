@@ -125,6 +125,16 @@ const pages = [
     url: 'https://actaprobata.org/stability-calc/',
   },
   {
+    file: 'signals/index.html',
+    title: 'Regulatory Signals (/signals)',
+    url: 'https://actaprobata.org/signals/',
+  },
+  {
+    file: 'registry/index.html',
+    title: 'Brand Registry (/registry)',
+    url: 'https://actaprobata.org/registry/',
+  },
+  {
     file: 'benchmark/index.html',
     title: 'Benchmark & Empirical Results (/benchmark)',
     url: 'https://actaprobata.org/benchmark/',

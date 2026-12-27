@@ -1,0 +1,210 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import signalsData from '../data/signals.json';
+
+const path = '/signals/';
+const title = 'Regulatory Signals — Acta Probata';
+const description =
+  'Weekly watch of official government recall notices on dietary supplements: U.S. FDA enforcement reports and French DGCCRF RappelConso notices, each normalised as an immutable AP-SIG record with its official reference number and the AP-M specifications concerned.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Signals', href: '/signals/' },
+];
+
+const SITE = 'https://actaprobata.org';
+const signals = signalsData.signals ?? [];
+const sources = signalsData.sources ?? [];
+const counts = signalsData.counts ?? { total: signals.length, by_jurisdiction: {}, by_category: {}, by_source: {}, by_ap_code: {} };
+
+const CATEGORY_LABELS = {
+  undeclared_api: 'Undeclared active substance',
+  heavy_metals: 'Heavy metals',
+  microbiological: 'Microbiological',
+  unauthorized_novel_food: 'Unauthorized novel food or plant',
+  allergen_labeling: 'Allergen or label accuracy',
+  other: 'Other',
+};
+const categories = Object.keys(CATEGORY_LABELS);
+
+const grid = { '@id': `${SITE}/signals/#webpage` };
+const collectionNode = {
+  '@type': 'CollectionPage',
+  ...grid,
+  url: `${SITE}/signals/`,
+  name: title,
+  description,
+  inLanguage: 'en',
+  isPartOf: { '@id': `${SITE}/#website` },
+  dateModified: signalsData.generated_at,
+  mainEntity: { '@id': `${SITE}/signals/#dataset` },
+};
+
+const datasetNode = {
+  '@type': 'Dataset',
+  '@id': `${SITE}/signals/#dataset`,
+  name: 'Acta Probata regulatory signals (AP-SIG)',
+  description:
+    'Rolling window of the last 50 government recall notices on dietary supplements, normalised from the U.S. FDA openFDA Food Enforcement database and the French DGCCRF RappelConso open dataset, with the official reference number and the AP-M specifications concerned.',
+  url: `${SITE}/signals/`,
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  creator: { '@id': `${SITE}/#organization` },
+  temporalCoverage: `${signalsData.window.since}/..`,
+  isBasedOn: sources.map((source) => ({ '@type': 'Dataset', name: source.name, url: source.endpoint })),
+  distribution: [
+    { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: `${SITE}/api/v1/signals.json` },
+    { '@type': 'DataDownload', encodingFormat: 'application/atom+xml', contentUrl: `${SITE}/signals/feed.xml` },
+  ],
+};
+
+const nodes = [collectionNode, datasetNode];
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={nodes} feed="/signals/feed.xml">
+  <p class="kicker">Official sources only · Updated <time datetime={signalsData.generated_at}>{signalsData.generated_at.slice(0, 10)}</time></p>
+  <h1>Regulatory Signals</h1>
+  <p class="lede">
+    A weekly watch of <strong>government recall notices</strong> concerning dietary supplements, normalised as immutable
+    <code>AP-SIG</code> records. Nothing on this page is an alert written by Acta Probata: every row quotes the official
+    motif of a published notice, keeps its official reference number and links to the official record. Machine-readable
+    copies: <a href="/api/v1/signals.json">/api/v1/signals.json</a> and the Atom feed
+    <a href="/signals/feed.xml">/signals/feed.xml</a>.
+  </p>
+
+  <section id="counters">
+    <h2>Rolling window ({signals.length} signals)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Dimension</th><th>Value</th><th>Count</th></tr>
+        </thead>
+        <tbody>
+          {Object.entries(counts.by_jurisdiction).map(([key, value]) => (
+            <tr><td>Jurisdiction</td><td class="mono">{key}</td><td class="mono">{value}</td></tr>
+          ))}
+          {Object.entries(counts.by_category).map(([key, value]) => (
+            <tr><td>Category</td><td>{CATEGORY_LABELS[key] ?? key}</td><td class="mono">{value}</td></tr>
+          ))}
+          {Object.entries(counts.by_ap_code).map(([key, value]) => (
+            <tr><td>AP-M code</td><td class="mono">{key}</td><td class="mono">{value}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="signals">
+    <h2>The last {signals.length} signals</h2>
+    <div class="filters">
+      <label>
+        Jurisdiction
+        <select id="filter-jurisdiction">
+          <option value="">All</option>
+          {Object.keys(counts.by_jurisdiction).map((key) => (
+            <option value={key}>{key}</option>
+          ))}
+        </select>
+      </label>
+      <label>
+        Category
+        <select id="filter-category">
+          <option value="">All</option>
+          {categories
+            .filter((key) => counts.by_category[key])
+            .map((key) => (
+              <option value={key}>{CATEGORY_LABELS[key]}</option>
+            ))}
+        </select>
+      </label>
+      <label>
+        Source
+        <select id="filter-source">
+          <option value="">All</option>
+          {Object.keys(counts.by_source).map((key) => (
+            <option value={key}>{key}</option>
+          ))}
+        </select>
+      </label>
+      <label>
+        Official motif contains
+        <input id="filter-text" type="search" placeholder="e.g. Salmonella, undeclared, sibutramine" />
+      </label>
+    </div>
+    <p class="small" id="signals-count" role="status">Showing {signals.length} of {signals.length} signals.</p>
+    <div class="table-wrap">
+      <table id="signals-table">
+        <thead>
+          <tr>
+            <th>Record</th>
+            <th>Published</th>
+            <th>Jurisdiction</th>
+            <th>Source</th>
+            <th>Category</th>
+            <th>AP-M</th>
+            <th>Official motif (verbatim, original language)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {signals.map((signal) => (
+            <tr data-jurisdiction={signal.jurisdiction} data-category={signal.category} data-source={signal.source}>
+              <td class="mono">{signal.id}</td>
+              <td class="mono">{signal.published_date}</td>
+              <td class="mono">{signal.jurisdiction}</td>
+              <td class="mono">{signal.source}</td>
+              <td class="small">{CATEGORY_LABELS[signal.category] ?? signal.category}</td>
+              <td class="mono">{signal.ap_codes.join(', ') || '—'}</td>
+              <td class="small">
+                <a href={signal.source_url} rel="nofollow noopener" target="_blank">{signal.summary}</a>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="sources">
+    <h2>Sources and their status at the last run</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Source</th><th>Jurisdiction</th><th>Open JSON feed</th><th>Endpoint</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          {sources.map((source) => (
+            <tr>
+              <td>{source.name}</td>
+              <td class="mono">{source.jurisdiction}</td>
+              <td class="mono">{source.open_json_feed ? 'yes' : 'no'}</td>
+              <td class="small mono">{source.endpoint}</td>
+              <td class="mono">{source.status}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    {sources
+      .filter((source) => source.note)
+      .map((source) => (
+        <p class="note small">{source.note}</p>
+      ))}
+  </section>
+
+  <section id="method">
+    <h2>Normalisation method</h2>
+    <ol>
+      <li><strong>Two open government feeds.</strong> The U.S. FDA openFDA Food Enforcement database (no key needed) is queried on recent reports whose product description mentions a dietary supplement, capsules, vitamins or minerals. The French DGCCRF RappelConso open dataset is queried on its « aliments diététiques et nutrition » subcategory. A third source, the EU RASFF Window, publishes no open JSON feed: it is probed, reported as such, and never scraped.</li>
+      <li><strong>One record per official notice.</strong> The official reference number (<code>recall_number</code> for the FDA, <code>numero_fiche</code> for RappelConso) is the identity key: a notice already archived is never duplicated and keeps its identifier <code>AP-SIG-YYYY-xxxx</code>. The identifier is assigned once, in publication order, and never changes.</li>
+      <li><strong>No brand is named.</strong> The firm or brand present in the official record is replaced by <code>[withheld]</code>; the official reference and the official URL are kept so that a reader can verify the notice at its source.</li>
+      <li><strong>The category comes from the official motif</strong> through a published keyword rule (heavy metals, microbiological, undeclared active substance, unauthorised novel food or plant, allergen or label accuracy, other). No interpretation, no score, no accusation is added; the motive text is quoted verbatim in its original language.</li>
+      <li><strong>AP-M codes</strong> attach the specifications concerned by the motif: AP-M05 (contaminant limits of quantification), AP-M17 (hidden adulterants and label accuracy), AP-M33 (unauthorised novel foods), AP-M36 (restricted botanicals and interactions).</li>
+      <li><strong>Rolling window of {signalsData.window.limit} signals</strong>, refreshed by a weekly GitHub Actions schedule (Monday 06:00 UTC) and on manual dispatch. If a source is unavailable the archived signals are kept untouched; the run only commits when a signal or a count changes.</li>
+    </ol>
+    <p class="note small">
+      A recall notice is a fact published by an authority; it is neither a finding of this project nor a prevalence. The
+      dataset is aggregated per notice and never shows a market rate.
+    </p>
+  </section>
+
+<script is:inline src="/js/signals-filter.js" defer></script>
+</BaseLayout>

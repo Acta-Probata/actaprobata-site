@@ -165,7 +165,24 @@ export const NUTRIENTS = [
     nrv: 800,
     efsaUl: 3000,
     limits: { fr: 1000, de: 200, lu: 1200, ch: 0 },
-    notes: 'Preformed retinol only. EFSA UL 3000 µg RE. BfR 200 µg RE (0 preferred). Switzerland bars retinol (0 µg; beta-carotene only).',
+    notes:
+      'Preformed retinol only: 1 IU = 0.3 µg RE for all-trans retinol. EFSA UL 3000 µg RE, France DGCCRF 1000 µg RE, BfR 200 µg RE, Luxembourg 1200 µg RE, Switzerland bars retinol (0 µg). Provitamin A carotenoids (beta-carotene) are excluded from these ceilings and are tracked separately.',
+  },
+  {
+    id: 'beta-carotene',
+    name: 'Beta-carotene (provitamin A)',
+    unit: 'mg',
+    nrv: null,
+    efsaUl: null,
+    limits: { fr: 7, de: null, lu: null, ch: 8.16 },
+    fr_label: '7 mg (DGCCRF info, smokers advisory)',
+    ch_label: '8.16 mg (1 360 µg RE equivalent)',
+    iuNote:
+      'Beta-carotene in IU is ambiguous: the RE and RAE conversion factors vary by matrix (oil versus food). Enter beta-carotene in mg or µg.',
+    advisory:
+      'Beta-carotene at or above 7 mg/day (DGCCRF reference): advisory for smokers and former smokers (EFSA 2012 and ANSES advise against high-dose beta-carotene supplements in this group).',
+    notes:
+      'Provitamin A carotenoid: excluded from the EFSA 3 000 µg RE retinol UL and from the Swiss retinol prohibition. France: DGCCRF recommends at most 7 mg/day with a smokers advisory; EFSA and ANSES advise against high-dose beta-carotene supplements in smokers and former smokers. Switzerland: VNem caps provitamin A carotenoids at 1 360 µg RE equivalent (~8.16 mg beta-carotene). No EFSA UL for beta-carotene itself.',
   },
   {
     id: 'zinc',
@@ -213,6 +230,7 @@ const NUTRIENT_PATTERNS = [
   [/vitamin\s*b\s*-?\s*6|pyridox/i, 'vitamin-b6'],
   [/folate|folic\s+acid|5-?mthf|methylfolate/i, 'folate'],
   [/vitamin\s*b\s*-?\s*12|cyanocobalamin|methylcobalamin|cobalamin/i, 'vitamin-b12'],
+  [/beta[-\s]?carotene|provitamin\s*a/i, 'beta-carotene'],
   [/vitamin\s*a\b|retinol|retinyl/i, 'vitamin-a'],
   [/\bzinc\b/i, 'zinc'],
   [/magnesium/i, 'magnesium'],
@@ -336,6 +354,7 @@ function invalidResult(validationErrors, jurisdiction) {
   return {
     status: 'INVALID',
     validationErrors,
+    assumptions: [],
     jurisdiction: jurisdiction ?? JURISDICTIONS[0],
     rows: [],
     duplicates: [],
@@ -349,6 +368,7 @@ export function auditStack(stack) {
   const jurisdictionCode = stack?.jurisdiction ?? 'eu';
   const jurisdiction = JURISDICTIONS.find((entry) => entry.code === jurisdictionCode) ?? JURISDICTIONS[0];
   const validationErrors = [];
+  const assumptions = [];
 
   if (stack === null || typeof stack !== 'object' || Array.isArray(stack)) {
     return invalidResult(
@@ -403,10 +423,20 @@ export function auditStack(stack) {
       if (nutrient && ingredient.dose !== undefined && toCanonical(nutrient, dose, unitCheck.unit) === null) {
         validationErrors.push({
           code: 'UNCONVERTIBLE_UNIT',
-          message: `"${ingredientName}": ${unitCheck.unit} cannot be converted for ${nutrient.name}; excluded from totals.`,
+          message:
+            nutrient.iuNote && unitCheck.unit === 'IU'
+              ? `"${ingredientName}": ${nutrient.iuNote}`
+              : `"${ingredientName}": ${unitCheck.unit} cannot be converted for ${nutrient.name}; excluded from totals.`,
           ...label,
         });
         return;
+      }
+      if (nutrient && nutrient.id === 'vitamin-a' && unitCheck.unit === 'IU' && !/retinol|retinyl/i.test(ingredientName)) {
+        assumptions.push({
+          code: 'GENERIC_VITAMIN_A_IU',
+          message:
+            "Generic 'Vitamin A' in IU assumed as preformed retinol (1 IU = 0.3 µg RE). Provitamin A carotenoids (beta-carotene) are excluded from the EFSA 3,000 µg RE retinol UL — enter beta-carotene separately in mg or µg.",
+        });
       }
       ingredients.push({ name: ingredientName, dose, unit: unitCheck.unit, valid: true });
     });
@@ -524,6 +554,13 @@ export function auditStack(stack) {
       text: `Cumulative astaxanthin ${formatAmount(otherTotals.astaxanthin, 'mg')} per day above 8 mg/day: Regulation (EU) 2023/1581.`,
     });
   }
+  const betaCarotene = byId['beta-carotene']?.total ?? 0;
+  if (betaCarotene >= 7) {
+    interactions.push({
+      status: 'INFO',
+      text: `Beta-carotene ${formatAmount(betaCarotene, 'mg')} per day: France DGCCRF reference is 7 mg/day, with the smokers advisory — EFSA (2012) and ANSES advise against high-dose beta-carotene supplements in smokers and former smokers. Provitamin A is excluded from the EFSA retinol UL of 3 000 µg RE.`,
+    });
+  }
 
   const ledger = {
     capsulesPerDay: products.reduce((sum, product) => sum + product.capsulesPerDay, 0),
@@ -544,6 +581,7 @@ export function auditStack(stack) {
   return {
     status: validationErrors.length ? 'INVALID' : 'OK',
     validationErrors,
+    assumptions,
     jurisdiction,
     rows,
     duplicates,
@@ -572,6 +610,7 @@ export function toAuditMarkdown(result) {
   lines.push(`- Capsules or servings per day: ${result.ledger.capsulesPerDay}`);
   lines.push(`- Monthly cost: ${result.ledger.monthlyCost.toFixed(2)} EUR · 90 days: ${result.ledger.cost90.toFixed(2)} EUR · year: ${result.ledger.annualCost.toFixed(2)} EUR`);
   lines.push(`- Row findings: ${result.summary.PASS} PASS · ${result.summary.INFO} INFO · ${result.summary.WARN} WARN · ${result.summary.CRITICAL} CRITICAL`);
+  for (const assumption of result.assumptions ?? []) lines.push(`- Assumption (${assumption.code}): ${assumption.message}`);
   if (result.validationErrors?.length) {
     lines.push(`- Status: INVALID input — ${result.validationErrors.length} rejected entr${result.validationErrors.length === 1 ? 'y' : 'ies'} (not summed):`);
     for (const error of result.validationErrors) lines.push(`  - ${error.code}: ${error.message}`);

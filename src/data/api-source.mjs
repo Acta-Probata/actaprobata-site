@@ -1,3 +1,11 @@
+import {
+  DISCOVERY,
+  FIELD_STATES,
+  GRID_FIELDS,
+  PROTOCOL,
+  REGISTRY_VERSION,
+} from './registry-grid.mjs';
+
 /**
  * Single source of truth for the AP-M taxonomy (6 pillars, 42 canonical identifiers,
  * 32 published specifications), published through /api/v1/taxonomy.json and kept aligned
@@ -1309,15 +1317,21 @@ export const OPENCOA_STANDARD = {
 };
 
 export const REGISTRY_SCHEMA = {
-  schema_version: '1.0.0',
-  status: 'pre_launch_schema_only',
+  schema_version: '1.1.0',
+  status: 'wave_1_open_no_entries',
   name: 'Public Evidence Ledger',
   description:
     'Public data schema of the future Acta Probata registry. Published ahead of any entry so that any later audit applies a public specification that existed beforehand.',
   methodology_url: 'https://actaprobata.org/charter/',
-  pre_publication_notice_days: 7,
+  registry_url: 'https://actaprobata.org/registry/',
+  pre_publication_notice_days: PROTOCOL.notice_days,
   license: LICENSE_URL,
   updated_at: UPDATED_AT,
+  grid_version: REGISTRY_VERSION,
+  grid: GRID_FIELDS,
+  field_states: FIELD_STATES,
+  protocol: PROTOCOL,
+  discovery: DISCOVERY,
   entry_schema: {
     brand_slug: { type: 'string', description: 'Stable lowercase identifier of the commercial actor.' },
     jurisdiction: { type: 'string', description: 'ISO 3166-1 alpha-2 country code or EU.' },
@@ -1346,4 +1360,5 @@ export const REGISTRY_SCHEMA = {
     },
   },
   entries: [],
+  brands: [],
 };

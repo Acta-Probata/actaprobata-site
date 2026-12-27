@@ -35,7 +35,13 @@
     {
       "path": "/api/v1/registry.json",
       "url": "https://actaprobata.org/api/v1/registry.json",
-      "description": "Pre-launch data schema of the Public Evidence Ledger (entries empty by design).",
+      "description": "Public brand registry: twelve-field documentary grid, seven-day contradictory protocol, discovery manifest convention and entries (empty while no brand is published).",
+      "updated_at": "2026-12-27"
+    },
+    {
+      "path": "/api/v1/signals.json",
+      "url": "https://actaprobata.org/api/v1/signals.json",
+      "description": "Rolling window of the last 50 government recall notices on dietary supplements, normalised as immutable AP-SIG records.",
       "updated_at": "2026-12-27"
     },
     {

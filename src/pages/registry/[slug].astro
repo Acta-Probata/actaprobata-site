@@ -1,0 +1,83 @@
+---
+// Public brand entry. One JSON file per brand in src/data/brands/<slug>.json is the single source:
+// src/data/brands/index.json lists the published slugs (brands: [] while no entry is published).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { GRID_FIELDS, FIELD_STATES, PROTOCOL, REGISTRY_VERSION, UPDATED_AT, SITE } from '../../data/registry-grid.mjs';
+
+export function getStaticPaths() {
+  const glob = import.meta.glob('../../data/brands/*.json', { eager: true });
+  const paths = [];
+  for (const [file, module] of Object.entries(glob)) {
+    if (file.endsWith('index.json')) continue;
+    const entry = module.default ?? module;
+    if (entry && entry.brand_slug) paths.push({ params: { slug: entry.brand_slug }, props: { entry } });
+  }
+  return paths;
+}
+
+const { entry } = Astro.props;
+const path = `/registry/${entry.brand_slug}/`;
+const title = `Registry entry: ${entry.brand_slug} — Acta Probata`;
+const description = `Twelve-field documentary grid for the brand entry ${entry.brand_slug}, published under the seven-day contradictory protocol with a dated proof for each field.`;
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Registry', href: '/registry/' },
+  { name: entry.brand_slug, href: path },
+];
+
+const fields = GRID_FIELDS.map((field) => {
+  const value = entry.fields?.[field.key] ?? {};
+  return { ...field, state: FIELD_STATES.includes(value.state) ? value.state : 'NOT_DISCLOSED', proof_url: value.proof_url ?? '', verified_at: value.verified_at ?? '', note: value.note ?? '' };
+});
+const verifiedCount = fields.filter((field) => field.state === 'VERIFIED').length;
+
+const nodes = [
+  {
+    '@type': 'WebPage',
+    '@id': `${SITE}${path}#webpage`,
+    url: `${SITE}${path}`,
+    name: title,
+    description,
+    inLanguage: 'en',
+    dateModified: UPDATED_AT,
+    isPartOf: { '@id': `${SITE}/#website` },
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={nodes}>
+  <p class="kicker">Registry entry · Grid v{REGISTRY_VERSION}</p>
+  <h1>{entry.brand_slug}</h1>
+  <p class="lede">
+    {verifiedCount} of {GRID_FIELDS.length} fields are <code>VERIFIED</code> at the verification date. Each field below
+    carries its state, the proof link and the date the proof was archived. No score, no ranking, no adjective.
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Field</th><th>State</th><th>Dated proof</th><th>AP-M</th></tr>
+      </thead>
+      <tbody>
+        {fields.map((field) => (
+          <tr>
+            <td><code>{field.key}</code><br /><span class="small">{field.label}</span></td>
+            <td class="mono">{field.state}</td>
+            <td class="small">
+              {field.verified_at ? <span class="mono">{field.verified_at} </span> : null}
+              {field.proof_url ? <a href={field.proof_url}>{field.proof_url}</a> : null}
+              {field.note ? <span> {field.note}</span> : null}
+            </td>
+            <td class="mono">{field.ap_codes.join(', ')}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="note small">
+    Right of reply: {PROTOCOL.reply_integration_hours} working hours after a factual reply, through a GitHub pull request or
+    <a href="mailto:editorial@actaprobata.org">editorial@actaprobata.org</a>. Machine-readable entry:
+    <a href={`/api/v1/brands/${entry.brand_slug}.json`}>/api/v1/brands/{entry.brand_slug}.json</a>. Protocol:
+    <a href="/registry/#protocol">/registry/</a>.
+  </p>
+</BaseLayout>

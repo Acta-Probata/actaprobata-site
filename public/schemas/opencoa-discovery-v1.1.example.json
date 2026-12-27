@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.1-draft",
+  "organization": {
+    "name": "Placeholder Organization (synthetic example)",
+    "url": "https://brand.example",
+    "contact_email": "quality@brand.example"
+  },
+  "updated_at": "2026-12-27T00:00:00Z",
+  "license": "CC-BY-4.0",
+  "products": [
+    {
+      "sku": "SKU-0001",
+      "product_name": "Placeholder capsule, 60 capsules",
+      "batch_number": "LOT-2026-001",
+      "opencoa_url": "https://brand.example/coa/LOT-2026-001.opencoa.json",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "issued_at": "2026-12-01T00:00:00Z",
+      "laboratory": "Placeholder Laboratory (synthetic example)",
+      "accreditation": "ISO/IEC 17025"
+    },
+    {
+      "sku": "SKU-0002",
+      "product_name": "Placeholder powder, 300 g",
+      "batch_number": "LOT-2026-002",
+      "opencoa_url": "https://brand.example/coa/LOT-2026-002.opencoa.json",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "issued_at": "2026-12-10T00:00:00Z"
+    }
+  ]
+}

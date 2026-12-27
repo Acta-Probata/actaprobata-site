@@ -47,7 +47,7 @@ test('conversion: an explicit dose of 0 with a valid unit returns 0, not null', 
   assert.equal(toCanonical(nutrient('vitamin-c'), 0, 'mcg'), 0);
 });
 
-test('nutrient lookup maps ingredient names to the twelve reference nutrients', () => {
+test('nutrient lookup maps ingredient names to the thirteen reference nutrients', () => {
   assert.equal(findNutrient('Vitamin D3')?.id, 'vitamin-d');
   assert.equal(findNutrient('cholecalciferol')?.id, 'vitamin-d');
   assert.equal(findNutrient('Folate (5-MTHF)')?.id, 'folate');
@@ -57,8 +57,8 @@ test('nutrient lookup maps ingredient names to the twelve reference nutrients', 
   assert.equal(findNutrient('Curcumin')?.id, undefined);
 });
 
-test('reference table: 12 nutrients with exact EFSA UL figures', () => {
-  assert.equal(NUTRIENTS.length, 12);
+test('reference table: 13 nutrients with exact EFSA UL figures', () => {
+  assert.equal(NUTRIENTS.length, 13);
   assert.equal(nutrient('vitamin-d').efsaUl, 100);
   assert.equal(nutrient('vitamin-b6').efsaUl, 12);
   assert.equal(nutrient('folate').efsaUl, 1000);
@@ -265,4 +265,80 @@ test('markdown report contains the table header, jurisdiction and tool URL', () 
   assert.match(markdown, /\| Nutrient \| Total \| % EU NRV \| vs EFSA UL \| vs jurisdiction \| Status \|/);
   assert.match(markdown, /https:\/\/actaprobata\.org\/audit\//);
   assert.match(markdown, /Zinc/);
+});
+
+// ---------------------------------------------------------------------------
+// Vitamin A (preformed retinol) versus beta-carotene (provitamin A)
+// ---------------------------------------------------------------------------
+
+test('vitamin A: 1 IU = 0.3 µg RE stays exact for retinol and the ceilings are retinol ceilings', () => {
+  assert.equal(toCanonical(nutrient('vitamin-a'), 10000, 'IU'), 3000);
+  assert.equal(nutrient('vitamin-a').efsaUl, 3000);
+  assert.deepEqual(nutrient('vitamin-a').limits, { fr: 1000, de: 200, lu: 1200, ch: 0 });
+
+  const retinol = single('Retinyl palmitate', 12000, 'IU');
+  assert.equal(row(retinol, 'vitamin-a').total, 3600);
+  assert.equal(row(retinol, 'vitamin-a').status, 'CRITICAL');
+  assert.equal(retinol.assumptions.length, 0, 'an explicit retinol ester carries no generic assumption');
+});
+
+test('beta-carotene: a lookup on a generic name keeps vitamin A as retinol and beta-carotene as its own nutrient', () => {
+  assert.equal(findNutrient('Vitamin A')?.id, 'vitamin-a');
+  assert.equal(findNutrient('Vitamin A palmitate')?.id, 'vitamin-a');
+  assert.equal(findNutrient('Beta-carotene')?.id, 'beta-carotene');
+  assert.equal(findNutrient('Provitamin A')?.id, 'beta-carotene');
+});
+
+test('beta-carotene: never counted against the EFSA 3 000 µg RE retinol UL nor the Swiss retinol bar', () => {
+  const eu = single('Beta-carotene', 10, 'mg', 'eu');
+  assert.equal(row(eu, 'beta-carotene').total, 10);
+  assert.equal(row(eu, 'beta-carotene').status, 'PASS', 'no EFSA UL for beta-carotene');
+  assert.equal(row(eu, 'vitamin-a').total, 0);
+  assert.equal(row(eu, 'vitamin-a').status, 'PASS');
+
+  const ch = single('Beta-carotene', 9, 'mg', 'ch');
+  assert.equal(row(ch, 'beta-carotene').status, 'WARN', 'VNem 8.16 mg ceiling is binding');
+  assert.equal(row(ch, 'vitamin-a').total, 0);
+  assert.notEqual(row(ch, 'vitamin-a').status, 'CRITICAL');
+
+  const retinolCh = single('Retinol', 0.5, 'mg', 'ch');
+  assert.equal(row(retinolCh, 'vitamin-a').status, 'WARN', 'the Swiss binding ceiling (0 ug) still applies to retinol');
+});
+
+test('beta-carotene: France 7 mg/day is an informative reference with the smokers advisory', () => {
+  const fr = single('Beta-carotene', 9, 'mg', 'fr');
+  const rowFr = row(fr, 'beta-carotene');
+  assert.equal(rowFr.status, 'INFO', 'non-binding DGCCRF reference yields INFO, not WARN');
+  assert.equal(rowFr.jurisdictionLimit, 7);
+  assert.ok(rowFr.notes.includes('smokers'));
+  assert.ok(fr.interactions.some((entry) => entry.status === 'INFO' && entry.text.includes('smokers')));
+  assert.ok(fr.interactions.some((entry) => entry.text.includes('7 mg/day')));
+});
+
+test('beta-carotene: IU is refused with an explicit UNCONVERTIBLE_UNIT and is not silently converted', () => {
+  const result = single('Beta-carotene', 10000, 'IU');
+  assert.equal(result.status, 'INVALID');
+  const error = result.validationErrors.find((entry) => entry.code === 'UNCONVERTIBLE_UNIT');
+  assert.ok(error, 'the IU entry must be rejected');
+  assert.ok(error.message.includes('RE and RAE'));
+  assert.equal(row(result, 'beta-carotene').total, 0, 'the rejected entry must not enter totals');
+  assert.equal(toCanonical(nutrient('beta-carotene'), 10000, 'IU'), null);
+  assert.equal(toCanonical(nutrient('beta-carotene'), 0.5, 'mg'), 0.5);
+  assert.equal(toCanonical(nutrient('beta-carotene'), 500, 'mcg'), 0.5);
+});
+
+test('generic "Vitamin A" in IU: conservative retinol reading plus an explicit INFO assumption', () => {
+  const generic = single('Vitamin A', 11000, 'IU');
+  assert.equal(row(generic, 'vitamin-a').total, 3300);
+  assert.equal(row(generic, 'vitamin-a').status, 'CRITICAL');
+  assert.equal(generic.assumptions.length, 1);
+  assert.equal(generic.assumptions[0].code, 'GENERIC_VITAMIN_A_IU');
+  assert.equal(
+    generic.assumptions[0].message,
+    "Generic 'Vitamin A' in IU assumed as preformed retinol (1 IU = 0.3 µg RE). Provitamin A carotenoids (beta-carotene) are excluded from the EFSA 3,000 µg RE retinol UL — enter beta-carotene separately in mg or µg.",
+  );
+  assert.ok(toAuditMarkdown(generic).includes('GENERIC_VITAMIN_A_IU'));
+
+  const explicit = single('Retinol', 11000, 'IU');
+  assert.equal(explicit.assumptions.length, 0);
 });

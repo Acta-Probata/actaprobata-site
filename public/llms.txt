@@ -32,6 +32,8 @@ Five standalone forensic tools (/coa-check, /scan, /audit, /evidence-check, /sta
 - [Stability Screening Calculator](https://actaprobata.org/stability-calc/): client-side physical screening of water vapour ingress from the WVTR of the container scaled to ICH Zone II, IVb or the accelerated condition, desiccant saturation against the dated period, and the Arrhenius acceleration factor with the equivalent duration at the reference temperature. Screening only; never replaces real-time ICH Q1A(R2) testing. Supports `?embed=1`.
 - [OpenCOA v1.0.0 JSON Validator](https://actaprobata.org/standards/opencoa/#validator): validates an OpenCOA JSON certificate against 9 deterministic rules.
 - [Benchmark & Empirical Results](https://actaprobata.org/benchmark/): Nutra-Forensics-Bench v1.0 (600 canonical RLVR tasks, 200 paired Persuasion Flip Rate prompts including 50 compliant controls, binary exact verifier), the three-arm evaluation of a real model (neutral, persuasive, persuasive with the acta-probata-mcp tools) with Wilson 95% intervals and exact McNemar p, and the census of the public NIH ODS DSLD database split on the official offMarket flag (on-market and full archive).
+- [Regulatory Signals](https://actaprobata.org/signals/): weekly watch of official government recall notices on dietary supplements from the U.S. FDA openFDA Food Enforcement database and the French DGCCRF RappelConso open dataset, normalised as immutable AP-SIG records (id, source, source_ref, source_url, published_date, jurisdiction, category, ap_codes, summary). Brand and firm names are withheld; official reference numbers and URLs are kept. Rolling window of 50 signals; Atom feed at https://actaprobata.org/signals/feed.xml.
+- [Brand Registry](https://actaprobata.org/registry/): twelve-field binary documentary grid (VERIFIED / NOT_DISCLOSED / NOT_APPLICABLE with a dated proof for each field), the seven-day contradictory notice protocol (J-7) with a 48-hour right-of-reply integration, and the /.well-known/opencoa.json discovery manifest convention (OpenCOA v1.1-draft). Entries are listed alphabetically, with no score; the entries array is empty while no brand is published.
 - [Public Correction Log](https://actaprobata.org/corrections-log/): immutable chronological log of every published change, with version, date, classes of change and primary sources.
 
 ## Machine-readable API
@@ -41,7 +43,10 @@ Five standalone forensic tools (/coa-check, /scan, /audit, /evidence-check, /sta
 - [AP-M taxonomy JSON](https://actaprobata.org/api/v1/taxonomy.json)
 - [Benchmark mirror JSON](https://actaprobata.org/api/v1/benchmark.json)
 - [OpenCOA v1.0.0 metadata JSON](https://actaprobata.org/api/v1/standards/opencoa.json)
-- [Public Evidence Ledger schema (pre-launch, entries empty)](https://actaprobata.org/api/v1/registry.json)
+- [Brand registry JSON (grid, protocol, entries empty)](https://actaprobata.org/api/v1/registry.json)
+- [Regulatory signals JSON](https://actaprobata.org/api/v1/signals.json)
+- [Regulatory signals Atom feed](https://actaprobata.org/signals/feed.xml)
+- [OpenCOA discovery manifest schema (v1.1-draft)](https://actaprobata.org/schemas/opencoa-discovery-v1.1.schema.json)
 - [RFC 9727 api-catalog linkset](https://actaprobata.org/api/v1/api-catalog.json) (also at https://actaprobata.org/.well-known/api-catalog.json)
 - [Croissant 1.0 dataset description](https://actaprobata.org/data/croissant.json)
 - [llms-full.txt](https://actaprobata.org/llms-full.txt): single-document Markdown digest (Charter, OpenCOA v1.0.0, 6 pillars, 42 published specifications).

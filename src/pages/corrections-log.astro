@@ -26,6 +26,19 @@ const webPageNode = {
 
 const ENTRIES = [
   {
+    version: 'v1.3.0',
+    date: '2026-12-27',
+    scope: 'Vitamin A split into retinol and beta-carotene; /signals (weekly government watch) and /registry (twelve-field grid, J-7 protocol, discovery manifest)',
+    changes: [
+      'Vitamin A correction: vitamin-a is now preformed retinol only (1 IU = 0.3 µg RE, EFSA UL 3 000 µg RE, DGCCRF 1 000, BfR 200, Luxembourg 1 200, Switzerland 0). Beta-carotene is a separate nutrient (beta-carotene, mg or µg, no EFSA UL, excluded from the retinol ceilings and from the Swiss retinol bar) with the French DGCCRF 7 mg/day informative reference and the smokers advisory (EFSA 2012, ANSES) and the Swiss VNem cap of 1 360 µg RE equivalent (8.16 mg). Beta-carotene in IU is rejected with UNCONVERTIBLE_UNIT (RE and RAE factors vary by matrix); a generic "Vitamin A" in IU is read conservatively as retinol and carries an explicit reading assumption. The reference table now holds 13 nutrients; parity propagated to acta-probata-mcp 1.1.1 and nutra-forensics-bench constants.',
+      'New page /signals: weekly automated watch of official government recall notices on dietary supplements from the openFDA Food Enforcement API (U.S. FDA) and the DGCCRF RappelConso open dataset, normalised as immutable AP-SIG-YYYY-xxxx records, with a rolling window of 50, a client-side filter, aggregated counters, the sources status, a normalisation method and an Atom feed at /signals/feed.xml; the static mirror is /api/v1/signals.json. RASFF Window publishes no open JSON feed and is reported as such.',
+      'New page /registry: the twelve-field binary documentary grid (VERIFIED, NOT_DISCLOSED, NOT_APPLICABLE with a dated proof), the contradictory protocol J-7 (seven working days notice, 48-hour right-of-reply integration, strict alphabetical order, [Funder · Self-Audit] badge reserved), the Wave 1 invitation and the /.well-known/opencoa.json discovery manifest convention (v1.1-draft JSON Schema and synthetic example); /registry/<slug> and /api/v1/brands/<slug>.json render as soon as a validated entry file exists, and the entries array is empty today.',
+      'New weekly GitHub Actions workflow signals-sync.yml (Monday 06:00 UTC, manual dispatch) that runs the sync, the test suite and commits only when src/data/signals.json changed. Static API, OpenAPI description, api-catalog, Croissant 1.0 descriptor (now five files, /api/v1/signals.json included), llms.txt and llms-full.txt updated.',
+    ],
+    review: 'Internal white-box review.',
+    sources: ['openFDA Food Enforcement API', 'DGCCRF RappelConso open dataset', 'EFSA tolerable upper intake levels (vitamin A)', 'ANSES and EFSA advice on beta-carotene', 'JSON Schema 2020-12'],
+  },
+  {
     version: 'v1.2.0',
     date: '2026-12-27',
     scope: 'New page /benchmark and static mirror /api/v1/benchmark.json: benchmark, three-arm study, NIH DSLD census',
@@ -163,7 +176,7 @@ const ENTRIES = [
   <section id="log">
     <h2>Chronological log</h2>
     <p>
-      Eight entries at this date: the initial publication, the patch that followed an external adversarial desk
+      Nine entries at this date: the initial publication, the patch that followed an external adversarial desk
       review, the closure of the taxonomy with six pillars and 42 specifications, the reliability patch that followed
       the live control, the France patch that separated the three French texts, the closure of five further review
       findings, the white-box hardening of the four engines, and the publication of the benchmark page.

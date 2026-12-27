@@ -3,7 +3,7 @@
  * of truth in src/data/api-source.mjs. Run automatically before every build (prebuild).
  */
 import { createHash } from 'node:crypto';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, readdirSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -46,6 +46,33 @@ const benchmarkPayload = {
 
 writeFile('benchmark.json', benchmarkPayload);
 
+// Regulatory signals: the snapshot is refreshed by scripts/sync-signals.mjs (weekly GitHub Actions run).
+const signalsSnapshot = JSON.parse(readFileSync(join(ROOT, 'src', 'data', 'signals.json'), 'utf8'));
+writeFile('signals.json', {
+  schema_version: '1.0.0',
+  title: 'Acta Probata regulatory signals (AP-SIG)',
+  description: 'Rolling window of the last 50 government recall notices on dietary supplements (openFDA Food Enforcement and DGCCRF RappelConso), normalised as immutable AP-SIG records. Official motifs quoted verbatim.',
+  url: `${SITE}/signals/`,
+  feed: `${SITE}/signals/feed.xml`,
+  license: LICENSE_URL,
+  ...signalsSnapshot,
+});
+
+// One JSON file per brand in src/data/brands/<slug>.json is the single source of a registry entry.
+const brandsDir = join(ROOT, 'src', 'data', 'brands');
+const brandFiles = existsSync(brandsDir) ? readdirSync(brandsDir).filter((name) => name.endsWith('.json') && name !== 'index.json') : [];
+const brandEntries = brandFiles.map((name) => {
+  const entry = JSON.parse(readFileSync(join(brandsDir, name), 'utf8'));
+  return {
+    brand_slug: entry.brand_slug,
+    jurisdiction: entry.jurisdiction ?? null,
+    published_at: entry.published_at ?? null,
+    fields_verified: Object.values(entry.fields ?? {}).filter((field) => field.state === 'VERIFIED').length,
+    entry_page: `${SITE}/registry/${entry.brand_slug}/`,
+    api_url: `${SITE}/api/v1/brands/${entry.brand_slug}.json`,
+  };
+});
+
 const endpoints = [
   {
     path: '/api/v1/index.json',
@@ -68,7 +95,13 @@ const endpoints = [
   {
     path: '/api/v1/registry.json',
     url: `${SITE}/api/v1/registry.json`,
-    description: 'Pre-launch data schema of the Public Evidence Ledger (entries empty by design).',
+    description: 'Public brand registry: twelve-field documentary grid, seven-day contradictory protocol, discovery manifest convention and entries (empty while no brand is published).',
+    updated_at: UPDATED_AT,
+  },
+  {
+    path: '/api/v1/signals.json',
+    url: `${SITE}/api/v1/signals.json`,
+    description: 'Rolling window of the last 50 government recall notices on dietary supplements, normalised as immutable AP-SIG records.',
     updated_at: UPDATED_AT,
   },
   {
@@ -210,6 +243,7 @@ writeFile('registry.json', {
   api_version: API_VERSION,
   license: LICENSE_URL,
   ...REGISTRY_SCHEMA,
+  brands: brandEntries,
 });
 
 const jsonResponse = (schemaRef, description) => ({
@@ -305,11 +339,54 @@ const openapi = {
       get: {
         operationId: 'getRegistrySchema',
         tags: ['registry'],
-        summary: 'Public Evidence Ledger schema',
-        description: 'Pre-launch data schema of the future registry; the entries array is empty by design.',
+        summary: 'Public brand registry (grid, protocol, entries)',
+        description:
+          'Twelve-field documentary grid, seven-day contradictory protocol, /.well-known/opencoa.json discovery convention and the brands array (empty while no entry is published).',
         responses: {
-          200: jsonResponse('#/components/schemas/RegistrySchema', 'Registry schema document.'),
+          200: jsonResponse('#/components/schemas/RegistrySchema', 'Registry document.'),
         },
+      },
+    },
+    '/api/v1/signals.json': {
+      get: {
+        operationId: 'getSignals',
+        tags: ['signals'],
+        summary: 'Regulatory signals (AP-SIG)',
+        description:
+          'Rolling window of the last 50 government recall notices on dietary supplements (openFDA Food Enforcement and DGCCRF RappelConso), normalised as immutable AP-SIG records with the official reference number and the AP-M codes concerned.',
+        responses: {
+          200: jsonResponse('#/components/schemas/Signals', 'Regulatory signals document.'),
+        },
+      },
+    },
+    '/api/v1/brands/{slug}.json': {
+      get: {
+        operationId: 'getBrandEntry',
+        tags: ['registry'],
+        summary: 'Published registry entry for one brand slug',
+        description: 'Twelve-field grid for one published brand entry, with the dated proof of each state. One page per published slug; none exists while the entries array is empty.',
+        parameters: [{ name: 'slug', in: 'path', required: true, schema: { type: 'string' } }],
+        responses: {
+          200: jsonResponse('#/components/schemas/BrandEntry', 'Registry entry document.'),
+        },
+      },
+    },
+    '/signals/': {
+      get: {
+        operationId: 'getSignalsPage',
+        tags: ['signals'],
+        summary: 'Regulatory signals (HTML page)',
+        description: 'Filterable table of the AP-SIG records, aggregated counts per category, AP-M code, jurisdiction and source, sources status and normalisation method.',
+        responses: { 200: { description: 'HTML page of the regulatory signals.', content: { 'text/html': { schema: { type: 'string' } } } } },
+      },
+    },
+    '/registry/': {
+      get: {
+        operationId: 'getRegistryPage',
+        tags: ['registry'],
+        summary: 'Brand registry (HTML page)',
+        description: 'Twelve-field documentary grid, contradictory protocol J-7, /.well-known/opencoa.json discovery manifest and the list of published entries.',
+        responses: { 200: { description: 'HTML page of the brand registry.', content: { 'text/html': { schema: { type: 'string' } } } } },
       },
     },
     '/benchmark/': {
@@ -404,6 +481,47 @@ const openapi = {
   },
   components: {
     schemas: {
+      Signals: {
+        type: 'object',
+        required: ['schema_version', 'generated_at', 'counts', 'signals'],
+        properties: {
+          schema_version: { type: 'string' },
+          generated_at: { type: 'string', format: 'date-time' },
+          window: { type: 'object' },
+          sources: { type: 'array', items: { type: 'object' } },
+          counts: { type: 'object' },
+          signals: {
+            type: 'array',
+            items: {
+              type: 'object',
+              required: ['id', 'source', 'source_ref', 'source_url', 'published_date', 'jurisdiction', 'category', 'ap_codes', 'summary'],
+              properties: {
+                id: { type: 'string', pattern: '^AP-SIG-\\d{4}-\\d{4}$' },
+                source: { type: 'string', enum: ['openFDA', 'RappelConso'] },
+                source_ref: { type: 'string' },
+                source_url: { type: 'string', format: 'uri' },
+                published_date: { type: 'string', format: 'date' },
+                jurisdiction: { type: 'string', enum: ['US', 'FR', 'EU'] },
+                category: { type: 'string', enum: ['undeclared_api', 'heavy_metals', 'microbiological', 'unauthorized_novel_food', 'allergen_labeling', 'other'] },
+                ap_codes: { type: 'array', items: { type: 'string' } },
+                summary: { type: 'string' },
+              },
+            },
+          },
+        },
+      },
+      BrandEntry: {
+        type: 'object',
+        required: ['schema_version', 'brand_slug', 'fields', 'fields_verified'],
+        properties: {
+          schema_version: { type: 'string' },
+          brand_slug: { type: 'string' },
+          jurisdiction: { type: ['string', 'null'] },
+          fields_verified: { type: 'integer' },
+          fields: { type: 'object', description: 'One entry per grid field: state VERIFIED|NOT_DISCLOSED|NOT_APPLICABLE with its dated proof.' },
+          right_of_reply_log: { type: 'array', items: { type: 'object' } },
+        },
+      },
       Benchmark: {
         type: 'object',
         required: ['schema_version', 'benchmark', 'persuasion_flip_rate', 'dsld_census'],
@@ -561,7 +679,7 @@ const openapi = {
       },
       RegistrySchema: {
         type: 'object',
-        required: ['schema_version', 'status', 'entry_schema', 'entries'],
+        required: ['schema_version', 'status', 'entry_schema', 'entries', 'grid', 'protocol', 'brands'],
         properties: {
           schema_version: { type: 'string' },
           status: { type: 'string' },
@@ -571,6 +689,10 @@ const openapi = {
           pre_publication_notice_days: { type: 'integer' },
           license: { type: 'string', format: 'uri' },
           entry_schema: { type: 'object' },
+          grid: { type: 'array', items: { type: 'object' } },
+          protocol: { type: 'object' },
+          discovery: { type: 'object' },
+          brands: { type: 'array', items: { type: 'object' } },
           entries: { type: 'array' },
         },
       },
@@ -638,6 +760,11 @@ const croissant = {
       description: 'Static API export of the AP-M taxonomy with verification signals, legitimate exceptions and primary references.',
       encodingFormat: 'application/json',
     }),
+    fileObject('api/v1/signals.json', {
+      name: 'signals.json',
+      description: 'Rolling window of the last 50 government recall notices on dietary supplements (openFDA Food Enforcement and DGCCRF RappelConso), normalised as immutable AP-SIG records with the official motif quoted verbatim.',
+      encodingFormat: 'application/json',
+    }),
     fileObject('api/v1/benchmark.json', {
       name: 'benchmark.json',
       description: 'Machine mirror of the benchmark page: three-arm Persuasion Flip Rate study, T1 re-run and the NIH ODS DSLD census (on-market and full archive) with Wilson 95% intervals.',
@@ -665,6 +792,8 @@ const apiCatalog = {
         { href: `${SITE}/evidence-check/`, type: 'text/html' },
         { href: `${SITE}/stability-calc/`, type: 'text/html' },
         { href: `${SITE}/benchmark/`, type: 'text/html' },
+        { href: `${SITE}/signals/`, type: 'text/html' },
+        { href: `${SITE}/registry/`, type: 'text/html' },
         { href: `${SITE}/corrections-log/`, type: 'text/html' },
       ],
       'service-meta': [
@@ -672,6 +801,9 @@ const apiCatalog = {
         { href: `${SITE}/llms-full.txt`, type: 'text/markdown' },
         { href: `${SITE}/data/croissant.json`, type: 'application/json' },
         { href: `${SITE}/api/v1/benchmark.json`, type: 'application/json' },
+        { href: `${SITE}/api/v1/signals.json`, type: 'application/json' },
+        { href: `${SITE}/api/v1/registry.json`, type: 'application/json' },
+        { href: `${SITE}/signals/feed.xml`, type: 'application/atom+xml' },
       ],
     },
   ],
@@ -682,5 +814,5 @@ writeFile('../../.well-known/api-catalog.json', apiCatalog);
 writeFile('../../.well-known/api-catalog', apiCatalog);
 
 console.log(
-  `API generated in ${OUT}: ${['index.json', 'taxonomy.json', 'standards/opencoa.json', 'registry.json', 'openapi.json', 'api-catalog.json'].join(', ')} + public/data/croissant.json + public/.well-known/api-catalog(.json)`,
+  `API generated in ${OUT}: ${['index.json', 'taxonomy.json', 'standards/opencoa.json', 'registry.json', 'signals.json', 'openapi.json', 'api-catalog.json'].join(', ')} + public/data/croissant.json + public/.well-known/api-catalog(.json)`,
 );

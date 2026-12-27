@@ -12,6 +12,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { validateOpenCoaText } from '../src/lib/opencoa-validate.mjs';
+import { NUTRIENTS, auditStack, toCanonical } from '../src/lib/audit-engine.mjs';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -142,7 +143,7 @@ test('coherence: every AP-Mxx cited by a tool exists as published in taxonomy.js
 
 test('coherence: croissant.json hashes and sizes match the built files byte for byte', () => {
   const croissant = readJson('public/data/croissant.json');
-  assert.equal(croissant.distribution.length, 4, 'croissant distribution must list four files');
+  assert.equal(croissant.distribution.length, 5, 'croissant distribution must list five files');
   for (const entry of croissant.distribution) {
     const url = new URL(entry.contentUrl);
     const relative = url.pathname.replace(/^\//, '');
@@ -285,4 +286,149 @@ test('coherence: the OpenCOA validation-rules list has exactly the number of rul
   assert.equal(api.validation_rules.length, 9);
   assert.deepEqual(ids, executed, 'the page list must name the rules in the order the validator runs them');
   assert.deepEqual(api.validation_rules.map((rule) => rule.id), executed);
+});
+
+// ---------------------------------------------------------------------------
+// v1.3.0 — regulatory signals, brand registry, OpenCOA discovery, vitamin A
+// ---------------------------------------------------------------------------
+
+const SIGNAL_CATEGORIES = ['undeclared_api', 'heavy_metals', 'microbiological', 'unauthorized_novel_food', 'allergen_labeling', 'other'];
+
+test('coherence: signals.json holds at most 50 unique immutable AP-SIG records, newest first, with consistent counts', () => {
+  const data = readJson('src/data/signals.json');
+  const signals = data.signals;
+  assert.ok(signals.length > 0 && signals.length <= 50, 'the window must hold between 1 and 50 signals');
+  assert.equal(data.window.limit, 50);
+  assert.equal(data.counts.total, signals.length);
+  const ids = signals.map((entry) => entry.id);
+  assert.equal(new Set(ids).size, ids.length, 'ids must be unique');
+  const refs = signals.map((entry) => `${entry.source}|${entry.source_ref}`);
+  assert.equal(new Set(refs).size, refs.length, 'the official reference is the identity key');
+  for (const entry of signals) {
+    assert.match(entry.id, /^AP-SIG-\d{4}-\d{4}$/);
+    assert.ok(['openFDA', 'RappelConso', 'RASFF'].includes(entry.source));
+    assert.ok(['US', 'FR', 'EU'].includes(entry.jurisdiction));
+    assert.ok(SIGNAL_CATEGORIES.includes(entry.category), `unknown category ${entry.category}`);
+    assert.match(entry.published_date, /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(entry.source_url.startsWith('https://'));
+    assert.ok(entry.source_ref.length > 0);
+    assert.ok(entry.summary.length > 10 && entry.summary.length <= 400);
+    for (const code of entry.ap_codes) assert.ok(ALL_IDS.includes(code), `unknown AP code ${code}`);
+    assert.ok(Array.isArray(entry.ap_codes));
+    assert.ok(!/\b(Inc\.?|Ltd\.?|LLC|GmbH|SARL|S\.A\.S?)\b/.test(entry.summary), 'no company form may remain in a summary');
+  }
+  const dates = signals.map((entry) => entry.published_date);
+  assert.deepEqual(dates, [...dates].sort().reverse(), 'signals must be ordered newest first');
+  const dist = readJson('dist/api/v1/signals.json');
+  assert.deepEqual(dist.signals, signals, 'the built API must mirror the snapshot');
+  assert.equal(dist.feed, 'https://actaprobata.org/signals/feed.xml');
+});
+
+test('coherence: /signals renders the filterable table, the counters and the feed link', () => {
+  const html = readFileSync(join(DIST, 'signals/index.html'), 'utf8');
+  const data = readJson('src/data/signals.json');
+  assert.ok(html.includes('rel="alternate" type="application/atom+xml"'), 'the Atom link must be advertised');
+  assert.ok(html.includes('id="filter-jurisdiction"') && html.includes('id="filter-category"') && html.includes('id="filter-source"'));
+  assert.ok(html.includes('id="signals-table"'));
+  assert.equal((html.match(/<tr data-jurisdiction=/g) ?? []).length, data.signals.length, 'one row per signal');
+  assert.ok(!/innerHTML/.test(html), 'no innerHTML on the page');
+  assert.ok(html.includes('"@type":"CollectionPage"'));
+  assert.ok(html.includes('"@type":"Dataset"'));
+  assert.ok(html.includes('"@type":"BreadcrumbList"'));
+});
+
+test('coherence: the Atom feed is well formed and carries every signal', () => {
+  const xml = readFileSync(join(DIST, 'signals/feed.xml'), 'utf8');
+  const data = readJson('src/data/signals.json');
+  assert.ok(xml.startsWith('<?xml version="1.0" encoding="utf-8"?>'));
+  assert.ok(xml.includes('<feed xmlns="http://www.w3.org/2005/Atom"'));
+  assert.equal((xml.match(/<entry>/g) ?? []).length, data.signals.length);
+  assert.equal((xml.match(/<\/entry>/g) ?? []).length, data.signals.length);
+  assert.ok(xml.includes('<link rel="self" type="application/atom+xml" href="https://actaprobata.org/signals/feed.xml"/>'));
+  const entryIds = [...xml.matchAll(/<id>tag:actaprobata\.org,\d{4}:signal:(AP-SIG-\d{4}-\d{4})<\/id>/g)].map((match) => match[1]);
+  assert.equal(new Set(entryIds).size, data.signals.length, 'every signal must appear once in the feed');
+  assert.ok(!/<[^>]+&[^a-z#]/i.test(xml), 'no bare ampersand in the XML');
+});
+
+test('coherence: the OpenCOA discovery schema and its synthetic example are consistent', () => {
+  const schema = readJson('public/schemas/opencoa-discovery-v1.1.schema.json');
+  const example = readJson('public/schemas/opencoa-discovery-v1.1.example.json');
+  assert.equal(schema.$schema, 'https://json-schema.org/draft/2020-12/schema');
+  assert.deepEqual(schema.required, ['schema_version', 'organization', 'products']);
+  assert.equal(schema.properties.schema_version.const, '1.1-draft');
+  assert.deepEqual(schema.properties.organization.required, ['name', 'url']);
+  assert.deepEqual(schema.properties.products.items.required, ['sku', 'batch_number', 'opencoa_url', 'sha256', 'issued_at']);
+  assert.equal(schema.properties.products.items.properties.sha256.pattern, '^[0-9a-f]{64}$');
+  // the example must satisfy the schema's own required lists
+  for (const key of schema.required) assert.ok(key in example, `example missing ${key}`);
+  assert.equal(example.schema_version, '1.1-draft');
+  for (const key of schema.properties.organization.required) assert.ok(key in example.organization);
+  assert.ok(example.products.length >= 1);
+  for (const product of example.products) {
+    for (const key of schema.properties.products.items.required) assert.ok(key in product, `product missing ${key}`);
+    assert.match(product.sha256, /^[0-9a-f]{64}$/);
+    assert.ok(product.opencoa_url.startsWith('https://'));
+    assert.ok(product.opencoa_url.includes('.example'), 'the example must stay on a reserved .example domain');
+  }
+  assert.equal(schema['x-acta-probata'].manifest_path, '/.well-known/opencoa.json');
+});
+
+test('coherence: registry.json exposes the twelve-field grid, the J-7 protocol and zero entries', () => {
+  const registry = readJson('dist/api/v1/registry.json');
+  const keys = registry.grid.map((field) => field.key);
+  assert.deepEqual(keys, [
+    'finished_product_iso17025_coa',
+    'batch_linked_public_access',
+    'opencoa_well_known_manifest',
+    'zero_proprietary_blends',
+    'mineral_salt_stoichiometry_disclosed',
+    'capsule_fill_physics_consistent',
+    'heavy_metals_loq_verifiable',
+    'standardized_extract_assay_disclosed',
+    'ingredient_vs_finished_evidence_separated',
+    'eu_novel_food_and_annex_iii_alignment',
+    'packaging_barrier_and_stability_basis',
+    'transparent_subscription_and_90d_cost',
+  ]);
+  for (const field of registry.grid) {
+    assert.ok(field.question.length > 20 && field.ap_codes.length >= 1 && field.ap_codes.every((code) => ALL_IDS.includes(code)));
+  }
+  assert.deepEqual(registry.field_states, ['VERIFIED', 'NOT_DISCLOSED', 'NOT_APPLICABLE']);
+  assert.equal(registry.protocol.notice_days, 7);
+  assert.equal(registry.protocol.reply_integration_hours, 48);
+  assert.equal(registry.discovery.version, '1.1-draft');
+  assert.equal(registry.discovery.path, '/.well-known/opencoa.json');
+  assert.deepEqual(registry.entries, []);
+  assert.deepEqual(registry.brands, []);
+  assert.equal(registry.status, 'wave_1_open_no_entries');
+});
+
+test('coherence: /registry publishes the grid, the protocol and the honest empty state', () => {
+  const html = readFileSync(join(DIST, 'registry/index.html'), 'utf8');
+  for (const key of ['zero_proprietary_blends', 'heavy_metals_loq_verifiable', 'transparent_subscription_and_90d_cost']) {
+    assert.ok(html.includes(key), `grid key ${key} is missing on the page`);
+  }
+  assert.ok(html.includes('No entry has been published yet'));
+  assert.ok(html.includes('Funder \u00b7 Self-Audit') || html.includes('Funder · Self-Audit'));
+  assert.ok(html.includes('opencoa-discovery-v1.1.schema.json'));
+  assert.ok(html.includes('seven working days') || html.includes('7 working days'));
+});
+
+test('coherence: vitamin A is preformed retinol and beta-carotene is excluded from the retinol ceilings', () => {
+  const retinol = NUTRIENTS.find((entry) => entry.id === 'vitamin-a');
+  const carotene = NUTRIENTS.find((entry) => entry.id === 'beta-carotene');
+  assert.ok(retinol && carotene);
+  assert.equal(retinol.efsaUl, 3000);
+  assert.equal(carotene.efsaUl, null);
+  assert.equal(toCanonical(carotene, 10, 'IU'), null, 'beta-carotene in IU must be refused');
+  assert.equal(toCanonical(retinol, 10000, 'IU'), 3000);
+  const stack = auditStack({
+    jurisdiction: 'eu',
+    products: [{ name: 'P', monthlyPrice: 10, capsulesPerDay: 1, ingredients: [{ name: 'Beta-carotene', dose: 12, unit: 'mg' }] }],
+  });
+  const row = stack.rows.find((entry) => entry.id === 'vitamin-a');
+  assert.equal(row.total, 0, 'beta-carotene must never be summed into the retinol total');
+  const html = readFileSync(join(DIST, 'audit/index.html'), 'utf8');
+  assert.ok(html.includes('13 nutrients'));
+  assert.ok(html.includes('Beta-carotene'));
 });

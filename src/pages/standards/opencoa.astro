@@ -507,6 +507,36 @@ const datasetNode = {
     </p>
   </section>
 
+  <section id="discovery">
+    <h2>Discovery: /.well-known/opencoa.json (v1.1-draft)</h2>
+    <p>
+      A brand that publishes OpenCOA certificates can make them discoverable without any central directory: it publishes a
+      manifest at <code>https://&lt;domain&gt;/.well-known/opencoa.json</code> listing, for each SKU and batch number, the
+      certificate URL and its sha256. The convention is published for comment as
+      <code>opencoa-discovery-v1.1</code>: <a href="/schemas/opencoa-discovery-v1.1.schema.json">JSON Schema</a> and
+      <a href="/schemas/opencoa-discovery-v1.1.example.json">synthetic example</a>.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Manifest field</th><th>Required</th><th>Content</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">schema_version</td><td class="mono">yes</td><td><code>1.1-draft</code> for this draft.</td></tr>
+          <tr><td class="mono">organization</td><td class="mono">yes</td><td>Name, https URL and contact e-mail of the publisher.</td></tr>
+          <tr><td class="mono">products[]</td><td class="mono">yes</td><td>One entry per batch: <code>sku</code>, <code>batch_number</code>, <code>opencoa_url</code>, <code>sha256</code>, <code>issued_at</code>; optional <code>laboratory</code> and <code>accreditation</code>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">
+      The discovery manifest is an index, not a certificate: the document it points to is validated by the
+      <code>validate_opencoa_document</code> tool of the MCP server under the same nine deterministic rules of v1.0.1, and
+      the sha256 of the manifest entry must equal the sha256 of the bytes served at <code>opencoa_url</code>. The registry
+      field <code>opencoa_well_known_manifest</code> records whether the manifest is present and valid at the verification
+      date. The discovery convention adds no rule to the validator core and leaves the count of nine unchanged.
+    </p>
+  </section>
+
   <section id="cite">
     <h2>How to Cite</h2>
     <p>

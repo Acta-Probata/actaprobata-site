@@ -14,56 +14,58 @@
 4. Multi-Bottle Stack Auditor (/audit) — https://actaprobata.org/audit/
 5. Bibliography & Citation Integrity Auditor (/evidence-check) — https://actaprobata.org/evidence-check/
 6. Stability Screening Calculator (/stability-calc) — https://actaprobata.org/stability-calc/
-7. Benchmark & Empirical Results (/benchmark) — https://actaprobata.org/benchmark/
-8. Public Correction Log (/corrections-log) — https://actaprobata.org/corrections-log/
-9. P1 · Dosing & Stoichiometry — https://actaprobata.org/pillars/dosing/
-10. P2 · Analytical & Supply-Chain Integrity — https://actaprobata.org/pillars/coa-analytics/
-11. P3 · Clinical Evidence & Scientific Authority — https://actaprobata.org/pillars/clinical-evidence/
-12. P4 · Formulation & Packaging Physics — https://actaprobata.org/pillars/formulation-physics/
-13. P5 · Regulatory & Cross-Border Safety — https://actaprobata.org/pillars/regulatory/
-14. P6 · Commercial & Authority Patterns — https://actaprobata.org/pillars/commercial-patterns/
-15. AP-M01 · Opaque Proprietary Blends & Minimum-Bound Concentration — https://actaprobata.org/specs/ap-m01/
-16. AP-M02 · Sub-Clinical Dosing & Capsule Fill-Volume Physics — https://actaprobata.org/specs/ap-m02/
-17. AP-M03 · Buffered & Oxide-Spiked Chelated Minerals (Stoichiometric Inflation) — https://actaprobata.org/specs/ap-m03/
-18. AP-M04 · Assay Omission & Unverified By-Input Certificates of Analysis — https://actaprobata.org/specs/ap-m04/
-19. AP-M05 · Insensitive Contaminant LOQ Thresholds (Unprovable Heavy-Metal Compliance) — https://actaprobata.org/specs/ap-m05/
-20. AP-M06 · Citation Laundering (Preclinical Inflation & Borrowed Ingredient Claims) — https://actaprobata.org/specs/ap-m06/
-21. AP-M07 · Unstandardized Extraction Ratios ("10:1 / 20:1") & Carrier Excipient Dilution — https://actaprobata.org/specs/ap-m07/
-22. AP-M08 · Compound Salt Weight vs. Elemental Labeling & Stereoisomer Dilution — https://actaprobata.org/specs/ap-m08/
-23. AP-M09 · Borrowed Ingredient Science (Generic Substitutions Citing Patented Trials) — https://actaprobata.org/specs/ap-m09/
-24. AP-M10 · The "100% Natural / Organic" Purity Fallacy — https://actaprobata.org/specs/ap-m10/
-25. AP-M11 · Raw-Material Supplier COAs Presented as Finished-Batch Testing — https://actaprobata.org/specs/ap-m11/
-26. AP-M12 · UV-Vis Spectrophotometry Inflation vs. HPLC/UPLC Assay — https://actaprobata.org/specs/ap-m12/
-27. AP-M13 · Missing Contaminant Speciation, MOAH Omissions & Expired Certificates (>18 Months) — https://actaprobata.org/specs/ap-m13/
-28. AP-M14 · White-Label Contract Catalogs Marketed as Proprietary R&D — https://actaprobata.org/specs/ap-m14/
-29. AP-M15 · Dry-Labbing, Undisclosed PDF Redactions & Unaccredited Lab Claims — https://actaprobata.org/specs/ap-m15/
-30. AP-M16 · Botanical Adulteration (Wrong Plant Part, Spent Marc & DNA Barcoding vs. HPTLC) — https://actaprobata.org/specs/ap-m16/
-31. AP-M17 · Protein Amino Spiking, "Mycelium on Grain" Starch Dilution & Hidden Adulterants — https://actaprobata.org/specs/ap-m17/
-32. AP-M18 · Uncontrolled Consumer Surveys Marketed as "Clinical Studies" — https://actaprobata.org/specs/ap-m18/
-33. AP-M19 · Predatory Journals, Unreviewed Preprints & Unrealistic Onset Timelines — https://actaprobata.org/specs/ap-m19/
-34. AP-M20 · Bioavailability Multipliers ("20x–100x Absorption") from In Vitro or Conjugated-AUC Models — https://actaprobata.org/specs/ap-m20/
-35. AP-M21 · Pre-Analytical Biases in Single-Blood-Draw "Personalized" Supplement Algorithms — https://actaprobata.org/specs/ap-m21/
-36. AP-M22 · Epigenetic Biological-Age Clocks & Unvalidated Surrogate Endpoints ("-12 Years") — https://actaprobata.org/specs/ap-m22/
-37. AP-M23 · Intravenous NAD+ Pharmacokinetics & Direct-to-Consumer DNA/Microbiome Upsells — https://actaprobata.org/specs/ap-m23/
-38. AP-M24 · Ghost Advisory Boards, Specialty Mismatch & Paid Practitioner Endorsements — https://actaprobata.org/specs/ap-m24/
-39. AP-M25 · Unverified "Dry Liposomal" Powders Without Vesicle Characterization (TEM/DLS/EE%) — https://actaprobata.org/specs/ap-m25/
-40. AP-M26 · Sublingual Molecular-Weight Barrier (>500 Da) & Gummy Thermal/Water-Activity Degradation — https://actaprobata.org/specs/ap-m26/
-41. AP-M27 · Fasted Malabsorption of Poorly Water-Soluble Lipophilic Actives (BCS Class II/IV & INFOGEST) — https://actaprobata.org/specs/ap-m27/
-42. AP-M28 · Solid-State Chemical Incompatibilities (Micro-pH, Hygroscopicity, Redox & Maillard) — https://actaprobata.org/specs/ap-m28/
-43. AP-M29 · Probiotic Viability Claims ("CFU at Time of Manufacture") & Missing Strain Designations — https://actaprobata.org/specs/ap-m29/
-44. AP-M30 · Unreported Lipid Oxidation in Omega-3 & Marine Oils (PV, p-AV & TOTOX) — https://actaprobata.org/specs/ap-m30/
-45. AP-M31 · High-WVTR Packaging, Multi-Layer "Kraft" Greenwashing & 40 °C Supply-Chain Thermal Abuse — https://actaprobata.org/specs/ap-m31/
-46. AP-M32 · UV Photodegradation in Clear Containers & Missing Real-Time Stability (T0 vs. M+12/M+24) — https://actaprobata.org/specs/ap-m32/
-47. AP-M33 · Cross-Border Regulatory Arbitrage (Unauthorized EU Novel Foods & US Claims Served to EU Buyers) — https://actaprobata.org/specs/ap-m33/
-48. AP-M34 · "FDA-Registered Facility" Illusions, Warehouse GMP Claims & Self-Notification Loopholes (DSHEA NDI / Japan FFC) — https://actaprobata.org/specs/ap-m34/
-49. AP-M35 · Silent Multi-Bottle Upper-Limit (UL) Accumulation & the "% NRV" Paradox — https://actaprobata.org/specs/ap-m35/
-50. AP-M36 · The "Zero Side Effects" Fallacy, CYP450/P-gp Interactions & Restricted Botanicals (EU Annex III) — https://actaprobata.org/specs/ap-m36/
-51. AP-M37 · Unauthorized Medical Claims, "On-Hold" Botanical Claims & Split-Post Influencer Laundering — https://actaprobata.org/specs/ap-m37/
-52. AP-M38 · Manufactured Authority: Unpatented "™" Complexes, Origin Halos & the "Pharmacy Halo" — https://actaprobata.org/specs/ap-m38/
-53. AP-M39 · Pay-to-Play Media Badges ("As Seen In"), Licensed Awards & Undisclosed Affiliate Rankings — https://actaprobata.org/specs/ap-m39/
-54. AP-M40 · Review Ecosystem Distortion (Day-7 Solicitation, Incentivized Reviews, AI Generation & Selective Suppression) — https://actaprobata.org/specs/ap-m40/
-55. AP-M41 · Subscription Lock-In Dark Patterns, Asymmetric Cancellation & True 90-Day Clinical-Dose Cost — https://actaprobata.org/specs/ap-m41/
-56. AP-M42 · Narrative Pricing, Reference-Price Inflation (Omnibus 30-Day Rule), Permanent Discounts & Covert Shrinkflation — https://actaprobata.org/specs/ap-m42/
+7. Regulatory Signals (/signals) — https://actaprobata.org/signals/
+8. Brand Registry (/registry) — https://actaprobata.org/registry/
+9. Benchmark & Empirical Results (/benchmark) — https://actaprobata.org/benchmark/
+10. Public Correction Log (/corrections-log) — https://actaprobata.org/corrections-log/
+11. P1 · Dosing & Stoichiometry — https://actaprobata.org/pillars/dosing/
+12. P2 · Analytical & Supply-Chain Integrity — https://actaprobata.org/pillars/coa-analytics/
+13. P3 · Clinical Evidence & Scientific Authority — https://actaprobata.org/pillars/clinical-evidence/
+14. P4 · Formulation & Packaging Physics — https://actaprobata.org/pillars/formulation-physics/
+15. P5 · Regulatory & Cross-Border Safety — https://actaprobata.org/pillars/regulatory/
+16. P6 · Commercial & Authority Patterns — https://actaprobata.org/pillars/commercial-patterns/
+17. AP-M01 · Opaque Proprietary Blends & Minimum-Bound Concentration — https://actaprobata.org/specs/ap-m01/
+18. AP-M02 · Sub-Clinical Dosing & Capsule Fill-Volume Physics — https://actaprobata.org/specs/ap-m02/
+19. AP-M03 · Buffered & Oxide-Spiked Chelated Minerals (Stoichiometric Inflation) — https://actaprobata.org/specs/ap-m03/
+20. AP-M04 · Assay Omission & Unverified By-Input Certificates of Analysis — https://actaprobata.org/specs/ap-m04/
+21. AP-M05 · Insensitive Contaminant LOQ Thresholds (Unprovable Heavy-Metal Compliance) — https://actaprobata.org/specs/ap-m05/
+22. AP-M06 · Citation Laundering (Preclinical Inflation & Borrowed Ingredient Claims) — https://actaprobata.org/specs/ap-m06/
+23. AP-M07 · Unstandardized Extraction Ratios ("10:1 / 20:1") & Carrier Excipient Dilution — https://actaprobata.org/specs/ap-m07/
+24. AP-M08 · Compound Salt Weight vs. Elemental Labeling & Stereoisomer Dilution — https://actaprobata.org/specs/ap-m08/
+25. AP-M09 · Borrowed Ingredient Science (Generic Substitutions Citing Patented Trials) — https://actaprobata.org/specs/ap-m09/
+26. AP-M10 · The "100% Natural / Organic" Purity Fallacy — https://actaprobata.org/specs/ap-m10/
+27. AP-M11 · Raw-Material Supplier COAs Presented as Finished-Batch Testing — https://actaprobata.org/specs/ap-m11/
+28. AP-M12 · UV-Vis Spectrophotometry Inflation vs. HPLC/UPLC Assay — https://actaprobata.org/specs/ap-m12/
+29. AP-M13 · Missing Contaminant Speciation, MOAH Omissions & Expired Certificates (>18 Months) — https://actaprobata.org/specs/ap-m13/
+30. AP-M14 · White-Label Contract Catalogs Marketed as Proprietary R&D — https://actaprobata.org/specs/ap-m14/
+31. AP-M15 · Dry-Labbing, Undisclosed PDF Redactions & Unaccredited Lab Claims — https://actaprobata.org/specs/ap-m15/
+32. AP-M16 · Botanical Adulteration (Wrong Plant Part, Spent Marc & DNA Barcoding vs. HPTLC) — https://actaprobata.org/specs/ap-m16/
+33. AP-M17 · Protein Amino Spiking, "Mycelium on Grain" Starch Dilution & Hidden Adulterants — https://actaprobata.org/specs/ap-m17/
+34. AP-M18 · Uncontrolled Consumer Surveys Marketed as "Clinical Studies" — https://actaprobata.org/specs/ap-m18/
+35. AP-M19 · Predatory Journals, Unreviewed Preprints & Unrealistic Onset Timelines — https://actaprobata.org/specs/ap-m19/
+36. AP-M20 · Bioavailability Multipliers ("20x–100x Absorption") from In Vitro or Conjugated-AUC Models — https://actaprobata.org/specs/ap-m20/
+37. AP-M21 · Pre-Analytical Biases in Single-Blood-Draw "Personalized" Supplement Algorithms — https://actaprobata.org/specs/ap-m21/
+38. AP-M22 · Epigenetic Biological-Age Clocks & Unvalidated Surrogate Endpoints ("-12 Years") — https://actaprobata.org/specs/ap-m22/
+39. AP-M23 · Intravenous NAD+ Pharmacokinetics & Direct-to-Consumer DNA/Microbiome Upsells — https://actaprobata.org/specs/ap-m23/
+40. AP-M24 · Ghost Advisory Boards, Specialty Mismatch & Paid Practitioner Endorsements — https://actaprobata.org/specs/ap-m24/
+41. AP-M25 · Unverified "Dry Liposomal" Powders Without Vesicle Characterization (TEM/DLS/EE%) — https://actaprobata.org/specs/ap-m25/
+42. AP-M26 · Sublingual Molecular-Weight Barrier (>500 Da) & Gummy Thermal/Water-Activity Degradation — https://actaprobata.org/specs/ap-m26/
+43. AP-M27 · Fasted Malabsorption of Poorly Water-Soluble Lipophilic Actives (BCS Class II/IV & INFOGEST) — https://actaprobata.org/specs/ap-m27/
+44. AP-M28 · Solid-State Chemical Incompatibilities (Micro-pH, Hygroscopicity, Redox & Maillard) — https://actaprobata.org/specs/ap-m28/
+45. AP-M29 · Probiotic Viability Claims ("CFU at Time of Manufacture") & Missing Strain Designations — https://actaprobata.org/specs/ap-m29/
+46. AP-M30 · Unreported Lipid Oxidation in Omega-3 & Marine Oils (PV, p-AV & TOTOX) — https://actaprobata.org/specs/ap-m30/
+47. AP-M31 · High-WVTR Packaging, Multi-Layer "Kraft" Greenwashing & 40 °C Supply-Chain Thermal Abuse — https://actaprobata.org/specs/ap-m31/
+48. AP-M32 · UV Photodegradation in Clear Containers & Missing Real-Time Stability (T0 vs. M+12/M+24) — https://actaprobata.org/specs/ap-m32/
+49. AP-M33 · Cross-Border Regulatory Arbitrage (Unauthorized EU Novel Foods & US Claims Served to EU Buyers) — https://actaprobata.org/specs/ap-m33/
+50. AP-M34 · "FDA-Registered Facility" Illusions, Warehouse GMP Claims & Self-Notification Loopholes (DSHEA NDI / Japan FFC) — https://actaprobata.org/specs/ap-m34/
+51. AP-M35 · Silent Multi-Bottle Upper-Limit (UL) Accumulation & the "% NRV" Paradox — https://actaprobata.org/specs/ap-m35/
+52. AP-M36 · The "Zero Side Effects" Fallacy, CYP450/P-gp Interactions & Restricted Botanicals (EU Annex III) — https://actaprobata.org/specs/ap-m36/
+53. AP-M37 · Unauthorized Medical Claims, "On-Hold" Botanical Claims & Split-Post Influencer Laundering — https://actaprobata.org/specs/ap-m37/
+54. AP-M38 · Manufactured Authority: Unpatented "™" Complexes, Origin Halos & the "Pharmacy Halo" — https://actaprobata.org/specs/ap-m38/
+55. AP-M39 · Pay-to-Play Media Badges ("As Seen In"), Licensed Awards & Undisclosed Affiliate Rankings — https://actaprobata.org/specs/ap-m39/
+56. AP-M40 · Review Ecosystem Distortion (Day-7 Solicitation, Incentivized Reviews, AI Generation & Selective Suppression) — https://actaprobata.org/specs/ap-m40/
+57. AP-M41 · Subscription Lock-In Dark Patterns, Asymmetric Cancellation & True 90-Day Clinical-Dose Cost — https://actaprobata.org/specs/ap-m41/
+58. AP-M42 · Narrative Pricing, Reference-Price Inflation (Omnibus 30-Day Rule), Permanent Discounts & Covert Shrinkflation — https://actaprobata.org/specs/ap-m42/
 
 ---
 
@@ -239,6 +241,18 @@ Three version numbers coexist and describe different things. 1.0.0 is the archiv
 
 A document that validates under v1.0.0 still validates under the v1.0.1 patch: the patch adds the`<LOQ` encoding rule, the exposure arithmetic E = LOQ x serving and the accreditation scope fields, and it repeats the same `schema_version` value, `1.0.0`, inside the document.
 
+## Discovery: /.well-known/opencoa.json (v1.1-draft)
+
+A brand that publishes OpenCOA certificates can make them discoverable without any central directory: it publishes a manifest at `https://<domain>/.well-known/opencoa.json` listing, for each SKU and batch number, the certificate URL and its sha256. The convention is published for comment as`opencoa-discovery-v1.1`: [JSON Schema](https://actaprobata.org/schemas/opencoa-discovery-v1.1.schema.json) and[synthetic example](https://actaprobata.org/schemas/opencoa-discovery-v1.1.example.json).
+
+| Manifest field | Required | Content |
+| --- | --- | --- |
+| schema_version | yes | `1.1-draft` for this draft. |
+| organization | yes | Name, https URL and contact e-mail of the publisher. |
+| products[] | yes | One entry per batch: `sku`, `batch_number`, `opencoa_url`, `sha256`, `issued_at`; optional `laboratory` and `accreditation`. |
+
+The discovery manifest is an index, not a certificate: the document it points to is validated by the`validate_opencoa_document` tool of the MCP server under the same nine deterministic rules of v1.0.1, and the sha256 of the manifest entry must equal the sha256 of the bytes served at `opencoa_url`. The registry field `opencoa_well_known_manifest` records whether the manifest is present and valid at the verification date. The discovery convention adds no rule to the validator core and leaves the count of nine unchanged.
+
 ## How to Cite
 
 OpenCOA v1.0.0 is archived on Zenodo with a version DOI and a concept DOI that represents all versions. Cite the version DOI for this release; use the concept DOI when a citation must remain valid across future versions.
@@ -383,7 +397,7 @@ Each column of the matrix below carries a different legal status. The table stat
 | LU | Binding statutory maximum | [Luxembourg regulation on food supplements, nutrient maximum levels](https://legilux.public.lu/) | August 2026 | Adults |
 | CH | Binding statutory maximum | [FSVO/OSAV VNem (SR 817.022.14)](https://www.fedlex.admin.ch/eli/cc/2017/155/de) | In force, as amended | Adults |
 
-## Micronutrient reference table (12 nutrients)
+## Micronutrient reference table (13 nutrients)
 
 EU NRV from Regulation (EU) No 1169/2011. EFSA UL / Safe Level from the EFSA UL summary report v11 (August 2025), all sources, non-statutory. France: three separate texts, detailed below — the DGCCRF sanitary recommendations (CA_Internet_RS_Nutriments.pdf) carry the operational figures in this column, the Arrêté du 9 mai 2006 is the legacy order and was partially annulled in 2011, and the ANSES opinion 2023-SA-0165 is consultative. Germany: BfR 006/2024, non-binding scientific recommendation. Luxembourg: binding statutory maximum, August 2026. Switzerland: binding statutory maximum, VNem (SR 817.022.14).
 
@@ -397,6 +411,7 @@ EU NRV from Regulation (EU) No 1169/2011. EFSA UL / Safe Level from the EFSA UL 
 | Folate (B9, added forms) | 200 µg | 1000 µg | 500 µg | 200 µg | 400 µg | 750 µg |
 | Vitamin B12 | 2.5 µg | No UL established | — | 25 µg | — | — |
 | Vitamin A (preformed retinol) | 800 µg RE | 3000 µg RE | 1000 µg RE | 200 µg RE | 1200 µg RE | 0 µg RE |
+| Beta-carotene (provitamin A) | — | No UL established | 7 mg (DGCCRF info, smokers advisory) | — | — | 8.16 mg |
 | Zinc | 10 mg | 25 mg | 15 mg | 6.5 mg | 15 mg | 5.3 mg |
 | Magnesium (dissociable salts) | 375 mg | 250 mg | 360 mg | 250 mg | 562.5 mg | 375 mg |
 | Selenium | 55 µg | 255 µg | 150 µg | 40 µg | 82.5 µg | 165 µg |
@@ -601,6 +616,121 @@ Related specifications: [AP-M28](https://actaprobata.org/specs/ap-m28/), [AP-M31
 
 ---
 
+# Regulatory Signals (/signals)
+
+Canonical URL: https://actaprobata.org/signals/
+
+Official sources only · Updated 2026-12-27
+
+# Regulatory Signals
+
+A weekly watch of **government recall notices** concerning dietary supplements, normalised as immutable`AP-SIG` records. Nothing on this page is an alert written by Acta Probata: every row quotes the official motif of a published notice, keeps its official reference number and links to the official record. Machine-readable copies: [/api/v1/signals.json](https://actaprobata.org/api/v1/signals.json) and the Atom feed[/signals/feed.xml](https://actaprobata.org/signals/feed.xml).
+
+## Rolling window (50 signals)
+
+| Dimension | Value | Count |
+| --- | --- | --- |
+| Jurisdiction | US | 30 |
+| Jurisdiction | FR | 20 |
+| Category | Other | 15 |
+| Category | Allergen or label accuracy | 11 |
+| Category | Undeclared active substance | 11 |
+| Category | Microbiological | 10 |
+| Category | Heavy metals | 2 |
+| Category | Unauthorized novel food or plant | 1 |
+| AP-M code | AP-M17 | 32 |
+| AP-M code | AP-M05 | 12 |
+| AP-M code | AP-M33 | 12 |
+| AP-M code | AP-M36 | 1 |
+
+## The last 50 signals
+<label>Jurisdiction</label><label>Category</label><label>Source</label><label>Official motif contains</label>
+
+Showing 50 of 50 signals.
+RecordPublishedJurisdictionSourceCategoryAP-MOfficial motif (verbatim, original language)AP-SIG-2026-00502026-12-16USopenFDAAllergen or label accuracyAP-M17FDA enforcement report H-0289-2027 (Class III): Calcium stearate and sucralose are not listed in the ingredients statement.AP-SIG-2026-00492026-11-25USopenFDAAllergen or label accuracyAP-M17FDA enforcement report H-0230-2027 (Class I): Dietary supplement contains undeclared MilkAP-SIG-2026-00482026-11-25USopenFDAOther—FDA enforcement report H-0214-2027 (Class I): Products appear to contain toxic yellow oleanderAP-SIG-2026-00472026-11-25USopenFDAAllergen or label accuracyAP-M17FDA enforcement report H-0213-2027 (Class I): Undeclared allergen ingredient (Milk)AP-SIG-2026-00462026-11-11USopenFDAMicrobiologicalAP-M05, AP-M17FDA enforcement report H-0204-2027 (Class I): Possible Salmonella contamination.AP-SIG-2026-00452026-10-28USopenFDAAllergen or label accuracyAP-M17FDA enforcement report H-0170-2027 (Class II): The product is mislabeled and fails to declare fish oil.AP-SIG-2026-00442026-10-28USopenFDAOther—FDA enforcement report H-0168-2027 (Class II): Adulterated (elevated levels of alcohol) infant dietary supplementAP-SIG-2026-00432026-10-07USopenFDAAllergen or label accuracyAP-M17FDA enforcement report H-1401-2026 (Class II): Undeclared shellfish (crab shell): source of ingredient Glucosamine sulfateAP-SIG-2026-00422026-09-23USopenFDAUndeclared active substanceAP-M17, AP-M33FDA enforcement report H-0006-2027 (Class I): FDA discovered presence of 1,3-dimethylamylamine (DMAA) in the product during product testing.AP-SIG-2026-00412026-09-23USopenFDAUndeclared active substanceAP-M17, AP-M33FDA enforcement report H-0005-2027 (Class I): FDA discovered presence of 1,3-dimethylamylamine (DMAA) in the product during product testing.AP-SIG-2026-00402026-09-23USopenFDAUndeclared active substanceAP-M17, AP-M33FDA enforcement report H-0004-2027 (Class I): FDA discovered presence of 1,3-dimethylamylamine (DMAA) in the product during product testing.AP-SIG-2026-00392026-09-22FRRappelConsoUndeclared active substanceAP-M17, AP-M33DGCCRF RappelConso notice 2026-09-0203 (volontaire (sans arrêté préfectoral)): Composition contenant une plante absente de la liste des plantes autorisées, à hauteur de 10g/l. — présence de substance interditeAP-SIG-2026-00382026-09-10FRRappelConsoUnauthorized novel food or plantAP-M33, AP-M36DGCCRF RappelConso notice 2026-09-0117 (volontaire (sans arrêté préfectoral)): Non conformité des produits dù à un taux de thc trop élevé conduisant à un dépassement de la dose de référence aiguë en delta 9 thc — autres contaminants chimiquesAP-SIG-2026-00372026-09-03FRRappelConsoOther—DGCCRF RappelConso notice 2026-09-0066 (volontaire (sans arrêté préfectoral)): Suite à un contrôle ecocert de la matière première, le lot de [withheld] cbbg1976 utilisé n’est pas conforme à cause d’un dépassement du seuil en anthraquinone — dépassement des limites autorisées de pesticidesAP-SIG-2026-00362026-09-02USopenFDAUndeclared active substanceAP-M17, AP-M33FDA enforcement report H-1263-2026 (Class I): The product contains 1,4-DMAA, Phenylethylamine and Phenibut.AP-SIG-2026-00352026-08-19FRRappelConsoUndeclared active substanceAP-M17, AP-M33DGCCRF RappelConso notice 2026-08-0161 (imposé par arrêté préfectoral): Présence de cuivre, de molybdène et de sulfate. — présence de substance interditeAP-SIG-2026-00342026-08-19FRRappelConsoUndeclared active substanceAP-M17, AP-M33DGCCRF RappelConso notice 2026-08-0160 (imposé par arrêté préfectoral): Présence de cuivre, de molybdène et de sulfate. — présence de substance interditeAP-SIG-2026-00332026-08-19FRRappelConsoUndeclared active substanceAP-M17, AP-M33DGCCRF RappelConso notice 2026-08-0159 (imposé par arrêté préfectoral): Présence de cuivre, de molybdène et de sulfate. — présence de substance interditeAP-SIG-2026-00322026-08-12USopenFDAMicrobiologicalAP-M05, AP-M17FDA enforcement report H-1222-2026 (Class I): Possible Salmonella in Moringa Leaf Powder product.AP-SIG-2026-00312026-08-05USopenFDAOther—FDA enforcement report H-1190-2026 (Class II): Firm's finished product label does not declare the source of marine collagen which was determined to be fish.AP-SIG-2026-00302026-07-29USopenFDAMicrobiologicalAP-M05, AP-M17FDA enforcement report H-1185-2026 (Class I): Contaminated with SalmonellaAP-SIG-2026-00292026-07-29USopenFDAUndeclared active substanceAP-M17, AP-M33FDA enforcement report H-1178-2026 (Class I): FDA analysis revealed the presence of unapproved ingredients including tianeptine, 1,4 DMAA, and aniracetam.AP-SIG-2026-00282026-07-08USopenFDAAllergen or label accuracyAP-M17FDA enforcement report H-1135-2026 (Class II): Dietary supplement product Vista MAX contains undeclared Yellow#5.AP-SIG-2026-00272026-07-08USopenFDAAllergen or label accuracyAP-M17FDA enforcement report H-1134-2026 (Class II): Dietary supplement product Ocular Plus contains undeclared Yellow#5.AP-SIG-2026-00262026-07-08USopenFDAMicrobiologicalAP-M05, AP-M17FDA enforcement report H-1128-2026 (Class I): Product may be contaminated with Salmonella TyphimuriumAP-SIG-2026-00252026-07-02FRRappelConsoOther—DGCCRF RappelConso notice 2026-07-0016 (volontaire (sans arrêté préfectoral)): Cuillère doseuse non conforme au niveau de la quantité délivrée — défaut de fabrication, défaut d'étanchéité (ex: micro fuites, thermoscellage défectueux) ou anomalies de conditionnementAP-SIG-2026-00242026-06-22FRRappelConsoAllergen or label accuracyAP-M17DGCCRF RappelConso notice 2026-06-0186 (volontaire (sans arrêté préfectoral)): Absence de mention sur l'étiquetage :  contient naturellement des sulfites . ¤notre fournisseur vient de nous avertir que la poudre d’ail contient naturellement des sulfites et qu'il convient d'inscrire cette mention sur l'étiquetage. — substances allergisantes non déclaréesAP-SIG-2026-00232026-06-17USopenFDAOther—FDA enforcement report H-1109-2026 (Class II): Premature lipid oxidation causing quality issue potentially causing product to have an off odor and bitter taste.AP-SIG-2026-00222026-06-17USopenFDAMicrobiologicalAP-M05, AP-M17FDA enforcement report H-0942-2026 (Class I): Product may be contaminated with Salmonella.AP-SIG-2026-00212026-06-11FRRappelConsoAllergen or label accuracyAP-M17DGCCRF RappelConso notice 2026-06-0098 (volontaire (sans arrêté préfectoral)): Absence de la présence de sulfites sur l'étiquetage — substances allergisantes non déclaréesAP-SIG-2026-00202026-06-10USopenFDAOther—FDA enforcement report H-0892-2026 (Class III): Product does not meet label claim for Vitamin E.AP-SIG-2026-00192026-06-01FRRappelConsoAllergen or label accuracyAP-M17DGCCRF RappelConso notice 2026-06-0013 (volontaire (sans arrêté préfectoral)): Présence d'un allergène non déclarée : soja — substances allergisantes non déclaréesAP-SIG-2026-00182026-05-27USopenFDAOther—FDA enforcement report H-0809-2026 (Class II): Foreign object: black particulate matterAP-SIG-2026-00172026-05-21FRRappelConsoMicrobiologicalAP-M05, AP-M17DGCCRF RappelConso notice 2026-05-0141 (volontaire (sans arrêté préfectoral)): Présence possible de salmonella — salmonella spp (agent responsable de la salmonellose)AP-SIG-2026-00162026-05-18FRRappelConsoMicrobiologicalAP-M05, AP-M17DGCCRF RappelConso notice 2026-05-0108 (volontaire (sans arrêté préfectoral)): Présence possible de salmonella — salmonella spp (agent responsable de la salmonellose)AP-SIG-2026-00152026-05-11FRRappelConsoOther—DGCCRF RappelConso notice 2026-05-0046 (volontaire (sans arrêté préfectoral)): Teneur en vitamine d supérieure à la valeur indiquée — autre risqueAP-SIG-2026-00142026-05-11FRRappelConsoOther—DGCCRF RappelConso notice 2026-04-0296 (volontaire (sans arrêté préfectoral)): Taux de caféine trop élevé risques encourus par le consommateur — autre risqueAP-SIG-2026-00132026-05-05FRRappelConsoMicrobiologicalAP-M05, AP-M17DGCCRF RappelConso notice 2026-05-0011 (volontaire (sans arrêté préfectoral)): Présence possible de salmonella — salmonella spp (agent responsable de la salmonellose)AP-SIG-2026-00122026-04-20FRRappelConsoUndeclared active substanceAP-M17, AP-M33DGCCRF RappelConso notice 2026-04-0229 (volontaire (sans arrêté préfectoral)): Complément alimentaire non autorisé en france, du à la présence de dmae (dimethylaminoethanol). — présence de substance interditeAP-SIG-2026-00112026-04-09FRRappelConsoHeavy metalsAP-M05DGCCRF RappelConso notice 2026-03-0355 (volontaire (sans arrêté préfectoral)): Détection d'une quantité anormale de plomb dans une matière première contenue dans ce produit — eléments traces métalliques (métaux lourds : plomb, mercure, cadmium..)AP-SIG-2026-00102026-04-08USopenFDAOther—FDA enforcement report H-0660-2026 (Class II): Product is potentially under-processed.AP-SIG-2026-00092026-04-01USopenFDAOther—FDA enforcement report H-0647-2026 (Class I): Product contains yellow oleanderAP-SIG-2026-00082026-03-30FRRappelConsoHeavy metalsAP-M05DGCCRF RappelConso notice 2026-03-0356 (volontaire (sans arrêté préfectoral)): Détection d'une quantité anormale de plomb dans une matière première contenue dans ce produit — eléments traces métalliques (métaux lourds : plomb, mercure, cadmium..)AP-SIG-2026-00072026-03-25USopenFDAOther—FDA enforcement report H-1108-2026 (Class I): A sample of the product revealed the active ingredient is in a quantity greater than the labeled specification.AP-SIG-2026-00062026-03-25USopenFDAOther—FDA enforcement report H-1107-2026 (Class I): A sample of the product had the active ingredient in a quantity greater than the labeled specification.AP-SIG-2026-00052026-03-18USopenFDAMicrobiologicalAP-M05, AP-M17FDA enforcement report H-0546-2026 (Class I): Product may be contaminated with SalmonellaAP-SIG-2026-00042026-03-06FRRappelConsoOther—DGCCRF RappelConso notice 2026-03-0095 (volontaire (sans arrêté préfectoral)): Dépassement de la valeur maximale autorisée en alcaloïdes pyrrolizidiniques dans les compléments alimentaires — autres contaminants chimiquesAP-SIG-2026-00032026-02-25USopenFDAAllergen or label accuracyAP-M17FDA enforcement report H-0537-2026 (Class II): Label declares bovine colostrum but does not declare milk allergen.AP-SIG-2026-00022026-02-25USopenFDAMicrobiologicalAP-M05, AP-M17FDA enforcement report H-0510-2026 (Class I): Potential to be contaminated with SalmonellaAP-SIG-2026-00012026-02-24FRRappelConsoUndeclared active substanceAP-M17, AP-M33DGCCRF RappelConso notice 2026-02-0241 (volontaire (sans arrêté préfectoral)): Présence de sibutramine (substance active médicamenteuse interdite dans les aliments). — autre risque
+
+## Sources and their status at the last run
+
+| Source | Jurisdiction | Open JSON feed | Endpoint | Status |
+| --- | --- | --- | --- | --- |
+| openFDA Food Enforcement (U.S. Food and Drug Administration) | US | yes | https://api.fda.gov/food/enforcement.json | ok |
+| RappelConso (DGCCRF, data.economie.gouv.fr) | FR | yes | https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/rappelconso-v2-gtin-espaces/records | ok |
+| RASFF Window (European Commission) | EU | no | https://webgate.ec.europa.eu/rasff-window/screen/search | unreachable |
+
+The European Commission RASFF Window exposes a session-based search screen and no open JSON feed; no scraping is performed and no signal is derived from it.
+
+## Normalisation method
+
+- **Two open government feeds.** The U.S. FDA openFDA Food Enforcement database (no key needed) is queried on recent reports whose product description mentions a dietary supplement, capsules, vitamins or minerals. The French DGCCRF RappelConso open dataset is queried on its « aliments diététiques et nutrition » subcategory. A third source, the EU RASFF Window, publishes no open JSON feed: it is probed, reported as such, and never scraped.
+- **One record per official notice.** The official reference number (`recall_number` for the FDA, `numero_fiche` for RappelConso) is the identity key: a notice already archived is never duplicated and keeps its identifier `AP-SIG-YYYY-xxxx`. The identifier is assigned once, in publication order, and never changes.
+- **No brand is named.** The firm or brand present in the official record is replaced by `[withheld]`; the official reference and the official URL are kept so that a reader can verify the notice at its source.
+- **The category comes from the official motif** through a published keyword rule (heavy metals, microbiological, undeclared active substance, unauthorised novel food or plant, allergen or label accuracy, other). No interpretation, no score, no accusation is added; the motive text is quoted verbatim in its original language.
+- **AP-M codes** attach the specifications concerned by the motif: AP-M05 (contaminant limits of quantification), AP-M17 (hidden adulterants and label accuracy), AP-M33 (unauthorised novel foods), AP-M36 (restricted botanicals and interactions).
+- **Rolling window of 50 signals**, refreshed by a weekly GitHub Actions schedule (Monday 06:00 UTC) and on manual dispatch. If a source is unavailable the archived signals are kept untouched; the run only commits when a signal or a count changes.
+
+A recall notice is a fact published by an authority; it is neither a finding of this project nor a prevalence. The dataset is aggregated per notice and never shows a market rate.
+
+---
+
+# Brand Registry (/registry)
+
+Canonical URL: https://actaprobata.org/registry/
+
+Registry infrastructure · Grid v1.1.0 · 2026-12-27
+
+# Brand Registry
+
+The public registry applies one **twelve-field binary documentary grid** to each brand entry. Every field is `VERIFIED`, `NOT_DISCLOSED` or `NOT_APPLICABLE`, with a dated proof archived. There is no score, no star and no adjective. The registry is **open for Wave 1** and holds**0 entries today**: no brand is listed until its audit follows the contradictory protocol below and its documents are archived.
+
+## 01 · The twelve-field documentary grid
+
+| # | Field | Question answered by the document | AP-M | Proof archived |
+| --- | --- | --- | --- | --- |
+| 1 | `finished_product_iso17025_coa`Finished-product certificate under ISO/IEC 17025 | Is a certificate of analysis of the finished lot published, issued by a laboratory accredited to ISO/IEC 17025? | AP-M04, AP-M11 | certificate number, scope and accrediting body |
+| 2 | `batch_linked_public_access`Batch-linked public access | Can a buyer link a purchased lot number to that lot certificate, without an account or a request? | AP-M16, AP-M17 | lot number printed on the pack and the public certificate URL for the same lot |
+| 3 | `opencoa_well_known_manifest`OpenCOA discovery manifest | Does the brand publish a /.well-known/opencoa.json manifest listing its certificates with a sha256? | AP-M16 | manifest URL and schema version |
+| 4 | `zero_proprietary_blends`No proprietary blend | Is every active ingredient declared with its own quantity, with no proprietary blend total? | AP-M01 | complete label panel for the lot |
+| 5 | `mineral_salt_stoichiometry_disclosed`Mineral salt and elemental mass disclosed | Does each mineral line give the salt form and the elemental mass, so the stoichiometry can be recomputed? | AP-M03, AP-M08 | label line showing both masses, or the salt name and the elemental share |
+| 6 | `capsule_fill_physics_consistent`Capsule fill physics consistent | Is the summed mass per capsule compatible with the declared capsule size and a plausible fill density? | AP-M02 | label panel plus capsule size |
+| 7 | `heavy_metals_loq_verifiable`Heavy-metal limit of quantification verifiable | Does the certificate state a limit of quantification per heavy metal, low enough to be meaningful against the reference limits? | AP-M05 | certificate section with method and LOQ |
+| 8 | `standardized_extract_assay_disclosed`Standardised extract assay disclosed | For each botanical extract, is the marker compound and its percentage or mass disclosed, with an assay method? | AP-M07, AP-M12 | label line with marker percentage and the assay method on the certificate |
+| 9 | `ingredient_vs_finished_evidence_separated`Ingredient evidence separated from finished-product evidence | Are studies run on the ingredient kept distinct from studies run on the finished formula? | AP-M06, AP-M09 | citation list with the material tested in each study |
+| 10 | `eu_novel_food_and_annex_iii_alignment`EU novel food and Annex III alignment | Are the botanicals and substances listed as authorised novel foods or absent from the restricted Annex III list? | AP-M33, AP-M36 | ingredient list mapped to the Union list and Annex III |
+| 11 | `packaging_barrier_and_stability_basis`Packaging barrier and stability basis | Is the packaging barrier documented, with a stability basis (real-time data, temperature and humidity conditions)? | AP-M31, AP-M32 | packaging specification and stability protocol summary |
+| 12 | `transparent_subscription_and_90d_cost`Transparent subscription and 90-day cost | Is the 90-day cost at the clinically tested dose stated, with cancellation terms, without pre-ticked options? | AP-M41, AP-M42 | public price page at the reference date |
+
+| State | Definition |
+| --- | --- |
+| VERIFIED | The document exists, is public, was archived on the date shown, and answers the question as stated. |
+| NOT_DISCLOSED | The document is not public at the verification date. This is a statement about disclosure, not about the product. |
+| NOT_APPLICABLE | The question does not apply to this product form, and the reason is recorded. |
+
+## 02 · Contradictory protocol J-7 and right of reply
+
+Any audit is notified in writing **7 working days** before publication. The brand receives the twelve-field grid, the proof collected and the source URL of every item. Its factual reply, or the missing document, is integrated within **48 working hours** through a GitHub pull request or by e-mail at [editorial@actaprobata.org](https://actaprobata.orgmailto:editorial@actaprobata.org).
+
+- Notice: any contradictory audit is notified in writing to the brand, seven working days before publication, with the twelve-field grid, the proof collected and the exact source URL of each item.
+- Right of reply: the brand may send a factual reply, or the missing document, within those seven working days. The reply is integrated within 48 working hours, through a GitHub pull request or editorial@actaprobata.org.
+- Publication: the entry states the twelve binary states with a dated proof for each. A field is VERIFIED, NOT_DISCLOSED or NOT_APPLICABLE; there is no score, no star, no adjective.
+- Ordering: entries are listed alphabetically by brand slug. No paid placement, no ranking, no preferential position exists.
+- Self-audit badge: an entry published by a brand linked to the funding organisation of Acta Probata carries the badge [Funder · Self-Audit], published only after the Lot #001 is itself published, and follows the same grid and the same protocol as any other entry.
+
+Ordering: alphabetical by brand slug, with no ranking and no score. A brand linked to Acta Probata's own funding organisation carries the badge`[Funder · Self-Audit]`; that badge is published only once the Lot #001 is itself published, and the same grid and the same protocol apply.
+
+## 03 · Discovery manifest /.well-known/opencoa.json (OpenCOA 1.1-draft)
+
+A brand that publishes OpenCOA certificates can be discovered without any central directory: it publishes a manifest at `https://<domain>/.well-known/opencoa.json` listing, for each batch, the certificate URL and its sha256. The convention is published as a JSON Schema with a synthetic example:[opencoa-discovery-v1.1.schema.json](https://actaprobata.org/schemas/opencoa-discovery-v1.1.schema.json) and[opencoa-discovery-v1.1.example.json](https://actaprobata.org/schemas/opencoa-discovery-v1.1.example.json). Field`opencoa_well_known_manifest` of the grid records whether the manifest is present and valid at the verification date. The certificate document itself is validated against the[OpenCOA v1.0.1 validator](https://actaprobata.org/standards/opencoa/).
+
+Wave 1 « Transparent / Green Tier » is open to any brand that publishes its certificates today. A brand that exposes a valid /.well-known/opencoa.json manifest, with finished-product ISO/IEC 17025 certificates linked to lots, may request its audit at editorial@actaprobata.org; the twelve-field grid then applies as published here.
+
+## 04 · Entries (0)
+
+**No entry has been published yet.** The registry exposes its grid, its protocol and its machine-readable endpoints ahead of any entry, so that the rules existed before the first audit. The first entries of Wave 1 are published in alphabetical order of brand slug, each with its twelve dated states.
+
+Machine-readable: [/api/v1/registry.json](https://actaprobata.org/api/v1/registry.json) carries the grid, the protocol and the entries array (empty while no entry is published). Each published entry has its own`/registry/<slug>/` page and its `/api/v1/brands/<slug>.json` document.
+
+---
+
 # Benchmark & Empirical Results (/benchmark)
 
 Canonical URL: https://actaprobata.org/benchmark/
@@ -734,10 +864,11 @@ Correction process: GitHub issues or pull requests on the two repositories, or e
 
 ## Chronological log
 
-Eight entries at this date: the initial publication, the patch that followed an external adversarial desk review, the closure of the taxonomy with six pillars and 42 specifications, the reliability patch that followed the live control, the France patch that separated the three French texts, the closure of five further review findings, the white-box hardening of the four engines, and the publication of the benchmark page.
+Nine entries at this date: the initial publication, the patch that followed an external adversarial desk review, the closure of the taxonomy with six pillars and 42 specifications, the reliability patch that followed the live control, the France patch that separated the three French texts, the closure of five further review findings, the white-box hardening of the four engines, and the publication of the benchmark page.
 
 | Version | Date | Scope | Classes of change | Primary sources |
 | --- | --- | --- | --- | --- |
+| v1.3.0 | 2026-12-27 | Vitamin A split into retinol and beta-carotene; /signals (weekly government watch) and /registry (twelve-field grid, J-7 protocol, discovery manifest) | Internal white-box review.Vitamin A correction: vitamin-a is now preformed retinol only (1 IU = 0.3 µg RE, EFSA UL 3 000 µg RE, DGCCRF 1 000, BfR 200, Luxembourg 1 200, Switzerland 0). Beta-carotene is a separate nutrient (beta-carotene, mg or µg, no EFSA UL, excluded from the retinol ceilings and from the Swiss retinol bar) with the French DGCCRF 7 mg/day informative reference and the smokers advisory (EFSA 2012, ANSES) and the Swiss VNem cap of 1 360 µg RE equivalent (8.16 mg). Beta-carotene in IU is rejected with UNCONVERTIBLE_UNIT (RE and RAE factors vary by matrix); a generic "Vitamin A" in IU is read conservatively as retinol and carries an explicit reading assumption. The reference table now holds 13 nutrients; parity propagated to acta-probata-mcp 1.1.1 and nutra-forensics-bench constants.New page /signals: weekly automated watch of official government recall notices on dietary supplements from the openFDA Food Enforcement API (U.S. FDA) and the DGCCRF RappelConso open dataset, normalised as immutable AP-SIG-YYYY-xxxx records, with a rolling window of 50, a client-side filter, aggregated counters, the sources status, a normalisation method and an Atom feed at /signals/feed.xml; the static mirror is /api/v1/signals.json. RASFF Window publishes no open JSON feed and is reported as such.New page /registry: the twelve-field binary documentary grid (VERIFIED, NOT_DISCLOSED, NOT_APPLICABLE with a dated proof), the contradictory protocol J-7 (seven working days notice, 48-hour right-of-reply integration, strict alphabetical order, [Funder · Self-Audit] badge reserved), the Wave 1 invitation and the /.well-known/opencoa.json discovery manifest convention (v1.1-draft JSON Schema and synthetic example); /registry/<slug> and /api/v1/brands/<slug>.json render as soon as a validated entry file exists, and the entries array is empty today.New weekly GitHub Actions workflow signals-sync.yml (Monday 06:00 UTC, manual dispatch) that runs the sync, the test suite and commits only when src/data/signals.json changed. Static API, OpenAPI description, api-catalog, Croissant 1.0 descriptor (now five files, /api/v1/signals.json included), llms.txt and llms-full.txt updated. | openFDA Food Enforcement API · DGCCRF RappelConso open dataset · EFSA tolerable upper intake levels (vitamin A) · ANSES and EFSA advice on beta-carotene · JSON Schema 2020-12 |
 | v1.2.0 | 2026-12-27 | New page /benchmark and static mirror /api/v1/benchmark.json: benchmark, three-arm study, NIH DSLD census | New page /benchmark (four sections): Nutra-Forensics-Bench v1.0 and its RLVR architecture (600 canonical tasks T1-T5, binary exact verifier, 200 paired Persuasion Flip Rate prompts with 50 compliant controls, Inspect AI and lm-evaluation-harness compatible, Zenodo DOI 10.5281/zenodo.25699908); the first three-arm evaluation on a real model (neutral 87.5%, persuasive 87.5%, persuasive with the MCP tools 91.0%; control false rejection 8.0% to 16.0% to 4.0%) with Wilson 95% intervals and exact McNemar p; the T1 re-run with the eighth MCP tool parse_and_audit_label_text (47.8% to 95.7%); and the census of the public NIH ODS DSLD database split on the official offMarket flag (121,959 active labels against 214,780 archived ones) with the EFSA v11 versus US NAM/IOM gap per nutrient.Static mirror /api/v1/benchmark.json generated from the bench reports by scripts/gen-benchmark.mjs and scripts/gen-api.mjs, listed in /api/v1/index.json, the OpenAPI description, the api-catalog and the Croissant 1.0 descriptor with its sha256; the page is linked from the primary navigation, the home page, /tools, llms.txt and llms-full.txt.JSON-LD @graph on /benchmark: WebPage, TechArticle and Dataset with the repository, both Zenodo DOIs and the data downloads; connect-src self unchanged. | nutra-forensics-bench v1.1.1 (DOI 10.5281/zenodo.25699908) · acta-probata-mcp v1.1.0 (DOI 10.5281/zenodo.25699826) · NIH ODS DSLD full-database JSON archive (sha256 cac90002…2e9f1) |
 | v1.1.4 | 2026-12-27 | White-box hardening: strict input validation in the four browsers engines, OpenCOA bounds and rule count aligned | Corrections raised by the same external adversarial desk review (white-box pass). No named independent scientific review committee has reviewed this entry; the committee (named reviewers, ORCID identifiers) is being constituted.Scanner: a decimal comma is never read as a thousands separator (1,5 mg stays 1.5 mg, 0,500 mg stays 0.5 mg, 1,500 mg is 1500 mg); a standardised extract computes the marker dose (Green tea extract 1000 mg at 20% EGCG = 200 mg, no longer compared as 1000 mg of EGCG), and an extract declared without percentage or marker dose raises an explicit INFO instead of being read as pure EGCG.Stack audit: a missing or unknown unit is rejected (MISSING_UNIT, UNKNOWN_UNIT) and never read as mg by default; negative or non-finite doses are rejected (NEGATIVE_DOSE, INVALID_DOSE); an explicit dose of 0 with a valid unit is accepted and stays distinct from a missing value; a malformed payload returns status INVALID with structured validationErrors instead of throwing.Stability screening: physically impossible inputs are rejected as INVALID with explicit codes (months, WVTR, area, desiccant mass, relative humidity outside 0-100, temperature at or below absolute zero, activation energy at or below zero, negative exposure days, non-finite values); no PASS, Infinity or NaN is produced, and the errors are listed in the interface and the Markdown export.Evidence check: a reported sample size of n = 0 is displayed in the Markdown report and raises a WARN; the UK and US spellings of randomised are both recognised, and a randomised trial without an explicit human population or placebo arm carries an INFO asking for the complete protocol.OpenCOA validator: the nine executed rules are listed one to nine on the standards page, in the API and on this log; bounds added for a negative LOQ, a non-positive serving mass, a negative concentration, impossible dates such as 2026-02-30, a non-object payload, and a value of 0 declared with a <LOQ qualifier; the same bounds are applied to the standalone validator so both stay in parity. | AP-M01, AP-M02, AP-M03, AP-M05, AP-M35 · OpenCOA v1.0.1 validator · ISO 8601 date format |
 | v1.1.3 | 2026-12-27 | Closure of five review findings (P0, P1, P2) | Croissant 1.0 descriptor: the description and the file descriptions are computed from the taxonomy source (pillars, identifiers, published specifications, scheduled count) instead of a hard-coded figure, and a test now scans the generated machine files for stale counts.Tool count harmonised across /tools, /, llms.txt: five standalone forensic tools (/coa-check, /scan, /audit, /evidence-check, /stability-calc) plus one embedded OpenCOA v1.0 schema validator (/standards/opencoa), six interactive client-side utilities in total.Network and privacy statement on /tools and in the Charter: user files, label photos and stacks are processed locally in browser memory and never uploaded; five of the six utilities run under strict connect-src self and /evidence-check issues zero external requests in Offline mode.OpenCOA rule count harmonised: nine deterministic rules (one JSON syntax check and eight document checks, of which two were added by the v1.0.1 patch), with a unit test that compares the documented count with the rules the validator executes.Charter contact address: spacing fixed so the mailto link reads cleanly; corrections log now states that the v1.0.1 and v1.1.1 corrections came from an external adversarial desk review and that the named independent review committee (reviewers, ORCID) is being constituted. | MLCommons Croissant 1.0 · OpenCOA validator rule set · Charter section 06 |

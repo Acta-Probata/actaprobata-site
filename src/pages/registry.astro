@@ -1,0 +1,169 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { GRID_FIELDS, FIELD_STATES, PROTOCOL, DISCOVERY, REGISTRY_VERSION, UPDATED_AT, SITE } from '../data/registry-grid.mjs';
+import brands from '../data/brands/index.json';
+
+const path = '/registry/';
+const title = 'Brand Registry — Acta Probata';
+const description =
+  'Public brand registry: the twelve-field binary documentary grid (VERIFIED, NOT_DISCLOSED, NOT_APPLICABLE with a dated proof for each field), the seven-day contradictory notice and right-of-reply protocol, and the /.well-known/opencoa.json discovery manifest for the Wave 1.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Registry', href: '/registry/' },
+];
+
+const entries = Array.isArray(brands.brands) ? brands.brands : [];
+
+const STATE_DEFINITION = {
+  VERIFIED: 'The document exists, is public, was archived on the date shown, and answers the question as stated.',
+  NOT_DISCLOSED: 'The document is not public at the verification date. This is a statement about disclosure, not about the product.',
+  NOT_APPLICABLE: 'The question does not apply to this product form, and the reason is recorded.',
+};
+
+const webPageNode = {
+  '@type': 'WebPage',
+  '@id': `${SITE}/registry/#webpage`,
+  url: `${SITE}/registry/`,
+  name: title,
+  description,
+  inLanguage: 'en',
+  datePublished: UPDATED_AT,
+  dateModified: UPDATED_AT,
+  isPartOf: { '@id': `${SITE}/#website` },
+};
+
+const datasetNode = {
+  '@type': 'Dataset',
+  '@id': `${SITE}/registry/#dataset`,
+  name: `Public brand registry (grid v${REGISTRY_VERSION})`,
+  description: 'Twelve-field binary documentary grid applied to each brand entry, with the dated proof of each state. Entries are listed alphabetically; there is no score.',
+  url: `${SITE}/registry/`,
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  creator: { '@id': `${SITE}/#organization` },
+  version: REGISTRY_VERSION,
+  distribution: [
+    { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: `${SITE}/api/v1/registry.json` },
+    { '@type': 'DataDownload', encodingFormat: 'application/schema+json', contentUrl: DISCOVERY.schema_url },
+  ],
+};
+
+const nodes = [webPageNode, datasetNode];
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={nodes}>
+  <p class="kicker">Registry infrastructure · Grid v{REGISTRY_VERSION} · <time datetime={UPDATED_AT}>{UPDATED_AT}</time></p>
+  <h1>Brand Registry</h1>
+  <p class="lede">
+    The public registry applies one <strong>twelve-field binary documentary grid</strong> to each brand entry. Every
+    field is <code>VERIFIED</code>, <code>NOT_DISCLOSED</code> or <code>NOT_APPLICABLE</code>, with a dated proof
+    archived. There is no score, no star and no adjective. The registry is <strong>open for Wave 1</strong> and holds
+    <strong>{entries.length} {entries.length === 1 ? 'entry' : 'entries'} today</strong>: no brand is listed until its audit follows the contradictory protocol
+    below and its documents are archived.
+  </p>
+
+  <section id="grid">
+    <h2>01 · The twelve-field documentary grid</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>#</th><th>Field</th><th>Question answered by the document</th><th>AP-M</th><th>Proof archived</th></tr>
+        </thead>
+        <tbody>
+          {GRID_FIELDS.map((field, index) => (
+            <tr>
+              <td class="mono">{index + 1}</td>
+              <td><code>{field.key}</code><br /><span class="small">{field.label}</span></td>
+              <td class="small">{field.question}</td>
+              <td class="mono">{field.ap_codes.join(', ')}</td>
+              <td class="small">{field.proof}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>State</th><th>Definition</th></tr>
+        </thead>
+        <tbody>
+          {FIELD_STATES.map((state) => (
+            <tr><td class="mono">{state}</td><td>{STATE_DEFINITION[state]}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="protocol">
+    <h2>02 · Contradictory protocol J-7 and right of reply</h2>
+    <p>
+      Any audit is notified in writing <strong>{PROTOCOL.notice_days} working days</strong> before publication. The brand
+      receives the twelve-field grid, the proof collected and the source URL of every item. Its factual reply, or the
+      missing document, is integrated within <strong>{PROTOCOL.reply_integration_hours} working hours</strong> through a
+      GitHub pull request or by e-mail at <a href="mailto:editorial@actaprobata.org">editorial@actaprobata.org</a>.
+    </p>
+    <ol>
+      {PROTOCOL.steps.map((step) => (
+        <li>{step}</li>
+      ))}
+    </ol>
+    <p class="note small">
+      Ordering: {PROTOCOL.order}. A brand linked to Acta Probata's own funding organisation carries the badge
+      <code>[Funder · Self-Audit]</code>; that badge is published only once the Lot #001 is itself published, and the same
+      grid and the same protocol apply.
+    </p>
+  </section>
+
+  <section id="discovery">
+    <h2>03 · Discovery manifest /.well-known/opencoa.json (OpenCOA {DISCOVERY.version})</h2>
+    <p>
+      A brand that publishes OpenCOA certificates can be discovered without any central directory: it publishes a
+      manifest at <code>https://&lt;domain&gt;{DISCOVERY.path}</code> listing, for each batch, the certificate URL and its
+      sha256. The convention is published as a JSON Schema with a synthetic example:
+      <a href="/schemas/opencoa-discovery-v1.1.schema.json">opencoa-discovery-v1.1.schema.json</a> and
+      <a href="/schemas/opencoa-discovery-v1.1.example.json">opencoa-discovery-v1.1.example.json</a>. Field
+      <code>opencoa_well_known_manifest</code> of the grid records whether the manifest is present and valid at the
+      verification date. The certificate document itself is validated against the
+      <a href="/standards/opencoa/">OpenCOA v1.0.1 validator</a>.
+    </p>
+    <p class="note">
+      {PROTOCOL.invitation}
+    </p>
+  </section>
+
+  <section id="entries">
+    <h2>04 · Entries ({entries.length})</h2>
+    {entries.length === 0 ? (
+      <p class="note">
+        <strong>No entry has been published yet.</strong> The registry exposes its grid, its protocol and its machine-readable
+        endpoints ahead of any entry, so that the rules existed before the first audit. The first entries of Wave 1 are
+        published in alphabetical order of brand slug, each with its twelve dated states.
+      </p>
+    ) : (
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Brand slug</th><th>Jurisdiction</th><th>Fields VERIFIED</th><th>Entry</th></tr>
+          </thead>
+          <tbody>
+            {entries.map((entry) => (
+              <tr>
+                <td class="mono">{entry.brand_slug}</td>
+                <td class="mono">{entry.jurisdiction}</td>
+                <td class="mono">{entry.fields_verified} / {GRID_FIELDS.length}</td>
+                <td class="mono"><a href={`/registry/${entry.brand_slug}/`}>/registry/{entry.brand_slug}/</a> · <a href={`/api/v1/brands/${entry.brand_slug}.json`}>JSON</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    )}
+    <p class="small">
+      Machine-readable: <a href="/api/v1/registry.json">/api/v1/registry.json</a> carries the grid, the protocol and the
+      entries array (empty while no entry is published). Each published entry has its own
+      <code>/registry/&lt;slug&gt;/</code> page and its <code>/api/v1/brands/&lt;slug&gt;.json</code> document.
+    </p>
+  </section>
+</BaseLayout>

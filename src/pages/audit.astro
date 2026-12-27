@@ -114,6 +114,7 @@ const INTERACTIONS = [
       <h3>Report</h3>
       <p id="audit-summary" class="mono small"></p>
       <p id="audit-validation" class="note" role="alert" hidden></p>
+      <p id="audit-assumptions" class="small" hidden></p>
 
       <h4>Silent Duplicate Detector</h4>
       <div class="table-wrap">
@@ -189,7 +190,7 @@ const INTERACTIONS = [
       </table>
     </div>
 
-    <h2>Micronutrient reference table (12 nutrients)</h2>
+    <h2>Micronutrient reference table (13 nutrients)</h2>
     <p>
       EU NRV from Regulation (EU) No 1169/2011. EFSA UL / Safe Level from the EFSA UL summary report v11 (August
       2025), all sources, non-statutory. France: three separate texts, detailed below — the DGCCRF sanitary
@@ -567,6 +568,16 @@ const INTERACTIONS = [
     } else {
       validationEl.hidden = true;
       validationEl.textContent = '';
+    }
+
+    const assumptionsEl = document.getElementById('audit-assumptions');
+    const assumptions = result.assumptions ?? [];
+    if (assumptions.length > 0) {
+      assumptionsEl.hidden = false;
+      assumptionsEl.textContent = `Reading assumption: ${assumptions.map((item) => item.message).join(' ')}`;
+    } else {
+      assumptionsEl.hidden = true;
+      assumptionsEl.textContent = '';
     }
 
     const duplicatesBody = document.getElementById('audit-duplicates-body');
