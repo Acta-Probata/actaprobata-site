@@ -1,0 +1,679 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { MINERAL_SALTS } from '../lib/scan-engine.mjs';
+
+const path = '/scan/';
+const title = 'Label & Stoichiometry Scanner — Client-Side Label Audit | Acta Probata';
+const description =
+  'Client-side dietary supplement label scanner: proprietary blend bounds (AP-M01), mineral stoichiometry (AP-M03, AP-M08), hard-capsule fill-volume physics (AP-M02), extraction ratios (AP-M07) and EU novel food screening (AP-M33, AP-M36), with self-hosted OCR.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Tools', href: '/tools/' },
+  { name: 'Label & Stoichiometry Scanner', href: '/scan/' },
+];
+
+const softwareNode = {
+  '@type': 'SoftwareApplication',
+  '@id': 'https://actaprobata.org/scan/#app',
+  name: 'Acta Probata Label & Stoichiometry Scanner',
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Web Browser',
+  url: 'https://actaprobata.org/scan/',
+  description,
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+  featureList: [
+    'Proprietary blend minimum-bound arithmetic (AP-M01)',
+    'Mineral salt stoichiometry and buffered chelate verification (AP-M03, AP-M08)',
+    'Hard-capsule fill-volume physics (AP-M02)',
+    'Extraction ratios, form disclosures and delivery claims (AP-M07, AP-M08, AP-M25)',
+    'EU Novel Food and Annex III screening (AP-M33, AP-M36)',
+    'Self-hosted OCR with no third-party network request',
+  ],
+  publisher: { '@id': 'https://actaprobata.org/#organization' },
+};
+
+const articleNode = {
+  '@type': 'TechArticle',
+  '@id': 'https://actaprobata.org/scan/#article',
+  headline: 'Label & Stoichiometry Scanner — five deterministic audit engines',
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-27',
+  dateModified: '2026-12-27',
+  author: { '@id': 'https://actaprobata.org/#organization' },
+  publisher: { '@id': 'https://actaprobata.org/#organization' },
+  mainEntityOfPage: 'https://actaprobata.org/scan/',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  about: { '@id': 'https://actaprobata.org/scan/#app' },
+};
+
+const ENGINES = [
+  {
+    id: 'AP-M01',
+    href: '/specs/ap-m01/',
+    title: 'Proprietary blend & minimum-bound arithmetic',
+    checks:
+      'Counts N ingredients in a named blend with a single total mass and computes the mathematical ceiling total / N for each ingredient.',
+  },
+  {
+    id: 'AP-M03, AP-M08',
+    href: '/specs/ap-m03/',
+    title: 'Mineral stoichiometry & buffered chelate verification',
+    checks:
+      'Compares the elemental ratio of a declared salt with the theoretical ceiling of AP-M08 (14.10% magnesium bisglycinate, di-magnesium malate band, hydration ceilings).',
+  },
+  {
+    id: 'AP-M02',
+    href: '/specs/ap-m02/',
+    title: 'Hard-capsule fill-volume physics',
+    checks:
+      'Divides the counted powder mass by the serving count and compares mg per capsule with the size 00 hard-capsule capacity (950 mg WARN, 700 to 950 mg INFO).',
+  },
+  {
+    id: 'AP-M07, AP-M25',
+    href: '/specs/ap-m07/',
+    title: 'Extraction ratios, form disclosures & delivery claims',
+    checks:
+      'Flags untitrated extract ratios, notes synthetic forms and oxide salts as INFO, and notes dry liposomal claims without TEM/DLS characterisation.',
+  },
+  {
+    id: 'AP-M33, AP-M36',
+    href: '/specs/ap-m33/',
+    title: 'EU regulatory, novel food & Annex III screening',
+    checks:
+      'Compares declared amounts with EU Novel Food ceilings (NMN, NR, PQQ, ergothioneine, astaxanthin, citicoline, resveratrol, magnesium L-threonate, spermidine) and Annex III entries.',
+  },
+];
+
+const SSR_SALTS = MINERAL_SALTS.filter((salt) => salt.hydration === 'anhydrous');
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={[softwareNode, articleNode]}>
+  <div id="embed-bar" class="embed-bar" hidden>
+    <a href="https://actaprobata.org/scan/">Powered by Acta Probata — actaprobata.org/scan</a>
+  </div>
+
+  <p class="kicker">Tool · v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
+  <h1>Label &amp; Stoichiometry Scanner</h1>
+  <p class="lede">
+    The scanner reads a supplement label, extracts the declared quantities, and applies five deterministic checks:
+    proprietary blend bounds, mineral salt stoichiometry, hard-capsule fill volume, extraction ratios and EU novel
+    food screening. No server, no account, no third-party request.
+  </p>
+  <p class="mono small" id="privacy-banner">
+    100% client-side analysis — label text and photos are processed locally in your browser memory with self-hosted
+    OCR assets and never uploaded.
+  </p>
+
+  <section id="scanner">
+    <h2>Scan a label</h2>
+
+    <div class="tabs" role="tablist" aria-label="Input mode">
+      <button type="button" class="btn" id="btn-tab-text" role="tab" aria-selected="true" aria-controls="panel-text">
+        Paste label / Supplement Facts
+      </button>
+      <button type="button" class="btn" id="btn-tab-photo" role="tab" aria-selected="false" aria-controls="panel-photo">
+        Upload label photo (local OCR)
+      </button>
+    </div>
+
+    <div id="panel-text" class="tab-panel" role="tabpanel" aria-labelledby="btn-tab-text">
+      <label for="label-text">Label text (editable)</label>
+      <textarea id="label-text" spellcheck="false" placeholder="Serving size: 3 HPMC capsules&#10;Magnesium bisglycinate 700 mg (providing 84 mg elemental magnesium)&#10;..."></textarea>
+      <div class="btn-row">
+        <button type="button" class="btn" id="btn-example-compliant">Load compliant transparent label</button>
+        <button type="button" class="btn" id="btn-example-blend">Load proprietary blend and buffered mineral label</button>
+        <button type="button" class="btn" id="btn-example-novel">Load EU Novel Food and hard-capsule overflow label</button>
+      </div>
+    </div>
+
+    <div id="panel-photo" class="tab-panel" role="tabpanel" aria-labelledby="btn-tab-photo" hidden>
+      <div class="dropzone" id="dropzone">
+        <label for="photo-input">Label photo (PNG, JPG, WEBP)</label>
+        <input type="file" id="photo-input" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" />
+        <p class="small">
+          Drag and drop an image here, or use the picker. The image stays in browser memory. The OCR engine and the
+          English model are served from this same origin under <code>/ocr/</code> and are loaded only when an image is
+          selected.
+        </p>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn" id="btn-ocr-synthetic">Run synthetic PNG label OCR test</button>
+      </div>
+      <p id="ocr-progress" class="progress" role="status" aria-live="polite">OCR idle — nothing loaded.</p>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="btn btn-primary" id="btn-analyze">Analyze label</button>
+      <button type="button" class="btn" id="btn-copy-md">Copy Markdown Report</button>
+      <button type="button" class="btn" id="btn-export-json">Export JSON Diagnostic</button>
+    </div>
+
+    <p id="scan-status" class="small" role="status" aria-live="polite">No label analysed yet.</p>
+
+    <div id="scan-report" hidden>
+      <h3>Report</h3>
+      <p id="scan-summary" class="mono small"></p>
+
+      <div class="table-wrap">
+        <table id="scan-engines-table">
+          <thead>
+            <tr>
+              <th>Engine</th>
+              <th>Specification</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="scan-engines-body"></tbody>
+        </table>
+      </div>
+
+      <h3>Findings</h3>
+      <ul id="scan-findings-list"></ul>
+
+      <div id="scan-citations" class="note" hidden></div>
+    </div>
+  </section>
+
+  <section id="calculator">
+    <h2>Mineral Salt Stoichiometry Check</h2>
+    <p>
+      Enter a declarative pair (compound weight, elemental weight) to compute the elemental share and compare it with
+      the stoichiometric ceiling of the salt selected from the AP-M08 table.
+    </p>
+    <div class="grid-2">
+      <div>
+        <div class="field">
+          <label for="salt-select">Mineral salt with hydration state</label>
+          <select id="salt-select">
+            {
+              MINERAL_SALTS.map((salt) => (
+                <option value={salt.id}>
+                  {salt.name} — {salt.percent}% {salt.element}
+                </option>
+              ))
+            }
+          </select>
+        </div>
+        <div class="field">
+          <label for="compound-mg">Declared compound weight (mg)</label>
+          <input type="number" id="compound-mg" min="0" step="0.01" inputmode="decimal" placeholder="1000" />
+        </div>
+        <div class="field">
+          <label for="elemental-mg">Declared elemental mineral weight (mg)</label>
+          <input type="number" id="elemental-mg" min="0" step="0.01" inputmode="decimal" placeholder="200" />
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn" id="btn-calc">Compute ratio</button>
+        </div>
+        <p id="calc-result" class="mono small" role="status" aria-live="polite">Enter both weights.</p>
+      </div>
+      <div>
+        <p class="note">
+          Specification references: <a href="/specs/ap-m03/">AP-M03</a> (buffered chelates, stoichiometric inflation)
+          and <a href="/specs/ap-m08/">AP-M08</a> (compound salt weight against elemental labelling).
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="method">
+    <h2>The five audit engines</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Specification</th>
+            <th>Engine</th>
+            <th>What it checks</th>
+            <th>Statuses</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            ENGINES.map((engine) => (
+              <tr>
+                <td class="mono">
+                  <a href={engine.href}>{engine.id}</a>
+                </td>
+                <td>{engine.title}</td>
+                <td>{engine.checks}</td>
+                <td class="mono">PASS · INFO · WARN · MISSING</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Mineral stoichiometry constants (AP-M08 parity)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Compound</th>
+            <th>Formula</th>
+            <th>Molar mass (g/mol)</th>
+            <th>Elemental share</th>
+            <th>Hydration state and notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            SSR_SALTS.map((salt) => (
+              <tr>
+                <td>{salt.name.replace(' (anhydrous)', '')}</td>
+                <td class="mono">{salt.formula}</td>
+                <td class="mono">{salt.mw ?? '—'}</td>
+                <td class="mono">{salt.percent.toFixed(2)}%</td>
+                <td>{salt.note}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Methodological limitations</h2>
+    <p>
+      The scanner performs arithmetic on the text it is given. It does not measure any sample, does not verify the
+      laboratory that produced a certificate, and does not replace an assay performed on the finished lot under
+      ISO/IEC 17025 accreditation. A label that passes every check is a label consistent with its own declarations,
+      not a product verified by analysis.
+    </p>
+    <p>
+      For the laboratory side, use the <a href="/coa-check/">COA PDF Inspector</a> and the
+      <a href="/standards/opencoa/">OpenCOA v1.0</a> specification, which require a measured assay, a declared scope
+      and a SHA-256 digest of the source document.
+    </p>
+    <p class="note">
+      Related specifications: <a href="/pillars/dosing/">Pillar P1 · Dosing &amp; Stoichiometry</a>,
+      <a href="/pillars/coa-analytics/">Pillar P2 · Analytical &amp; Supply-Chain Integrity</a>.
+    </p>
+  </section>
+</BaseLayout>
+
+<script>
+  import { analyzeLabel, toScanMarkdownReport, calcStoichiometry } from '../lib/scan-engine.mjs';
+
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('embed') === '1') {
+    document.documentElement.classList.add('embed');
+    const bar = document.getElementById('embed-bar');
+    if (bar) bar.hidden = false;
+  }
+
+  const textArea = document.getElementById('label-text');
+  const statusEl = document.getElementById('scan-status');
+  const reportEl = document.getElementById('scan-report');
+  const summaryEl = document.getElementById('scan-summary');
+  const enginesBody = document.getElementById('scan-engines-body');
+  const findingsList = document.getElementById('scan-findings-list');
+  const citationsEl = document.getElementById('scan-citations');
+  const ocrProgress = document.getElementById('ocr-progress');
+
+  const tabText = document.getElementById('btn-tab-text');
+  const tabPhoto = document.getElementById('btn-tab-photo');
+  const panelText = document.getElementById('panel-text');
+  const panelPhoto = document.getElementById('panel-photo');
+
+  const STATUS_CLASS = {
+    PASS: 'badge badge-pass',
+    INFO: 'badge badge-neutral',
+    WARN: 'badge badge-warn',
+    MISSING: 'badge badge-fail',
+  };
+
+  const SPEC_HREF = {
+    'AP-M01': '/specs/ap-m01/',
+    'AP-M02': '/specs/ap-m02/',
+    'AP-M03': '/specs/ap-m03/',
+    'AP-M07': '/specs/ap-m07/',
+    'AP-M08': '/specs/ap-m08/',
+    'AP-M25': '/specs/ap-m25/',
+    'AP-M33': '/specs/ap-m33/',
+    'AP-M36': '/specs/ap-m36/',
+  };
+
+  const EXAMPLES = {
+    compliant: `Serving size: 3 HPMC capsules
+Magnesium bisglycinate 700 mg (providing 84 mg elemental magnesium)
+Botanical extract standardized to 5% marker 300 mg
+PQQ 20 mg
+Astaxanthin 6 mg`,
+    blend: `Serving size: 2 capsules
+Longevity Matrix Proprietary Blend 1,100 mg
+Lion's mane extract
+Reishi extract
+Cordyceps extract
+Ashwagandha root
+Rhodiola rosea
+Bacopa monnieri
+Ginkgo biloba
+Curcumin
+Resveratrol
+Coenzyme Q10
+Alpha-lipoic acid
+Berberine
+Magnesium (from 1,000 mg Magnesium Bisglycinate) 200 mg
+Botanical Extract 10:1 (equiv. to 3,000 mg dry root) 300 mg`,
+    novel: `Serving size: 2 HPMC capsules
+Urolithin A 500 mg
+Fisetin 100 mg
+Red Yeast Rice (Monacolin K) 2.9 mg
+Green Tea Extract (EGCG) 900 mg
+beta-NMN 300 mg
+Berberine HCl 500 mg
+Ashwagandha root extract (Withania somnifera) 300 mg`,
+  };
+
+  let lastResult = null;
+  let lastText = '';
+
+  function setStatus(text) {
+    if (statusEl) statusEl.textContent = text;
+  }
+
+  function badge(status) {
+    const span = document.createElement('span');
+    span.className = STATUS_CLASS[status] ?? 'badge badge-neutral';
+    span.textContent = status;
+    return span;
+  }
+
+  function specCell(spec) {
+    const td = document.createElement('td');
+    const parts = String(spec).split('/').map((part) => part.trim());
+    parts.forEach((part, index) => {
+      const href = SPEC_HREF[part];
+      if (index > 0) td.append(document.createTextNode(' · '));
+      if (href) {
+        const a = document.createElement('a');
+        a.href = href;
+        a.textContent = part;
+        td.append(a);
+      } else {
+        td.append(document.createTextNode(part));
+      }
+    });
+    return td;
+  }
+
+  function render(result) {
+    reportEl.hidden = false;
+    summaryEl.textContent = `Form: ${result.meta.format} · serving: ${result.meta.servingCount ?? 'not stated'} · counted powder mass: ${result.meta.totalActiveMassMg.toFixed(2)} mg · findings: ${result.summary.PASS} PASS / ${result.summary.INFO} INFO / ${result.summary.WARN} WARN / ${result.summary.MISSING} MISSING`;
+
+    enginesBody.replaceChildren();
+    for (const engine of result.engines) {
+      const tr = document.createElement('tr');
+      const tdTitle = document.createElement('td');
+      tdTitle.textContent = engine.title;
+      tr.append(tdTitle, specCell(engine.spec));
+      const tdStatus = document.createElement('td');
+      tdStatus.append(badge(engine.status));
+      tr.append(tdStatus);
+      enginesBody.append(tr);
+    }
+
+    findingsList.replaceChildren();
+    for (const finding of result.findings) {
+      const li = document.createElement('li');
+      li.append(badge(finding.status), document.createTextNode(' '));
+      if (finding.spec) {
+        const href = SPEC_HREF[finding.spec.split('/')[0].trim()];
+        if (href) {
+          const a = document.createElement('a');
+          a.href = href;
+          a.textContent = finding.spec;
+          li.append(a);
+        } else {
+          li.append(document.createTextNode(finding.spec));
+        }
+        li.append(document.createTextNode(' — '));
+      }
+      li.append(document.createTextNode(finding.text));
+      findingsList.append(li);
+    }
+
+    citationsEl.replaceChildren();
+    if (result.citations.length > 0) {
+      citationsEl.hidden = false;
+      citationsEl.append(document.createTextNode('EU Novel Food references: '));
+      result.citations.forEach((citation, index) => {
+        if (index > 0) citationsEl.append(document.createTextNode(' · '));
+        const a = document.createElement('a');
+        a.href = citation.url;
+        a.textContent = citation.label;
+        a.rel = 'noopener';
+        citationsEl.append(a);
+      });
+    } else {
+      citationsEl.hidden = true;
+    }
+
+    setStatus(`Analysis complete: ${result.meta.ingredientCount} ingredient entries counted.`);
+  }
+
+  function analyze() {
+    lastText = textArea.value;
+    if (lastText.trim().length < 3) {
+      setStatus('Paste a label or load a synthetic example first.');
+      return null;
+    }
+    lastResult = analyzeLabel(lastText);
+    render(lastResult);
+    return lastResult;
+  }
+
+  document.getElementById('btn-analyze')?.addEventListener('click', () => analyze());
+
+  document.getElementById('btn-example-compliant')?.addEventListener('click', () => {
+    selectTab('text');
+    textArea.value = EXAMPLES.compliant;
+    analyze();
+  });
+  document.getElementById('btn-example-blend')?.addEventListener('click', () => {
+    selectTab('text');
+    textArea.value = EXAMPLES.blend;
+    analyze();
+  });
+  document.getElementById('btn-example-novel')?.addEventListener('click', () => {
+    selectTab('text');
+    textArea.value = EXAMPLES.novel;
+    analyze();
+  });
+
+  function selectTab(which) {
+    const isText = which === 'text';
+    tabText.setAttribute('aria-selected', String(isText));
+    tabPhoto.setAttribute('aria-selected', String(!isText));
+    panelText.hidden = !isText;
+    panelPhoto.hidden = isText;
+  }
+  tabText?.addEventListener('click', () => selectTab('text'));
+  tabPhoto?.addEventListener('click', () => selectTab('photo'));
+
+  async function copyText(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // fallback for contexts where the Clipboard API is refused
+    }
+    const helper = document.createElement('textarea');
+    helper.value = text;
+    helper.style.position = 'fixed';
+    helper.style.opacity = '0';
+    document.body.appendChild(helper);
+    helper.select();
+    let ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } catch {
+      ok = false;
+    }
+    helper.remove();
+    return ok;
+  }
+
+  document.getElementById('btn-copy-md')?.addEventListener('click', async () => {
+    if (!lastResult) {
+      setStatus('Run an analysis first.');
+      return;
+    }
+    const ok = await copyText(toScanMarkdownReport(lastResult, lastText));
+    setStatus(ok ? 'Markdown report copied to the clipboard.' : 'Clipboard access was refused by the browser.');
+  });
+
+  document.getElementById('btn-export-json')?.addEventListener('click', () => {
+    if (!lastResult) {
+      setStatus('Run an analysis first.');
+      return;
+    }
+    const payload = {
+      tool: 'https://actaprobata.org/scan/',
+      generated_at: new Date().toISOString(),
+      label_text: lastText,
+      result: lastResult,
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'actaprobata-label-scan.json';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+    setStatus('JSON diagnostic exported.');
+  });
+
+  // --- Manual stoichiometry calculator ---
+  const saltSelect = document.getElementById('salt-select');
+  const compoundInput = document.getElementById('compound-mg');
+  const elementalInput = document.getElementById('elemental-mg');
+  const calcResult = document.getElementById('calc-result');
+
+  function computeManual() {
+    const out = calcStoichiometry(saltSelect.value, compoundInput.value, elementalInput.value);
+    calcResult.replaceChildren();
+    if (out.status === 'MISSING' || out.ratio === null) {
+      calcResult.append(document.createTextNode(out.detail));
+      return;
+    }
+    calcResult.append(badge(out.status), document.createTextNode(` ${out.detail} `));
+    const link = document.createElement('a');
+    link.href = SPEC_HREF[out.spec] ?? '/specs/ap-m08/';
+    link.textContent = out.spec;
+    calcResult.append(link);
+  }
+  document.getElementById('btn-calc')?.addEventListener('click', computeManual);
+  saltSelect?.addEventListener('change', computeManual);
+  compoundInput?.addEventListener('input', computeManual);
+  elementalInput?.addEventListener('input', computeManual);
+
+  // --- Self-hosted OCR (loaded strictly on demand) ---
+  let workerPromise = null;
+
+  function setOcrProgress(text) {
+    if (ocrProgress) ocrProgress.textContent = text;
+  }
+
+  async function getOcrWorker() {
+    if (!workerPromise) {
+      workerPromise = (async () => {
+        setOcrProgress('Loading OCR module (local bundle)…');
+        const mod = await import('tesseract.js');
+        const Tesseract = mod.default ?? mod;
+        setOcrProgress('Spawning worker from /ocr/worker.min.js…');
+        const worker = await Tesseract.createWorker('eng', 1, {
+          workerPath: '/ocr/worker.min.js',
+          corePath: '/ocr/',
+          langPath: '/ocr',
+          workerBlobURL: false,
+          logger: (message) => {
+            if (message && message.status) {
+              const pct = message.progress ? ` ${Math.round(message.progress * 100)}%` : '';
+              setOcrProgress(`OCR: ${message.status}${pct}`);
+            }
+          },
+        });
+        return worker;
+      })();
+    }
+    return workerPromise;
+  }
+
+  async function runOcr(source) {
+    try {
+      const worker = await getOcrWorker();
+      setOcrProgress('OCR: recognizing text…');
+      const { data } = await worker.recognize(source);
+      const text = (data.text ?? '').replace(/\r/g, '').trim();
+      if (text.length === 0) {
+        setOcrProgress('OCR finished with an empty text layer. Try a sharper image or paste the label text manually.');
+        return;
+      }
+      textArea.value = text;
+      setOcrProgress(
+        `OCR complete — ${text.length} characters, confidence ${Math.round(data.confidence ?? 0)}%. Text placed in the editor; correct any OCR typo before Analyze label.`,
+      );
+    } catch (error) {
+      setOcrProgress(`OCR error: ${error instanceof Error ? error.message : String(error)}`);
+    }
+  }
+
+  document.getElementById('photo-input')?.addEventListener('change', (event) => {
+    const file = event.target.files?.[0];
+    if (file) runOcr(file);
+  });
+
+  const dropzone = document.getElementById('dropzone');
+  dropzone?.addEventListener('dragover', (event) => {
+    event.preventDefault();
+    dropzone.classList.add('is-dragover');
+  });
+  dropzone?.addEventListener('dragleave', () => dropzone.classList.remove('is-dragover'));
+  dropzone?.addEventListener('drop', (event) => {
+    event.preventDefault();
+    dropzone.classList.remove('is-dragover');
+    const file = event.dataTransfer?.files?.[0];
+    if (file) runOcr(file);
+  });
+
+  function syntheticLabelBlob() {
+    const canvas = document.createElement('canvas');
+    canvas.width = 1500;
+    canvas.height = 1000;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#000000';
+    ctx.font = 'bold 58px Arial, Helvetica, sans-serif';
+    ctx.fillText('Supplement Facts', 70, 110);
+    ctx.font = '42px Arial, Helvetica, sans-serif';
+    const lines = [
+      'Serving size: 3 HPMC capsules',
+      'Magnesium bisglycinate 700 mg',
+      '(providing 84 mg elemental magnesium)',
+      'Botanical extract standardized to 5% marker 300 mg',
+      'PQQ 20 mg',
+      'Astaxanthin 6 mg',
+    ];
+    let y = 200;
+    for (const line of lines) {
+      ctx.fillText(line, 70, y);
+      y += 78;
+    }
+    return new Promise((resolve) => canvas.toBlob((blob) => resolve(blob), 'image/png'));
+  }
+
+  document.getElementById('btn-ocr-synthetic')?.addEventListener('click', async () => {
+    selectTab('photo');
+    setOcrProgress('Generating synthetic PNG label in memory…');
+    const blob = await syntheticLabelBlob();
+    await runOcr(blob);
+  });
+</script>

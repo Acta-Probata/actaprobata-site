@@ -83,6 +83,12 @@ const endpoints = [
     description: 'Well-known location of the RFC 9727 linkset (identical to /api/v1/api-catalog.json).',
     updated_at: UPDATED_AT,
   },
+  {
+    path: '/scan/',
+    url: `${SITE}/scan/`,
+    description: 'Label & Stoichiometry Scanner: client-side label audit tool with five deterministic engines and self-hosted OCR.',
+    updated_at: UPDATED_AT,
+  },
 ];
 
 writeFile('index.json', {
@@ -164,6 +170,7 @@ const openapi = {
     { name: 'taxonomy', description: 'AP-M forensic taxonomy.' },
     { name: 'standards', description: 'OpenCOA v1.0 standard metadata.' },
     { name: 'registry', description: 'Public Evidence Ledger schema.' },
+    { name: 'tools', description: 'Client-side verification tools published as HTML pages.' },
   ],
   paths: {
     '/api/v1/index.json': {
@@ -211,6 +218,21 @@ const openapi = {
         description: 'Pre-launch data schema of the future registry; the entries array is empty by design.',
         responses: {
           200: jsonResponse('#/components/schemas/RegistrySchema', 'Registry schema document.'),
+        },
+      },
+    },
+    '/scan/': {
+      get: {
+        operationId: 'getScanTool',
+        tags: ['tools'],
+        summary: 'Label & Stoichiometry Scanner (HTML tool)',
+        description:
+          'Static HTML page of the client-side label scanner: five deterministic audit engines, a manual stoichiometry calculator and self-hosted OCR served from /ocr/.',
+        responses: {
+          200: {
+            description: 'HTML page of the label scanner.',
+            content: { 'text/html': { schema: { type: 'string' } } },
+          },
         },
       },
     },
@@ -430,7 +452,10 @@ const apiCatalog = {
       'service-desc': [
         { href: `${SITE}/api/v1/openapi.json`, type: 'application/vnd.oai.openapi+json;version=3.1' },
       ],
-      'service-doc': [{ href: `${SITE}/tools/`, type: 'text/html' }],
+      'service-doc': [
+        { href: `${SITE}/tools/`, type: 'text/html' },
+        { href: `${SITE}/scan/`, type: 'text/html' },
+      ],
       'service-meta': [
         { href: `${SITE}/api/v1/index.json`, type: 'application/json' },
         { href: `${SITE}/llms-full.txt`, type: 'text/markdown' },

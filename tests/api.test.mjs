@@ -39,6 +39,7 @@ test('api index manifest: version, license, openapi link and endpoint list', () 
     '/api/v1/taxonomy.json',
     '/data/croissant.json',
     '/llms-full.txt',
+    '/scan/',
   ]);
 });
 
@@ -159,12 +160,17 @@ test('api openapi: valid OpenAPI 3.1.0 covering every static endpoint', () => {
     '/api/v1/registry.json',
     '/api/v1/standards/opencoa.json',
     '/api/v1/taxonomy.json',
+    '/scan/',
   ]);
   for (const path of paths) {
     const operation = openapi.paths[path].get;
     assert.ok(operation, `missing get on ${path}`);
     assert.ok(operation.operationId, `missing operationId on ${path}`);
     assert.ok(operation.responses?.['200'], `missing 200 response on ${path}`);
+    if (path === '/scan/') {
+      assert.ok(operation.responses['200'].content['text/html'], 'scan page must declare text/html');
+      continue;
+    }
     const ref = operation.responses['200'].content['application/json'].schema.$ref;
     const name = ref.split('/').pop();
     assert.ok(openapi.components.schemas[name], `missing schema ${name} for ${path}`);

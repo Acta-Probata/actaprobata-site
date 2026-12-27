@@ -12,6 +12,10 @@
         {
           "href": "https://actaprobata.org/tools/",
           "type": "text/html"
+        },
+        {
+          "href": "https://actaprobata.org/scan/",
+          "type": "text/html"
         }
       ],
       "service-meta": [

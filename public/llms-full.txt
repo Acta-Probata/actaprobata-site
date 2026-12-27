@@ -10,29 +10,30 @@
 
 1. Charter & Editorial Governance — https://actaprobata.org/charter/
 2. OpenCOA v1.0 Specification & Validator — https://actaprobata.org/standards/opencoa/
-3. P1 · Dosing & Stoichiometry — https://actaprobata.org/pillars/dosing/
-4. P2 · Analytical & Supply-Chain Integrity — https://actaprobata.org/pillars/coa-analytics/
-5. P3 · Clinical Evidence & Scientific Authority — https://actaprobata.org/pillars/clinical-evidence/
-6. P4 · Formulation & Packaging Physics — https://actaprobata.org/pillars/formulation-physics/
-7. P5 · Regulatory & Cross-Border Safety — https://actaprobata.org/pillars/regulatory/
-8. P6 · Commercial & Authority Patterns — https://actaprobata.org/pillars/commercial-patterns/
-9. AP-M01 · Opaque Proprietary Blends & Minimum-Bound Concentration — https://actaprobata.org/specs/ap-m01/
-10. AP-M02 · Sub-Clinical Dosing & Capsule Fill-Volume Physics — https://actaprobata.org/specs/ap-m02/
-11. AP-M03 · Buffered & Oxide-Spiked Chelated Minerals (Stoichiometric Inflation) — https://actaprobata.org/specs/ap-m03/
-12. AP-M04 · Assay Omission & Unverified By-Input Certificates of Analysis — https://actaprobata.org/specs/ap-m04/
-13. AP-M05 · Insensitive Contaminant LOQ Thresholds (Unprovable Heavy-Metal Compliance) — https://actaprobata.org/specs/ap-m05/
-14. AP-M06 · Citation Laundering (Preclinical Inflation & Borrowed Ingredient Claims) — https://actaprobata.org/specs/ap-m06/
-15. AP-M07 · Unstandardized Extraction Ratios ("10:1 / 20:1") & Carrier Excipient Dilution — https://actaprobata.org/specs/ap-m07/
-16. AP-M08 · Compound Salt Weight vs. Elemental Labeling & Stereoisomer Dilution — https://actaprobata.org/specs/ap-m08/
-17. AP-M09 · Borrowed Ingredient Science (Generic Substitutions Citing Patented Trials) — https://actaprobata.org/specs/ap-m09/
-18. AP-M10 · The "100% Natural / Organic" Purity Fallacy — https://actaprobata.org/specs/ap-m10/
-19. AP-M11 · Raw-Material Supplier COAs Presented as Finished-Batch Testing — https://actaprobata.org/specs/ap-m11/
-20. AP-M12 · UV-Vis Spectrophotometry Inflation vs. HPLC/UPLC Assay — https://actaprobata.org/specs/ap-m12/
-21. AP-M13 · Missing Contaminant Speciation, MOAH Omissions & Expired Certificates (>18 Months) — https://actaprobata.org/specs/ap-m13/
-22. AP-M14 · White-Label Contract Catalogs Marketed as Proprietary R&D — https://actaprobata.org/specs/ap-m14/
-23. AP-M15 · Dry-Labbing, Undisclosed PDF Redactions & Unaccredited Lab Claims — https://actaprobata.org/specs/ap-m15/
-24. AP-M16 · Botanical Adulteration (Wrong Plant Part, Spent Marc & DNA Barcoding vs. HPTLC) — https://actaprobata.org/specs/ap-m16/
-25. AP-M17 · Protein Amino Spiking, "Mycelium on Grain" Starch Dilution & Hidden Adulterants — https://actaprobata.org/specs/ap-m17/
+3. Label & Stoichiometry Scanner (/scan) — https://actaprobata.org/scan/
+4. P1 · Dosing & Stoichiometry — https://actaprobata.org/pillars/dosing/
+5. P2 · Analytical & Supply-Chain Integrity — https://actaprobata.org/pillars/coa-analytics/
+6. P3 · Clinical Evidence & Scientific Authority — https://actaprobata.org/pillars/clinical-evidence/
+7. P4 · Formulation & Packaging Physics — https://actaprobata.org/pillars/formulation-physics/
+8. P5 · Regulatory & Cross-Border Safety — https://actaprobata.org/pillars/regulatory/
+9. P6 · Commercial & Authority Patterns — https://actaprobata.org/pillars/commercial-patterns/
+10. AP-M01 · Opaque Proprietary Blends & Minimum-Bound Concentration — https://actaprobata.org/specs/ap-m01/
+11. AP-M02 · Sub-Clinical Dosing & Capsule Fill-Volume Physics — https://actaprobata.org/specs/ap-m02/
+12. AP-M03 · Buffered & Oxide-Spiked Chelated Minerals (Stoichiometric Inflation) — https://actaprobata.org/specs/ap-m03/
+13. AP-M04 · Assay Omission & Unverified By-Input Certificates of Analysis — https://actaprobata.org/specs/ap-m04/
+14. AP-M05 · Insensitive Contaminant LOQ Thresholds (Unprovable Heavy-Metal Compliance) — https://actaprobata.org/specs/ap-m05/
+15. AP-M06 · Citation Laundering (Preclinical Inflation & Borrowed Ingredient Claims) — https://actaprobata.org/specs/ap-m06/
+16. AP-M07 · Unstandardized Extraction Ratios ("10:1 / 20:1") & Carrier Excipient Dilution — https://actaprobata.org/specs/ap-m07/
+17. AP-M08 · Compound Salt Weight vs. Elemental Labeling & Stereoisomer Dilution — https://actaprobata.org/specs/ap-m08/
+18. AP-M09 · Borrowed Ingredient Science (Generic Substitutions Citing Patented Trials) — https://actaprobata.org/specs/ap-m09/
+19. AP-M10 · The "100% Natural / Organic" Purity Fallacy — https://actaprobata.org/specs/ap-m10/
+20. AP-M11 · Raw-Material Supplier COAs Presented as Finished-Batch Testing — https://actaprobata.org/specs/ap-m11/
+21. AP-M12 · UV-Vis Spectrophotometry Inflation vs. HPLC/UPLC Assay — https://actaprobata.org/specs/ap-m12/
+22. AP-M13 · Missing Contaminant Speciation, MOAH Omissions & Expired Certificates (>18 Months) — https://actaprobata.org/specs/ap-m13/
+23. AP-M14 · White-Label Contract Catalogs Marketed as Proprietary R&D — https://actaprobata.org/specs/ap-m14/
+24. AP-M15 · Dry-Labbing, Undisclosed PDF Redactions & Unaccredited Lab Claims — https://actaprobata.org/specs/ap-m15/
+25. AP-M16 · Botanical Adulteration (Wrong Plant Part, Spent Marc & DNA Barcoding vs. HPTLC) — https://actaprobata.org/specs/ap-m16/
+26. AP-M17 · Protein Amino Spiking, "Mycelium on Grain" Starch Dilution & Hidden Adulterants — https://actaprobata.org/specs/ap-m17/
 
 ---
 
@@ -178,7 +179,7 @@ A WARN or a FAIL describes the document, not a product outcome. Statuses are def
 ## Validator
 
 The validator runs entirely in this browser tab: the document is read locally, nothing is uploaded, and no request leaves the device.
-OpenCOA JSON documentLoad compliant exampleLoad non-compliant exampleValidate OpenCOA JSONCompute SHA-256 hashCopy Markdown report
+OpenCOA JSON document
 
 No validation run yet.
 
@@ -207,6 +208,80 @@ OpenCOA v1.0.0 is archived on Zenodo with a version DOI and a concept DOI that r
   publisher    = {Zenodo}
 }
 ```
+
+---
+
+# Label & Stoichiometry Scanner (/scan)
+
+Canonical URL: https://actaprobata.org/scan/
+
+Powered by Acta Probata — actaprobata.org/scan
+
+Tool · v1.0 · Published 2026-12-27
+
+# Label & Stoichiometry Scanner
+
+The scanner reads a supplement label, extracts the declared quantities, and applies five deterministic checks: proprietary blend bounds, mineral salt stoichiometry, hard-capsule fill volume, extraction ratios and EU novel food screening. No server, no account, no third-party request.
+
+100% client-side analysis — label text and photos are processed locally in your browser memory with self-hosted OCR assets and never uploaded.
+
+## Scan a label
+Label text (editable)Label photo (PNG, JPG, WEBP)
+
+Drag and drop an image here, or use the picker. The image stays in browser memory. The OCR engine and the English model are served from this same origin under `/ocr/` and are loaded only when an image is selected.
+
+OCR idle — nothing loaded.
+
+No label analysed yet.
+
+### Report
+
+EngineSpecificationStatus
+
+### Findings
+
+## Mineral Salt Stoichiometry Check
+
+Enter a declarative pair (compound weight, elemental weight) to compute the elemental share and compare it with the stoichiometric ceiling of the salt selected from the AP-M08 table.
+Mineral salt with hydration stateDeclared compound weight (mg)Declared elemental mineral weight (mg)
+
+Enter both weights.
+
+Specification references: [AP-M03](https://actaprobata.org/specs/ap-m03/) (buffered chelates, stoichiometric inflation) and [AP-M08](https://actaprobata.org/specs/ap-m08/) (compound salt weight against elemental labelling).
+
+## The five audit engines
+
+| Specification | Engine | What it checks | Statuses |
+| --- | --- | --- | --- |
+| [AP-M01](https://actaprobata.org/specs/ap-m01/) | Proprietary blend & minimum-bound arithmetic | Counts N ingredients in a named blend with a single total mass and computes the mathematical ceiling total / N for each ingredient. | PASS · INFO · WARN · MISSING |
+| [AP-M03, AP-M08](https://actaprobata.org/specs/ap-m03/) | Mineral stoichiometry & buffered chelate verification | Compares the elemental ratio of a declared salt with the theoretical ceiling of AP-M08 (14.10% magnesium bisglycinate, di-magnesium malate band, hydration ceilings). | PASS · INFO · WARN · MISSING |
+| [AP-M02](https://actaprobata.org/specs/ap-m02/) | Hard-capsule fill-volume physics | Divides the counted powder mass by the serving count and compares mg per capsule with the size 00 hard-capsule capacity (950 mg WARN, 700 to 950 mg INFO). | PASS · INFO · WARN · MISSING |
+| [AP-M07, AP-M25](https://actaprobata.org/specs/ap-m07/) | Extraction ratios, form disclosures & delivery claims | Flags untitrated extract ratios, notes synthetic forms and oxide salts as INFO, and notes dry liposomal claims without TEM/DLS characterisation. | PASS · INFO · WARN · MISSING |
+| [AP-M33, AP-M36](https://actaprobata.org/specs/ap-m33/) | EU regulatory, novel food & Annex III screening | Compares declared amounts with EU Novel Food ceilings (NMN, NR, PQQ, ergothioneine, astaxanthin, citicoline, resveratrol, magnesium L-threonate, spermidine) and Annex III entries. | PASS · INFO · WARN · MISSING |
+
+## Mineral stoichiometry constants (AP-M08 parity)
+
+| Compound | Formula | Molar mass (g/mol) | Elemental share | Hydration state and notes |
+| --- | --- | --- | --- | --- |
+| Magnesium bisglycinate | C4H8MgN2O4 | 172.42 | 14.10% | Theoretical maximum; commercial grades typically 10 to 14%. |
+| Magnesium oxide | MgO | 40.3 | 60.30% | Anhydrous. |
+| Trimagnesium dicitrate (3:2, anhydrous) | Mg3(C6H5O7)2 | 451.11 | 16.16% | Anhydrous; nonahydrate (613.25 g/mol): 11.89%; 1:1 hydrogen citrate: 11.34%. |
+| Magnesium hydrogen citrate (1:1, anhydrous) | MgC6H6O7 | 214.41 | 11.34% | Anhydrous 1:1 hydrogen citrate. |
+| Monomagnesium malate (1:1, anhydrous) | C4H4MgO5 | 156.38 | 15.54% | Anhydrous; trihydrate (210.42 g/mol): 11.55%. |
+| Zinc bisglycinate | C4H8N2O4Zn | 213.5 | 30.62% | Anhydrous; monohydrate (231.51 g/mol): 28.24%. Commercial grades 20 to 28%. |
+| Zinc gluconate | C12H22O14Zn | 455.67 | 14.35% | Anhydrous; trihydrate (509.72 g/mol): 12.83%. |
+| Zinc picolinate | C12H8N2O4Zn | 309.59 | 21.12% | Anhydrous. |
+| Zinc oxide | ZnO | 81.38 | 80.34% | Anhydrous. |
+| Calcium carbonate | CaCO3 | 100.09 | 40.04% | Anhydrous. |
+| Tricalcium dicitrate | Ca3(C6H5O7)2 | — | 24.12% | Anhydrous; USP tetrahydrate (570.49 g/mol): 21.08%. |
+
+## Methodological limitations
+
+The scanner performs arithmetic on the text it is given. It does not measure any sample, does not verify the laboratory that produced a certificate, and does not replace an assay performed on the finished lot under ISO/IEC 17025 accreditation. A label that passes every check is a label consistent with its own declarations, not a product verified by analysis.
+
+For the laboratory side, use the [COA PDF Inspector](https://actaprobata.org/coa-check/) and the[OpenCOA v1.0](https://actaprobata.org/standards/opencoa/) specification, which require a measured assay, a declared scope and a SHA-256 digest of the source document.
+
+Related specifications: [Pillar P1 · Dosing & Stoichiometry](https://actaprobata.org/pillars/dosing/),[Pillar P2 · Analytical & Supply-Chain Integrity](https://actaprobata.org/pillars/coa-analytics/).
 
 ---
 
@@ -256,6 +331,7 @@ Laboratory method questions belong to pillar [P2 · Analytical & Supply-Chain In
 
 ## Tools
 
+- [Label & Stoichiometry Scanner](https://actaprobata.org/scan/) — applies the dosing arithmetic to a label: blend bounds, capsule fill, elemental share, extraction ratios.
 - [COA PDF Inspector](https://actaprobata.org/coa-check/) — reads a certificate and reports the assay, LOQ and batch signals.
 - [OpenCOA v1.0 validator](https://actaprobata.org/standards/opencoa/#validator) — checks a structured certificate against six rules.
 - [Forensic Taxonomy](https://actaprobata.org/taxonomy/) — the six pillars and the 42 canonical identifiers.
@@ -589,7 +665,7 @@ In each of these cases the total weight and the descending order remain verifiab
 - [Directive 2002/46/EC](https://eur-lex.europa.eu/eli/dir/2002/46/oj) on food supplements, Annex I.
 - [Regulation (EU) No 1169/2011](https://eur-lex.europa.eu/eli/reg/2011/1169/oj) on the provision of food information to consumers.
 
-Pillar: [P1 · Dosing & Stoichiometry](https://actaprobata.org/pillars/dosing/) · Neighbouring specifications:[AP-M02](https://actaprobata.org/specs/ap-m02/), [AP-M07](https://actaprobata.org/specs/ap-m07/), [AP-M08](https://actaprobata.org/specs/ap-m08/) · Tool: [COA PDF Inspector](https://actaprobata.org/coa-check/).
+Pillar: [P1 · Dosing & Stoichiometry](https://actaprobata.org/pillars/dosing/) · Neighbouring specifications:[AP-M02](https://actaprobata.org/specs/ap-m02/), [AP-M07](https://actaprobata.org/specs/ap-m07/), [AP-M08](https://actaprobata.org/specs/ap-m08/) · Tools: [Label & Stoichiometry Scanner](https://actaprobata.org/scan/), [COA PDF Inspector](https://actaprobata.org/coa-check/).
 
 ---
 
@@ -656,7 +732,7 @@ Capsule volumes vary with the fill technique and with powder flow; the specifica
 - [21 CFR 101.36 — Nutrition labeling of dietary supplements](https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-C/section-101.36).
 - [PubMed](https://pubmed.ncbi.nlm.nih.gov/) — bibliographic index used to retrieve the trial dose D.
 
-Pillar: [P1 · Dosing & Stoichiometry](https://actaprobata.org/pillars/dosing/) · Neighbouring specifications:[AP-M01](https://actaprobata.org/specs/ap-m01/), [AP-M03](https://actaprobata.org/specs/ap-m03/), [AP-M08](https://actaprobata.org/specs/ap-m08/) · Tool: [COA PDF Inspector](https://actaprobata.org/coa-check/).
+Pillar: [P1 · Dosing & Stoichiometry](https://actaprobata.org/pillars/dosing/) · Neighbouring specifications:[AP-M01](https://actaprobata.org/specs/ap-m01/), [AP-M03](https://actaprobata.org/specs/ap-m03/), [AP-M08](https://actaprobata.org/specs/ap-m08/) · Tools: [Label & Stoichiometry Scanner](https://actaprobata.org/scan/), [COA PDF Inspector](https://actaprobata.org/coa-check/).
 
 ---
 
@@ -721,7 +797,7 @@ The ceiling depends on the compound named. Magnesium lysinate glycinate has a di
 - [21 CFR 101.36 — Nutrition labeling of dietary supplements](https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-C/section-101.36).
 - [Regulation (EU) No 1169/2011](https://eur-lex.europa.eu/eli/reg/2011/1169/oj) — Annex I and Annex XIII (nutrient reference values).
 
-Pillar: [P1 · Dosing & Stoichiometry](https://actaprobata.org/pillars/dosing/) · Neighbouring specifications:[AP-M01](https://actaprobata.org/specs/ap-m01/), [AP-M08](https://actaprobata.org/specs/ap-m08/), [AP-M09](https://actaprobata.org/specs/ap-m09/) · Tool: [OpenCOA v1.0](https://actaprobata.org/standards/opencoa/).
+Pillar: [P1 · Dosing & Stoichiometry](https://actaprobata.org/pillars/dosing/) · Neighbouring specifications:[AP-M01](https://actaprobata.org/specs/ap-m01/), [AP-M08](https://actaprobata.org/specs/ap-m08/), [AP-M09](https://actaprobata.org/specs/ap-m09/) · Tools: [Label & Stoichiometry Scanner](https://actaprobata.org/scan/), [OpenCOA v1.0](https://actaprobata.org/standards/opencoa/).
 
 ---
 
@@ -986,7 +1062,7 @@ A carrier is legitimate when it is declared. The specification concerns the case
 - [Regulation (EU) No 1169/2011](https://eur-lex.europa.eu/eli/reg/2011/1169/oj) — food information to consumers.
 - [21 CFR 101.36 — Nutrition labeling of dietary supplements](https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-C/section-101.36).
 
-Pillar: [P1 · Dosing & Stoichiometry](https://actaprobata.org/pillars/dosing/) · Neighbouring specifications:[AP-M01](https://actaprobata.org/specs/ap-m01/), [AP-M08](https://actaprobata.org/specs/ap-m08/),[AP-M16](https://actaprobata.org/specs/ap-m16/) · Tool: [COA PDF Inspector](https://actaprobata.org/coa-check/).
+Pillar: [P1 · Dosing & Stoichiometry](https://actaprobata.org/pillars/dosing/) · Neighbouring specifications:[AP-M01](https://actaprobata.org/specs/ap-m01/), [AP-M08](https://actaprobata.org/specs/ap-m08/),[AP-M16](https://actaprobata.org/specs/ap-m16/) · Tools: [Label & Stoichiometry Scanner](https://actaprobata.org/scan/), [COA PDF Inspector](https://actaprobata.org/coa-check/).
 
 ---
 
@@ -1052,7 +1128,7 @@ Stable synthetic forms such as folic acid or cyanocobalamin are regulatory valid
 - [Regulation (EU) No 1169/2011](https://eur-lex.europa.eu/eli/reg/2011/1169/oj) — Annex XIII nutrient reference values.
 - [21 CFR 101.36 — Nutrition labeling of dietary supplements](https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-C/section-101.36).
 
-Pillar: [P1 · Dosing & Stoichiometry](https://actaprobata.org/pillars/dosing/) · Neighbouring specifications:[AP-M03](https://actaprobata.org/specs/ap-m03/), [AP-M07](https://actaprobata.org/specs/ap-m07/),[AP-M12](https://actaprobata.org/specs/ap-m12/) · Tool: [OpenCOA v1.0](https://actaprobata.org/standards/opencoa/).
+Pillar: [P1 · Dosing & Stoichiometry](https://actaprobata.org/pillars/dosing/) · Neighbouring specifications:[AP-M03](https://actaprobata.org/specs/ap-m03/), [AP-M07](https://actaprobata.org/specs/ap-m07/),[AP-M12](https://actaprobata.org/specs/ap-m12/) · Tools: [Label & Stoichiometry Scanner](https://actaprobata.org/scan/), [OpenCOA v1.0](https://actaprobata.org/standards/opencoa/).
 
 ---
 
@@ -1177,7 +1253,7 @@ Nothing here implies that synthetic molecules are purer in practice or that plan
 - [Implementing Regulation (EU) 2026/2732](https://eur-lex.europa.eu/eli/reg_impl/2026/2732/oj) — beta-NMN authorisation.
 - Court of Justice of the European Union, judgment of 22 October 2026 on certified organic Lithothamnium calcareum powder.
 
-Pillar: [P1 · Dosing & Stoichiometry](https://actaprobata.org/pillars/dosing/) · Neighbouring specifications:[AP-M13](https://actaprobata.org/specs/ap-m13/), [AP-M16](https://actaprobata.org/specs/ap-m16/),[AP-M14](https://actaprobata.org/specs/ap-m14/) · Tool: [COA PDF Inspector](https://actaprobata.org/coa-check/).
+Pillar: [P1 · Dosing & Stoichiometry](https://actaprobata.org/pillars/dosing/) · Neighbouring specifications:[AP-M13](https://actaprobata.org/specs/ap-m13/), [AP-M16](https://actaprobata.org/specs/ap-m16/),[AP-M14](https://actaprobata.org/specs/ap-m14/) · Tools: [Label & Stoichiometry Scanner](https://actaprobata.org/scan/), [COA PDF Inspector](https://actaprobata.org/coa-check/).
 
 ---
 

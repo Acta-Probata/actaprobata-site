@@ -23,6 +23,7 @@
 
 ## Tools
 
+- [Label & Stoichiometry Scanner](https://actaprobata.org/scan/): client-side label audit with five deterministic engines (proprietary blend bounds AP-M01, mineral stoichiometry AP-M03/AP-M08, hard-capsule fill volume AP-M02, extraction ratios AP-M07, EU novel food screening AP-M33/AP-M36), a manual stoichiometry calculator and self-hosted OCR served from the same origin.
 - [COA PDF Inspector](https://actaprobata.org/coa-check/): client-side inspection of a PDF certificate of analysis (SHA-256 fingerprint, metadata editing trace, ISO/IEC 17025 signals, assay vs by-input, LOQ sensitivity, batch traceability). Files are parsed in the browser and never uploaded. Supports `?embed=1` for embedding.
 - [OpenCOA v1.0 JSON Validator](https://actaprobata.org/standards/opencoa/#validator): validates an OpenCOA JSON certificate against six deterministic rules.
 

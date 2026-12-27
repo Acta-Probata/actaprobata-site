@@ -61,6 +61,10 @@ function convertMain(html) {
   s = s.replace(/<script[\s\S]*?<\/script>/g, '');
   s = s.replace(/<style[\s\S]*?<\/style>/g, '');
   s = s.replace(/<form[\s\S]*?<\/form>/g, '');
+  s = s.replace(/<select[\s\S]*?<\/select>/g, '');
+  s = s.replace(/<textarea[\s\S]*?<\/textarea>/g, '');
+  s = s.replace(/<button[\s\S]*?<\/button>/g, '');
+  s = s.replace(/<input[^>]*>/g, '');
   s = s.replace(/<div class="table-wrap">\s*<table>([\s\S]*?)<\/table>\s*<\/div>/g, (_, body) => convertTable(body));
   s = s.replace(/<table>([\s\S]*?)<\/table>/g, (_, body) => convertTable(body));
   s = s.replace(
@@ -99,6 +103,11 @@ const pages = [
     file: 'standards/opencoa/index.html',
     title: 'OpenCOA v1.0 Specification & Validator',
     url: 'https://actaprobata.org/standards/opencoa/',
+  },
+  {
+    file: 'scan/index.html',
+    title: 'Label & Stoichiometry Scanner (/scan)',
+    url: 'https://actaprobata.org/scan/',
   },
   ...PILLARS.map((pillar) => ({
     file: `pillars/${pillar.route.replace('/pillars/', '').replace(/\/$/, '')}/index.html`,

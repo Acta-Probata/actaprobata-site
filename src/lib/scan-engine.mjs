@@ -1,0 +1,1061 @@
+/**
+ * Deterministic label scanning engine — pure module, no DOM.
+ * Five engines: proprietary blend bounds (AP-M01), mineral stoichiometry (AP-M03, AP-M08),
+ * hard-capsule fill-volume physics (AP-M02), extraction ratios and form disclosures
+ * (AP-M07, AP-M08, AP-M25), EU regulatory screening (AP-M33, AP-M36).
+ * Statuses: PASS, INFO, WARN, MISSING.
+ */
+
+export const STATUS_ORDER = { PASS: 0, INFO: 1, MISSING: 2, WARN: 3 };
+
+export const NOVEL_FOOD_REF = 'https://eur-lex.europa.eu/eli/reg/2015/2283/oj';
+export const NOVEL_FOOD_LIMITS_REF = 'https://xix.maison/en/dossiers/eu-novel-food-limits';
+
+export const SPEC_LINKS = {
+  'AP-M01': '/specs/ap-m01/',
+  'AP-M02': '/specs/ap-m02/',
+  'AP-M03': '/specs/ap-m03/',
+  'AP-M07': '/specs/ap-m07/',
+  'AP-M08': '/specs/ap-m08/',
+  'AP-M25': '/specs/ap-m25/',
+  'AP-M33': '/specs/ap-m33/',
+  'AP-M36': '/specs/ap-m36/',
+};
+
+/** Mineral salts, exact parity with AP-M08. */
+export const MINERAL_SALTS = [
+  {
+    id: 'mg-bisglycinate',
+    name: 'Magnesium bisglycinate (anhydrous)',
+    formula: 'C4H8MgN2O4',
+    mw: 172.42,
+    element: 'Magnesium',
+    percent: 14.10,
+    hydration: 'anhydrous',
+    passMax: 14.10,
+    infoMax: 15.00,
+    note: 'Theoretical maximum; commercial grades typically 10 to 14%.',
+    infoNote: 'Borderline above 14.10% anhydrous ceiling — verify label rounding against minor buffering.',
+    warnNote:
+      'Mathematically inconsistent with pure unbuffered magnesium bisglycinate; consistent with buffering by a higher-density salt such as magnesium oxide (60.30%).',
+    spec: 'AP-M03',
+  },
+  {
+    id: 'mg-oxide',
+    name: 'Magnesium oxide',
+    formula: 'MgO',
+    mw: 40.30,
+    element: 'Magnesium',
+    percent: 60.30,
+    hydration: 'anhydrous',
+    passMax: 60.30,
+    infoMax: 60.30,
+    note: 'Anhydrous.',
+    warnNote: 'Exceeds the theoretical 60.30% elemental share of magnesium oxide.',
+    spec: 'AP-M08',
+  },
+  {
+    id: 'mg-citrate-3-2',
+    name: 'Trimagnesium dicitrate (3:2, anhydrous)',
+    formula: 'Mg3(C6H5O7)2',
+    mw: 451.11,
+    element: 'Magnesium',
+    percent: 16.16,
+    hydration: 'anhydrous',
+    passMax: 16.16,
+    infoMax: 17.00,
+    note: 'Anhydrous; nonahydrate (613.25 g/mol): 11.89%; 1:1 hydrogen citrate: 11.34%.',
+    infoNote: 'Above the 16.16% anhydrous ceiling, below the 17.0% tolerance — verify hydration state.',
+    warnNote:
+      'Exceeds the 16.16% anhydrous ceiling of trimagnesium dicitrate (11.89% nonahydrate; 11.34% for the 1:1 hydrogen citrate).',
+    spec: 'AP-M08',
+  },
+  {
+    id: 'mg-citrate-3-2-nonahydrate',
+    name: 'Trimagnesium dicitrate (3:2, nonahydrate)',
+    formula: 'Mg3(C6H5O7)2·9H2O',
+    mw: 613.25,
+    element: 'Magnesium',
+    percent: 11.89,
+    hydration: 'nonahydrate',
+    passMax: 11.89,
+    infoMax: 12.50,
+    note: 'Nonahydrate.',
+    infoNote: 'Above the 11.89% nonahydrate ceiling — verify hydration state and rounding.',
+    warnNote: 'Exceeds the 11.89% ceiling of the nonahydrate (anhydrous ceiling 16.16%).',
+    spec: 'AP-M08',
+  },
+  {
+    id: 'mg-hydrogen-citrate',
+    name: 'Magnesium hydrogen citrate (1:1, anhydrous)',
+    formula: 'MgC6H6O7',
+    mw: 214.41,
+    element: 'Magnesium',
+    percent: 11.34,
+    hydration: 'anhydrous',
+    passMax: 11.34,
+    infoMax: 12.00,
+    note: 'Anhydrous 1:1 hydrogen citrate.',
+    infoNote: 'Above the 11.34% ceiling of the 1:1 hydrogen citrate — verify salt identity.',
+    warnNote: 'Exceeds the 11.34% ceiling of magnesium hydrogen citrate (1:1).',
+    spec: 'AP-M08',
+  },
+  {
+    id: 'mg-malate-1-1',
+    name: 'Monomagnesium malate (1:1, anhydrous)',
+    formula: 'C4H4MgO5',
+    mw: 156.38,
+    element: 'Magnesium',
+    percent: 15.54,
+    hydration: 'anhydrous',
+    passMax: 15.54,
+    infoMax: 23.00,
+    note: 'Anhydrous; trihydrate (210.42 g/mol): 11.55%.',
+    infoNote:
+      'Consistent with EFSA-evaluated di-magnesium malate (CAS 671197-50-5, >=20% Mg, mean ~22.05%) rather than 1:1 monomagnesium malate (max 15.54%); confirm exact salt grade',
+    warnNote:
+      'Exceeds both 1:1 monomagnesium malate stoichiometry (max 15.54%) and di-magnesium malate stoichiometry (mean ~22.05%).',
+    spec: 'AP-M03',
+  },
+  {
+    id: 'mg-malate-1-1-trihydrate',
+    name: 'Monomagnesium malate (1:1, trihydrate)',
+    formula: 'C4H4MgO5·3H2O',
+    mw: 210.42,
+    element: 'Magnesium',
+    percent: 11.55,
+    hydration: 'trihydrate',
+    passMax: 11.55,
+    infoMax: 15.54,
+    note: 'Trihydrate; anhydrous 15.54%.',
+    infoNote: 'Above the 11.55% trihydrate ceiling but within the 15.54% anhydrous ceiling — verify hydration state.',
+    warnNote: 'Exceeds the 15.54% anhydrous ceiling of 1:1 monomagnesium malate.',
+    spec: 'AP-M08',
+  },
+  {
+    id: 'zn-bisglycinate',
+    name: 'Zinc bisglycinate (anhydrous)',
+    formula: 'C4H8N2O4Zn',
+    mw: 213.50,
+    element: 'Zinc',
+    percent: 30.62,
+    hydration: 'anhydrous',
+    passMax: 30.62,
+    infoMax: 31.00,
+    note: 'Anhydrous; monohydrate (231.51 g/mol): 28.24%. Commercial grades 20 to 28%.',
+    infoNote: 'Borderline above the 30.62% anhydrous ceiling — verify rounding and hydration state.',
+    warnNote: 'Exceeds the 30.62% anhydrous ceiling (28.24% monohydrate) of zinc bisglycinate.',
+    spec: 'AP-M08',
+  },
+  {
+    id: 'zn-bisglycinate-monohydrate',
+    name: 'Zinc bisglycinate (monohydrate)',
+    formula: 'C4H8N2O4Zn·H2O',
+    mw: 231.51,
+    element: 'Zinc',
+    percent: 28.24,
+    hydration: 'monohydrate',
+    passMax: 28.24,
+    infoMax: 29.00,
+    note: 'Monohydrate.',
+    infoNote: 'Above the 28.24% monohydrate ceiling — verify hydration state.',
+    warnNote: 'Exceeds the 28.24% monohydrate ceiling (anhydrous ceiling 30.62%).',
+    spec: 'AP-M08',
+  },
+  {
+    id: 'zn-gluconate',
+    name: 'Zinc gluconate (anhydrous)',
+    formula: 'C12H22O14Zn',
+    mw: 455.67,
+    element: 'Zinc',
+    percent: 14.35,
+    hydration: 'anhydrous',
+    passMax: 14.35,
+    infoMax: 15.00,
+    note: 'Anhydrous; trihydrate (509.72 g/mol): 12.83%.',
+    infoNote: 'Above the 14.35% anhydrous ceiling — verify hydration state.',
+    warnNote: 'Exceeds the 14.35% anhydrous ceiling (12.83% trihydrate) of zinc gluconate.',
+    spec: 'AP-M08',
+  },
+  {
+    id: 'zn-gluconate-trihydrate',
+    name: 'Zinc gluconate (trihydrate)',
+    formula: 'C12H22O14Zn·3H2O',
+    mw: 509.72,
+    element: 'Zinc',
+    percent: 12.83,
+    hydration: 'trihydrate',
+    passMax: 12.83,
+    infoMax: 13.50,
+    note: 'Trihydrate.',
+    infoNote: 'Above the 12.83% trihydrate ceiling — verify hydration state.',
+    warnNote: 'Exceeds the 12.83% trihydrate ceiling (anhydrous ceiling 14.35%).',
+    spec: 'AP-M08',
+  },
+  {
+    id: 'zn-picolinate',
+    name: 'Zinc picolinate (anhydrous)',
+    formula: 'C12H8N2O4Zn',
+    mw: 309.59,
+    element: 'Zinc',
+    percent: 21.12,
+    hydration: 'anhydrous',
+    passMax: 21.12,
+    infoMax: 22.00,
+    note: 'Anhydrous.',
+    infoNote: 'Above the 21.12% anhydrous ceiling — verify salt identity and hydration state.',
+    warnNote: 'Exceeds the 21.12% ceiling of zinc picolinate.',
+    spec: 'AP-M08',
+  },
+  {
+    id: 'zn-oxide',
+    name: 'Zinc oxide',
+    formula: 'ZnO',
+    mw: 81.38,
+    element: 'Zinc',
+    percent: 80.34,
+    hydration: 'anhydrous',
+    passMax: 80.34,
+    infoMax: 80.34,
+    note: 'Anhydrous.',
+    warnNote: 'Exceeds the theoretical 80.34% elemental share of zinc oxide.',
+    spec: 'AP-M08',
+  },
+  {
+    id: 'ca-carbonate',
+    name: 'Calcium carbonate',
+    formula: 'CaCO3',
+    mw: 100.09,
+    element: 'Calcium',
+    percent: 40.04,
+    hydration: 'anhydrous',
+    passMax: 40.04,
+    infoMax: 40.04,
+    note: 'Anhydrous.',
+    warnNote: 'Exceeds the theoretical 40.04% elemental share of calcium carbonate.',
+    spec: 'AP-M08',
+  },
+  {
+    id: 'ca-citrate',
+    name: 'Tricalcium dicitrate (anhydrous)',
+    formula: 'Ca3(C6H5O7)2',
+    mw: null,
+    element: 'Calcium',
+    percent: 24.12,
+    hydration: 'anhydrous',
+    passMax: 24.12,
+    infoMax: 25.00,
+    note: 'Anhydrous; USP tetrahydrate (570.49 g/mol): 21.08%.',
+    infoNote: 'Above the 24.12% anhydrous ceiling — verify hydration state.',
+    warnNote: 'Exceeds the 24.12% anhydrous ceiling (21.08% USP tetrahydrate) of tricalcium dicitrate.',
+    spec: 'AP-M08',
+  },
+  {
+    id: 'ca-citrate-tetrahydrate',
+    name: 'Tricalcium dicitrate (tetrahydrate, USP)',
+    formula: 'Ca3(C6H5O7)2·4H2O',
+    mw: 570.49,
+    element: 'Calcium',
+    percent: 21.08,
+    hydration: 'tetrahydrate',
+    passMax: 21.08,
+    infoMax: 22.00,
+    note: 'USP tetrahydrate.',
+    infoNote: 'Above the 21.08% tetrahydrate ceiling — verify hydration state.',
+    warnNote: 'Exceeds the 21.08% tetrahydrate ceiling (anhydrous ceiling 24.12%).',
+    spec: 'AP-M08',
+  },
+];
+
+const SALT_PATTERNS = [
+  [/magnesium\s+hydrogen\s+citrate/, 'mg-hydrogen-citrate'],
+  [/magnesium\s+(bisglycinate|glycinate)/, 'mg-bisglycinate'],
+  [/magnesium\s+oxide/, 'mg-oxide'],
+  [/trimagnesium\s+dicitrate|magnesium\s+citrate/, 'mg-citrate-3-2'],
+  [/monomagnesium\s+malate|magnesium\s+malate|di-?magnesium\s+malate/, 'mg-malate-1-1'],
+  [/zinc\s+(bisglycinate|glycinate)/, 'zn-bisglycinate'],
+  [/zinc\s+gluconate/, 'zn-gluconate'],
+  [/zinc\s+picolinate/, 'zn-picolinate'],
+  [/zinc\s+oxide/, 'zn-oxide'],
+  [/calcium\s+carbonate/, 'ca-carbonate'],
+  [/tricalcium\s+dicitrate|calcium\s+citrate/, 'ca-citrate'],
+];
+
+function findSaltInLine(line) {
+  const lower = line.toLowerCase();
+  for (const [pattern, id] of SALT_PATTERNS) {
+    if (pattern.test(lower)) return MINERAL_SALTS.find((salt) => salt.id === id);
+  }
+  return null;
+}
+
+/** Classify a ratio against a salt's thresholds. */
+export function classifyRatio(salt, ratio) {
+  if (!Number.isFinite(ratio)) {
+    return { status: 'MISSING', detail: 'Compound and elemental masses are required to compute the ratio.' };
+  }
+  const ratioText = `${ratio.toFixed(2)}%`;
+  if (ratio <= salt.passMax) {
+    return {
+      status: 'PASS',
+      detail: `${ratioText} is consistent with ${salt.name} (ceiling ${salt.percent}%${salt.hydration === 'anhydrous' ? '' : `, ${salt.hydration}`}).`,
+    };
+  }
+  if (ratio <= salt.infoMax) {
+    return {
+      status: 'INFO',
+      detail: `${ratioText} is above the ${salt.passMax}% ceiling. ${salt.infoNote ?? 'Verify label rounding and salt grade.'}`,
+    };
+  }
+  return {
+    status: 'WARN',
+    detail: `${ratioText} — ${salt.warnNote ?? `exceeds the ${salt.percent}% ceiling of ${salt.name}.`}`,
+  };
+}
+
+/** Manual stoichiometry calculator (pure). */
+export function calcStoichiometry(saltId, compoundMg, elementalMg) {
+  const salt = MINERAL_SALTS.find((entry) => entry.id === saltId);
+  if (!salt) {
+    return { status: 'MISSING', ratio: null, salt: null, detail: 'Unknown salt identifier.' };
+  }
+  const compound = Number(compoundMg);
+  const elemental = Number(elementalMg);
+  if (!(compound > 0) || !(elemental > 0)) {
+    return {
+      status: 'MISSING',
+      ratio: null,
+      salt,
+      detail: 'Enter a compound weight and an elemental mineral weight in milligrams.',
+    };
+  }
+  const ratio = (elemental / compound) * 100;
+  const verdict = classifyRatio(salt, ratio);
+  return {
+    status: verdict.status,
+    ratio,
+    salt,
+    detail: verdict.detail,
+    ceiling: salt.percent,
+    spec: salt.spec,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Text parsing helpers
+// ---------------------------------------------------------------------------
+
+const MASS_RE = /(\d[\d,]*(?:\.\d+)?)\s*(mg|mcg|µg|μg|ug|\bg\b|iu)\b/gi;
+
+function toNumber(value) {
+  return Number.parseFloat(value.replace(/,/g, ''));
+}
+
+function toMg(value, unit) {
+  const n = toNumber(value);
+  const u = unit.toLowerCase();
+  if (u === 'mg') return n;
+  if (u === 'g') return n * 1000;
+  if (u === 'iu') return null;
+  return n / 1000; // mcg, µg, μg, ug
+}
+
+function extractTokens(line) {
+  const tokens = [];
+  for (const match of line.matchAll(MASS_RE)) {
+    const unit = match[2].toLowerCase();
+    tokens.push({
+      raw: match[0],
+      value: toNumber(match[1]),
+      unit,
+      mg: toMg(match[1], unit),
+      index: match.index,
+      before: line.slice(Math.max(0, match.index - 34), match.index).toLowerCase(),
+      after: line.slice(match.index + match[0].length, match.index + match[0].length + 34).toLowerCase(),
+    });
+  }
+  return tokens;
+}
+
+function isEquivalentToken(token) {
+  return /equiv(alent)?\.?\s*(to)?\s*$/.test(token.before.slice(-20)) || /^\s*(dry|of dry|equiv|equivalent)/.test(token.after);
+}
+
+const SALT_WORDS = '(?:magnesium|zinc|calcium)\\s+(?:bisglycinate|glycinate|citrate|dicitrate|malate|oxide|gluconate|picolinate|carbonate)|bisglycinate|dicitrate|gluconate|picolinate';
+const SALT_AFTER_RE = new RegExp(`^\\s*(?:of\\s+)?${SALT_WORDS}`);
+const SALT_BEFORE_RE = new RegExp(`(?:bisglycinate|glycinate|citrate|dicitrate|malate|oxide|gluconate|picolinate|carbonate)\\s*$`);
+
+function countServing(text) {
+  const lower = text.toLowerCase();
+  const patterns = [
+    /serving\s*size[^0-9]{0,20}(\d+)\s*(?:\([^)]*\)\s*)?(?:hpmc\s+|veggie\s+|veg\s+|gelatin\s+|hypromellose\s+)?(capsules?|softgels?|tablets?|caplets?|gummies|scoops?)/i,
+    /(\d+)\s*(?:hpmc\s+|veggie\s+|veg\s+|gelatin\s+|hypromellose\s+)?(capsules?|softgels?|tablets?|caplets?|gummies|scoops?)\b/i,
+  ];
+  for (const pattern of patterns) {
+    const match = lower.match(pattern);
+    if (match) {
+      return { count: Number(match[1]), unit: match[2].replace(/s$/, '') };
+    }
+  }
+  return { count: null, unit: null };
+}
+
+function detectFormat(text) {
+  const lower = text.toLowerCase();
+  if (/soft\s?gel|softgel|soft cap|liquid cap/.test(lower)) return 'softgel';
+  if (/hpmc|hypromellose|capsule|veggie cap|veg cap|gelatin cap|gelcap/.test(lower)) return 'capsule';
+  if (/tablet|caplet/.test(lower)) return 'tablet';
+  if (/\bscoop\b|\bpowder\b/.test(lower)) return 'powder';
+  if (/gummy|gummies/.test(lower)) return 'gummy';
+  return 'unknown';
+}
+
+const BLEND_RE = /(proprietary|synergistic)\b|\b(?:blend|matrix|complex)\b/i;
+
+// ---------------------------------------------------------------------------
+// The five engines
+// ---------------------------------------------------------------------------
+
+function worstStatus(findings) {
+  let worst = 'PASS';
+  for (const finding of findings) {
+    if (STATUS_ORDER[finding.status] > STATUS_ORDER[worst]) worst = finding.status;
+  }
+  return worst;
+}
+
+function engineBlend(lines) {
+  const findings = [];
+  const blends = [];
+
+  for (let i = 0; i < lines.length; i += 1) {
+    const line = lines[i];
+    if (!BLEND_RE.test(line)) continue;
+    const tokens = extractTokens(line);
+    if (tokens.length === 0) continue;
+    const total = tokens[0].mg;
+    if (!(total > 0)) continue;
+
+    // Sub-ingredients: following lines that carry no mass unit.
+    const items = [];
+    for (let j = i + 1; j < lines.length; j += 1) {
+      const next = lines[j];
+      if (extractTokens(next).length > 0) break;
+      if (/^serving|^supplement|^other ingredients|^amount per|^% ?(daily|dv)/i.test(next)) break;
+      if (next.length < 2) break;
+      items.push(next);
+    }
+    let ingredients = items;
+    if (ingredients.length === 0) {
+      // Inline list: "Blend 500 mg: item one, item two, item three"
+      const after = line.slice(line.indexOf(tokens[0].raw) + tokens[0].raw.length).replace(/^[:,\s]+/, '');
+      if (after.includes(',')) ingredients = after.split(/[,;]/).map((s) => s.trim()).filter(Boolean);
+    }
+    const n = Math.max(ingredients.length, 1);
+    const bound = total / n;
+    blends.push({ name: line, total, ingredients: n, bound });
+
+    findings.push({
+      status: 'WARN',
+      spec: 'AP-M01',
+      text: `Opaque blend "${line.split(/\d/)[0].trim() || 'blend'}" declares ${total} mg for ${n} ingredients without individual quantities; minimum-bound ceiling for each ingredient is ${(bound).toFixed(1)} mg (total / ${n}).${
+        n >= 4 ? ' With 4 or more ingredients, the final components can approach trace amounts that cannot be verified.' : ''
+      }`,
+    });
+  }
+
+  if (findings.length === 0) {
+    findings.push({ status: 'PASS', spec: 'AP-M01', text: 'No proprietary or opaque blend block was detected.' });
+  }
+  return { id: 'blend', spec: 'AP-M01', title: 'Proprietary Blend & Minimum-Bound Arithmetic', status: worstStatus(findings), findings, blends };
+}
+
+function engineStoichiometry(lines) {
+  const findings = [];
+  let mineralLines = 0;
+
+  for (const line of lines) {
+    const salt = findSaltInLine(line);
+    if (!salt) continue;
+    const tokens = extractTokens(line).filter((token) => !isEquivalentToken(token));
+    if (tokens.length === 0) continue;
+
+    let compound = null;
+    let elemental = null;
+    for (const token of tokens) {
+      const fromBefore = /from\s*\(?\s*$/.test(token.before) || /from\s+$/.test(token.before);
+      const saltAfter = SALT_AFTER_RE.test(token.after) || SALT_BEFORE_RE.test(token.before);
+      const providing = /(providing|yielding|delivering|supplying|elemental)\s*$/.test(token.before) || /^\s*elemental/.test(token.after);
+      if ((fromBefore || saltAfter) && !compound) compound = token;
+      else if (providing && !elemental) elemental = token;
+    }
+    // Second pass: the remaining mass token is the elemental (or compound) counterpart.
+    if (compound && !elemental) {
+      elemental = tokens.find((token) => token !== compound) ?? null;
+    } else if (!compound && elemental) {
+      compound = tokens.find((token) => token !== elemental) ?? null;
+    } else if (!compound && !elemental && tokens.length === 1) {
+      compound = tokens[0];
+    }
+
+    mineralLines += 1;
+    if (!compound || compound.mg === null) {
+      findings.push({
+        status: 'MISSING',
+        spec: 'AP-M08',
+        text: `${salt.name} detected without a compound mass in milligrams; stoichiometry not verifiable.`,
+      });
+      continue;
+    }
+    if (!elemental || elemental.mg === null) {
+      findings.push({
+        status: 'MISSING',
+        spec: salt.spec,
+        text: `${salt.name} declared at ${compound.mg} mg without an elemental amount; the label cannot be tested against the ${salt.percent}% ceiling.`,
+      });
+      continue;
+    }
+    const ratio = (elemental.mg / compound.mg) * 100;
+    const verdict = classifyRatio(salt, ratio);
+    findings.push({
+      status: verdict.status,
+      spec: salt.spec,
+      text: `${salt.name}: ${elemental.mg} mg elemental from ${compound.mg} mg compound = ${ratio.toFixed(2)}%. ${verdict.detail}`,
+    });
+  }
+
+  if (mineralLines === 0) {
+    findings.push({
+      status: 'MISSING',
+      spec: 'AP-M08',
+      text: 'No mineral salt with compound and elemental masses was detected; stoichiometry screen not applicable.',
+    });
+  }
+  return {
+    id: 'stoichiometry',
+    spec: 'AP-M03 / AP-M08',
+    title: 'Mineral Stoichiometry & Buffered Chelate Verification',
+    status: worstStatus(findings),
+    findings,
+  };
+}
+
+function engineFill(lines, meta) {
+  const findings = [];
+  const { format, servingCount, totalActiveMassMg, ingredientCount } = meta;
+
+  if (format === 'capsule') {
+    if (!servingCount) {
+      findings.push({
+        status: 'INFO',
+        spec: 'AP-M02',
+        text: 'Hard capsule format declared without a serving count; fill-volume check skipped.',
+      });
+    } else {
+      const perCapsule = totalActiveMassMg / servingCount;
+      if (perCapsule > 950) {
+        findings.push({
+          status: 'WARN',
+          spec: 'AP-M02',
+          text: `Declared powder mass is ${totalActiveMassMg.toFixed(1)} mg for ${servingCount} capsule(s) = ${perCapsule.toFixed(1)} mg/capsule, above 950 mg/capsule — exceeds typical physical fill capacity of a size 00 two-piece hard capsule before flow excipients; verify whether dry-herb equivalents were summed or whether serving size/form differs.`,
+        });
+      } else if (perCapsule >= 700) {
+        findings.push({
+          status: 'INFO',
+          spec: 'AP-M02',
+          text: `Declared powder mass is ${totalActiveMassMg.toFixed(1)} mg for ${servingCount} capsule(s) = ${perCapsule.toFixed(1)} mg/capsule (700 to 950 mg range) — high fill density requiring size 00/000 capsules or compact dense powders.`,
+        });
+      } else {
+        findings.push({
+          status: 'PASS',
+          spec: 'AP-M02',
+          text: `Declared powder mass is ${totalActiveMassMg.toFixed(1)} mg for ${servingCount} capsule(s) = ${perCapsule.toFixed(1)} mg/capsule, within typical two-piece capsule fill capacity.`,
+        });
+      }
+    }
+  } else if (format === 'softgel' || format === 'tablet' || format === 'powder' || format === 'gummy') {
+    findings.push({
+      status: 'INFO',
+      spec: 'AP-M02',
+      text: `Dosage form detected: ${format}. The volume limit of two-piece dry hard capsules does not apply to this format.`,
+    });
+  } else {
+    findings.push({
+      status: 'INFO',
+      spec: 'AP-M02',
+      text: 'Dosage form not declared; two-piece hard-capsule fill-volume check skipped.',
+    });
+  }
+
+  if (ingredientCount >= 15 && servingCount && servingCount <= 4) {
+    const mean = totalActiveMassMg / ingredientCount;
+    if (mean < 80) {
+      findings.push({
+        status: 'WARN',
+        spec: 'AP-M02',
+        text: `${ingredientCount} distinct ingredients in ${servingCount} capsule(s) with a mean of ${mean.toFixed(1)} mg per ingredient — high ingredient count per capsule consistent with potential sub-clinical dosing; verify each dose against human trial ranges.`,
+      });
+    }
+  }
+
+  return { id: 'fill', spec: 'AP-M02', title: 'Hard-Capsule Fill-Volume Physics', status: worstStatus(findings), findings };
+}
+
+function engineExtracts(lines, meta) {
+  const findings = [];
+
+  for (const line of lines) {
+    const ratioMatch = line.match(/\b(\d{1,3})\s*:\s*1\b/);
+    if (!ratioMatch) continue;
+    if (extractTokens(line).length === 0) continue;
+    const titrated = /%|standardi[sz]ed|titrated/i.test(line);
+    if (titrated) {
+      findings.push({
+        status: 'PASS',
+        spec: 'AP-M07',
+        text: `Extract ratio ${ratioMatch[0]} declared together with a marker titre or standardisation qualifier.`,
+      });
+    } else {
+      findings.push({
+        status: 'WARN',
+        spec: 'AP-M07',
+        text: `Extract ratio ${ratioMatch[0]} declared without a marker percentage or standardisation qualifier; the ratio states the starting-material mass, not the marker content.`,
+      });
+    }
+  }
+
+  const text = lines.join('\n');
+  if (/folic\s+acid|cyanocobalamin/i.test(text)) {
+    findings.push({
+      status: 'INFO',
+      spec: 'AP-M08',
+      text: 'Synthetic form disclosed (validated and stable under EU/US frameworks; note distinction from methylated 5-MTHF / methylcobalamin forms).',
+    });
+  }
+  if (/magnesium\s+oxide|zinc\s+oxide/i.test(text)) {
+    findings.push({
+      status: 'INFO',
+      spec: 'AP-M08',
+      text: 'Oxide salt disclosed (high elemental density, lower absorption reported in comparative studies; verify whether used solo or as buffer).',
+    });
+  }
+  if (/liposom/i.test(text) && !/TEM|DLS|particle\s+size/i.test(text) && (meta.format === 'capsule' || meta.format === 'powder')) {
+    findings.push({
+      status: 'INFO',
+      spec: 'AP-M25',
+      text: 'Dry/capsule liposomal claim detected — verify whether TEM/DLS characterization and encapsulation efficiency data are published.',
+    });
+  }
+
+  if (findings.length === 0) {
+    findings.push({
+      status: 'PASS',
+      spec: 'AP-M07',
+      text: 'No untitrated extract ratio, synthetic form disclosure or delivery-claim note was detected.',
+    });
+  }
+  return {
+    id: 'extracts',
+    spec: 'AP-M07 / AP-M08 / AP-M25',
+    title: 'Extraction Ratios, Form Disclosures & Delivery Claims',
+    status: worstStatus(findings),
+    findings,
+  };
+}
+
+const NOVEL_RULES = [
+  {
+    id: 'nmn',
+    match: /beta[- ]?nmn|β[- ]?nmn|nicotinamide\s+mononucleotide/i,
+    kind: 'novel',
+    limitMg: 300,
+    info: 'beta-NMN within the 300 mg/day ceiling of Regulation (EU) 2026/2732 (adults excluding pregnant and lactating women; effective 4 January 2027; Article 26 data protection until 4 January 2032).',
+    over: 'beta-NMN above 300 mg/day: Regulation (EU) 2026/2732 sets 300 mg/day for adults (excluding pregnant and lactating women), effective 4 January 2027, with 5-year Article 26 data protection until 4 January 2032; verify the authorised supply chain.',
+  },
+  {
+    id: 'nr-malate',
+    match: /nicotinamide\s+riboside\s+hydrogen\s+malate/i,
+    kind: 'novel',
+    alwaysWarn: true,
+    warn:
+      'Nicotinamide riboside hydrogen malate is not on the EU Novel Food Union List (Regulation (EU) 2017/2470); only nicotinamide riboside chloride is authorised ((EU) 2020/16, (EU) 2022/1160).',
+  },
+  {
+    id: 'nr',
+    match: /nicotinamide\s+riboside\s+chloride|nicotinamide\s+riboside/i,
+    kind: 'novel',
+    exclude: /hydrogen\s+malate/i,
+    limitMg: 300,
+    info: 'Nicotinamide riboside chloride within the 300 mg/day ceiling for adults (230 mg/day for pregnant and lactating women) under (EU) 2020/16 and (EU) 2022/1160.',
+    over: 'Nicotinamide riboside chloride above 300 mg/day (adults; 230 mg/day for pregnant and lactating women) under (EU) 2020/16 and (EU) 2022/1160.',
+  },
+  {
+    id: 'pqq',
+    match: /\bpqq\b|pyrroloquinoline\s+quinone/i,
+    kind: 'novel',
+    limitMg: 20,
+    info: 'PQQ within the 20 mg/day ceiling for adults under (EU) 2018/1122.',
+    over: 'PQQ above the 20 mg/day ceiling for adults under (EU) 2018/1122.',
+  },
+  {
+    id: 'ergothioneine',
+    match: /ergothioneine/i,
+    kind: 'novel',
+    limitMg: 30,
+    info: 'L-ergothioneine within the 30 mg/day ceiling for adults (20 mg/day for children above 3 years) under (EU) 2017/1281 and (EU) 2018/462; synthetic specification only.',
+    over: 'L-ergothioneine above 30 mg/day for adults (20 mg/day for children above 3 years) under (EU) 2017/1281 and (EU) 2018/462; synthetic specification only.',
+    extraWarn: /fermented|mushroom[- ]derived/i,
+    extraWarnText:
+      'Fermented or mushroom-derived L-ergothioneine is not the authorised form; the Union list authorises the synthetic specification only ((EU) 2017/1281, (EU) 2018/462).',
+  },
+  {
+    id: 'astaxanthin',
+    match: /astaxanthin/i,
+    kind: 'novel',
+    limitMg: 8,
+    info: 'Astaxanthin (Haematococcus pluvialis) within the 8 mg/day ceiling for people above 14 years under (EU) 2023/1581 and (EU) 2024/1026; the anti-cumulation warning statement is mandatory.',
+    over: 'Astaxanthin above the 8 mg/day ceiling for people above 14 years under (EU) 2023/1581 and (EU) 2024/1026; the anti-cumulation warning statement is mandatory.',
+  },
+  {
+    id: 'citicoline',
+    match: /citicoline|cdp[- ]choline/i,
+    kind: 'novel',
+    limitMg: 500,
+    info: 'Citicoline within the 500 mg/day ceiling for adults.',
+    over: 'Citicoline above the 500 mg/day ceiling for adults.',
+  },
+  {
+    id: 'trans-resveratrol',
+    match: /resveratrol/i,
+    kind: 'novel',
+    limitMg: 150,
+    info: 'Trans-resveratrol within the 150 mg/day ceiling for adults (purity >= 98%; medical supervision statement for people taking medicines).',
+    over: 'Trans-resveratrol above the 150 mg/day ceiling for adults (purity >= 98%; medical supervision statement for people taking medicines).',
+  },
+  {
+    id: 'mg-threonate',
+    match: /magnesium\s+l?-?threonate/i,
+    kind: 'novel',
+    limitMg: 250,
+    info: 'Magnesium L-threonate within the 250 mg/day elemental magnesium ceiling.',
+    over: 'Magnesium L-threonate above the 250 mg/day elemental magnesium ceiling.',
+    elemental: true,
+  },
+  {
+    id: 'spermidine',
+    match: /spermidine/i,
+    kind: 'novel',
+    limitMg: 6,
+    info: 'Spermidine (wheat germ extract) within the 6 mg/day spermidine-equivalent ceiling.',
+    over: 'Spermidine (wheat germ extract) above the 6 mg/day spermidine-equivalent ceiling.',
+  },
+  {
+    id: 'urolithin-a',
+    match: /urolithin/i,
+    kind: 'novel',
+    alwaysWarn: true,
+    warn:
+      'Not authorized on the EU Novel Food Union List (Regulation (EU) 2017/2470) for food supplements as of December 2026; check jurisdictional scope.',
+  },
+  {
+    id: 'fisetin',
+    match: /fisetin/i,
+    kind: 'novel',
+    alwaysWarn: true,
+    warn:
+      'Not authorized on the EU Novel Food Union List (Regulation (EU) 2017/2470) for food supplements as of December 2026; check jurisdictional scope.',
+  },
+  {
+    id: 'pterostilbene',
+    match: /pterostilbene/i,
+    kind: 'novel',
+    alwaysWarn: true,
+    warn:
+      'Not authorized on the EU Novel Food Union List (Regulation (EU) 2017/2470) for food supplements as of December 2026; check jurisdictional scope.',
+  },
+  {
+    id: 'monacolin-k',
+    match: /monacolin\s*k|red\s+yeast\s+rice/i,
+    kind: 'annex3',
+    alwaysWarn: true,
+    warn:
+      'Prohibited in EU food supplements under Commission Regulation (EU) 2026/2677 (Annex III Part A, published 9 December 2026, applicable 29 December 2026).',
+  },
+  {
+    id: 'egcg',
+    match: /egcg|green\s+tea\s+extract/i,
+    kind: 'annex3',
+    limitMg: 800,
+    atOrAboveWarn: true,
+    info: 'Restricted under (EU) 2022/2340 (Annex III Part B): daily EGCG must remain below 800 mg/day with mandatory fasting, pregnancy, and age warnings.',
+    over: 'Green tea EGCG at or above 800 mg/day: restricted under (EU) 2022/2340 (Annex III Part B) — daily EGCG must remain below 800 mg/day with mandatory fasting, pregnancy, and age warnings.',
+    amountPattern: /egcg[^0-9]{0,24}(\d[\d,]*(?:\.\d+)?)\s*(mg|mcg|µg|μg|ug|g)\b/i,
+  },
+  {
+    id: 'berberine',
+    match: /berberine/i,
+    kind: 'annex3',
+    alwaysInfo: true,
+    info: 'Subject to EU Article 8 evaluation and national advisories (ANSES/BfR); review glycemic and CYP450/P-gp interaction notices.',
+  },
+  {
+    id: 'ashwagandha',
+    match: /ashwagandha|withania\s+somnifera/i,
+    kind: 'annex3',
+    alwaysInfo: true,
+    info: 'Fragmented EU national status (prohibited in Denmark; ANSES/BfR advisories; national proposals under review — no harmonized EU Annex III ban as of December 2026).',
+  },
+  {
+    id: 'piperine',
+    match: /piperine|bioperine/i,
+    kind: 'annex3',
+    alwaysInfo: true,
+    info: 'Bioavailability enhancer / CYP450 and P-gp modulator; national nutrivigilance advisories (ANSES/BfR) apply to enhanced-bioavailability curcumin formulations.',
+  },
+];
+
+function lineAmountMg(line, rule) {
+  if (rule.amountPattern) {
+    const match = line.match(rule.amountPattern);
+    if (match) return toMg(match[1], match[2]);
+  }
+  const tokens = extractTokens(line);
+  if (tokens.length === 0) return null;
+  const mass = tokens.find((token) => token.mg !== null);
+  return mass ? mass.mg : null;
+}
+
+function engineRegulatory(lines) {
+  const findings = [];
+  let novelFoodDetected = false;
+
+  for (const line of lines) {
+    for (const rule of NOVEL_RULES) {
+      if (!rule.match.test(line)) continue;
+      if (rule.exclude && rule.exclude.test(line)) continue;
+
+      const amount = lineAmountMg(line, rule);
+      let pushed = false;
+
+      if (rule.kind === 'novel') novelFoodDetected = true;
+
+      if (rule.alwaysWarn) {
+        findings.push({ status: 'WARN', spec: rule.kind === 'novel' ? 'AP-M33' : 'AP-M36', text: rule.warn });
+        pushed = true;
+      }
+      if (rule.alwaysInfo) {
+        findings.push({ status: 'INFO', spec: 'AP-M36', text: rule.info });
+        pushed = true;
+      }
+      if (rule.limitMg !== undefined) {
+        if (amount === null) {
+          findings.push({
+            status: 'INFO',
+            spec: rule.kind === 'novel' ? 'AP-M33' : 'AP-M36',
+            text: `${rule.info} Amount not stated on this line; ceiling not compared.`,
+          });
+        } else {
+          const over = rule.atOrAboveWarn ? amount >= rule.limitMg : amount > rule.limitMg;
+          findings.push({
+            status: over ? 'WARN' : 'INFO',
+            spec: rule.kind === 'novel' ? 'AP-M33' : 'AP-M36',
+            text: over ? rule.over : rule.info,
+          });
+          if (rule.extraWarn && rule.extraWarn.test(line)) {
+            findings.push({ status: 'WARN', spec: 'AP-M33', text: rule.extraWarnText });
+          }
+        }
+        pushed = true;
+      }
+      if (pushed) break;
+    }
+  }
+
+  if (findings.length === 0) {
+    findings.push({
+      status: 'PASS',
+      spec: 'AP-M33',
+      text: 'No EU Novel Food substance or Annex III entry was detected on this label.',
+    });
+  }
+
+  const citations = novelFoodDetected
+    ? [
+        { label: 'Regulation (EU) 2015/2283', url: NOVEL_FOOD_REF },
+        { label: 'EU novel food limits reference', url: NOVEL_FOOD_LIMITS_REF },
+      ]
+    : [];
+
+  return {
+    id: 'regulatory',
+    spec: 'AP-M33 / AP-M36',
+    title: 'EU Regulatory, Novel Food & Annex III Screening',
+    status: worstStatus(findings),
+    findings,
+    novelFoodDetected,
+    citations,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Public entry point
+// ---------------------------------------------------------------------------
+
+export function analyzeLabel(rawText) {
+  const text = String(rawText ?? '');
+  const rawLines = text
+    .split(/\r?\n/)
+    .map((line) => line.replace(/\s+/g, ' ').trim())
+    .filter((line) => line.length > 0);
+
+  // Continuation lines that start with a parenthesis (common in OCR output and wrapped labels)
+  // are joined to the previous line so "Magnesium bisglycinate 700 mg" and
+  // "(providing 84 mg elemental magnesium)" are read as one declaration.
+  const lines = [];
+  for (const line of rawLines) {
+    if (lines.length > 0 && /^\(/.test(line)) {
+      lines[lines.length - 1] = `${lines[lines.length - 1]} ${line}`;
+    } else {
+      lines.push(line);
+    }
+  }
+
+  const format = detectFormat(text);
+  const serving = countServing(text);
+
+  // Mass accounting with anti-double-counting rules (AP-M02 / AP-M07).
+  let totalActiveMassMg = 0;
+  let ingredientCount = 0;
+
+  for (let i = 0; i < lines.length; i += 1) {
+    const line = lines[i];
+    if (/^serving|^supplements? facts|^other ingredients|^amount per|^% ?(daily|dv)/i.test(line)) continue;
+
+    const salt = findSaltInLine(line);
+    const tokens = extractTokens(line).filter((token) => token.mg !== null && !isEquivalentToken(token));
+    if (tokens.length === 0) {
+      // Blend block continuation lines are counted with the blend line.
+      continue;
+    }
+
+    if (salt) {
+      let compound = null;
+      let elemental = null;
+      for (const token of tokens) {
+        const fromBefore = /from\s*\(?\s*$/.test(token.before);
+        const saltAfter = SALT_AFTER_RE.test(token.after) || SALT_BEFORE_RE.test(token.before);
+        const providing =
+          /(providing|yielding|delivering|supplying|elemental)\s*$/.test(token.before) || /^\s*elemental/.test(token.after);
+        if ((fromBefore || saltAfter) && !compound) compound = token;
+        else if (providing && !elemental) elemental = token;
+      }
+      if (compound) {
+        totalActiveMassMg += compound.mg;
+      } else if (elemental && tokens.length > 1) {
+        totalActiveMassMg += tokens.find((token) => token !== elemental).mg;
+      } else {
+        totalActiveMassMg += tokens[0].mg;
+      }
+      ingredientCount += 1;
+      continue;
+    }
+
+    const blendHere = BLEND_RE.test(line);
+    if (blendHere) {
+      const blendToken = extractTokens(line)[0];
+      totalActiveMassMg += blendToken.mg;
+      // Count following name-only lines as ingredients.
+      let items = 0;
+      for (let j = i + 1; j < lines.length; j += 1) {
+        const next = lines[j];
+        if (extractTokens(next).length > 0) break;
+        if (/^serving|^supplement|^other ingredients|^amount per|^% ?(daily|dv)/i.test(next)) break;
+        items += 1;
+      }
+      ingredientCount += Math.max(items, 1);
+      continue;
+    }
+
+    totalActiveMassMg += tokens[0].mg;
+    ingredientCount += 1;
+  }
+
+  const servingCount = serving.count;
+  const meta = {
+    format,
+    servingUnit: serving.unit,
+    servingCount,
+    totalActiveMassMg,
+    mgPerCapsule: format === 'capsule' && servingCount ? totalActiveMassMg / servingCount : null,
+    ingredientCount,
+  };
+
+  const engines = [
+    engineBlend(lines),
+    engineStoichiometry(lines),
+    engineFill(lines, meta),
+    engineExtracts(lines, meta),
+    engineRegulatory(lines),
+  ];
+
+  const summary = { PASS: 0, INFO: 0, WARN: 0, MISSING: 0 };
+  const flat = [];
+  for (const engine of engines) {
+    for (const finding of engine.findings) {
+      summary[finding.status] = (summary[finding.status] ?? 0) + 1;
+      flat.push({ ...finding, engine: engine.id });
+    }
+  }
+
+  const citations = engines.find((engine) => engine.id === 'regulatory')?.citations ?? [];
+
+  return {
+    meta,
+    engines,
+    findings: flat,
+    citations,
+    summary,
+    overall: worstStatus(flat),
+  };
+}
+
+/** Markdown report for clipboard export. */
+export function toScanMarkdownReport(result, labelText = '') {
+  const rows = [];
+  rows.push('# Acta Probata — Label Scan Report');
+  rows.push('');
+  rows.push(`- Dosage form: ${result.meta.format}${result.meta.servingCount ? ` (${result.meta.servingCount} per serving)` : ''}`);
+  rows.push(`- Declared powder mass counted: ${result.meta.totalActiveMassMg.toFixed(2)} mg`);
+  if (result.meta.mgPerCapsule) rows.push(`- Mass per capsule: ${result.meta.mgPerCapsule.toFixed(1)} mg`);
+  rows.push(`- Distinct ingredient entries: ${result.meta.ingredientCount}`);
+  rows.push(`- Findings: ${result.summary.PASS} PASS · ${result.summary.INFO} INFO · ${result.summary.WARN} WARN · ${result.summary.MISSING} MISSING`);
+  rows.push('');
+  rows.push('| Engine | Spec | Status |');
+  rows.push('| --- | --- | --- |');
+  for (const engine of result.engines) {
+    rows.push(`| ${engine.title} | ${engine.spec} | ${engine.status} |`);
+  }
+  rows.push('');
+  rows.push('## Findings');
+  rows.push('');
+  for (const finding of result.findings) {
+    rows.push(`- **${finding.status}** (${finding.spec}) — ${finding.text}`);
+  }
+  if (result.citations.length > 0) {
+    rows.push('');
+    rows.push('## References');
+    rows.push('');
+    for (const citation of result.citations) rows.push(`- [${citation.label}](${citation.url})`);
+  }
+  rows.push('');
+  rows.push('Tool: https://actaprobata.org/scan/ · Method: AP-M01, AP-M02, AP-M03, AP-M07, AP-M08 (https://actaprobata.org/taxonomy/)');
+  if (labelText) {
+    rows.push('');
+    rows.push('## Label text analysed');
+    rows.push('');
+    rows.push('```');
+    rows.push(labelText.trim());
+    rows.push('```');
+  }
+  return rows.join('\n');
+}

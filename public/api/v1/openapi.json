@@ -41,6 +41,10 @@
     {
       "name": "registry",
       "description": "Public Evidence Ledger schema."
+    },
+    {
+      "name": "tools",
+      "description": "Client-side verification tools published as HTML pages."
     }
   ],
   "paths": {
@@ -125,6 +129,28 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/RegistrySchema"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/scan/": {
+      "get": {
+        "operationId": "getScanTool",
+        "tags": [
+          "tools"
+        ],
+        "summary": "Label & Stoichiometry Scanner (HTML tool)",
+        "description": "Static HTML page of the client-side label scanner: five deterministic audit engines, a manual stoichiometry calculator and self-hosted OCR served from /ocr/.",
+        "responses": {
+          "200": {
+            "description": "HTML page of the label scanner.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
                 }
               }
             }

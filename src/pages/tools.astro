@@ -55,6 +55,17 @@ const webPageNode = {
     <p><a class="button button-solid" href="/coa-check/">Open the COA PDF inspector</a></p>
   </div>
 
+  <div class="card">
+    <h3>Label &amp; Stoichiometry Scanner <span class="badge badge-pass">Live · v1.0</span></h3>
+    <p>
+      Applies five deterministic engines to a pasted label or a label photo: proprietary blend minimum bounds
+      (AP-M01), mineral salt stoichiometry (AP-M03, AP-M08), hard-capsule fill-volume physics (AP-M02), extraction
+      ratios and form disclosures (AP-M07, AP-M08, AP-M25) and EU novel food screening (AP-M33, AP-M36). Includes a
+      manual stoichiometry calculator and self-hosted OCR served from this origin.
+    </p>
+    <p><a class="button button-solid" href="/scan/">Open the label scanner</a></p>
+  </div>
+
   <h2>Roadmap</h2>
   <p>Two further tools are planned for Sprint 1; each row describes the intended verification and carries no live link until the page exists.</p>
   <div class="table-wrap">
@@ -75,10 +86,10 @@ const webPageNode = {
           <td><span class="badge badge-pass">Live · v1.0</span></td>
         </tr>
         <tr>
-          <td class="mono">/scan</td>
+          <td class="mono"><a href="/scan/">/scan</a></td>
           <td>Label &amp; Stoichiometry Scanner</td>
-          <td>Applies the AP-M01, AP-M02 and AP-M03 arithmetic to a label entered by hand: blend bounds, capsule capacity, elemental share of a named chelate.</td>
-          <td><span class="badge badge-neutral">Scheduled · Sprint 2</span></td>
+          <td>Applies the AP-M01, AP-M02, AP-M03, AP-M07, AP-M08 and AP-M33 arithmetic to a label: blend bounds, capsule capacity, elemental share, extraction ratios, EU novel food screening.</td>
+          <td><span class="badge badge-pass">Live · v1.0</span></td>
         </tr>
         <tr>
           <td class="mono">/audit</td>

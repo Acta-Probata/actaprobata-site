@@ -222,3 +222,22 @@ html.embed .site-header,
 html.embed .site-footer,
 html.embed nav[aria-label="Breadcrumb"] { display: none; }
 html.embed main { padding-top: 1rem; }
+
+/* /scan tool additions */
+input[type="number"], select {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  max-width: 100%;
+  width: 100%;
+}
+.tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0 1rem; }
+.tabs button[aria-selected="true"] { border-color: var(--accent); background: var(--accent); color: #ffffff; }
+.tab-panel[hidden] { display: none; }
+.progress { font-family: var(--mono); font-size: 0.75rem; color: var(--ink-2); }
+.grid-2 { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+@media (min-width: 900px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+.field { margin-bottom: 0.75rem; }

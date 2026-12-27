@@ -119,7 +119,7 @@ for (const { file, label } of files) {
     }
   }
 
-  if (PROSE_EXT.has(extname(file)) && !label.includes('tests/')) {
+  if (PROSE_EXT.has(extname(file)) && !label.includes('tests/') && !/\/ocr\/LICENSE/.test(label)) {
     const prose = stripCodeBlocks(text);
     prose.split('\n').forEach((line, index) => {
       if (line.includes('!')) {
