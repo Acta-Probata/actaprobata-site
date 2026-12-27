@@ -1,0 +1,162 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const path = '/specs/ap-m28/';
+const title = 'AP-M28 · Solid-State Chemical Incompatibilities (Micro-pH, Hygroscopicity, Redox & Maillard) | Acta Probata';
+const description =
+  'AP-M28 covers the four solid-state instability routes in a dry blend: acid or alkaline micro-pH hydrolysis, hygroscopic salts and deliquescence, Maillard browning between reducing sugars and amines, and metal-catalysed oxidation.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Taxonomy', href: '/taxonomy/' },
+  { name: 'AP-M28', href: '/specs/ap-m28/' },
+];
+
+const articleNode = {
+  '@type': 'TechArticle',
+  '@id': 'https://actaprobata.org/specs/ap-m28/#article',
+  headline: 'AP-M28 · Solid-State Chemical Incompatibilities (Micro-pH, Hygroscopicity, Redox & Maillard)',
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-27',
+  dateModified: '2026-12-27',
+  author: { '@id': 'https://actaprobata.org/#organization' },
+  publisher: { '@id': 'https://actaprobata.org/#organization' },
+  mainEntityOfPage: 'https://actaprobata.org/specs/ap-m28/',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  isPartOf: { '@id': 'https://actaprobata.org/pillars/formulation-physics/#collection' },
+};
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={[articleNode]}>
+  <p class="kicker">AP-M28 · Pillar P4 · v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
+  <h1>AP-M28 · Solid-State Chemical Incompatibilities (Micro-pH, Hygroscopicity, Redox &amp; Maillard)</h1>
+  <p class="lede">
+    A dry blend is not chemically inert. An acidic or alkaline micro-environment hydrolyses labile precursors,
+    hygroscopic salts raise the water activity of the powder, reducing sugars react with amines by Maillard browning
+    and free mineral salts catalyse the oxidation of ascorbic acid and polyphenols.
+  </p>
+
+  <section id="definition">
+    <h2>01 · Technical Definition</h2>
+    <p>
+      In a capsule the actives share one air space and one water pool. The water activity of the blend sets how much
+      water is available for reaction; the micro-pH, measured on a 10% suspension of the powder, sets the rate of
+      hydrolysis; trace metals and dissolved oxygen set the rate of oxidation. None of these variables appears on the
+      label, and each is measurable on the finished powder.
+    </p>
+    <p>
+      Four routes account for most observed potency loss in a dry multi-ingredient formula. They act simultaneously and
+      often in the same capsule, which is why a stability study measures the finished blend rather than the
+      ingredients separately.
+    </p>
+  </section>
+
+  <section id="mechanism">
+    <h2>02 · Arithmetic or Regulatory Mechanism</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Route</th>
+            <th>Driving variable</th>
+            <th>Documented pair</th>
+            <th>Observable marker</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Hydrolysis by micro-pH</td>
+            <td class="mono">pH of a 10% suspension</td>
+            <td>NR chloride or beta-NMN in an alkaline/humid environment hydrolysing to nicotinamide; ascorbic acid (pH ~2.5) degrading methylcobalamin and 5-MTHF</td>
+            <td>Degradation product peak (nicotinamide, 5,10-methenyl) at HPLC</td>
+          </tr>
+          <tr>
+            <td>Hygroscopicity and deliquescence</td>
+            <td class="mono">RH<sub>0</sub>, water activity a<sub>w</sub></td>
+            <td>Choline bitartrate, magnesium chloride, polysaccharide-rich botanical extracts</td>
+            <td>Caking, yellowing, weight gain of the capsule, loss on drying above specification</td>
+          </tr>
+          <tr>
+            <td>Maillard reaction</td>
+            <td class="mono">Reducing sugar + primary amine</td>
+            <td>Fruit powder or honey with glycine, taurine or an amino acid chelate</td>
+            <td>Brown colour, furosine or 5-HMF by HPLC, loss of the amino acid</td>
+          </tr>
+          <tr>
+            <td>Metal-catalysed oxidation</td>
+            <td class="mono">Free metal ions + O<sub>2</sub></td>
+            <td>Unchelated iron or copper with ascorbic acid or a polyphenol extract</td>
+            <td>Yellow-brown discolouration, dehydroascorbic acid, quinone products</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Reaction rate follows water activity approximately exponentially, so the step from a<sub>w</sub> 0.30 to 0.50
+      matters more than a few degrees of temperature. A hygroscopic salt absorbing water from a neighbour shifts the
+      whole blend upward on that curve. The humidity conditions used for stability testing are fixed by ICH Q1A(R2):
+      25 °C / 60% RH in climatic zone II, 30 °C / 75% RH in zone IVb, and 40 °C / 75% RH for the accelerated
+      condition.
+    </p>
+  </section>
+
+  <section id="signals">
+    <h2>03 · Objective Verification Signals</h2>
+    <p>
+      Signals are read from the formula, the specification of the capsule shell and the stability data; each pair
+      listed in the table above is flagged when both members appear in one capsule.
+    </p>
+    <ul>
+      <li>Micro-pH of the finished powder, and the salt forms that determine it (free acid, hydrochloride, sodium
+        salt).</li>
+      <li>Water activity, loss on drying and the humidity condition of the stability study.</li>
+      <li>Co-declaration of ascorbic acid with methylcobalamin, 5-MTHF or an NAD+ precursor in the same capsule.</li>
+      <li>Reducing sugar in the formula or the excipient list together with an amine or an amino acid.</li>
+      <li>Free, unchelated mineral salts declared next to ascorbic acid or a polyphenol extract.</li>
+      <li>A stability table with both members of the pair assayed from T0 to M+12 or M+24.</li>
+    </ul>
+    <p>
+      The <a href="/coa-check/">COA PDF Inspector</a> reads the certificate for the degradation product and for the
+      timepoints; the <a href="/audit/">Multi-Bottle Stack Auditor</a> lists the cumulative actives of a stack so that
+      same-capsule pairs can be identified.
+    </p>
+  </section>
+
+  <section id="exceptions">
+    <h2>04 · Legitimate Exceptions &amp; Boundaries</h2>
+    <p>
+      Galenic strategies exist and are documented. Low-moisture HPMC capsule shells, typically at a loss on drying of
+      1.5 to 2.5%, limit the initial water load; micro-encapsulation places a physical barrier around the sensitive
+      active; buffered neutral forms (calcium ascorbate in place of ascorbic acid), chelated minerals in place of free
+      salts and a 4A molecular-sieve desiccant each address one route. A formula that names the strategy and provides
+      stability data from T0 to M+12 or M+24 is inside the boundary.
+    </p>
+    <p>
+      Physical separation is the second legitimate answer: two actives with a documented incompatibility placed in
+      separate blisters, sachets or capsules are not in the same micro-environment. A dual-chamber capsule or a
+      two-tablet regimen resolves the pairing at the cost of complexity, and the resolution is visible on the label.
+    </p>
+    <p>
+      The specification does not declare a blend invalid because it contains a reactive pair. It records that the pair is
+      reactive and asks for the assay that shows how much of each member survives to the dated period. Where the assay
+      exists and passes, the incompatibility is a controlled property; where the certificate measures only T0, the
+      question is open.
+    </p>
+  </section>
+
+  <section id="references">
+    <h2>05 · Primary References</h2>
+    <ul>
+      <li><a href="https://database.ich.org/sites/default/files/Q1A%28R2%29%20Guideline.pdf">ICH Q1A(R2)</a> — Stability Testing of New Drug Substances and Products.</li>
+      <li><a href="https://www.ich.org/page/quality-guidelines">ICH quality guidelines</a> — Q3C residual solvents and related chapters.</li>
+      <li><a href="https://www.edqm.eu/en/european-pharmacopoeia">European Pharmacopoeia (EDQM)</a> — loss on drying, water activity and oral dosage forms.</li>
+    </ul>
+    <p class="note">
+      Pillar: <a href="/pillars/formulation-physics/">P4 · Formulation &amp; Packaging Physics</a> · Neighbouring
+      specifications: <a href="/specs/ap-m25/">AP-M25</a>, <a href="/specs/ap-m29/">AP-M29</a>,
+      <a href="/specs/ap-m31/">AP-M31</a> · Tools: <a href="/coa-check/">COA PDF Inspector</a>,
+      <a href="/audit/">Multi-Bottle Stack Auditor</a>.
+    </p>
+  </section>
+</BaseLayout>

@@ -95,6 +95,12 @@ const endpoints = [
     description: 'Multi-Bottle Stack Auditor: cumulative micronutrient totals against EFSA UL, national ceilings, duplicates, interactions and 90-day cost.',
     updated_at: UPDATED_AT,
   },
+  {
+    path: '/evidence-check/',
+    url: `${SITE}/evidence-check/`,
+    description: 'Bibliography & Citation Integrity Auditor: offline citation parsing plus live Europe PMC / CrossRef metadata lookup, seven evidence tiers and objective signals.',
+    updated_at: UPDATED_AT,
+  },
 ];
 
 writeFile('index.json', {
@@ -268,6 +274,21 @@ const openapi = {
         responses: {
           200: {
             description: 'HTML page of the stack auditor.',
+            content: { 'text/html': { schema: { type: 'string' } } },
+          },
+        },
+      },
+    },
+    '/evidence-check/': {
+      get: {
+        operationId: 'getEvidenceCheckTool',
+        tags: ['tools'],
+        summary: 'Bibliography & Citation Integrity Auditor (HTML tool)',
+        description:
+          'Static HTML page of the bibliography auditor: offline paste mode, live Europe PMC lookup with a CrossRef fallback for DOIs, seven evidence tiers, signals and portfolio proportions.',
+        responses: {
+          200: {
+            description: 'HTML page of the bibliography auditor.',
             content: { 'text/html': { schema: { type: 'string' } } },
           },
         },
@@ -508,6 +529,7 @@ const apiCatalog = {
         { href: `${SITE}/tools/`, type: 'text/html' },
         { href: `${SITE}/scan/`, type: 'text/html' },
         { href: `${SITE}/audit/`, type: 'text/html' },
+        { href: `${SITE}/evidence-check/`, type: 'text/html' },
       ],
       'service-meta': [
         { href: `${SITE}/api/v1/index.json`, type: 'application/json' },

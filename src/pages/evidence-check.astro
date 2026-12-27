@@ -1,0 +1,491 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { EVIDENCE_TIERS, SIGNAL_TABLE, DEMO_BIBLIOGRAPHIES, MAX_IDENTIFIERS } from '../lib/evidence-engine.mjs';
+
+const path = '/evidence-check/';
+const title = 'Bibliography & Citation Integrity Auditor — Europe PMC / CrossRef | Acta Probata';
+const description =
+  'Dual-mode bibliography auditor: offline parsing of pasted citations and abstracts, and live metadata lookup from public Europe PMC and CrossRef APIs, classified into evidence tiers with objective signals.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Tools', href: '/tools/' },
+  { name: 'Bibliography & Citation Integrity Auditor', href: '/evidence-check/' },
+];
+
+const softwareNode = {
+  '@type': 'SoftwareApplication',
+  '@id': 'https://actaprobata.org/evidence-check/#app',
+  name: 'Acta Probata Bibliography & Citation Integrity Auditor',
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Web Browser',
+  url: 'https://actaprobata.org/evidence-check/',
+  description,
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+  featureList: [
+    'Live DOI and PMID lookup through Europe PMC, with a CrossRef fallback for DOIs',
+    'Offline paste mode that issues zero network requests',
+    'Deterministic evidence tier classification on title, abstract and publication types',
+    'Sample size, trial registry, preprint, retraction and funding signals',
+    'Markdown and JSON exports generated in the browser',
+  ],
+  publisher: { '@id': 'https://actaprobata.org/#organization' },
+};
+
+const articleNode = {
+  '@type': 'TechArticle',
+  '@id': 'https://actaprobata.org/evidence-check/#article',
+  headline: 'Bibliography & Citation Integrity Auditor — evidence hierarchy and detected signals',
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-27',
+  dateModified: '2026-12-27',
+  author: { '@id': 'https://actaprobata.org/#organization' },
+  publisher: { '@id': 'https://actaprobata.org/#organization' },
+  mainEntityOfPage: 'https://actaprobata.org/evidence-check/',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  about: { '@id': 'https://actaprobata.org/evidence-check/#app' },
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path={path}
+  breadcrumbs={crumbs}
+  nodes={[softwareNode, articleNode]}
+  cspConnectExtra="https://www.ebi.ac.uk https://api.crossref.org"
+>
+  <div id="embed-bar" class="embed-bar" hidden>
+    <a href="https://actaprobata.org/evidence-check/">Powered by Acta Probata — actaprobata.org/evidence-check</a>
+  </div>
+
+  <p class="kicker">Tool · v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
+  <h1>Bibliography &amp; Citation Integrity Auditor</h1>
+  <p class="lede">
+    The auditor classifies a citation list by study design, extracts the objective signals printed in the record and
+    states the resulting proportions. It runs entirely in the browser; the only network request is the one you
+    trigger in live lookup mode.
+  </p>
+  <p class="mono small" id="mode-banner">
+    Dual-mode auditor — Offline mode parses pasted citations/abstracts with zero network requests. Live Lookup mode
+    queries public Europe PMC (EMBL-EBI) and CrossRef APIs directly from your browser when you click Fetch.
+  </p>
+
+  <section id="auditor">
+    <h2>Audit a bibliography</h2>
+
+    <div class="btn-row">
+      <button type="button" class="btn btn-primary" id="btn-tab-live" aria-pressed="true">Live DOI / PMID Lookup</button>
+      <button type="button" class="btn" id="btn-tab-offline" aria-pressed="false">Offline Paste Mode</button>
+    </div>
+
+    <div id="panel-live">
+      <div class="field">
+        <label for="ids-text">DOIs, PMIDs or PubMed / doi.org URLs (up to {MAX_IDENTIFIERS})</label>
+        <textarea id="ids-text" rows="6" spellcheck="false" placeholder="PMID: 35479740&#10;10.3389/fnut.2022.868640&#10;https://pubmed.ncbi.nlm.nih.gov/35479740/"></textarea>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="btn-fetch">Fetch &amp; Audit Live Metadata</button>
+        <button type="button" class="btn" id="btn-clear">Clear</button>
+      </div>
+    </div>
+
+    <div id="panel-offline" hidden>
+      <div class="field">
+        <label for="citations-text">Pasted citations, titles and abstracts, or a JSON array of records</label>
+        <textarea id="citations-text" rows="8" spellcheck="false" placeholder="Separate records with a blank line. Each block starts with the title, followed by the abstract.&#10;&#10;A JSON array with title, abstract, journal, year, pubTypes is also accepted."></textarea>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn" id="btn-demo-robust">Load robust human RCT bibliography</button>
+        <button type="button" class="btn" id="btn-demo-laundered">Load citation-laundered bibliography</button>
+        <button type="button" class="btn" id="btn-demo-mixed">Load mixed ingredient-evidence bibliography</button>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="btn-audit-offline">Audit pasted citations</button>
+      </div>
+      <p class="mono small">Synthetic demonstration bibliographies: no commercial brand and no real citation. Offline mode issues zero network requests.</p>
+    </div>
+
+    <p id="audit-status" class="small" role="status" aria-live="polite">No bibliography audited yet.</p>
+
+    <div id="audit-report" hidden>
+      <h3>Portfolio Audit Summary</h3>
+      <p id="audit-summary" class="mono small"></p>
+      <p id="audit-portfolio" class="mono small"></p>
+
+      <h4>Records by evidence tier</h4>
+      <div class="table-wrap">
+        <table id="audit-records-table">
+          <thead>
+            <tr>
+              <th>Record</th>
+              <th>Tier</th>
+              <th>Year</th>
+              <th>Signals</th>
+              <th>Flags</th>
+            </tr>
+          </thead>
+          <tbody id="audit-records-body"></tbody>
+        </table>
+      </div>
+
+      <h4>Portfolio flags</h4>
+      <ul id="audit-flags-list"></ul>
+
+      <div class="btn-row">
+        <button type="button" class="btn" id="btn-copy-md">Copy Markdown Evidence Table</button>
+        <button type="button" class="btn" id="btn-export-json">Export JSON Audit</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="reference">
+    <h2>Evidence hierarchy (seven tiers)</h2>
+    <p>
+      Classification is deterministic and reads only the record: title, abstract, journal and publication types. Each
+      tier states the level of synthesis and the boundary of what it supports.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Tier</th>
+            <th>Definition</th>
+            <th>What it supports</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            EVIDENCE_TIERS.map((tier) => (
+              <tr>
+                <td class="mono">{tier.rank}</td>
+                <td class="mono">{tier.label}</td>
+                <td>{tier.definition}</td>
+                <td>{tier.reads}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Signals detected (AP-M06, AP-M09, AP-M18, AP-M19, AP-M20)</h2>
+    <p>
+      Each signal is extracted from the record by pattern and reported with the factual status it carries. None of them
+      is a verdict on a product.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Specification</th>
+            <th>Signal</th>
+            <th>Status</th>
+            <th>Reading</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            SIGNAL_TABLE.map((row) => (
+              <tr>
+                <td class="mono">{row.code}</td>
+                <td>{row.signal}</td>
+                <td class="mono">{row.status_on_presence}</td>
+                <td>{row.reading}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Methodological limitations</h2>
+    <p>
+      The classification runs on the title, the abstract and the publication types. It does not replace full-text
+      reading, and it does not assess risk of bias: the Cochrane RoB 2 domains (randomisation process, deviation from
+      intended interventions, missing outcome data, outcome measurement, selection of the reported result) require the
+      protocol and the results, not an abstract.
+    </p>
+    <p>
+      Signal extraction is pattern-based. A sample size written in words, a registry number stored only in the trial
+      record, or an affiliation disclosed in a statement that the abstract omits will not be detected; the corresponding
+      flag is absent, not negative. A trial on a single ingredient is evidence for that ingredient at the exact grade,
+      chemical form, dose and population tested, and not for a finished combination (guardrail 2, AP-M06 and AP-M09).
+    </p>
+    <p>
+      Live lookup sends the identifier you enter to Europe PMC (EMBL-EBI) and, for a DOI absent from Europe PMC, to
+      CrossRef. No other data leaves the browser, no identifier list is stored, and offline paste mode issues no
+      network request at all. The two services are public research infrastructure under their own terms.
+    </p>
+    <p class="note">
+      Related specifications: <a href="/specs/ap-m06/">AP-M06</a>, <a href="/specs/ap-m09/">AP-M09</a>,
+      <a href="/specs/ap-m18/">AP-M18</a>, <a href="/specs/ap-m19/">AP-M19</a>, <a href="/specs/ap-m20/">AP-M20</a> ·
+      Pillar: <a href="/pillars/clinical-evidence/">P3 · Clinical Evidence &amp; Scientific Authority</a> · Tools:
+      <a href="/audit/">Multi-Bottle Stack Auditor</a>, <a href="/scan/">Label &amp; Stoichiometry Scanner</a>,
+      <a href="/coa-check/">COA PDF Inspector</a>.
+    </p>
+  </section>
+</BaseLayout>
+
+<script>
+  import {
+    extractIdentifiers,
+    fetchReference,
+    parseCitationText,
+    auditBibliography,
+    toMarkdownReport,
+    DEMO_BIBLIOGRAPHIES,
+    MAX_IDENTIFIERS,
+  } from '../lib/evidence-engine.mjs';
+
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('embed') === '1') {
+    document.documentElement.classList.add('embed');
+    const bar = document.getElementById('embed-bar');
+    if (bar) bar.hidden = false;
+  }
+
+  const statusEl = document.getElementById('audit-status');
+  const reportEl = document.getElementById('audit-report');
+  const summaryEl = document.getElementById('audit-summary');
+  const portfolioEl = document.getElementById('audit-portfolio');
+  const recordsBody = document.getElementById('audit-records-body');
+  const flagsList = document.getElementById('audit-flags-list');
+  const panelLive = document.getElementById('panel-live');
+  const panelOffline = document.getElementById('panel-offline');
+  const tabLive = document.getElementById('btn-tab-live');
+  const tabOffline = document.getElementById('btn-tab-offline');
+  const idsText = document.getElementById('ids-text');
+  const citationsText = document.getElementById('citations-text');
+
+  const STATUS_CLASS = {
+    PASS: 'badge badge-pass',
+    INFO: 'badge badge-neutral',
+    WARN: 'badge badge-warn',
+  };
+
+  let lastAudit = null;
+  let lastSource = '';
+
+  function setStatus(message) {
+    if (statusEl) statusEl.textContent = message;
+  }
+
+  function badge(status) {
+    const span = document.createElement('span');
+    span.className = STATUS_CLASS[status] ?? 'badge badge-neutral';
+    span.textContent = status;
+    return span;
+  }
+
+  function selectTab(mode) {
+    const live = mode === 'live';
+    if (panelLive) panelLive.hidden = !live;
+    if (panelOffline) panelOffline.hidden = live;
+    if (tabLive) tabLive.setAttribute('aria-pressed', live ? 'true' : 'false');
+    if (tabOffline) tabOffline.setAttribute('aria-pressed', live ? 'false' : 'true');
+  }
+
+  tabLive?.addEventListener('click', () => selectTab('live'));
+  tabOffline?.addEventListener('click', () => selectTab('offline'));
+
+  function renderAudit(audit) {
+    if (!reportEl) return;
+    reportEl.hidden = false;
+
+    summaryEl.textContent = `Status: ${audit.status} · records: ${audit.total} · source: ${lastSource}`;
+    portfolioEl.textContent =
+      `Portfolio: ${audit.percentages.humanRctMeta}% Human RCT / Meta-Analysis · ` +
+      `${audit.percentages.humanNonRct}% Human Non-RCT · ` +
+      `${audit.percentages.preclinical}% Preclinical (Animal / In Vitro) · ` +
+      `${audit.percentages.preprintUnclassified}% Preprint / Unclassified`;
+
+    recordsBody.replaceChildren();
+    for (const row of audit.entries) {
+      const tr = document.createElement('tr');
+
+      const tdTitle = document.createElement('td');
+      tdTitle.textContent = row.title || row.id;
+      tr.append(tdTitle);
+
+      const tdTier = document.createElement('td');
+      tdTier.className = 'mono';
+      tdTier.textContent = row.tier;
+      tr.append(tdTier);
+
+      const tdYear = document.createElement('td');
+      tdYear.className = 'mono';
+      tdYear.textContent = row.year === null ? '—' : String(row.year);
+      tr.append(tdYear);
+
+      const tdSignals = document.createElement('td');
+      const parts = [];
+      if (row.signals.sampleSize) parts.push(`n = ${row.signals.sampleSize}`);
+      if (row.signals.trialRegistries && row.signals.trialRegistries.length > 0) {
+        parts.push(row.signals.trialRegistries.join(', '));
+      }
+      if (row.signals.retracted) parts.push('retracted');
+      if (row.signals.preprint) parts.push('preprint');
+      if (row.signals.industryFunding) parts.push('industry funding');
+      if (row.signals.fundingDisclosed) parts.push('funding disclosed');
+      tdSignals.textContent = parts.length > 0 ? parts.join(' · ') : '—';
+      tr.append(tdSignals);
+
+      const tdFlags = document.createElement('td');
+      tdFlags.textContent = row.flags.length > 0 ? row.flags.map((flag) => `${flag.code} ${flag.status}`).join(' · ') : '—';
+      tr.append(tdFlags);
+
+      recordsBody.append(tr);
+    }
+
+    flagsList.replaceChildren();
+    const portfolioItem = document.createElement('li');
+    portfolioItem.append(badge(audit.status), document.createTextNode(' portfolio status'));
+    flagsList.append(portfolioItem);
+    for (const note of audit.notes) {
+      const li = document.createElement('li');
+      li.textContent = note;
+      flagsList.append(li);
+    }
+    for (const row of audit.entries) {
+      for (const flag of row.flags) {
+        const li = document.createElement('li');
+        li.append(badge(flag.status), document.createTextNode(` ${flag.code} · ${flag.message}`));
+        flagsList.append(li);
+      }
+    }
+  }
+
+  function runAudit(entries, source) {
+    if (!entries || entries.length === 0) {
+      setStatus('No record to analyse. Paste identifiers or citations, or load a demonstration bibliography.');
+      return null;
+    }
+    lastSource = source;
+    lastAudit = auditBibliography(entries);
+    renderAudit(lastAudit);
+    setStatus(`Audit complete: ${lastAudit.total} record(s) classified, portfolio status ${lastAudit.status}.`);
+    return lastAudit;
+  }
+
+  function auditOfflineText() {
+    const entries = parseCitationText(citationsText?.value ?? '');
+    return runAudit(entries, 'offline paste');
+  }
+
+  document.getElementById('btn-audit-offline')?.addEventListener('click', () => auditOfflineText());
+
+  document.getElementById('btn-demo-robust')?.addEventListener('click', () => {
+    const demo = DEMO_BIBLIOGRAPHIES.find((item) => item.id === 'robust');
+    if (citationsText) citationsText.value = JSON.stringify(demo.entries, null, 2);
+    selectTab('offline');
+    runAudit(demo.entries, `synthetic demo: ${demo.label}`);
+  });
+
+  document.getElementById('btn-demo-laundered')?.addEventListener('click', () => {
+    const demo = DEMO_BIBLIOGRAPHIES.find((item) => item.id === 'laundered');
+    if (citationsText) citationsText.value = JSON.stringify(demo.entries, null, 2);
+    selectTab('offline');
+    runAudit(demo.entries, `synthetic demo: ${demo.label}`);
+  });
+
+  document.getElementById('btn-demo-mixed')?.addEventListener('click', () => {
+    const demo = DEMO_BIBLIOGRAPHIES.find((item) => item.id === 'mixed');
+    if (citationsText) citationsText.value = JSON.stringify(demo.entries, null, 2);
+    selectTab('offline');
+    runAudit(demo.entries, `synthetic demo: ${demo.label}`);
+  });
+
+  document.getElementById('btn-fetch')?.addEventListener('click', async () => {
+    const identifiers = extractIdentifiers(idsText?.value ?? '');
+    if (identifiers.length === 0) {
+      setStatus('No DOI, PMID or PubMed URL recognised in the field.');
+      return;
+    }
+    if (identifiers.length > MAX_IDENTIFIERS) {
+      setStatus(`Only the first ${MAX_IDENTIFIERS} identifiers are processed.`);
+    }
+    setStatus(`Fetching ${identifiers.length} identifier(s) from Europe PMC${identifiers.some((item) => item.type === 'doi') ? ' with CrossRef fallback' : ''}…`);
+    const entries = [];
+    const failures = [];
+    for (const identifier of identifiers) {
+      const outcome = await fetchReference(identifier);
+      if (outcome.ok && outcome.entry) entries.push(outcome.entry);
+      else failures.push(`${identifier.label}: ${outcome.error}`);
+    }
+    const audit = runAudit(entries, 'Europe PMC / CrossRef live lookup');
+    if (failures.length > 0) {
+      setStatus(
+        `Live lookup finished: ${entries.length} record(s) retrieved, ${failures.length} identifier(s) not resolved (${failures.join(' | ')}).`,
+      );
+    } else if (audit) {
+      setStatus(`Live lookup finished: ${entries.length} record(s) retrieved and classified.`);
+    }
+  });
+
+  document.getElementById('btn-clear')?.addEventListener('click', () => {
+    if (idsText) idsText.value = '';
+    if (citationsText) citationsText.value = '';
+    if (reportEl) reportEl.hidden = true;
+    lastAudit = null;
+    setStatus('Field cleared.');
+  });
+
+  async function copyText(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // fallback for contexts where the Clipboard API is refused
+    }
+    const helper = document.createElement('textarea');
+    helper.value = text;
+    helper.style.position = 'fixed';
+    helper.style.opacity = '0';
+    document.body.appendChild(helper);
+    helper.select();
+    let ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } catch {
+      ok = false;
+    }
+    helper.remove();
+    return ok;
+  }
+
+  document.getElementById('btn-copy-md')?.addEventListener('click', async () => {
+    if (!lastAudit) {
+      setStatus('Run an audit first.');
+      return;
+    }
+    const ok = await copyText(toMarkdownReport(lastAudit));
+    setStatus(ok ? 'Markdown evidence table copied to the clipboard.' : 'Clipboard access was refused by the browser.');
+  });
+
+  document.getElementById('btn-export-json')?.addEventListener('click', () => {
+    if (!lastAudit) {
+      setStatus('Run an audit first.');
+      return;
+    }
+    const payload = {
+      tool: 'https://actaprobata.org/evidence-check/',
+      generated_at: new Date().toISOString(),
+      source: lastSource,
+      audit: lastAudit,
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'actaprobata-evidence-audit.json';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+    setStatus('JSON audit exported.');
+  });
+</script>

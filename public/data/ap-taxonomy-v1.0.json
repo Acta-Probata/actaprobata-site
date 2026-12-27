@@ -8,7 +8,7 @@
     "name": "Acta Probata",
     "url": "https://actaprobata.org/"
   },
-  "count": 24,
+  "count": 32,
   "identifiers_total": 42,
   "pillars": [
     {
@@ -67,8 +67,7 @@
       "name": "Formulation & Packaging Physics",
       "url": "https://actaprobata.org/pillars/formulation-physics/",
       "route": "/pillars/formulation-physics/",
-      "published": [],
-      "scheduled": [
+      "published": [
         "AP-M25",
         "AP-M26",
         "AP-M27",
@@ -77,7 +76,8 @@
         "AP-M30",
         "AP-M31",
         "AP-M32"
-      ]
+      ],
+      "scheduled": []
     },
     {
       "id": "P5",
@@ -324,6 +324,78 @@
       "route": "/specs/ap-m24/",
       "status": "published",
       "version": "1.0.0"
+    },
+    {
+      "id": "AP-M25",
+      "pillar": "P4",
+      "title": "Unverified \"Dry Liposomal\" Powders Without Vesicle Characterization (TEM/DLS/EE%)",
+      "summary": "Phospholipids mixed dry with an active do not form vesicles; a liposomal claim is verifiable only with a Z-average diameter, a PDI below 0.30, a zeta potential, a bilayer image by cryo-TEM and an encapsulation efficiency measured against the free fraction.",
+      "route": "/specs/ap-m25/",
+      "status": "published",
+      "version": "1.0.0"
+    },
+    {
+      "id": "AP-M26",
+      "pillar": "P4",
+      "title": "Sublingual Molecular-Weight Barrier (>500 Da) & Gummy Thermal/Water-Activity Degradation",
+      "summary": "Passive diffusion across the sublingual mucosa requires a small molecule below 500 Da, a log P of 1 to 3 and a residence time of 1 to 3 minutes, while a gummy cooked at 95 to 115 °C at a water activity of 0.50 to 0.70 degrades thermolabile actives and caps the mass per piece.",
+      "route": "/specs/ap-m26/",
+      "status": "published",
+      "version": "1.0.0"
+    },
+    {
+      "id": "AP-M27",
+      "pillar": "P4",
+      "title": "Fasted Malabsorption of Poorly Water-Soluble Lipophilic Actives (BCS Class II/IV & INFOGEST)",
+      "summary": "Highly lipophilic actives (log P above 5) are practically insoluble in fasted intestinal fluid; micellar solubilisation depends on the postprandial bile salts, phospholipids and pancreatic lipase reproduced in FeSSIF and is measured in the INFOGEST 2.0 static digestion protocol.",
+      "route": "/specs/ap-m27/",
+      "status": "published",
+      "version": "1.0.0"
+    },
+    {
+      "id": "AP-M28",
+      "pillar": "P4",
+      "title": "Solid-State Chemical Incompatibilities (Micro-pH, Hygroscopicity, Redox & Maillard)",
+      "summary": "A dry blend is not chemically inert: an acidic or alkaline micro-environment hydrolyses labile precursors, hygroscopic salts raise water activity, reducing sugars react with amines by Maillard and free minerals catalyse oxidation of ascorbic acid and polyphenols.",
+      "route": "/specs/ap-m28/",
+      "status": "published",
+      "version": "1.0.0"
+    },
+    {
+      "id": "AP-M29",
+      "pillar": "P4",
+      "title": "Probiotic Viability Claims (\"CFU at Time of Manufacture\") & Missing Strain Designations",
+      "summary": "Viable counts of probiotic bacteria decline logarithmically with water activity, temperature and oxygen; a count stated at time of manufacture can fall below the studied dose before expiry, and a genus and species without a strain designation does not identify the strain the evidence tested.",
+      "route": "/specs/ap-m29/",
+      "status": "published",
+      "version": "1.0.0"
+    },
+    {
+      "id": "AP-M30",
+      "pillar": "P4",
+      "title": "Unreported Lipid Oxidation in Omega-3 & Marine Oils (PV, p-AV & TOTOX)",
+      "summary": "TOTOX equals twice the peroxide value plus the p-anisidine value; the GOED Voluntary Monograph sets maxima of 5.0 meq/kg for PV, 20.0 for p-AV and 26.0 for TOTOX, and the p-anisidine test is analytically invalid on flavoured and naturally pigmented oils.",
+      "route": "/specs/ap-m30/",
+      "status": "published",
+      "version": "1.0.0"
+    },
+    {
+      "id": "AP-M31",
+      "pillar": "P4",
+      "title": "High-WVTR Packaging, Multi-Layer \"Kraft\" Greenwashing & 40 °C Supply-Chain Thermal Abuse",
+      "summary": "Water vapour transmission rate at 38 °C and 90% RH separates an aluminium or glass barrier (WVTR near zero) from a bare PLA film (10 to 100 g/m2/day), and a multilayer kraft laminate is not recyclable in the paper stream under Regulation (EU) 2025/40.",
+      "route": "/specs/ap-m31/",
+      "status": "published",
+      "version": "1.0.0"
+    },
+    {
+      "id": "AP-M32",
+      "pillar": "P4",
+      "title": "UV Photodegradation in Clear Containers & Missing Real-Time Stability (T0 vs. M+12/M+24)",
+      "summary": "ICH Q1B requires a cumulative exposure of at least 1.2 million lux hours of visible light and at least 200 Wh/m2 of near-UV energy; a single release assay at T0 does not show that a photolabile active stays within specification at 12 or 24 months.",
+      "route": "/specs/ap-m32/",
+      "status": "published",
+      "version": "1.0.0"
     }
   ],
   "map": [
@@ -498,58 +570,58 @@
     {
       "id": "AP-M25",
       "pillar": "P4",
-      "status": "scheduled",
-      "title": null,
-      "url": null
+      "status": "published",
+      "title": "Unverified \"Dry Liposomal\" Powders Without Vesicle Characterization (TEM/DLS/EE%)",
+      "url": "https://actaprobata.org/specs/ap-m25/"
     },
     {
       "id": "AP-M26",
       "pillar": "P4",
-      "status": "scheduled",
-      "title": null,
-      "url": null
+      "status": "published",
+      "title": "Sublingual Molecular-Weight Barrier (>500 Da) & Gummy Thermal/Water-Activity Degradation",
+      "url": "https://actaprobata.org/specs/ap-m26/"
     },
     {
       "id": "AP-M27",
       "pillar": "P4",
-      "status": "scheduled",
-      "title": null,
-      "url": null
+      "status": "published",
+      "title": "Fasted Malabsorption of Poorly Water-Soluble Lipophilic Actives (BCS Class II/IV & INFOGEST)",
+      "url": "https://actaprobata.org/specs/ap-m27/"
     },
     {
       "id": "AP-M28",
       "pillar": "P4",
-      "status": "scheduled",
-      "title": null,
-      "url": null
+      "status": "published",
+      "title": "Solid-State Chemical Incompatibilities (Micro-pH, Hygroscopicity, Redox & Maillard)",
+      "url": "https://actaprobata.org/specs/ap-m28/"
     },
     {
       "id": "AP-M29",
       "pillar": "P4",
-      "status": "scheduled",
-      "title": null,
-      "url": null
+      "status": "published",
+      "title": "Probiotic Viability Claims (\"CFU at Time of Manufacture\") & Missing Strain Designations",
+      "url": "https://actaprobata.org/specs/ap-m29/"
     },
     {
       "id": "AP-M30",
       "pillar": "P4",
-      "status": "scheduled",
-      "title": null,
-      "url": null
+      "status": "published",
+      "title": "Unreported Lipid Oxidation in Omega-3 & Marine Oils (PV, p-AV & TOTOX)",
+      "url": "https://actaprobata.org/specs/ap-m30/"
     },
     {
       "id": "AP-M31",
       "pillar": "P4",
-      "status": "scheduled",
-      "title": null,
-      "url": null
+      "status": "published",
+      "title": "High-WVTR Packaging, Multi-Layer \"Kraft\" Greenwashing & 40 °C Supply-Chain Thermal Abuse",
+      "url": "https://actaprobata.org/specs/ap-m31/"
     },
     {
       "id": "AP-M32",
       "pillar": "P4",
-      "status": "scheduled",
-      "title": null,
-      "url": null
+      "status": "published",
+      "title": "UV Photodegradation in Clear Containers & Missing Real-Time Stability (T0 vs. M+12/M+24)",
+      "url": "https://actaprobata.org/specs/ap-m32/"
     },
     {
       "id": "AP-M33",

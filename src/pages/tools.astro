@@ -4,7 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 const path = '/tools/';
 const title = 'Forensic Verification Tools | Acta Probata';
 const description =
-  'Browser-side verification tools published by Acta Probata: OpenCOA v1.0 JSON validator, COA PDF inspector, and the machine-readable API under /api/v1/.';
+  'Browser-side verification tools published by Acta Probata: OpenCOA v1.0 JSON validator, COA PDF inspector, label scanner, stack auditor, bibliography auditor, and the machine-readable API under /api/v1/.';
 
 const crumbs = [
   { name: 'Home', href: '/' },
@@ -77,8 +77,18 @@ const webPageNode = {
     <p><a class="button button-solid" href="/audit/">Open the stack auditor</a></p>
   </div>
 
+  <div class="card">
+    <h3>Bibliography &amp; Citation Integrity Auditor <span class="badge badge-pass">Live · v1.0</span></h3>
+    <p>
+      Classifies a citation list by study design and extracts the objective signals printed in the record: sample size,
+      trial registry identifier, preprint or retraction status, funding. Live mode queries public Europe PMC and
+      CrossRef APIs from the browser; offline mode parses pasted citations with zero network requests.
+    </p>
+    <p><a class="button button-solid" href="/evidence-check/">Open the bibliography auditor</a></p>
+  </div>
+
   <h2>Roadmap</h2>
-  <p>Two further tools are planned for Sprint 1; each row describes the intended verification and carries no live link until the page exists.</p>
+  <p>Five tools are live in version 1.0. No further route is announced until its page is complete.</p>
   <div class="table-wrap">
     <table>
       <thead>
@@ -108,6 +118,12 @@ const webPageNode = {
           <td>Aggregates declared intakes across up to 12 products: duplicates, cumulative matrix against EFSA UL and national ceilings, interaction screen, 90-day cost.</td>
           <td><span class="badge badge-pass">Live · v1.0</span></td>
         </tr>
+        <tr>
+          <td class="mono"><a href="/evidence-check/">/evidence-check</a></td>
+          <td>Bibliography &amp; Citation Integrity Auditor</td>
+          <td>Classifies citations into seven evidence tiers, extracts sample size, registry, preprint, retraction and funding signals, and states the portfolio proportions. Offline paste mode and live Europe PMC / CrossRef lookup.</td>
+          <td><span class="badge badge-pass">Live · v1.0</span></td>
+        </tr>
       </tbody>
     </table>
   </div>
@@ -118,7 +134,7 @@ const webPageNode = {
     <li><a href="/pillars/dosing/">P1 · Dosing &amp; Stoichiometry</a> — 7 published specifications</li>
     <li><a href="/pillars/coa-analytics/">P2 · Analytical &amp; Supply-Chain Integrity</a> — 9 published specifications</li>
     <li><a href="/pillars/clinical-evidence/">P3 · Clinical Evidence &amp; Scientific Authority</a> — 8 published specifications</li>
-    <li><a href="/pillars/formulation-physics/">P4 · Formulation &amp; Packaging Physics</a> — 8 scheduled</li>
+    <li><a href="/pillars/formulation-physics/">P4 · Formulation &amp; Packaging Physics</a> — 8 published specifications</li>
     <li><a href="/pillars/regulatory/">P5 · Regulatory &amp; Cross-Border Safety</a> — 5 scheduled</li>
     <li><a href="/pillars/commercial-patterns/">P6 · Commercial &amp; Authority Patterns</a> — 5 scheduled</li>
   </ul>

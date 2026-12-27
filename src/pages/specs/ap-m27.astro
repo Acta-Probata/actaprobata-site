@@ -1,0 +1,155 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const path = '/specs/ap-m27/';
+const title = 'AP-M27 · Fasted Malabsorption of Poorly Water-Soluble Lipophilic Actives (BCS Class II/IV & INFOGEST) | Acta Probata';
+const description =
+  'AP-M27 covers the micellar solubilisation physics of lipophilic actives: log P above 5, near-zero solubility in fasted intestinal fluid, dependence on postprandial bile salts reproduced in FeSSIF and measured by the INFOGEST 2.0 protocol.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Taxonomy', href: '/taxonomy/' },
+  { name: 'AP-M27', href: '/specs/ap-m27/' },
+];
+
+const articleNode = {
+  '@type': 'TechArticle',
+  '@id': 'https://actaprobata.org/specs/ap-m27/#article',
+  headline: 'AP-M27 · Fasted Malabsorption of Poorly Water-Soluble Lipophilic Actives (BCS Class II/IV & INFOGEST)',
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-27',
+  dateModified: '2026-12-27',
+  author: { '@id': 'https://actaprobata.org/#organization' },
+  publisher: { '@id': 'https://actaprobata.org/#organization' },
+  mainEntityOfPage: 'https://actaprobata.org/specs/ap-m27/',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  isPartOf: { '@id': 'https://actaprobata.org/pillars/formulation-physics/#collection' },
+};
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={[articleNode]}>
+  <p class="kicker">AP-M27 · Pillar P4 · v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
+  <h1>AP-M27 · Fasted Malabsorption of Poorly Water-Soluble Lipophilic Actives (BCS Class II/IV &amp; INFOGEST)</h1>
+  <p class="lede">
+    A highly lipophilic active with a log P above 5 is practically insoluble in fasted intestinal fluid. Its uptake
+    depends on the bile salts, phospholipids and pancreatic lipase secreted with a lipid meal; the difference is
+    measured by the INFOGEST 2.0 static digestion protocol and by the two simulated fluids, FaSSIF and FeSSIF.
+  </p>
+
+  <section id="definition">
+    <h2>01 · Technical Definition</h2>
+    <p>
+      Solubilisation in the small intestine is a mass-transfer step: a lipophilic molecule must leave its solid or
+      oily phase and enter the aqueous lumen inside a mixed micelle before it can reach the enterocyte surface. In the
+      fasted state the lumen contains a small volume of fluid, low bile salt concentration and little phospholipid. In
+      the fed state, a lipid meal triggers cholecystokinin release, gallbladder contraction and pancreatic secretion,
+      raising bile salts, phospholipids and lipase at the same time.
+    </p>
+    <p>
+      Biopharmaceutics Classification System class II molecules are low-solubility, high-permeability, and class IV
+      molecules are low in both; neither dissolves enough in fasted fluid to be absorbed at a useful fraction of the
+      dose. Astaxanthin esters, coenzyme Q10 and ubiquinol, vitamins D3, K2 and E, lutein, phytoceramides and
+      curcuminoids sit in this window, with aqueous solubility in the nanomolar to low micromolar range.
+    </p>
+  </section>
+
+  <section id="mechanism">
+    <h2>02 · Arithmetic or Regulatory Mechanism</h2>
+    <p>
+      Two media reproduce the two states. Fasted-state simulated intestinal fluid (FaSSIF, pH 6.5) contains about 3 mM
+      sodium taurocholate and 0.75 mM phospholipid; fed-state fluid (FeSSIF, pH 5.0) contains about 15 mM bile salt and
+      3.75 mM phospholipid, a fivefold increase in the solubilising capacity. Micellar bioaccessibility is the ratio of
+      the active recovered in the micellar fraction to the amount introduced, measured after centrifugation or
+      filtration.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Condition</th>
+            <th>Bile salt / phospholipid</th>
+            <th>Micellar bioaccessibility (typical order)</th>
+            <th>Reading for a log P &gt; 5 active</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Fasted, FaSSIF pH 6.5</td><td class="mono">~3 mM / 0.75 mM</td><td class="mono">a few percent to ~10%</td><td>Most of the dose remains undissolved at the end of digestion</td></tr>
+          <tr><td>Fed, FeSSIF pH 5.0</td><td class="mono">~15 mM / 3.75 mM</td><td class="mono">several-fold higher</td><td>Micelles carry the active; the absorbed fraction rises with the meal</td></tr>
+          <tr><td>Fasted with a self-emulsifying system</td><td class="mono">Excipient lipids + surfactant</td><td class="mono">Elevated relative to the unformulated powder</td><td>The formulation, not the meal, supplies the colloidal phase</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      INFOGEST 2.0 (Brodkorb et al. 2019) harmonises the static protocol: oral phase at pH 7.0 for 2 minutes with
+      salivary alpha-amylase, gastric phase at pH 3.0 for 2 hours with pepsin, intestinal phase at pH 7.0 for 2 hours
+      with pancreatin and bile salts, all at 37 °C with defined enzyme activities. It returns a bioaccessibility
+      percentage that can be compared between laboratories only when the protocol version, the enzyme activities and
+      the bile salt concentration are stated.
+    </p>
+  </section>
+
+  <section id="signals">
+    <h2>03 · Objective Verification Signals</h2>
+    <p>
+      The verification compares the label instruction with the measured bioaccessibility and, where a fasted claim is
+      made, with human pharmacokinetics in the fasted state.
+    </p>
+    <ul>
+      <li>The calculated log P and the aqueous solubility of the active at pH 6.5.</li>
+      <li>Micellar bioaccessibility reported for both FaSSIF and FeSSIF, as two figures, with the INFOGEST version and
+        enzyme activities.</li>
+      <li>The posology: taken with a meal containing lipids, or without regard to food.</li>
+      <li>A self-emulsifying or lipo-micellar system named, with a fasted bioaccessibility value.</li>
+      <li>A human crossover in the fasted state where a fasted claim of absorption is printed.</li>
+      <li>The dose per serving against the dose studied with a lipid meal in a human trial.</li>
+    </ul>
+    <p>
+      The <a href="/evidence-check/">Bibliography &amp; Citation Integrity Auditor</a> classifies the human
+      pharmacokinetic study cited for a bioavailability claim; the <a href="/scan/">Label &amp; Stoichiometry Scanner</a>
+      records the delivery format declared on the label.
+    </p>
+  </section>
+
+  <section id="exceptions">
+    <h2>04 · Legitimate Exceptions &amp; Boundaries</h2>
+    <p>
+      Self-emulsifying systems are the principal legitimate exception. A SEDDS or SMEDDS pre-dissolves the lipophilic
+      active in a mixture of lipids and surfactants that forms a fine emulsion on contact with aqueous fluid; a
+      lipo-micellar solid dispersion achieves the same by dispersing the active in a lipid matrix. The proof is a
+      fasted bioaccessibility value measured by INFOGEST and, ideally, a fasted human pharmacokinetic crossover against
+      the unformulated active. A capsule declaring such a system, with the fasted data attached, is inside the boundary
+      and is not read as an unformulated powder.
+    </p>
+    <p>
+      The second legitimate case is the label itself. A conventional formula that instructs the user to take the dose
+      with a meal containing lipids states the physical condition its delivery depends on. That instruction is
+      consistent with the mechanism and removes the fasted mismatch; where the label omits it and the marketing asserts
+      absorption without food, the claim and the physics disagree.
+    </p>
+    <p>
+      A soft oil capsule is not automatically inside this exception. The oil vehicle supplies a lipid phase, which
+      raises bioaccessibility only if the capsule releases it in the intestine and if digestion can generate micelles
+      from it; the measured value, not the dosage form, settles the case. Equally, a high dose does not compensate for
+      low solubility: doubling a dose that is 95% unabsorbed changes the unabsorbed mass, not the absorbed fraction.
+    </p>
+  </section>
+
+  <section id="references">
+    <h2>05 · Primary References</h2>
+    <ul>
+      <li>
+        <a href="https://doi.org/10.1038/s41596-019-0128-8">Brodkorb et al. 2019, Nature Protocols 14:991–1014</a> —
+        INFOGEST static in vitro simulation of gastrointestinal food digestion, version 2.0.
+      </li>
+      <li><a href="https://www.edqm.eu/en/european-pharmacopoeia">European Pharmacopoeia (EDQM)</a> — dissolution and lipid-based preparation chapters.</li>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/">PubMed</a> — micellar bioaccessibility and simulated intestinal fluid literature.</li>
+    </ul>
+    <p class="note">
+      Pillar: <a href="/pillars/formulation-physics/">P4 · Formulation &amp; Packaging Physics</a> · Neighbouring
+      specifications: <a href="/specs/ap-m25/">AP-M25</a>, <a href="/specs/ap-m30/">AP-M30</a>,
+      <a href="/specs/ap-m32/">AP-M32</a> · Tools: <a href="/scan/">Label &amp; Stoichiometry Scanner</a>,
+      <a href="/evidence-check/">Bibliography &amp; Citation Integrity Auditor</a>.
+    </p>
+  </section>
+</BaseLayout>

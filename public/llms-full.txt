@@ -1,6 +1,6 @@
 # Acta Probata — full document (llms-full.txt)
 
-> Open forensic documentation standards for dietary supplements: the Charter, OpenCOA v1.0.0, six pillars and the published AP-M specifications (AP-M01 to AP-M24).
+> Open forensic documentation standards for dietary supplements: the Charter, OpenCOA v1.0.0, six pillars and the published AP-M specifications (AP-M01 to AP-M32).
 > Canonical site: https://actaprobata.org · License: CC BY 4.0 · API version 1.0.0
 > OpenCOA DOI: 10.5281/zenodo.25690121 (concept DOI 10.5281/zenodo.25690120)
 > Machine-readable index: https://actaprobata.org/api/v1/index.json · Distribution description: https://actaprobata.org/data/croissant.json
@@ -12,36 +12,45 @@
 2. OpenCOA v1.0 Specification & Validator — https://actaprobata.org/standards/opencoa/
 3. Label & Stoichiometry Scanner (/scan) — https://actaprobata.org/scan/
 4. Multi-Bottle Stack Auditor (/audit) — https://actaprobata.org/audit/
-5. P1 · Dosing & Stoichiometry — https://actaprobata.org/pillars/dosing/
-6. P2 · Analytical & Supply-Chain Integrity — https://actaprobata.org/pillars/coa-analytics/
-7. P3 · Clinical Evidence & Scientific Authority — https://actaprobata.org/pillars/clinical-evidence/
-8. P4 · Formulation & Packaging Physics — https://actaprobata.org/pillars/formulation-physics/
-9. P5 · Regulatory & Cross-Border Safety — https://actaprobata.org/pillars/regulatory/
-10. P6 · Commercial & Authority Patterns — https://actaprobata.org/pillars/commercial-patterns/
-11. AP-M01 · Opaque Proprietary Blends & Minimum-Bound Concentration — https://actaprobata.org/specs/ap-m01/
-12. AP-M02 · Sub-Clinical Dosing & Capsule Fill-Volume Physics — https://actaprobata.org/specs/ap-m02/
-13. AP-M03 · Buffered & Oxide-Spiked Chelated Minerals (Stoichiometric Inflation) — https://actaprobata.org/specs/ap-m03/
-14. AP-M04 · Assay Omission & Unverified By-Input Certificates of Analysis — https://actaprobata.org/specs/ap-m04/
-15. AP-M05 · Insensitive Contaminant LOQ Thresholds (Unprovable Heavy-Metal Compliance) — https://actaprobata.org/specs/ap-m05/
-16. AP-M06 · Citation Laundering (Preclinical Inflation & Borrowed Ingredient Claims) — https://actaprobata.org/specs/ap-m06/
-17. AP-M07 · Unstandardized Extraction Ratios ("10:1 / 20:1") & Carrier Excipient Dilution — https://actaprobata.org/specs/ap-m07/
-18. AP-M08 · Compound Salt Weight vs. Elemental Labeling & Stereoisomer Dilution — https://actaprobata.org/specs/ap-m08/
-19. AP-M09 · Borrowed Ingredient Science (Generic Substitutions Citing Patented Trials) — https://actaprobata.org/specs/ap-m09/
-20. AP-M10 · The "100% Natural / Organic" Purity Fallacy — https://actaprobata.org/specs/ap-m10/
-21. AP-M11 · Raw-Material Supplier COAs Presented as Finished-Batch Testing — https://actaprobata.org/specs/ap-m11/
-22. AP-M12 · UV-Vis Spectrophotometry Inflation vs. HPLC/UPLC Assay — https://actaprobata.org/specs/ap-m12/
-23. AP-M13 · Missing Contaminant Speciation, MOAH Omissions & Expired Certificates (>18 Months) — https://actaprobata.org/specs/ap-m13/
-24. AP-M14 · White-Label Contract Catalogs Marketed as Proprietary R&D — https://actaprobata.org/specs/ap-m14/
-25. AP-M15 · Dry-Labbing, Undisclosed PDF Redactions & Unaccredited Lab Claims — https://actaprobata.org/specs/ap-m15/
-26. AP-M16 · Botanical Adulteration (Wrong Plant Part, Spent Marc & DNA Barcoding vs. HPTLC) — https://actaprobata.org/specs/ap-m16/
-27. AP-M17 · Protein Amino Spiking, "Mycelium on Grain" Starch Dilution & Hidden Adulterants — https://actaprobata.org/specs/ap-m17/
-28. AP-M18 · Uncontrolled Consumer Surveys Marketed as "Clinical Studies" — https://actaprobata.org/specs/ap-m18/
-29. AP-M19 · Predatory Journals, Unreviewed Preprints & Unrealistic Onset Timelines — https://actaprobata.org/specs/ap-m19/
-30. AP-M20 · Bioavailability Multipliers ("20x–100x Absorption") from In Vitro or Conjugated-AUC Models — https://actaprobata.org/specs/ap-m20/
-31. AP-M21 · Pre-Analytical Biases in Single-Blood-Draw "Personalized" Supplement Algorithms — https://actaprobata.org/specs/ap-m21/
-32. AP-M22 · Epigenetic Biological-Age Clocks & Unvalidated Surrogate Endpoints ("-12 Years") — https://actaprobata.org/specs/ap-m22/
-33. AP-M23 · Intravenous NAD+ Pharmacokinetics & Direct-to-Consumer DNA/Microbiome Upsells — https://actaprobata.org/specs/ap-m23/
-34. AP-M24 · Ghost Advisory Boards, Specialty Mismatch & Paid Practitioner Endorsements — https://actaprobata.org/specs/ap-m24/
+5. Bibliography & Citation Integrity Auditor (/evidence-check) — https://actaprobata.org/evidence-check/
+6. P1 · Dosing & Stoichiometry — https://actaprobata.org/pillars/dosing/
+7. P2 · Analytical & Supply-Chain Integrity — https://actaprobata.org/pillars/coa-analytics/
+8. P3 · Clinical Evidence & Scientific Authority — https://actaprobata.org/pillars/clinical-evidence/
+9. P4 · Formulation & Packaging Physics — https://actaprobata.org/pillars/formulation-physics/
+10. P5 · Regulatory & Cross-Border Safety — https://actaprobata.org/pillars/regulatory/
+11. P6 · Commercial & Authority Patterns — https://actaprobata.org/pillars/commercial-patterns/
+12. AP-M01 · Opaque Proprietary Blends & Minimum-Bound Concentration — https://actaprobata.org/specs/ap-m01/
+13. AP-M02 · Sub-Clinical Dosing & Capsule Fill-Volume Physics — https://actaprobata.org/specs/ap-m02/
+14. AP-M03 · Buffered & Oxide-Spiked Chelated Minerals (Stoichiometric Inflation) — https://actaprobata.org/specs/ap-m03/
+15. AP-M04 · Assay Omission & Unverified By-Input Certificates of Analysis — https://actaprobata.org/specs/ap-m04/
+16. AP-M05 · Insensitive Contaminant LOQ Thresholds (Unprovable Heavy-Metal Compliance) — https://actaprobata.org/specs/ap-m05/
+17. AP-M06 · Citation Laundering (Preclinical Inflation & Borrowed Ingredient Claims) — https://actaprobata.org/specs/ap-m06/
+18. AP-M07 · Unstandardized Extraction Ratios ("10:1 / 20:1") & Carrier Excipient Dilution — https://actaprobata.org/specs/ap-m07/
+19. AP-M08 · Compound Salt Weight vs. Elemental Labeling & Stereoisomer Dilution — https://actaprobata.org/specs/ap-m08/
+20. AP-M09 · Borrowed Ingredient Science (Generic Substitutions Citing Patented Trials) — https://actaprobata.org/specs/ap-m09/
+21. AP-M10 · The "100% Natural / Organic" Purity Fallacy — https://actaprobata.org/specs/ap-m10/
+22. AP-M11 · Raw-Material Supplier COAs Presented as Finished-Batch Testing — https://actaprobata.org/specs/ap-m11/
+23. AP-M12 · UV-Vis Spectrophotometry Inflation vs. HPLC/UPLC Assay — https://actaprobata.org/specs/ap-m12/
+24. AP-M13 · Missing Contaminant Speciation, MOAH Omissions & Expired Certificates (>18 Months) — https://actaprobata.org/specs/ap-m13/
+25. AP-M14 · White-Label Contract Catalogs Marketed as Proprietary R&D — https://actaprobata.org/specs/ap-m14/
+26. AP-M15 · Dry-Labbing, Undisclosed PDF Redactions & Unaccredited Lab Claims — https://actaprobata.org/specs/ap-m15/
+27. AP-M16 · Botanical Adulteration (Wrong Plant Part, Spent Marc & DNA Barcoding vs. HPTLC) — https://actaprobata.org/specs/ap-m16/
+28. AP-M17 · Protein Amino Spiking, "Mycelium on Grain" Starch Dilution & Hidden Adulterants — https://actaprobata.org/specs/ap-m17/
+29. AP-M18 · Uncontrolled Consumer Surveys Marketed as "Clinical Studies" — https://actaprobata.org/specs/ap-m18/
+30. AP-M19 · Predatory Journals, Unreviewed Preprints & Unrealistic Onset Timelines — https://actaprobata.org/specs/ap-m19/
+31. AP-M20 · Bioavailability Multipliers ("20x–100x Absorption") from In Vitro or Conjugated-AUC Models — https://actaprobata.org/specs/ap-m20/
+32. AP-M21 · Pre-Analytical Biases in Single-Blood-Draw "Personalized" Supplement Algorithms — https://actaprobata.org/specs/ap-m21/
+33. AP-M22 · Epigenetic Biological-Age Clocks & Unvalidated Surrogate Endpoints ("-12 Years") — https://actaprobata.org/specs/ap-m22/
+34. AP-M23 · Intravenous NAD+ Pharmacokinetics & Direct-to-Consumer DNA/Microbiome Upsells — https://actaprobata.org/specs/ap-m23/
+35. AP-M24 · Ghost Advisory Boards, Specialty Mismatch & Paid Practitioner Endorsements — https://actaprobata.org/specs/ap-m24/
+36. AP-M25 · Unverified "Dry Liposomal" Powders Without Vesicle Characterization (TEM/DLS/EE%) — https://actaprobata.org/specs/ap-m25/
+37. AP-M26 · Sublingual Molecular-Weight Barrier (>500 Da) & Gummy Thermal/Water-Activity Degradation — https://actaprobata.org/specs/ap-m26/
+38. AP-M27 · Fasted Malabsorption of Poorly Water-Soluble Lipophilic Actives (BCS Class II/IV & INFOGEST) — https://actaprobata.org/specs/ap-m27/
+39. AP-M28 · Solid-State Chemical Incompatibilities (Micro-pH, Hygroscopicity, Redox & Maillard) — https://actaprobata.org/specs/ap-m28/
+40. AP-M29 · Probiotic Viability Claims ("CFU at Time of Manufacture") & Missing Strain Designations — https://actaprobata.org/specs/ap-m29/
+41. AP-M30 · Unreported Lipid Oxidation in Omega-3 & Marine Oils (PV, p-AV & TOTOX) — https://actaprobata.org/specs/ap-m30/
+42. AP-M31 · High-WVTR Packaging, Multi-Layer "Kraft" Greenwashing & 40 °C Supply-Chain Thermal Abuse — https://actaprobata.org/specs/ap-m31/
+43. AP-M32 · UV Photodegradation in Clear Containers & Missing Real-Time Stability (T0 vs. M+12/M+24) — https://actaprobata.org/specs/ap-m32/
 
 ---
 
@@ -264,7 +273,7 @@ Specification references: [AP-M03](https://actaprobata.org/specs/ap-m03/) (buffe
 | [AP-M01](https://actaprobata.org/specs/ap-m01/) | Proprietary blend & minimum-bound arithmetic | Counts N ingredients in a named blend with a single total mass and computes the mathematical ceiling total / N for each ingredient. | PASS · INFO · WARN · MISSING |
 | [AP-M03, AP-M08](https://actaprobata.org/specs/ap-m03/) | Mineral stoichiometry & buffered chelate verification | Compares the elemental ratio of a declared salt with the theoretical ceiling of AP-M08 (14.10% magnesium bisglycinate, di-magnesium malate band, hydration ceilings). | PASS · INFO · WARN · MISSING |
 | [AP-M02](https://actaprobata.org/specs/ap-m02/) | Hard-capsule fill-volume physics | Divides the counted powder mass by the serving count and compares mg per capsule with the size 00 hard-capsule capacity (950 mg WARN, 700 to 950 mg INFO). | PASS · INFO · WARN · MISSING |
-| [AP-M07, AP-M08, AP-M25](https://actaprobata.org/specs/ap-m07/) (Scheduled · see [Pillar P4](https://actaprobata.org/pillars/formulation-physics/)) | Extraction ratios, form disclosures & delivery claims | Flags untitrated extract ratios, notes synthetic forms and oxide salts as INFO, and notes dry liposomal claims without TEM/DLS characterisation. | PASS · INFO · WARN · MISSING |
+| [AP-M07, AP-M08, AP-M25](https://actaprobata.org/specs/ap-m07/) · [AP-M25](https://actaprobata.org/specs/ap-m25/) | Extraction ratios, form disclosures & delivery claims | Flags untitrated extract ratios, notes synthetic forms and oxide salts as INFO, and notes dry liposomal claims without TEM/DLS characterisation. | PASS · INFO · WARN · MISSING |
 | [AP-M33, AP-M36](https://actaprobata.org/pillars/regulatory/) (Scheduled · see [Pillar P5](https://actaprobata.org/pillars/regulatory/)) | EU regulatory, novel food & Annex III screening | Compares declared amounts with EU Novel Food ceilings (NMN, NR, PQQ, ergothioneine, astaxanthin, citicoline, resveratrol, magnesium L-threonate, spermidine) and Annex III entries. | PASS · INFO · WARN · MISSING |
 
 ## Mineral stoichiometry constants (AP-M08 parity)
@@ -356,6 +365,70 @@ This tool is a documentary check on the values entered by the user. It is not a 
 Vitamin D3 is converted at 1 µg = 40 IU and preformed retinol at 1 IU = 0.3 µg RE. Beta-carotene is not retinol and is not counted in the vitamin A line. Interactions are listed as deterministic patterns, not as individual advice; any concomitant medication belongs with a prescriber or pharmacist.
 
 Related specifications: [Pillar P3](https://actaprobata.org/pillars/clinical-evidence/),[AP-M02](https://actaprobata.org/specs/ap-m02/), [AP-M05](https://actaprobata.org/specs/ap-m05/) · Tools:[Label & Stoichiometry Scanner](https://actaprobata.org/scan/), [COA PDF Inspector](https://actaprobata.org/coa-check/).
+
+---
+
+# Bibliography & Citation Integrity Auditor (/evidence-check)
+
+Canonical URL: https://actaprobata.org/evidence-check/
+
+Powered by Acta Probata — actaprobata.org/evidence-check
+
+Tool · v1.0 · Published 2026-12-27
+
+# Bibliography & Citation Integrity Auditor
+
+The auditor classifies a citation list by study design, extracts the objective signals printed in the record and states the resulting proportions. It runs entirely in the browser; the only network request is the one you trigger in live lookup mode.
+
+Dual-mode auditor — Offline mode parses pasted citations/abstracts with zero network requests. Live Lookup mode queries public Europe PMC (EMBL-EBI) and CrossRef APIs directly from your browser when you click Fetch.
+
+## Audit a bibliography
+DOIs, PMIDs or PubMed / doi.org URLs (up to 20)Pasted citations, titles and abstracts, or a JSON array of records
+
+Synthetic demonstration bibliographies: no commercial brand and no real citation. Offline mode issues zero network requests.
+
+No bibliography audited yet.
+
+### Portfolio Audit Summary
+
+Records by evidence tierRecordTierYearSignalsFlagsPortfolio flags
+
+## Evidence hierarchy (seven tiers)
+
+Classification is deterministic and reads only the record: title, abstract, journal and publication types. Each tier states the level of synthesis and the boundary of what it supports.
+
+| Rank | Tier | Definition | What it supports |
+| --- | --- | --- | --- |
+| 1 | Systematic review or meta-analysis | Pre-specified synthesis of several studies, with a search strategy and pooled estimates. | Highest synthesis level; the pooled population, dose and form still bound what it supports. |
+| 2 | Human randomised controlled trial | Human participants allocated at random with a comparator arm, blinded or open, placebo or active. | Supports the ingredient studied at the dose, chemical form and population tested. |
+| 3 | Human non-randomised study | Open-label arm, pilot without placebo, cohort, cross-sectional survey or consumer perception study. | Describes an observation in humans without a randomised comparator; not controlled efficacy evidence. |
+| 4 | Preclinical animal study | Rodent, porcine, rabbit or zebrafish model; names species and strain in most abstracts. | Mechanism and safety lead; species dose and metabolism do not translate into human efficacy. |
+| 5 | Preclinical in vitro | Cell line, cell culture, molecular docking or in silico model, without a living organism. | Mechanism only; concentration, exposure time and free fraction are not controlled by digestion. |
+| 6 | Preprint or unreviewed record | bioRxiv, medRxiv, SSRN, Research Square or an explicit preprint DOI label. | No peer review; the record states a result not yet validated by a journal review process. |
+| 7 | Unclassified | Metadata insufficient to read a design: no abstract, no design term, no population. | Records a gap in the available metadata; it is not a judgement on the study. |
+
+## Signals detected (AP-M06, AP-M09, AP-M18, AP-M19, AP-M20)
+
+Each signal is extracted from the record by pattern and reported with the factual status it carries. None of them is a verdict on a product.
+
+| Specification | Signal | Status | Reading |
+| --- | --- | --- | --- |
+| AP-M06 | Preclinical tier | INFO per record, WARN on the portfolio | Animal and cell-culture models do not establish human clinical efficacy; a list of them is not clinical evidence. |
+| AP-M09 | Ingredient-level randomised evidence | INFO | A randomised trial on an ingredient supports that ingredient at the exact grade, chemical form and dose studied. |
+| AP-M18 | Human non-randomised design or small pilot | INFO | Open-label, survey, cohort or pilot designs; sample below 30 reads as a pilot, and an uncontrolled design is not a controlled trial. |
+| AP-M19 | Preprint, retraction or missing peer-review record | WARN on preprint or retraction | A preprint is not a validated result, and a retracted record is excluded from the evidence base. |
+| AP-M20 | Bioavailability multiplier from an in vitro model | INFO | An absorption multiplier from a cell monolayer or a conjugated-metabolite assay measures a model, not human exposure. |
+| FUND | Funding or affiliation disclosed | INFO | Industry funding or author affiliation disclosed — verify independent replication. |
+
+## Methodological limitations
+
+The classification runs on the title, the abstract and the publication types. It does not replace full-text reading, and it does not assess risk of bias: the Cochrane RoB 2 domains (randomisation process, deviation from intended interventions, missing outcome data, outcome measurement, selection of the reported result) require the protocol and the results, not an abstract.
+
+Signal extraction is pattern-based. A sample size written in words, a registry number stored only in the trial record, or an affiliation disclosed in a statement that the abstract omits will not be detected; the corresponding flag is absent, not negative. A trial on a single ingredient is evidence for that ingredient at the exact grade, chemical form, dose and population tested, and not for a finished combination (guardrail 2, AP-M06 and AP-M09).
+
+Live lookup sends the identifier you enter to Europe PMC (EMBL-EBI) and, for a DOI absent from Europe PMC, to CrossRef. No other data leaves the browser, no identifier list is stored, and offline paste mode issues no network request at all. The two services are public research infrastructure under their own terms.
+
+Related specifications: [AP-M06](https://actaprobata.org/specs/ap-m06/), [AP-M09](https://actaprobata.org/specs/ap-m09/),[AP-M18](https://actaprobata.org/specs/ap-m18/), [AP-M19](https://actaprobata.org/specs/ap-m19/), [AP-M20](https://actaprobata.org/specs/ap-m20/) · Pillar: [P3 · Clinical Evidence & Scientific Authority](https://actaprobata.org/pillars/clinical-evidence/) · Tools:[Multi-Bottle Stack Auditor](https://actaprobata.org/audit/), [Label & Stoichiometry Scanner](https://actaprobata.org/scan/),[COA PDF Inspector](https://actaprobata.org/coa-check/).
 
 ---
 
@@ -508,6 +581,7 @@ The laboratory question belongs to [P2](https://actaprobata.org/pillars/coa-anal
 
 ## Tools
 
+- [Bibliography & Citation Integrity Auditor](https://actaprobata.org/evidence-check/) — citation classification into seven evidence tiers, signals and portfolio proportions, offline or live through Europe PMC and CrossRef.
 - [Multi-Bottle Stack Auditor](https://actaprobata.org/audit/) — cumulative intakes against EFSA UL and national ceilings.
 - [Label & Stoichiometry Scanner](https://actaprobata.org/scan/) — five deterministic engines on a pasted or photographed label.
 - [OpenCOA v1.0 validator](https://actaprobata.org/standards/opencoa/#validator) — checks a structured certificate.
@@ -524,7 +598,7 @@ Pillar P4 · v1.0 · Published 2026-12-27
 
 # P4 · Formulation & Packaging Physics
 
-Pillar P4 covers the measurable physics of a finished container: water vapour and oxygen transmission, photostability, moisture and the packaging rules of the PPWR framework.
+Pillar P4 covers the measurable physics of a finished container: water vapour and oxygen transmission, photostability, moisture and the packaging rules of the PPWR framework. Eight specifications are published, AP-M25 to AP-M32.
 
 ## Scope of the pillar
 
@@ -532,7 +606,7 @@ Packaging claims are testable quantities. Water vapour transmission rate (WVTR) 
 
 The pillar holds the specifications that compare a packaging claim with a measured transmission rate, a photostability result (ICH Q1B light exposure) and the moisture or water activity of the finished blend. It also covers the packaging and packaging waste framework (PPWR): recyclability design, recycled content and recyclate quality are physical parameters, not marketing descriptors.
 
-Identifiers AP-M25 to AP-M32 are reserved and scheduled. They are listed below with no page: a specification is published only when its text, table and references are complete.
+All eight identifiers, AP-M25 to AP-M32, are published with a full page. The pillar is complete in version 1.0 and no identifier is scheduled.
 
 Three quantities organise the pillar. WVTR states how much water vapour crosses the barrier per unit area and day; OTR states the same for oxygen at a stated temperature and relative humidity; the water activity of the finished powder states how much water is available to react. A hygroscopic active in a container with a high transmission rate hydrolyses faster than the same blend sealed in a foil blister, whatever the label says about stability.
 
@@ -546,18 +620,18 @@ A container claim is testable without opening the product: the material, the wal
 
 ## Specifications in this pillar
 
-No specification is published in version 1.0; eight identifiers are scheduled.
+Eight specifications are published in version 1.0; the pillar is complete and no identifier is scheduled.
 
 | ID | Title | Status |
 | --- | --- | --- |
-| AP-M25 | Scheduled — identifier reserved | Scheduled |
-| AP-M26 | Scheduled — identifier reserved | Scheduled |
-| AP-M27 | Scheduled — identifier reserved | Scheduled |
-| AP-M28 | Scheduled — identifier reserved | Scheduled |
-| AP-M29 | Scheduled — identifier reserved | Scheduled |
-| AP-M30 | Scheduled — identifier reserved | Scheduled |
-| AP-M31 | Scheduled — identifier reserved | Scheduled |
-| AP-M32 | Scheduled — identifier reserved | Scheduled |
+| [AP-M25](https://actaprobata.org/specs/ap-m25/) | Unverified "Dry Liposomal" Powders Without Vesicle Characterization (TEM/DLS/EE%) | Published · v1.0 |
+| [AP-M26](https://actaprobata.org/specs/ap-m26/) | Sublingual Molecular-Weight Barrier (>500 Da) & Gummy Thermal/Water-Activity Degradation | Published · v1.0 |
+| [AP-M27](https://actaprobata.org/specs/ap-m27/) | Fasted Malabsorption of Poorly Water-Soluble Lipophilic Actives (BCS Class II/IV & INFOGEST) | Published · v1.0 |
+| [AP-M28](https://actaprobata.org/specs/ap-m28/) | Solid-State Chemical Incompatibilities (Micro-pH, Hygroscopicity, Redox & Maillard) | Published · v1.0 |
+| [AP-M29](https://actaprobata.org/specs/ap-m29/) | Probiotic Viability Claims ("CFU at Time of Manufacture") & Missing Strain Designations | Published · v1.0 |
+| [AP-M30](https://actaprobata.org/specs/ap-m30/) | Unreported Lipid Oxidation in Omega-3 & Marine Oils (PV, p-AV & TOTOX) | Published · v1.0 |
+| [AP-M31](https://actaprobata.org/specs/ap-m31/) | High-WVTR Packaging, Multi-Layer "Kraft" Greenwashing & 40 °C Supply-Chain Thermal Abuse | Published · v1.0 |
+| [AP-M32](https://actaprobata.org/specs/ap-m32/) | UV Photodegradation in Clear Containers & Missing Real-Time Stability (T0 vs. M+12/M+24) | Published · v1.0 |
 
 ## What the pillar does not cover
 
@@ -566,7 +640,9 @@ The barrier pillar is deliberately physical. It does not judge label wording (pi
 ## Tools
 
 - [OpenCOA v1.0 validator](https://actaprobata.org/standards/opencoa/#validator).
-- [COA PDF Inspector](https://actaprobata.org/coa-check/).
+- [COA PDF Inspector](https://actaprobata.org/coa-check/) — release assay date, batch traceability and method fields.
+- [Label & Stoichiometry Scanner](https://actaprobata.org/scan/) — delivery claims and declared doses.
+- [Multi-Bottle Stack Auditor](https://actaprobata.org/audit/) — cumulative actives across a stack.
 - [Forensic Taxonomy](https://actaprobata.org/taxonomy/) — the six pillars and the 42 canonical identifiers.
 
 ---
@@ -1069,7 +1145,7 @@ When the citation is an ingredient trial, the card states the ingredient and the
 - [CONSORT 2010 statement](https://www.equator-network.org/reporting-guidelines/consort/) — reporting standard for randomised trials.
 - [PubMed](https://pubmed.ncbi.nlm.nih.gov/) — bibliographic index for trials and their identifiers.
 
-Pillar: [P3 · Clinical Evidence & Scientific Authority](https://actaprobata.org/pillars/clinical-evidence/) · Neighbouring specifications:[AP-M09](https://actaprobata.org/specs/ap-m09/), [AP-M04](https://actaprobata.org/specs/ap-m04/), [AP-M02](https://actaprobata.org/specs/ap-m02/) · Tool: [OpenCOA v1.0](https://actaprobata.org/standards/opencoa/).
+Pillar: [P3 · Clinical Evidence & Scientific Authority](https://actaprobata.org/pillars/clinical-evidence/) · Neighbouring specifications:[AP-M09](https://actaprobata.org/specs/ap-m09/), [AP-M04](https://actaprobata.org/specs/ap-m04/), [AP-M02](https://actaprobata.org/specs/ap-m02/) · Tools: [OpenCOA v1.0](https://actaprobata.org/standards/opencoa/), [Bibliography & Citation Integrity Auditor](https://actaprobata.org/evidence-check/).
 
 ---
 
@@ -1266,7 +1342,7 @@ Two questions settle the boundary in practice: is the extract specification prin
 - [PubMed](https://pubmed.ncbi.nlm.nih.gov/) — bibliographic index for the cited trials.
 - [EFSA — health claims](https://www.efsa.europa.eu/en/topics/topic/health-claims).
 
-Pillar: [P1 · Dosing & Stoichiometry](https://actaprobata.org/pillars/dosing/) · Neighbouring specifications:[AP-M06](https://actaprobata.org/specs/ap-m06/), [AP-M08](https://actaprobata.org/specs/ap-m08/),[AP-M14](https://actaprobata.org/specs/ap-m14/) · Tool: [COA PDF Inspector](https://actaprobata.org/coa-check/).
+Pillar: [P1 · Dosing & Stoichiometry](https://actaprobata.org/pillars/dosing/) · Neighbouring specifications:[AP-M06](https://actaprobata.org/specs/ap-m06/), [AP-M08](https://actaprobata.org/specs/ap-m08/),[AP-M14](https://actaprobata.org/specs/ap-m14/) · Tools: [COA PDF Inspector](https://actaprobata.org/coa-check/), [Bibliography & Citation Integrity Auditor](https://actaprobata.org/evidence-check/).
 
 ---
 
@@ -1856,7 +1932,7 @@ The label phrase to compare is the noun: a survey reports perception, and a tria
 - [ISRCTN registry](https://www.isrctn.com/).
 - [Regulation (EC) No 1924/2006](https://eur-lex.europa.eu/eli/reg/1924/2006/oj) on nutrition and health claims.
 
-Pillar: [P3 · Clinical Evidence & Scientific Authority](https://actaprobata.org/pillars/clinical-evidence/) · Neighbouring specifications: [AP-M06](https://actaprobata.org/specs/ap-m06/), [AP-M19](https://actaprobata.org/specs/ap-m19/),[AP-M22](https://actaprobata.org/specs/ap-m22/) · Tool: [COA PDF Inspector](https://actaprobata.org/coa-check/).
+Pillar: [P3 · Clinical Evidence & Scientific Authority](https://actaprobata.org/pillars/clinical-evidence/) · Neighbouring specifications: [AP-M06](https://actaprobata.org/specs/ap-m06/), [AP-M19](https://actaprobata.org/specs/ap-m19/),[AP-M22](https://actaprobata.org/specs/ap-m22/) · Tools: [COA PDF Inspector](https://actaprobata.org/coa-check/), [Bibliography & Citation Integrity Auditor](https://actaprobata.org/evidence-check/).
 
 ---
 
@@ -1921,7 +1997,7 @@ Indexing is checked on the register rather than on the journal page: a title tha
 - [Committee on Publication Ethics (COPE)](https://publicationethics.org/).
 - [bioRxiv](https://www.biorxiv.org/) and [medRxiv](https://www.medrxiv.org/) — preprint servers with versioned DOIs.
 
-Pillar: [P3 · Clinical Evidence & Scientific Authority](https://actaprobata.org/pillars/clinical-evidence/) · Neighbouring specifications: [AP-M06](https://actaprobata.org/specs/ap-m06/), [AP-M18](https://actaprobata.org/specs/ap-m18/),[AP-M23](https://actaprobata.org/specs/ap-m23/) · Tool: [Label & Stoichiometry Scanner](https://actaprobata.org/scan/).
+Pillar: [P3 · Clinical Evidence & Scientific Authority](https://actaprobata.org/pillars/clinical-evidence/) · Neighbouring specifications: [AP-M06](https://actaprobata.org/specs/ap-m06/), [AP-M18](https://actaprobata.org/specs/ap-m18/),[AP-M23](https://actaprobata.org/specs/ap-m23/) · Tools: [Label & Stoichiometry Scanner](https://actaprobata.org/scan/), [Bibliography & Citation Integrity Auditor](https://actaprobata.org/evidence-check/).
 
 ---
 
@@ -1987,7 +2063,7 @@ The multiplier is meaningful only for the analyte and the dose named; outside th
 - [PubMed](https://pubmed.ncbi.nlm.nih.gov/) — pharmacokinetic studies and their design fields.
 - [Pillar P3 · Clinical Evidence & Scientific Authority](https://actaprobata.org/pillars/clinical-evidence/).
 
-Pillar: [P3 · Clinical Evidence & Scientific Authority](https://actaprobata.org/pillars/clinical-evidence/) · Neighbouring specifications: [AP-M19](https://actaprobata.org/specs/ap-m19/), [AP-M24](https://actaprobata.org/specs/ap-m24/),[AP-M21](https://actaprobata.org/specs/ap-m21/) · Tool: [Label & Stoichiometry Scanner](https://actaprobata.org/scan/).
+Pillar: [P3 · Clinical Evidence & Scientific Authority](https://actaprobata.org/pillars/clinical-evidence/) · Neighbouring specifications: [AP-M19](https://actaprobata.org/specs/ap-m19/), [AP-M24](https://actaprobata.org/specs/ap-m24/),[AP-M21](https://actaprobata.org/specs/ap-m21/) · Tools: [Label & Stoichiometry Scanner](https://actaprobata.org/scan/), [Bibliography & Citation Integrity Auditor](https://actaprobata.org/evidence-check/).
 
 ---
 
@@ -2239,4 +2315,491 @@ The observable that settles the case is the pairing: a named professional, a cla
 - [PubMed](https://pubmed.ncbi.nlm.nih.gov/) — publication record check.
 
 Pillar: [P3 · Clinical Evidence & Scientific Authority](https://actaprobata.org/pillars/clinical-evidence/) · Neighbouring specifications: [AP-M23](https://actaprobata.org/specs/ap-m23/), [AP-M09](https://actaprobata.org/specs/ap-m09/),[AP-M14](https://actaprobata.org/specs/ap-m14/) · Tool: [Label & Stoichiometry Scanner](https://actaprobata.org/scan/).
+
+---
+
+# AP-M25 · Unverified "Dry Liposomal" Powders Without Vesicle Characterization (TEM/DLS/EE%)
+
+Canonical URL: https://actaprobata.org/specs/ap-m25/
+
+AP-M25 · Pillar P4 · v1.0 · Published 2026-12-27
+
+# AP-M25 · Unverified "Dry Liposomal" Powders Without Vesicle Characterization (TEM/DLS/EE%)
+
+A phospholipid powder mixed dry with an active is a two-component blend, not a liposome. A liposomal claim is verifiable only when a reconstituted dispersion reports a Z-average diameter, a PDI below 0.30, a zeta potential, a bilayer image by cryo-TEM and an encapsulation efficiency measured against the free fraction.
+
+## 01 · Technical Definition
+
+A liposome is a closed phospholipid bilayer enclosing an aqueous compartment. The bilayer forms because amphiphilic phospholipids, such as phosphatidylcholine from sunflower or egg lecithin, lower their free energy in water by orienting their acyl chains inward and their head groups toward the aqueous phase. A dry lecithin powder and a dry active substance placed in the same capsule have no water between the chains and therefore no bilayer: the mixture is a blend of two powders.
+
+Forming vesicles requires hydration energy as well as mechanical or thermal work (high-pressure homogenisation, extrusion, sonication), and loading an active at useful efficiency usually requires a transmembrane gradient or an solubilisation step. Drying the resulting dispersion, by spray-drying or freeze-drying, adds a second stress: ice crystals and the loss of the hydration shell rupture the bilayer unless a disaccharide cryoprotectant (trehalose, sucrose) replaces water at the head groups. An atomised powder described as liposomal without a cryoprotectant statement has lost the structure the claim depends on.
+
+## 02 · Arithmetic or Regulatory Mechanism
+
+Four measurements establish whether a vesicular system exists. Each has an acceptance window and a specific failure reading; a certificate that omits one leaves the corresponding property unmeasured rather than proven.
+
+| Proof | Method | Reported quantity | Reading when absent |
+| --- | --- | --- | --- |
+| Vesicle size | Dynamic light scattering, ISO 22412 | Z-average diameter, nm | No size distribution: a powder cannot be sized until it is reconstituted in a stated medium |
+| Size uniformity | Dynamic light scattering | PDI < 0.30 | A PDI above 0.30 points to aggregates and mixed populations rather than a vesicle population |
+| Surface charge | Electrophoretic light scattering | Zeta potential, mV, with pH and ionic strength | No electrostatic stabilisation figure; charge also depends on the dispersion medium |
+| Bilayer morphology | Cryo-TEM or negative-stain TEM | Membrane image with a scale bar | An amorphous mass or a smear does not demonstrate a closed bilayer |
+| Encapsulation | Ultrafiltration or dialysis separating free and encapsulated fractions | EE% = (total - free) / total x 100 | A total assay measures the sum of both fractions and says nothing about loading |
+
+The encapsulation efficiency is an arithmetic ratio, not a qualitative adjective. A powder carrying 100 mg of an active per serving, of which ultrafiltration recovers 20 mg in the free filtrate and 80 mg in the retentate, reads EE = (100 - 20) / 100 = 80%. The same powder measured only by a total assay reports 100 mg and hides whether any of it sits inside a bilayer. Reporting EE without the separation method and the molecular-weight cut-off of the filter leaves the figure unverifiable.
+
+## 03 · Objective Verification Signals
+
+The verification is documentary: the four proofs must be attached to the finished lot, produced by an accredited laboratory, with the medium and temperature of the measurement stated.
+
+- A Z-average diameter in nanometres and a PDI with the dispersing medium, its pH and its ionic strength.
+- A zeta potential in millivolts measured in the same medium, not in water when the product is an oil dispersion.
+- A cryo-TEM or TEM image carrying a scale bar and the sample preparation protocol.
+- An encapsulation efficiency with the separation method (ultrafiltration membrane cut-off or dialysis tubing) and both fractions quantified.
+- The cryoprotectant named (trehalose, sucrose) and its mass share in the dried powder.
+- Batch number on the report matching the batch number on the pack, with the analysis date.
+
+The [COA PDF Inspector](https://actaprobata.org/coa-check/) reads the certificate for these fields and for the batch traceability; the [Label & Stoichiometry Scanner](https://actaprobata.org/scan/) records the delivery claim printed on the label so that it can be compared with the analytical proof supplied.
+
+## 04 · Legitimate Exceptions & Boundaries
+
+Two families of dry products carry a defensible lipid claim. Proliposomes are dry powders of phospholipids and cryoprotectants designed to self-assemble into vesicles on contact with an aqueous medium; their proof is DLS and cryo-TEM performed after hydration in simulated gastric and intestinal fluid, at the pH of use. A proliposome certificate therefore reports a Z-average and an EE after reconstitution, not before.
+
+Phytosomes and lipid dispersions are a second family. A phytosome is a phospholipid complex with a botanical marker, and a lipid dispersion is an oil- or surfactant-based formulation; neither is a vesicle by definition, and both are characterised on their own terms. Where a human pharmacokinetic crossover against the unformulated form exists, the claim rests on the measured exposure rather than on the name of the technology.
+
+The specification does not exclude lipid-based delivery. It requires that the property invoked, vesicle size, bilayer structure or encapsulation, be measured on the material that is sold, in the medium in which it is taken. A specification sheet that reports a vesicle size for a research dispersion and applies it to a different finished powder is a boundary case: the measured material and the sold material have to be the same batch.
+
+## 05 · Primary References
+
+- [FDA guidance — Liposome Drug Products](https://www.fda.gov/media/70837/download), chemistry, manufacturing and controls documentation.
+- [ISO 22412:2017](https://www.iso.org/standard/65410.html) — Particle size analysis: Dynamic light scattering.
+- [European Pharmacopoeia (EDQM)](https://www.edqm.eu/en/european-pharmacopoeia) — general chapters on particle size and lipophilic preparations.
+- [PubMed](https://pubmed.ncbi.nlm.nih.gov/) — cryo-TEM and encapsulation methodology literature.
+
+Pillar: [P4 · Formulation & Packaging Physics](https://actaprobata.org/pillars/formulation-physics/) · Neighbouring specifications: [AP-M26](https://actaprobata.org/specs/ap-m26/), [AP-M27](https://actaprobata.org/specs/ap-m27/),[AP-M30](https://actaprobata.org/specs/ap-m30/) · Tools: [COA PDF Inspector](https://actaprobata.org/coa-check/),[Label & Stoichiometry Scanner](https://actaprobata.org/scan/).
+
+---
+
+# AP-M26 · Sublingual Molecular-Weight Barrier (>500 Da) & Gummy Thermal/Water-Activity Degradation
+
+Canonical URL: https://actaprobata.org/specs/ap-m26/
+
+AP-M26 · Pillar P4 · v1.0 · Published 2026-12-27
+
+# AP-M26 · Sublingual Molecular-Weight Barrier (>500 Da) & Gummy Thermal/Water-Activity Degradation
+
+Passive diffusion across the sublingual mucosa requires a small molecule below 500 Da, a balanced lipophilicity of log P 1 to 3 and a contact time of one to three minutes. A gummy matrix cooked at 95 to 115 °C with water activity of 0.50 to 0.70 degrades thermolabile actives and caps the mass carried per piece.
+
+## 01 · Technical Definition
+
+The sublingual route is a membrane problem before it is a formulation claim. The epithelium under the tongue is thin and well perfused, so a molecule that crosses it enters the systemic circulation without a first pass through the liver. Crossing happens by passive diffusion, paracellular between cells or transcellular through the lipid bilayer, and the rate follows Fick's law: permeability is bounded by the size of the molecule, its lipophilicity, its ionisation at salivary pH and the volume of saliva available to dissolve it.
+
+The gummy route is a thermal process problem. Pectin or gelatine is cooked at 95 to 115 °C, deposited at 70 to 85 °C and then dries to a water activity of about 0.50 to 0.70. That sequence exposes any active substance to heat, moisture and an acidic matrix, three stressors that act together on vitamins and live cultures.
+
+## 02 · Arithmetic or Regulatory Mechanism
+
+The molecular-weight rule is empirical but reproducible: the 500 Da ceiling separates molecules that cross biological membranes at a useful rate from those that do not. Above it, a macromolecule such as a collagen peptide or hyaluronic acid is far too large for passive diffusion, and the fraction of the dose that eventually appears in plasma comes from swallowing, not from mucosal uptake.
+
+A three-dimensional window describes the sublingual candidate: molar mass, lipophilicity and solubility. Outside any one of the three, the dose is mostly deglutited toward the gastrointestinal tract.
+
+| Parameter | Usable sublingual window | Consequence outside the window |
+| --- | --- | --- |
+| Molar mass | < 500 Da | Macromolecules (collagen peptides, hyaluronic acid) are deglutited |
+| Lipophilicity | log P 1 to 3 | Below 1, little membrane partition; far above 3, poor salivary solubility |
+| Salivary solubility | Dissolves in 1 to 3 mL saliva | Undissolved dose is swallowed with saliva |
+| Residence time | 1 to 3 minutes | Shorter contact reduces the absorbed fraction |
+| Gummy cook temperature | 95 to 115 °C | Thermolabile vitamins and live cultures lose titre |
+| Gummy water activity | aw 0.50 to 0.70 | Hydrolysis of thiamine, folates and vitamin C during storage |
+
+The gummy matrix also carries a physical cap. A piece weighs a few grams, of which the pectin or gelatine gel, the sweetening system and the acidulant account for most of the mass; the remaining mass available to actives is a few tens to a few hundred milligrams per piece. A formula that declares a gram-scale dose of an active per gummy exceeds the mass budget of the matrix.
+
+## 03 · Objective Verification Signals
+
+Each signal is read from the label, the specification sheet or a pharmacokinetic paper; none requires access to the manufacturer's factory.
+
+- The molar mass and the computed log P of each active declared for sublingual use.
+- The sublingual dose compared with the dose used in a published human pharmacokinetic study of the same molecule, same route and same analytical target.
+- The cooking and depositing temperatures stated in the process description, or the absence of that information.
+- The water activity or the total sugar solids of the finished gummy, and an end-of-shelf-life assay of the thermolabile active.
+- The active mass per piece against the piece mass and the matrix composition.
+- A stability table whose last timepoint falls at or after the dated period printed on the pack.
+
+The [Label & Stoichiometry Scanner](https://actaprobata.org/scan/) records the delivery claim and its declared dose; the[COA PDF Inspector](https://actaprobata.org/coa-check/) checks whether the certificate measures the active at the end of the dated period or only at release.
+
+## 04 · Legitimate Exceptions & Boundaries
+
+Small molecules below 500 Da are the legitimate sublingual case. Vitamin B12 has a molar mass of 1355 Da and is therefore outside the rule, except that cyanocobalamin and methylcobalamin are handled by dedicated salivary and gastric binding proteins, so the high unit dose of a B12 sublingual tablet can rest on absorption by a transporter rather than on passive diffusion; melatonin (232 Da, log P near 1.2) fits the passive window and is supported by human pharmacokinetic data. Both rest on human pharmacokinetics, not on the word sublingual.
+
+Gummies remain defensible for thermostable actives at low dose. Vitamin D3 embedded in an oil phase and zinc salts tolerate the cook and the water activity; the legitimate proof is an assay at the end of the dated period showing the declared titre, not an assay at manufacture. A gummy that states this figure and its stability protocol is inside the boundary.
+
+The boundary runs through the word sublingual itself. A tablet held under the tongue is a delivery instruction; its effect on exposure is a measurable difference in AUC between the sublingual and the oral route in a crossed design. Where no such difference is measured, the claim describes an intent, not an established property of the product.
+
+## 05 · Primary References
+
+- [EMA scientific guidelines](https://www.ema.europa.eu/en/human-regulatory-overview/research-development/scientific-guidelines) — oral and oromucosal absorption and bioavailability guidance.
+- [European Pharmacopoeia (EDQM)](https://www.edqm.eu/en/european-pharmacopoeia) — dissolution, water activity and oral preparations.
+- [PubMed](https://pubmed.ncbi.nlm.nih.gov/) — sublingual pharmacokinetics and gummy stability literature.
+
+Pillar: [P4 · Formulation & Packaging Physics](https://actaprobata.org/pillars/formulation-physics/) · Neighbouring specifications: [AP-M25](https://actaprobata.org/specs/ap-m25/), [AP-M27](https://actaprobata.org/specs/ap-m27/),[AP-M29](https://actaprobata.org/specs/ap-m29/) · Tools: [Label & Stoichiometry Scanner](https://actaprobata.org/scan/),[COA PDF Inspector](https://actaprobata.org/coa-check/).
+
+---
+
+# AP-M27 · Fasted Malabsorption of Poorly Water-Soluble Lipophilic Actives (BCS Class II/IV & INFOGEST)
+
+Canonical URL: https://actaprobata.org/specs/ap-m27/
+
+AP-M27 · Pillar P4 · v1.0 · Published 2026-12-27
+
+# AP-M27 · Fasted Malabsorption of Poorly Water-Soluble Lipophilic Actives (BCS Class II/IV & INFOGEST)
+
+A highly lipophilic active with a log P above 5 is practically insoluble in fasted intestinal fluid. Its uptake depends on the bile salts, phospholipids and pancreatic lipase secreted with a lipid meal; the difference is measured by the INFOGEST 2.0 static digestion protocol and by the two simulated fluids, FaSSIF and FeSSIF.
+
+## 01 · Technical Definition
+
+Solubilisation in the small intestine is a mass-transfer step: a lipophilic molecule must leave its solid or oily phase and enter the aqueous lumen inside a mixed micelle before it can reach the enterocyte surface. In the fasted state the lumen contains a small volume of fluid, low bile salt concentration and little phospholipid. In the fed state, a lipid meal triggers cholecystokinin release, gallbladder contraction and pancreatic secretion, raising bile salts, phospholipids and lipase at the same time.
+
+Biopharmaceutics Classification System class II molecules are low-solubility, high-permeability, and class IV molecules are low in both; neither dissolves enough in fasted fluid to be absorbed at a useful fraction of the dose. Astaxanthin esters, coenzyme Q10 and ubiquinol, vitamins D3, K2 and E, lutein, phytoceramides and curcuminoids sit in this window, with aqueous solubility in the nanomolar to low micromolar range.
+
+## 02 · Arithmetic or Regulatory Mechanism
+
+Two media reproduce the two states. Fasted-state simulated intestinal fluid (FaSSIF, pH 6.5) contains about 3 mM sodium taurocholate and 0.75 mM phospholipid; fed-state fluid (FeSSIF, pH 5.0) contains about 15 mM bile salt and 3.75 mM phospholipid, a fivefold increase in the solubilising capacity. Micellar bioaccessibility is the ratio of the active recovered in the micellar fraction to the amount introduced, measured after centrifugation or filtration.
+
+| Condition | Bile salt / phospholipid | Micellar bioaccessibility (typical order) | Reading for a log P > 5 active |
+| --- | --- | --- | --- |
+| Fasted, FaSSIF pH 6.5 | ~3 mM / 0.75 mM | a few percent to ~10% | Most of the dose remains undissolved at the end of digestion |
+| Fed, FeSSIF pH 5.0 | ~15 mM / 3.75 mM | several-fold higher | Micelles carry the active; the absorbed fraction rises with the meal |
+| Fasted with a self-emulsifying system | Excipient lipids + surfactant | Elevated relative to the unformulated powder | The formulation, not the meal, supplies the colloidal phase |
+
+INFOGEST 2.0 (Brodkorb et al. 2019) harmonises the static protocol: oral phase at pH 7.0 for 2 minutes with salivary alpha-amylase, gastric phase at pH 3.0 for 2 hours with pepsin, intestinal phase at pH 7.0 for 2 hours with pancreatin and bile salts, all at 37 °C with defined enzyme activities. It returns a bioaccessibility percentage that can be compared between laboratories only when the protocol version, the enzyme activities and the bile salt concentration are stated.
+
+## 03 · Objective Verification Signals
+
+The verification compares the label instruction with the measured bioaccessibility and, where a fasted claim is made, with human pharmacokinetics in the fasted state.
+
+- The calculated log P and the aqueous solubility of the active at pH 6.5.
+- Micellar bioaccessibility reported for both FaSSIF and FeSSIF, as two figures, with the INFOGEST version and enzyme activities.
+- The posology: taken with a meal containing lipids, or without regard to food.
+- A self-emulsifying or lipo-micellar system named, with a fasted bioaccessibility value.
+- A human crossover in the fasted state where a fasted claim of absorption is printed.
+- The dose per serving against the dose studied with a lipid meal in a human trial.
+
+The [Bibliography & Citation Integrity Auditor](https://actaprobata.org/evidence-check/) classifies the human pharmacokinetic study cited for a bioavailability claim; the [Label & Stoichiometry Scanner](https://actaprobata.org/scan/)records the delivery format declared on the label.
+
+## 04 · Legitimate Exceptions & Boundaries
+
+Self-emulsifying systems are the principal legitimate exception. A SEDDS or SMEDDS pre-dissolves the lipophilic active in a mixture of lipids and surfactants that forms a fine emulsion on contact with aqueous fluid; a lipo-micellar solid dispersion achieves the same by dispersing the active in a lipid matrix. The proof is a fasted bioaccessibility value measured by INFOGEST and, ideally, a fasted human pharmacokinetic crossover against the unformulated active. A capsule declaring such a system, with the fasted data attached, is inside the boundary and is not read as an unformulated powder.
+
+The second legitimate case is the label itself. A conventional formula that instructs the user to take the dose with a meal containing lipids states the physical condition its delivery depends on. That instruction is consistent with the mechanism and removes the fasted mismatch; where the label omits it and the marketing asserts absorption without food, the claim and the physics disagree.
+
+A soft oil capsule is not automatically inside this exception. The oil vehicle supplies a lipid phase, which raises bioaccessibility only if the capsule releases it in the intestine and if digestion can generate micelles from it; the measured value, not the dosage form, settles the case. Equally, a high dose does not compensate for low solubility: doubling a dose that is 95% unabsorbed changes the unabsorbed mass, not the absorbed fraction.
+
+## 05 · Primary References
+
+- [Brodkorb et al. 2019, Nature Protocols 14:991–1014](https://doi.org/10.1038/s41596-019-0128-8) — INFOGEST static in vitro simulation of gastrointestinal food digestion, version 2.0.
+- [European Pharmacopoeia (EDQM)](https://www.edqm.eu/en/european-pharmacopoeia) — dissolution and lipid-based preparation chapters.
+- [PubMed](https://pubmed.ncbi.nlm.nih.gov/) — micellar bioaccessibility and simulated intestinal fluid literature.
+
+Pillar: [P4 · Formulation & Packaging Physics](https://actaprobata.org/pillars/formulation-physics/) · Neighbouring specifications: [AP-M25](https://actaprobata.org/specs/ap-m25/), [AP-M30](https://actaprobata.org/specs/ap-m30/),[AP-M32](https://actaprobata.org/specs/ap-m32/) · Tools: [Label & Stoichiometry Scanner](https://actaprobata.org/scan/),[Bibliography & Citation Integrity Auditor](https://actaprobata.org/evidence-check/).
+
+---
+
+# AP-M28 · Solid-State Chemical Incompatibilities (Micro-pH, Hygroscopicity, Redox & Maillard)
+
+Canonical URL: https://actaprobata.org/specs/ap-m28/
+
+AP-M28 · Pillar P4 · v1.0 · Published 2026-12-27
+
+# AP-M28 · Solid-State Chemical Incompatibilities (Micro-pH, Hygroscopicity, Redox & Maillard)
+
+A dry blend is not chemically inert. An acidic or alkaline micro-environment hydrolyses labile precursors, hygroscopic salts raise the water activity of the powder, reducing sugars react with amines by Maillard browning and free mineral salts catalyse the oxidation of ascorbic acid and polyphenols.
+
+## 01 · Technical Definition
+
+In a capsule the actives share one air space and one water pool. The water activity of the blend sets how much water is available for reaction; the micro-pH, measured on a 10% suspension of the powder, sets the rate of hydrolysis; trace metals and dissolved oxygen set the rate of oxidation. None of these variables appears on the label, and each is measurable on the finished powder.
+
+Four routes account for most observed potency loss in a dry multi-ingredient formula. They act simultaneously and often in the same capsule, which is why a stability study measures the finished blend rather than the ingredients separately.
+
+## 02 · Arithmetic or Regulatory Mechanism
+
+| Route | Driving variable | Documented pair | Observable marker |
+| --- | --- | --- | --- |
+| Hydrolysis by micro-pH | pH of a 10% suspension | NR chloride or beta-NMN in an alkaline/humid environment hydrolysing to nicotinamide; ascorbic acid (pH ~2.5) degrading methylcobalamin and 5-MTHF | Degradation product peak (nicotinamide, 5,10-methenyl) at HPLC |
+| Hygroscopicity and deliquescence | RH0, water activity aw | Choline bitartrate, magnesium chloride, polysaccharide-rich botanical extracts | Caking, yellowing, weight gain of the capsule, loss on drying above specification |
+| Maillard reaction | Reducing sugar + primary amine | Fruit powder or honey with glycine, taurine or an amino acid chelate | Brown colour, furosine or 5-HMF by HPLC, loss of the amino acid |
+| Metal-catalysed oxidation | Free metal ions + O2 | Unchelated iron or copper with ascorbic acid or a polyphenol extract | Yellow-brown discolouration, dehydroascorbic acid, quinone products |
+
+Reaction rate follows water activity approximately exponentially, so the step from aw 0.30 to 0.50 matters more than a few degrees of temperature. A hygroscopic salt absorbing water from a neighbour shifts the whole blend upward on that curve. The humidity conditions used for stability testing are fixed by ICH Q1A(R2): 25 °C / 60% RH in climatic zone II, 30 °C / 75% RH in zone IVb, and 40 °C / 75% RH for the accelerated condition.
+
+## 03 · Objective Verification Signals
+
+Signals are read from the formula, the specification of the capsule shell and the stability data; each pair listed in the table above is flagged when both members appear in one capsule.
+
+- Micro-pH of the finished powder, and the salt forms that determine it (free acid, hydrochloride, sodium salt).
+- Water activity, loss on drying and the humidity condition of the stability study.
+- Co-declaration of ascorbic acid with methylcobalamin, 5-MTHF or an NAD+ precursor in the same capsule.
+- Reducing sugar in the formula or the excipient list together with an amine or an amino acid.
+- Free, unchelated mineral salts declared next to ascorbic acid or a polyphenol extract.
+- A stability table with both members of the pair assayed from T0 to M+12 or M+24.
+
+The [COA PDF Inspector](https://actaprobata.org/coa-check/) reads the certificate for the degradation product and for the timepoints; the [Multi-Bottle Stack Auditor](https://actaprobata.org/audit/) lists the cumulative actives of a stack so that same-capsule pairs can be identified.
+
+## 04 · Legitimate Exceptions & Boundaries
+
+Galenic strategies exist and are documented. Low-moisture HPMC capsule shells, typically at a loss on drying of 1.5 to 2.5%, limit the initial water load; micro-encapsulation places a physical barrier around the sensitive active; buffered neutral forms (calcium ascorbate in place of ascorbic acid), chelated minerals in place of free salts and a 4A molecular-sieve desiccant each address one route. A formula that names the strategy and provides stability data from T0 to M+12 or M+24 is inside the boundary.
+
+Physical separation is the second legitimate answer: two actives with a documented incompatibility placed in separate blisters, sachets or capsules are not in the same micro-environment. A dual-chamber capsule or a two-tablet regimen resolves the pairing at the cost of complexity, and the resolution is visible on the label.
+
+The specification does not declare a blend invalid because it contains a reactive pair. It records that the pair is reactive and asks for the assay that shows how much of each member survives to the dated period. Where the assay exists and passes, the incompatibility is a controlled property; where the certificate measures only T0, the question is open.
+
+## 05 · Primary References
+
+- [ICH Q1A(R2)](https://database.ich.org/sites/default/files/Q1A%28R2%29%20Guideline.pdf) — Stability Testing of New Drug Substances and Products.
+- [ICH quality guidelines](https://www.ich.org/page/quality-guidelines) — Q3C residual solvents and related chapters.
+- [European Pharmacopoeia (EDQM)](https://www.edqm.eu/en/european-pharmacopoeia) — loss on drying, water activity and oral dosage forms.
+
+Pillar: [P4 · Formulation & Packaging Physics](https://actaprobata.org/pillars/formulation-physics/) · Neighbouring specifications: [AP-M25](https://actaprobata.org/specs/ap-m25/), [AP-M29](https://actaprobata.org/specs/ap-m29/),[AP-M31](https://actaprobata.org/specs/ap-m31/) · Tools: [COA PDF Inspector](https://actaprobata.org/coa-check/),[Multi-Bottle Stack Auditor](https://actaprobata.org/audit/).
+
+---
+
+# AP-M29 · Probiotic Viability Claims ("CFU at Time of Manufacture") & Missing Strain Designations
+
+Canonical URL: https://actaprobata.org/specs/ap-m29/
+
+AP-M29 · Pillar P4 · v1.0 · Published 2026-12-27
+
+# AP-M29 · Probiotic Viability Claims ("CFU at Time of Manufacture") & Missing Strain Designations
+
+Viable counts of probiotic bacteria fall logarithmically with water activity, temperature and oxygen. A label that states colony-forming units "at time of manufacture" can sit below the studied dose before the expiry date, and a genus and species without a strain designation does not identify the strain the evidence tested.
+
+## 01 · Technical Definition
+
+A colony-forming unit is a count of living cells able to divide on a specific medium under specific conditions. It is a property of a sample at a moment, not of a product over a shelf life. Loss of viability follows first-order kinetics, so a count falls by a constant proportion per unit time: at a given decimal reduction rate, each month costs the same number of log units whatever the starting count.
+
+Water activity and temperature set the rate. A powder at aw 0.15 loses viability far more slowly than one at 0.30, and a few degrees of storage temperature change the rate by a factor of two to three per 10 °C. The consequence is arithmetic: a product that loses one log unit over eighteen months still carries ten billion of an initial hundred billion, while a product that loses two log units carries one billion.
+
+## 02 · Arithmetic or Regulatory Mechanism
+
+Two label quantities have to be read together: the count and the time basis. The table converts a stated basis into a guarantee at the dated period for three loss rates.
+
+| Stated basis | Loss over 18 months | Count at expiry | Reading against a 10 billion clinical dose |
+| --- | --- | --- | --- |
+| 50 billion at manufacture | 1 log | 5 billion | Below the studied dose |
+| 50 billion at manufacture | 2 log | 0.5 billion | One twentieth of the studied dose |
+| 50 billion at manufacture | 3 log | 0.05 billion | Below any published clinical dose |
+| 10 billion guaranteed to expiry | Any | 10 billion | At the studied dose by construction |
+
+Three reference texts organise the claim. USP  Probiotic Tests defines the enumeration and identification procedures for probiotic articles. The FAO/WHO working group and the ISAPP consensus statements recommend that viability be guaranteed through the end of shelf life and that the strain be designated with genus, species and strain, because effects are strain-specific; a study on Lacticaseibacillus rhamnosus GG is evidence for strain GG, not for Lacticaseibacillus rhamnosus in general. ISO 19344 | IDF 232 defines enumeration by flow cytometry in active fluorescent units (AFU).
+
+AFU and CFU are not interchangeable one-to-one. Flow cytometry counts cells with an intact membrane and metabolic activity, including viable but non-culturable cells that do not form colonies on a plate, so an AFU figure generally sits above the CFU figure from the same sample. A label that prints AFU where the clinical dose was expressed in CFU has changed the unit without saying so.
+
+## 03 · Objective Verification Signals
+
+Four pieces of printed information settle the claim: the time basis of the count, the strain designation, the counting method and the storage condition.
+
+- The words used next to the count: "at time of manufacture" against "guaranteed through expiry".
+- A three-part taxonomic designation (genus, species, strain) for each organism, and the strain-specific reference cited.
+- The method: plate count in CFU, or flow cytometry in AFU under ISO 19344 | IDF 232.
+- The storage condition and the stability data behind the expiry count.
+- A reference standard cited on the specification sheet (USP , FAO/WHO, ISAPP).
+
+The [COA PDF Inspector](https://actaprobata.org/coa-check/) checks whether the certificate reports a count at release only; the [Bibliography & Citation Integrity Auditor](https://actaprobata.org/evidence-check/) classifies the study cited for a strain-specific effect, including whether it studied the strain designated on the label.
+
+## 04 · Legitimate Exceptions & Boundaries
+
+A technological overage at manufacture is legitimate when it exists to guarantee the labelled count at the end of the shelf life. The legitimate case has two attached elements: the label states the guaranteed count at expiry or the expiry date carries the guaranteed count, and a stability study shows the count at the last timepoint. An overage without that study is an undisclosed assumption about loss rate.
+
+Inactivated postbiotics are the second legitimate case. Cells that are no longer viable, or their cell-wall fractions, are sold as postbiotics and have their own evidence base; they are labelled in inactivated cells or total fluorescent units (TFU) and described as non-viable. That is a different product from a live probiotic and is read on its own label terms.
+
+The boundary is the unit and the time basis. A product with 30 billion CFU at manufacture and twelve months to expiry is not accused; it is read with the count scaled to the month of use. A product printed in AFU while the cited trial used CFU is asked for the plate count on the same lot. Where both figures exist on the certificate, the comparison is arithmetic and settles the question.
+
+## 05 · Primary References
+
+- [USP  Probiotic Tests](https://doi.usp.org/USPNF/USPNF_M11076_03_01.html) — enumeration and identification of probiotic articles.
+- [ISO 19344 | IDF 232](https://www.iso.org/standard/64658.html) — lactic acid bacteria by flow cytometry (AFU).
+- [ISAPP](https://isappscience.org/) — consensus statements on probiotics, strain specificity and AFU counting.
+- [FAO / WHO](https://www.fao.org/) — guidelines on probiotic evaluation in food.
+
+Pillar: [P4 · Formulation & Packaging Physics](https://actaprobata.org/pillars/formulation-physics/) · Neighbouring specifications: [AP-M28](https://actaprobata.org/specs/ap-m28/), [AP-M31](https://actaprobata.org/specs/ap-m31/),[AP-M32](https://actaprobata.org/specs/ap-m32/) · Tools: [COA PDF Inspector](https://actaprobata.org/coa-check/),[Bibliography & Citation Integrity Auditor](https://actaprobata.org/evidence-check/).
+
+---
+
+# AP-M30 · Unreported Lipid Oxidation in Omega-3 & Marine Oils (PV, p-AV & TOTOX)
+
+Canonical URL: https://actaprobata.org/specs/ap-m30/
+
+AP-M30 · Pillar P4 · v1.0 · Published 2026-12-27
+
+# AP-M30 · Unreported Lipid Oxidation in Omega-3 & Marine Oils (PV, p-AV & TOTOX)
+
+TOTOX equals twice the peroxide value plus the p-anisidine value. The GOED Voluntary Monograph sets maxima of 5.0 meq O2/kg for PV, 20.0 for p-AV and 26.0 for TOTOX, and the p-anisidine test is analytically invalid on flavoured and naturally pigmented oils because aldehydes and pigments absorb at 350 nm.
+
+## 01 · Technical Definition
+
+A marine oil rich in eicosapentaenoic acid (EPA) and docosahexaenoic acid (DHA) oxidises in two stages that are measured by two different tests. Peroxide value (PV) titrates the hydroperoxides formed in the first stage and is expressed in milliequivalents of active oxygen per kilogram of oil. The p-anisidine value (p-AV) measures the secondary products, aldehydes of the 2-alkenal and 2,4-alkadienal type, by their reaction with p-anisidine and the absorbance of the resulting chromophore at 350 nm.
+
+The total oxidation value combines the two on a single scale: TOTOX = 2 x PV + p-AV. The factor two weights the primary hydroperoxides, because each peroxide group generates two carbonyl fragments as the chain breaks down. The formula applies to one sample at one timepoint; a PV and a p-AV measured on different batches or different dates cannot be combined into a TOTOX figure.
+
+## 02 · Arithmetic or Regulatory Mechanism
+
+The GOED Voluntary Monograph, the voluntary quality standard for EPA and DHA oils in triglyceride or ethyl ester form, fixes three separate maxima. The combined figure does not replace the two individual requirements.
+
+| Parameter | GOED Voluntary Monograph | European Pharmacopoeia, omega-3 rich fish oil monograph | Method |
+| --- | --- | --- | --- |
+| Peroxide value (PV) | &le; 5.0 meq O2/kg | &le; 10.0 meq O2/kg | AOCS Cd 8b-90 / Ph. Eur. 2.5.5 |
+| p-Anisidine value (p-AV) | &le; 20.0 | &le; 20.0 | AOCS Cd 18-90 / Ph. Eur. 2.5.36 |
+| TOTOX (2 x PV + p-AV) | &le; 26.0 | &le; 30.0 | Calculated from the same sample |
+
+Two worked readings follow from the arithmetic. An oil with PV 2.0 and p-AV 4.0 gives TOTOX 8.0 and meets every limit. An oil with PV 6.0 and p-AV 8.0 gives TOTOX 20.0, below the 26.0 combined maximum, while its PV of 6.0 exceeds the separate 5.0 maximum: the aggregate can look compliant when a component is not.
+
+The European Pharmacopoeia sets wider limits for the omega-3 rich fish oil monograph than the voluntary monograph. A certificate that cites the pharmacopoeial monograph is compliant with that monograph; a marketing claim of freshness without a stated reference cannot be compared with either scale.
+
+## 03 · Objective Verification Signals
+
+Four figures on a certificate of analysis settle the question: PV with its method, p-AV with its method, the TOTOX computed from them and the matrix to which the certificate applies.
+
+- PV in meq O2/kg with the method named (AOCS Cd 8b-90 or Ph. Eur. 2.5.5).
+- p-AV with the method named (AOCS Cd 18-90 or Ph. Eur. 2.5.36), measured on the same sample and date.
+- TOTOX computed as 2 x PV + p-AV, with both components readable.
+- Flavour or pigment declared on the label (lemon, orange, rosemary, krill, salmon, astaxanthin).
+- Batch number, analysis date and the dated period of the pack.
+
+The [COA PDF Inspector](https://actaprobata.org/coa-check/) reads the certificate fields and the batch traceability; the[Bibliography & Citation Integrity Auditor](https://actaprobata.org/evidence-check/) classifies any study cited for a freshness or stability claim.
+
+## 04 · Legitimate Exceptions & Boundaries
+
+The critical analytical boundary concerns flavoured and naturally pigmented oils. The p-anisidine test reads absorbance at 350 nm, where aromatic aldehydes from a citrus or herb flavour and pigments such as astaxanthin also absorb. On an oil flavoured with lemon, orange or rosemary, or on krill oil, salmon oil or any oil coloured with astaxanthin, the measured p-AV and the TOTOX computed from it are falsely high; the GOED monograph states that the p-AV and TOTOX requirements do not apply to flavoured oils. A high p-AV on such a matrix is therefore not evidence of oxidation.
+
+For those matrices oxidation is controlled on the base oil before flavouring or colouring, and the certificate reports the PV, p-AV and TOTOX of the unflavoured oil that went into the batch. Where the base oil is not available, the oxidation state is read from PV combined with a headspace gas-chromatographic analysis of volatile secondary products, such as propanal, hexanal and 2,4-heptadienal, which are separated from the pigment.
+
+A monograph limit is a second boundary. An oil that meets the European Pharmacopoeia monograph for omega-3 rich fish oil is compliant with that monograph even where the voluntary maxima are tighter; the report is read against the reference it cites. The boundary is crossed when a certificate claims compliance without naming the reference, or when the reference is the voluntary monograph and the reported PV exceeds it.
+
+## 05 · Primary References
+
+- [GOED Voluntary Monograph](https://goedomega3.com/goed-monograph) — oxidation maxima, methods and the flavoured oil note.
+- [GOED Technical Guidance Documents](https://goedomega3.com/storage/app/media/technical%20reports/Technical%20Guidance%20Documents/TGD%202026%2007%2016.pdf) — calculation of TOTOX for flavoured oils.
+- [European Pharmacopoeia (EDQM)](https://www.edqm.eu/en/european-pharmacopoeia) — methods 2.5.5 (peroxide value) and 2.5.36 (anisidine value) and fish oil monographs.
+- [AOCS](https://www.aocs.org/) — official methods Cd 8b-90 and Cd 18-90.
+
+Pillar: [P4 · Formulation & Packaging Physics](https://actaprobata.org/pillars/formulation-physics/) · Neighbouring specifications: [AP-M27](https://actaprobata.org/specs/ap-m27/), [AP-M28](https://actaprobata.org/specs/ap-m28/),[AP-M31](https://actaprobata.org/specs/ap-m31/) · Tools: [COA PDF Inspector](https://actaprobata.org/coa-check/),[Bibliography & Citation Integrity Auditor](https://actaprobata.org/evidence-check/).
+
+---
+
+# AP-M31 · High-WVTR Packaging, Multi-Layer "Kraft" Greenwashing & 40 °C Supply-Chain Thermal Abuse
+
+Canonical URL: https://actaprobata.org/specs/ap-m31/
+
+AP-M31 · Pillar P4 · v1.0 · Published 2026-12-27
+
+# AP-M31 · High-WVTR Packaging, Multi-Layer "Kraft" Greenwashing & 40 °C Supply-Chain Thermal Abuse
+
+Water vapour transmission rate at 38 °C and 90% RH separates a near-zero barrier from a bare polylactic acid film at 10 to 100 g/m²/day. A multilayer kraft laminate keeps moisture out and is not recyclable in the paper stream under Regulation (EU) 2025/40, and a 40 °C warehouse multiplies degradation rate by three to five.
+
+## 01 · Technical Definition
+
+Water vapour transmission rate (WVTR) is the mass of water crossing a unit area of film per day at a stated temperature and relative humidity, expressed in g·m⁻²·day⁻¹. It is an intrinsic property of the layer structure and thickness, quoted for aluminium, glass, polyethylene, paper and polylactic acid (PLA) under the same test standard. Recyclability is a separate property defined by the material stream a container can enter, not by its barrier performance.
+
+A multilayer laminate and a monolithic material differ in both. A kraft paper sachet with a polyethylene and aluminium layer has low WVTR and is not a paper product at the end of life, because the layers cannot be separated in a standard paper pulper. A mono-material aluminium tube has near-zero WVTR and can be recycled in the aluminium stream when its label and closure are separable.
+
+## 02 · Arithmetic or Regulatory Mechanism
+
+| Construct | WVTR at 38 °C / 90% RH | Recyclability, EU stream | Consequence for a hygroscopic active |
+| --- | --- | --- | --- |
+| Monolithic aluminium, sealed glass vial, Alu-Alu blister | ≈ 0 | High in mono-material streams (aluminium, glass) | Water ingress set by the seal and the closure, not by the wall |
+| Laminated kraft + PE + aluminium sachet | Low | Not recyclable in the standard paper stream; multilayer inseparable under PPWR design criteria | Barrier holds; the paper claim does not |
+| Bare PLA (compostable), thin PET, thin HDPE | 10 to 100+ g·m⁻²·day⁻¹ | Depends on thickness and stream; PLA limited in mechanical recycling | Desiccant saturated within weeks; caking and hydrolysis |
+
+The desiccant budget is arithmetic. A sachet of 0.01 m² with a WVTR of 20 g·m⁻²·day⁻¹ admits 0.2 g of water per day, about 72 g over twelve months; a one-gram silica gel cartridge holds roughly 0.2 g before it is spent. The calculation returns a saturated desiccant in a few weeks, whatever the desiccant label says.
+
+The regulatory frame is Regulation (EU) 2025/40, the Packaging and Packaging Waste Regulation (PPWR), adopted on 19 December 2024 and published in the Official Journal on 22 January 2025. It entered into force on 11 February 2025 and applies generally from 12 August 2026, including the per- and polyfluoroalkyl substance limits for food-contact packaging. Harmonised labelling applies from 12 August 2028, and the first design-for-recycling and recycled-content thresholds apply from 1 January 2030.
+
+Thermal exposure in transit completes the picture. ICH Q1A(R2) defines climatic zone II at 25 °C / 60% RH, zone IVb at 30 °C / 75% RH and an accelerated condition at 40 °C / 75% RH. With a Q10 of 2 to 3, an unairconditioned warehouse at 40 °C instead of 25 °C multiplies the rate of hydrolysis and oxidation by roughly three to five.
+
+## 03 · Objective Verification Signals
+
+Each signal is printed on the pack, on the converter data sheet or on the certificate, and each is checkable without opening the container.
+
+- The material of the primary container and its WVTR in g·m⁻²·day⁻¹ at 38 °C and 90% RH, with the test standard (ASTM E96 or ISO 15106).
+- The layer structure of a laminated sachet, if laminated, and the stream its design allows.
+- Desiccant present, with mass, and the WVTR times surface area calculation behind it.
+- The storage condition printed on the label and the ICH Q1A(R2) zone it corresponds to.
+- Recycled content, mono-material construction, and a separable label or closure.
+
+The [Label & Stoichiometry Scanner](https://actaprobata.org/scan/) records the delivery claim; the[COA PDF Inspector](https://actaprobata.org/coa-check/) checks whether the stability data was produced at the storage condition the label states.
+
+## 04 · Legitimate Exceptions & Boundaries
+
+A recyclable mono-material high barrier reconciles both properties and is the reference case. Amber glass or a mono-aluminium tube or cartridge, with a label removable in the stream and a closure of the same material, combines a WVTR near zero with conformity to the 2030 PPWR design thresholds. The claim is verifiable from the material specification and the label specification.
+
+The second legitimate case is an honest laminate. A multilayer sachet that names its barrier layer, reports its WVTR and states the take-back or energy-recovery route it relies on is a disclosed engineering choice. It is read as what it is. The boundary is crossed when the same sachet is sold as eco-responsible on the strength of the kraft paper in its outermost layer, which cannot be separated from the polyethylene and aluminium it is bonded to.
+
+The specification does not rank packaging as good or bad. It compares three measurable quantities: transmission rate, water absorbed over the shelf life and the material stream the pack actually enters. A paper look is not a recyclability property, and an aluminium barrier is not a defect.
+
+## 05 · Primary References
+
+- [Regulation (EU) 2025/40](https://eur-lex.europa.eu/eli/reg/2025/40/oj) — Packaging and Packaging Waste Regulation (PPWR).
+- [ICH Q1A(R2)](https://database.ich.org/sites/default/files/Q1A%28R2%29%20Guideline.pdf) — Stability Testing of New Drug Substances and Products, climatic zones.
+- [European Pharmacopoeia (EDQM)](https://www.edqm.eu/en/european-pharmacopoeia) — container and closure materials.
+
+Pillar: [P4 · Formulation & Packaging Physics](https://actaprobata.org/pillars/formulation-physics/) · Neighbouring specifications: [AP-M29](https://actaprobata.org/specs/ap-m29/), [AP-M30](https://actaprobata.org/specs/ap-m30/),[AP-M32](https://actaprobata.org/specs/ap-m32/) · Tools: [Label & Stoichiometry Scanner](https://actaprobata.org/scan/),[COA PDF Inspector](https://actaprobata.org/coa-check/).
+
+---
+
+# AP-M32 · UV Photodegradation in Clear Containers & Missing Real-Time Stability (T0 vs. M+12/M+24)
+
+Canonical URL: https://actaprobata.org/specs/ap-m32/
+
+AP-M32 · Pillar P4 · v1.0 · Published 2026-12-27
+
+# AP-M32 · UV Photodegradation in Clear Containers & Missing Real-Time Stability (T0 vs. M+12/M+24)
+
+ICH Q1B requires a cumulative exposure of at least 1.2 million lux hours of visible light and at least 200 Wh/m² of near-UV energy. A single release assay at T0 does not show that a photolabile active stays within specification at 12 or 24 months, and a clear container states a protection claim that is measured, not asserted.
+
+## 01 · Technical Definition
+
+Photodegradation is a chemical reaction driven by absorbed photons. The energy of near-UV light between 320 and 400 nm is sufficient to break bonds in conjugated systems: the isoalloxazine ring of riboflavin, the polyene chain of retinol and carotenoids, the double bonds of the K2 side chain, the pteridine ring of folates. The rate depends on the emission spectrum of the container, the illuminated surface area and the duration.
+
+Container colour is therefore a functional specification. Amber glass filters below roughly 450 nm; clear PET and clear glass transmit most of the near-UV and visible range. Whether a clear container is acceptable is decided by an exposure test on the packaged product, not by the appearance of the bottle.
+
+## 02 · Arithmetic or Regulatory Mechanism
+
+ICH Q1B defines the confirmatory light exposure for a photostability study. Both thresholds must be reached on the same sample, alongside a dark control kept in the same chamber.
+
+| Parameter | ICH Q1B confirmatory threshold | Reading |
+| --- | --- | --- |
+| Visible light, 400 to 800 nm | &ge; 1.2 million lux hours | Cumulative exposure, both options of the guideline |
+| Near-UV energy, 320 to 400 nm | &ge; 200 Wh/m² | Integrated irradiance, measured with a calibrated radiometer |
+| Control | Dark control, same chamber | Separates light degradation from thermal degradation |
+| Stability timepoints | T0, M+3, M+6, M+12, M+24 | ICH Q1A(R2) long-term condition, real time |
+
+A release assay at T0 measures the content of a batch on the day it is released. It does not bound the content twelve or twenty-four months later, because loss over time depends on the container, the storage condition and the degradation pathway. ICH Q1A(R2) asks for a stability protocol with timepoints at the long-term storage condition of the declared climatic zone, and the accelerated condition gives a first indication of the shelf life.
+
+The actives concerned by this risk are a defined list: riboflavin (B2), retinol, vitamin D3, folates (5-MTHF and folic acid), carotenoids including astaxanthin and lutein, ubiquinol and coenzyme Q10, and vitamin K2 as MK-7, which isomerises from the all-trans to cis forms under light. Each is routinely sold in a clear PET or clear glass container.
+
+## 03 · Objective Verification Signals
+
+Two documents are needed: the container specification and the stability file. Both are requested from the manufacturer or published with the product.
+
+- Container colour, its light transmission curve, and whether a secondary opaque carton is supplied.
+- An ICH Q1B result with the lux hours, the Wh/m², the dark control and the assay at the end of exposure.
+- A stability table listing timepoints, temperature and relative humidity (ICH Q1A(R2)).
+- Isomer ratio after exposure where the active is stereospecific (all-trans MK-7 against cis forms).
+- The dated period printed on the pack and the last timepoint of the stability study.
+
+The [COA PDF Inspector](https://actaprobata.org/coa-check/) reads the assay date and the batch identity; the[Bibliography & Citation Integrity Auditor](https://actaprobata.org/evidence-check/) classifies any study cited for a stability or photostability claim.
+
+## 04 · Legitimate Exceptions & Boundaries
+
+A clear container is defensible when it is protected. If the bottle sits inside an opaque carton that is kept until use and carries the storage instruction, the package presented to light is the carton, and ICH Q1B data produced on the cartoned form applies. The condition is that the outer carton is part of the pack and stays with the product; a carton used for transport and discarded at retail does not protect anything.
+
+Inorganic mineral powders are the second legitimate case. Calcium carbonate, magnesium oxide, zinc oxide and similar salts do not absorb in the near-UV range and show photostable behaviour under ICH Q1B conditions; a real stability file supports the clear container for those actives.
+
+The specification does not require amber glass for every formula. It asks which measurement supports the protection claim: an ICH Q1B result on the packaged product, a stability file to the dated period, or nothing. Where a photolabile active is sold in a clear container with neither, the protection is a design assumption, and the arithmetic of loss over twenty-four months is unmeasured.
+
+## 05 · Primary References
+
+- [ICH Q1B](https://ich.org/guidelines/q1b/) — Photostability Testing of New Drug Substances and Products.
+- [ICH Q1A(R2)](https://database.ich.org/sites/default/files/Q1A%28R2%29%20Guideline.pdf) — Stability Testing of New Drug Substances and Products.
+- [European Pharmacopoeia (EDQM)](https://www.edqm.eu/en/european-pharmacopoeia) — container light transmission and photostability chapters.
+
+Pillar: [P4 · Formulation & Packaging Physics](https://actaprobata.org/pillars/formulation-physics/) · Neighbouring specifications: [AP-M27](https://actaprobata.org/specs/ap-m27/), [AP-M31](https://actaprobata.org/specs/ap-m31/),[AP-M30](https://actaprobata.org/specs/ap-m30/) · Tools: [COA PDF Inspector](https://actaprobata.org/coa-check/),[Bibliography & Citation Integrity Auditor](https://actaprobata.org/evidence-check/).
 

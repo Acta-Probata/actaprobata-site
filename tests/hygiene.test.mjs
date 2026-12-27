@@ -19,9 +19,11 @@ function walk(dir, files = []) {
 
 test('CSP meta: strict self policy with wasm-unsafe-eval and no third-party origin', () => {
   const layout = read('src/layouts/BaseLayout.astro');
-  const match = layout.match(/http-equiv="Content-Security-Policy"[\s\S]*?content="([^"]+)"/);
-  assert.ok(match, 'CSP meta tag missing in BaseLayout.astro');
+  const match = layout.match(/const CSP_BASE =\s*\n?\s*"([^"]+)"/);
+  assert.ok(match, 'CSP_BASE constant missing in BaseLayout.astro');
   const policy = match[1];
+  assert.ok(layout.includes('content={CSP}'), 'the meta tag must render the computed CSP');
+  assert.ok(layout.includes('cspConnectExtra = \'\''), 'cspConnectExtra must default to empty');
   assert.match(policy, /default-src 'self'/);
   assert.match(policy, /script-src 'self' 'wasm-unsafe-eval'/);
   assert.ok(!/unsafe-inline/.test(policy.split('script-src')[1]?.split(';')[0] ?? ''), 'script-src must not allow unsafe-inline');
@@ -48,29 +50,28 @@ test('taxonomy hygiene: no page still announces six published specifications', (
   const root = read('src/pages/index.astro');
   assert.ok(!/six specifications|6 published|six published/i.test(root));
   const llms = read('public/llms.txt');
-  assert.ok(llms.includes('24 published'));
+  assert.ok(llms.includes('32 published'));
   assert.ok(!/six published specifications|AP-M01 to AP-M06/.test(llms));
 
   const dataset = JSON.parse(read('public/data/ap-taxonomy-v1.0.json'));
-  assert.equal(dataset.specifications.length, 24);
-  assert.equal(dataset.count, 24);
+  assert.equal(dataset.specifications.length, 32);
+  assert.equal(dataset.count, 32);
   assert.equal(dataset.identifiers_total, 42);
   const api = JSON.parse(read('public/api/v1/taxonomy.json'));
-  assert.equal(api.specifications.length, 24);
+  assert.equal(api.specifications.length, 32);
   assert.equal(api.map.length, 42);
 });
 
 test('scan: scheduled identifiers link to their pillar, never to a missing /specs/ page', () => {
-  assert.deepEqual(Object.keys(SCHEDULED_PILLARS).sort(), ['AP-M25', 'AP-M33', 'AP-M36']);
-  assert.equal(SCHEDULED_PILLARS['AP-M25'].href, '/pillars/formulation-physics/');
+  assert.deepEqual(Object.keys(SCHEDULED_PILLARS).sort(), ['AP-M33', 'AP-M36']);
   assert.equal(SCHEDULED_PILLARS['AP-M33'].href, '/pillars/regulatory/');
   assert.equal(SCHEDULED_PILLARS['AP-M36'].href, '/pillars/regulatory/');
 
   const page = read('src/pages/scan.astro');
   assert.match(page, /Scheduled · see Pillar/);
-  assert.ok(page.includes('/pillars/formulation-physics/'));
   assert.ok(page.includes('/pillars/regulatory/'));
-  for (const dead of ['/specs/ap-m25/', '/specs/ap-m33/', '/specs/ap-m36/']) {
+  assert.ok(page.includes('/specs/ap-m25/'), 'AP-M25 is published and must link to its page');
+  for (const dead of ['/specs/ap-m33/', '/specs/ap-m36/']) {
     assert.ok(!page.includes(dead), `dead scheduled link present: ${dead}`);
   }
   for (const dead of ['AP-M18', 'AP-M38', 'AP-M42']) {

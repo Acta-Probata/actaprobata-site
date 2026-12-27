@@ -1,0 +1,177 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const path = '/specs/ap-m25/';
+const title = 'AP-M25 · Unverified "Dry Liposomal" Powders Without Vesicle Characterization (TEM/DLS/EE%) | Acta Probata';
+const description =
+  'AP-M25 sets the four analytical proofs of a liposomal or proliposomal system: Z-average and PDI by DLS, zeta potential, bilayer morphology by cryo-TEM and encapsulation efficiency against the free fraction.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Taxonomy', href: '/taxonomy/' },
+  { name: 'AP-M25', href: '/specs/ap-m25/' },
+];
+
+const articleNode = {
+  '@type': 'TechArticle',
+  '@id': 'https://actaprobata.org/specs/ap-m25/#article',
+  headline: 'AP-M25 · Unverified "Dry Liposomal" Powders Without Vesicle Characterization (TEM/DLS/EE%)',
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-27',
+  dateModified: '2026-12-27',
+  author: { '@id': 'https://actaprobata.org/#organization' },
+  publisher: { '@id': 'https://actaprobata.org/#organization' },
+  mainEntityOfPage: 'https://actaprobata.org/specs/ap-m25/',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  isPartOf: { '@id': 'https://actaprobata.org/pillars/formulation-physics/#collection' },
+};
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={[articleNode]}>
+  <p class="kicker">AP-M25 · Pillar P4 · v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
+  <h1>AP-M25 · Unverified "Dry Liposomal" Powders Without Vesicle Characterization (TEM/DLS/EE%)</h1>
+  <p class="lede">
+    A phospholipid powder mixed dry with an active is a two-component blend, not a liposome. A liposomal claim is
+    verifiable only when a reconstituted dispersion reports a Z-average diameter, a PDI below 0.30, a zeta potential,
+    a bilayer image by cryo-TEM and an encapsulation efficiency measured against the free fraction.
+  </p>
+
+  <section id="definition">
+    <h2>01 · Technical Definition</h2>
+    <p>
+      A liposome is a closed phospholipid bilayer enclosing an aqueous compartment. The bilayer forms because
+      amphiphilic phospholipids, such as phosphatidylcholine from sunflower or egg lecithin, lower their free energy in
+      water by orienting their acyl chains inward and their head groups toward the aqueous phase. A dry lecithin
+      powder and a dry active substance placed in the same capsule have no water between the chains and therefore no
+      bilayer: the mixture is a blend of two powders.
+    </p>
+    <p>
+      Forming vesicles requires hydration energy as well as mechanical or thermal work (high-pressure homogenisation,
+      extrusion, sonication), and loading an active at useful efficiency usually requires a transmembrane gradient or
+      an solubilisation step. Drying the resulting dispersion, by spray-drying or freeze-drying, adds a second stress:
+      ice crystals and the loss of the hydration shell rupture the bilayer unless a disaccharide cryoprotectant
+      (trehalose, sucrose) replaces water at the head groups. An atomised powder described as liposomal without a
+      cryoprotectant statement has lost the structure the claim depends on.
+    </p>
+  </section>
+
+  <section id="mechanism">
+    <h2>02 · Arithmetic or Regulatory Mechanism</h2>
+    <p>
+      Four measurements establish whether a vesicular system exists. Each has an acceptance window and a specific
+      failure reading; a certificate that omits one leaves the corresponding property unmeasured rather than proven.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Proof</th>
+            <th>Method</th>
+            <th>Reported quantity</th>
+            <th>Reading when absent</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Vesicle size</td>
+            <td>Dynamic light scattering, ISO 22412</td>
+            <td class="mono">Z-average diameter, nm</td>
+            <td>No size distribution: a powder cannot be sized until it is reconstituted in a stated medium</td>
+          </tr>
+          <tr>
+            <td>Size uniformity</td>
+            <td>Dynamic light scattering</td>
+            <td class="mono">PDI &lt; 0.30</td>
+            <td>A PDI above 0.30 points to aggregates and mixed populations rather than a vesicle population</td>
+          </tr>
+          <tr>
+            <td>Surface charge</td>
+            <td>Electrophoretic light scattering</td>
+            <td class="mono">Zeta potential, mV, with pH and ionic strength</td>
+            <td>No electrostatic stabilisation figure; charge also depends on the dispersion medium</td>
+          </tr>
+          <tr>
+            <td>Bilayer morphology</td>
+            <td>Cryo-TEM or negative-stain TEM</td>
+            <td>Membrane image with a scale bar</td>
+            <td>An amorphous mass or a smear does not demonstrate a closed bilayer</td>
+          </tr>
+          <tr>
+            <td>Encapsulation</td>
+            <td>Ultrafiltration or dialysis separating free and encapsulated fractions</td>
+            <td class="mono">EE% = (total - free) / total x 100</td>
+            <td>A total assay measures the sum of both fractions and says nothing about loading</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      The encapsulation efficiency is an arithmetic ratio, not a qualitative adjective. A powder carrying 100 mg of an
+      active per serving, of which ultrafiltration recovers 20 mg in the free filtrate and 80 mg in the retentate,
+      reads EE = (100 - 20) / 100 = 80%. The same powder measured only by a total assay reports 100 mg and hides
+      whether any of it sits inside a bilayer. Reporting EE without the separation method and the molecular-weight
+      cut-off of the filter leaves the figure unverifiable.
+    </p>
+  </section>
+
+  <section id="signals">
+    <h2>03 · Objective Verification Signals</h2>
+    <p>
+      The verification is documentary: the four proofs must be attached to the finished lot, produced by an
+      accredited laboratory, with the medium and temperature of the measurement stated.
+    </p>
+    <ul>
+      <li>A Z-average diameter in nanometres and a PDI with the dispersing medium, its pH and its ionic strength.</li>
+      <li>A zeta potential in millivolts measured in the same medium, not in water when the product is an oil dispersion.</li>
+      <li>A cryo-TEM or TEM image carrying a scale bar and the sample preparation protocol.</li>
+      <li>An encapsulation efficiency with the separation method (ultrafiltration membrane cut-off or dialysis tubing) and
+        both fractions quantified.</li>
+      <li>The cryoprotectant named (trehalose, sucrose) and its mass share in the dried powder.</li>
+      <li>Batch number on the report matching the batch number on the pack, with the analysis date.</li>
+    </ul>
+    <p>
+      The <a href="/coa-check/">COA PDF Inspector</a> reads the certificate for these fields and for the batch
+      traceability; the <a href="/scan/">Label &amp; Stoichiometry Scanner</a> records the delivery claim printed on the
+      label so that it can be compared with the analytical proof supplied.
+    </p>
+  </section>
+
+  <section id="exceptions">
+    <h2>04 · Legitimate Exceptions &amp; Boundaries</h2>
+    <p>
+      Two families of dry products carry a defensible lipid claim. Proliposomes are dry powders of phospholipids and
+      cryoprotectants designed to self-assemble into vesicles on contact with an aqueous medium; their proof is DLS and
+      cryo-TEM performed after hydration in simulated gastric and intestinal fluid, at the pH of use. A proliposome
+      certificate therefore reports a Z-average and an EE after reconstitution, not before.
+    </p>
+    <p>
+      Phytosomes and lipid dispersions are a second family. A phytosome is a phospholipid complex with a botanical
+      marker, and a lipid dispersion is an oil- or surfactant-based formulation; neither is a vesicle by definition, and
+      both are characterised on their own terms. Where a human pharmacokinetic crossover against the unformulated form
+      exists, the claim rests on the measured exposure rather than on the name of the technology.
+    </p>
+    <p>
+      The specification does not exclude lipid-based delivery. It requires that the property invoked, vesicle size,
+      bilayer structure or encapsulation, be measured on the material that is sold, in the medium in which it is taken.
+      A specification sheet that reports a vesicle size for a research dispersion and applies it to a different
+      finished powder is a boundary case: the measured material and the sold material have to be the same batch.
+    </p>
+  </section>
+
+  <section id="references">
+    <h2>05 · Primary References</h2>
+    <ul>
+      <li><a href="https://www.fda.gov/media/70837/download">FDA guidance — Liposome Drug Products</a>, chemistry, manufacturing and controls documentation.</li>
+      <li><a href="https://www.iso.org/standard/65410.html">ISO 22412:2017</a> — Particle size analysis: Dynamic light scattering.</li>
+      <li><a href="https://www.edqm.eu/en/european-pharmacopoeia">European Pharmacopoeia (EDQM)</a> — general chapters on particle size and lipophilic preparations.</li>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/">PubMed</a> — cryo-TEM and encapsulation methodology literature.</li>
+    </ul>
+    <p class="note">
+      Pillar: <a href="/pillars/formulation-physics/">P4 · Formulation &amp; Packaging Physics</a> · Neighbouring
+      specifications: <a href="/specs/ap-m26/">AP-M26</a>, <a href="/specs/ap-m27/">AP-M27</a>,
+      <a href="/specs/ap-m30/">AP-M30</a> · Tools: <a href="/coa-check/">COA PDF Inspector</a>,
+      <a href="/scan/">Label &amp; Stoichiometry Scanner</a>.
+    </p>
+  </section>
+</BaseLayout>

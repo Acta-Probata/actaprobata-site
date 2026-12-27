@@ -21,7 +21,6 @@ export const SPEC_LINKS = {
 
 /** Scheduled identifiers referenced by the scan engines: link to the parent pillar page, never to a spec URL. */
 export const SCHEDULED_PILLARS = {
-  'AP-M25': { pillar: 'P4', href: '/pillars/formulation-physics/' },
   'AP-M33': { pillar: 'P5', href: '/pillars/regulatory/' },
   'AP-M36': { pillar: 'P5', href: '/pillars/regulatory/' },
 };

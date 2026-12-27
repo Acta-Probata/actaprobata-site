@@ -12,12 +12,20 @@ interface Props {
   path: string;
   breadcrumbs?: Crumb[];
   nodes?: Record<string, unknown>[];
+  /** Extra origins appended to connect-src. Empty by default: every page keeps connect-src 'self'. */
+  cspConnectExtra?: string;
 }
 
-const { title, description, path, breadcrumbs = [], nodes = [] } = Astro.props;
+const { title, description, path, breadcrumbs = [], nodes = [], cspConnectExtra = '' } = Astro.props;
 
 const SITE = 'https://actaprobata.org';
 const canonical = `${SITE}${path}`;
+
+const CSP_BASE =
+  "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'";
+const CSP = cspConnectExtra
+  ? CSP_BASE.replace("connect-src 'self'", `connect-src 'self' ${cspConnectExtra}`)
+  : CSP_BASE;
 
 const organization = {
   '@type': 'Organization',
@@ -66,10 +74,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
-    />
+    <meta http-equiv="Content-Security-Policy" content={CSP} />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />

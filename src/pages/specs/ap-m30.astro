@@ -1,0 +1,151 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const path = '/specs/ap-m30/';
+const title = 'AP-M30 · Unreported Lipid Oxidation in Omega-3 & Marine Oils (PV, p-AV & TOTOX) | Acta Probata';
+const description =
+  'AP-M30 sets TOTOX = 2 x PV + p-AV, the GOED Voluntary Monograph maxima of 5.0 meq/kg, 20.0 and 26.0, and the analytical limit of the p-anisidine test on flavoured and naturally pigmented marine oils.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Taxonomy', href: '/taxonomy/' },
+  { name: 'AP-M30', href: '/specs/ap-m30/' },
+];
+
+const articleNode = {
+  '@type': 'TechArticle',
+  '@id': 'https://actaprobata.org/specs/ap-m30/#article',
+  headline: 'AP-M30 · Unreported Lipid Oxidation in Omega-3 & Marine Oils (PV, p-AV & TOTOX)',
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-27',
+  dateModified: '2026-12-27',
+  author: { '@id': 'https://actaprobata.org/#organization' },
+  publisher: { '@id': 'https://actaprobata.org/#organization' },
+  mainEntityOfPage: 'https://actaprobata.org/specs/ap-m30/',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  isPartOf: { '@id': 'https://actaprobata.org/pillars/formulation-physics/#collection' },
+};
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={[articleNode]}>
+  <p class="kicker">AP-M30 · Pillar P4 · v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
+  <h1>AP-M30 · Unreported Lipid Oxidation in Omega-3 &amp; Marine Oils (PV, p-AV &amp; TOTOX)</h1>
+  <p class="lede">
+    TOTOX equals twice the peroxide value plus the p-anisidine value. The GOED Voluntary Monograph sets maxima of
+    5.0 meq O<sub>2</sub>/kg for PV, 20.0 for p-AV and 26.0 for TOTOX, and the p-anisidine test is analytically invalid
+    on flavoured and naturally pigmented oils because aldehydes and pigments absorb at 350 nm.
+  </p>
+
+  <section id="definition">
+    <h2>01 · Technical Definition</h2>
+    <p>
+      A marine oil rich in eicosapentaenoic acid (EPA) and docosahexaenoic acid (DHA) oxidises in two stages that are
+      measured by two different tests. Peroxide value (PV) titrates the hydroperoxides formed in the first stage and is
+      expressed in milliequivalents of active oxygen per kilogram of oil. The p-anisidine value (p-AV) measures the
+      secondary products, aldehydes of the 2-alkenal and 2,4-alkadienal type, by their reaction with p-anisidine and
+      the absorbance of the resulting chromophore at 350 nm.
+    </p>
+    <p>
+      The total oxidation value combines the two on a single scale: TOTOX = 2 x PV + p-AV. The factor two weights the
+      primary hydroperoxides, because each peroxide group generates two carbonyl fragments as the chain breaks down.
+      The formula applies to one sample at one timepoint; a PV and a p-AV measured on different batches or different
+      dates cannot be combined into a TOTOX figure.
+    </p>
+  </section>
+
+  <section id="mechanism">
+    <h2>02 · Arithmetic or Regulatory Mechanism</h2>
+    <p>
+      The GOED Voluntary Monograph, the voluntary quality standard for EPA and DHA oils in triglyceride or ethyl ester
+      form, fixes three separate maxima. The combined figure does not replace the two individual requirements.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Parameter</th>
+            <th>GOED Voluntary Monograph</th>
+            <th>European Pharmacopoeia, omega-3 rich fish oil monograph</th>
+            <th>Method</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Peroxide value (PV)</td><td class="mono">&le; 5.0 meq O<sub>2</sub>/kg</td><td class="mono">&le; 10.0 meq O<sub>2</sub>/kg</td><td>AOCS Cd 8b-90 / Ph. Eur. 2.5.5</td></tr>
+          <tr><td>p-Anisidine value (p-AV)</td><td class="mono">&le; 20.0</td><td class="mono">&le; 20.0</td><td>AOCS Cd 18-90 / Ph. Eur. 2.5.36</td></tr>
+          <tr><td>TOTOX (2 x PV + p-AV)</td><td class="mono">&le; 26.0</td><td class="mono">&le; 30.0</td><td>Calculated from the same sample</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Two worked readings follow from the arithmetic. An oil with PV 2.0 and p-AV 4.0 gives TOTOX 8.0 and meets every
+      limit. An oil with PV 6.0 and p-AV 8.0 gives TOTOX 20.0, below the 26.0 combined maximum, while its PV of 6.0
+      exceeds the separate 5.0 maximum: the aggregate can look compliant when a component is not.
+    </p>
+    <p>
+      The European Pharmacopoeia sets wider limits for the omega-3 rich fish oil monograph than the voluntary
+      monograph. A certificate that cites the pharmacopoeial monograph is compliant with that monograph; a marketing
+      claim of freshness without a stated reference cannot be compared with either scale.
+    </p>
+  </section>
+
+  <section id="signals">
+    <h2>03 · Objective Verification Signals</h2>
+    <p>
+      Four figures on a certificate of analysis settle the question: PV with its method, p-AV with its method, the
+      TOTOX computed from them and the matrix to which the certificate applies.
+    </p>
+    <ul>
+      <li>PV in meq O<sub>2</sub>/kg with the method named (AOCS Cd 8b-90 or Ph. Eur. 2.5.5).</li>
+      <li>p-AV with the method named (AOCS Cd 18-90 or Ph. Eur. 2.5.36), measured on the same sample and date.</li>
+      <li>TOTOX computed as 2 x PV + p-AV, with both components readable.</li>
+      <li>Flavour or pigment declared on the label (lemon, orange, rosemary, krill, salmon, astaxanthin).</li>
+      <li>Batch number, analysis date and the dated period of the pack.</li>
+    </ul>
+    <p>
+      The <a href="/coa-check/">COA PDF Inspector</a> reads the certificate fields and the batch traceability; the
+      <a href="/evidence-check/">Bibliography &amp; Citation Integrity Auditor</a> classifies any study cited for a
+      freshness or stability claim.
+    </p>
+  </section>
+
+  <section id="exceptions">
+    <h2>04 · Legitimate Exceptions &amp; Boundaries</h2>
+    <p>
+      The critical analytical boundary concerns flavoured and naturally pigmented oils. The p-anisidine test reads
+      absorbance at 350 nm, where aromatic aldehydes from a citrus or herb flavour and pigments such as astaxanthin
+      also absorb. On an oil flavoured with lemon, orange or rosemary, or on krill oil, salmon oil or any oil coloured
+      with astaxanthin, the measured p-AV and the TOTOX computed from it are falsely high; the GOED monograph states
+      that the p-AV and TOTOX requirements do not apply to flavoured oils. A high p-AV on such a matrix is therefore
+      not evidence of oxidation.
+    </p>
+    <p>
+      For those matrices oxidation is controlled on the base oil before flavouring or colouring, and the certificate
+      reports the PV, p-AV and TOTOX of the unflavoured oil that went into the batch. Where the base oil is not
+      available, the oxidation state is read from PV combined with a headspace gas-chromatographic analysis of volatile
+      secondary products, such as propanal, hexanal and 2,4-heptadienal, which are separated from the pigment.
+    </p>
+    <p>
+      A monograph limit is a second boundary. An oil that meets the European Pharmacopoeia monograph for omega-3 rich
+      fish oil is compliant with that monograph even where the voluntary maxima are tighter; the report is read against
+      the reference it cites. The boundary is crossed when a certificate claims compliance without naming the
+      reference, or when the reference is the voluntary monograph and the reported PV exceeds it.
+    </p>
+  </section>
+
+  <section id="references">
+    <h2>05 · Primary References</h2>
+    <ul>
+      <li><a href="https://goedomega3.com/goed-monograph">GOED Voluntary Monograph</a> — oxidation maxima, methods and the flavoured oil note.</li>
+      <li><a href="https://goedomega3.com/storage/app/media/technical%20reports/Technical%20Guidance%20Documents/TGD%202026%2007%2016.pdf">GOED Technical Guidance Documents</a> — calculation of TOTOX for flavoured oils.</li>
+      <li><a href="https://www.edqm.eu/en/european-pharmacopoeia">European Pharmacopoeia (EDQM)</a> — methods 2.5.5 (peroxide value) and 2.5.36 (anisidine value) and fish oil monographs.</li>
+      <li><a href="https://www.aocs.org/">AOCS</a> — official methods Cd 8b-90 and Cd 18-90.</li>
+    </ul>
+    <p class="note">
+      Pillar: <a href="/pillars/formulation-physics/">P4 · Formulation &amp; Packaging Physics</a> · Neighbouring
+      specifications: <a href="/specs/ap-m27/">AP-M27</a>, <a href="/specs/ap-m28/">AP-M28</a>,
+      <a href="/specs/ap-m31/">AP-M31</a> · Tools: <a href="/coa-check/">COA PDF Inspector</a>,
+      <a href="/evidence-check/">Bibliography &amp; Citation Integrity Auditor</a>.
+    </p>
+  </section>
+</BaseLayout>

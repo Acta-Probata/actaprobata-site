@@ -79,6 +79,12 @@
       "url": "https://actaprobata.org/audit/",
       "description": "Multi-Bottle Stack Auditor: cumulative micronutrient totals against EFSA UL, national ceilings, duplicates, interactions and 90-day cost.",
       "updated_at": "2026-12-27"
+    },
+    {
+      "path": "/evidence-check/",
+      "url": "https://actaprobata.org/evidence-check/",
+      "description": "Bibliography & Citation Integrity Auditor: offline citation parsing plus live Europe PMC / CrossRef metadata lookup, seven evidence tiers and objective signals.",
+      "updated_at": "2026-12-27"
     }
   ]
 }

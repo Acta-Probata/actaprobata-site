@@ -1,0 +1,154 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const path = '/specs/ap-m29/';
+const title = 'AP-M29 · Probiotic Viability Claims ("CFU at Time of Manufacture") & Missing Strain Designations | Acta Probata';
+const description =
+  'AP-M29 covers logarithmic loss of probiotic viability against water activity, temperature and oxygen, the difference between CFU at manufacture and a guarantee through expiry, ISO 19344 AFU against plate counts, and strain-level designation.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Taxonomy', href: '/taxonomy/' },
+  { name: 'AP-M29', href: '/specs/ap-m29/' },
+];
+
+const articleNode = {
+  '@type': 'TechArticle',
+  '@id': 'https://actaprobata.org/specs/ap-m29/#article',
+  headline: 'AP-M29 · Probiotic Viability Claims ("CFU at Time of Manufacture") & Missing Strain Designations',
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-27',
+  dateModified: '2026-12-27',
+  author: { '@id': 'https://actaprobata.org/#organization' },
+  publisher: { '@id': 'https://actaprobata.org/#organization' },
+  mainEntityOfPage: 'https://actaprobata.org/specs/ap-m29/',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  isPartOf: { '@id': 'https://actaprobata.org/pillars/formulation-physics/#collection' },
+};
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={[articleNode]}>
+  <p class="kicker">AP-M29 · Pillar P4 · v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
+  <h1>AP-M29 · Probiotic Viability Claims ("CFU at Time of Manufacture") &amp; Missing Strain Designations</h1>
+  <p class="lede">
+    Viable counts of probiotic bacteria fall logarithmically with water activity, temperature and oxygen. A label that
+    states colony-forming units "at time of manufacture" can sit below the studied dose before the expiry date, and a
+    genus and species without a strain designation does not identify the strain the evidence tested.
+  </p>
+
+  <section id="definition">
+    <h2>01 · Technical Definition</h2>
+    <p>
+      A colony-forming unit is a count of living cells able to divide on a specific medium under specific conditions. It
+      is a property of a sample at a moment, not of a product over a shelf life. Loss of viability follows first-order
+      kinetics, so a count falls by a constant proportion per unit time: at a given decimal reduction rate, each month
+      costs the same number of log units whatever the starting count.
+    </p>
+    <p>
+      Water activity and temperature set the rate. A powder at a<sub>w</sub> 0.15 loses viability far more slowly than
+      one at 0.30, and a few degrees of storage temperature change the rate by a factor of two to three per 10 °C. The
+      consequence is arithmetic: a product that loses one log unit over eighteen months still carries ten billion of an
+      initial hundred billion, while a product that loses two log units carries one billion.
+    </p>
+  </section>
+
+  <section id="mechanism">
+    <h2>02 · Arithmetic or Regulatory Mechanism</h2>
+    <p>
+      Two label quantities have to be read together: the count and the time basis. The table converts a stated basis
+      into a guarantee at the dated period for three loss rates.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Stated basis</th>
+            <th>Loss over 18 months</th>
+            <th>Count at expiry</th>
+            <th>Reading against a 10 billion clinical dose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>50 billion at manufacture</td><td class="mono">1 log</td><td class="mono">5 billion</td><td>Below the studied dose</td></tr>
+          <tr><td>50 billion at manufacture</td><td class="mono">2 log</td><td class="mono">0.5 billion</td><td>One twentieth of the studied dose</td></tr>
+          <tr><td>50 billion at manufacture</td><td class="mono">3 log</td><td class="mono">0.05 billion</td><td>Below any published clinical dose</td></tr>
+          <tr><td>10 billion guaranteed to expiry</td><td class="mono">Any</td><td class="mono">10 billion</td><td>At the studied dose by construction</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Three reference texts organise the claim. USP &lt;64&gt; Probiotic Tests defines the enumeration and identification
+      procedures for probiotic articles. The FAO/WHO working group and the ISAPP consensus statements recommend that
+      viability be guaranteed through the end of shelf life and that the strain be designated with genus, species and
+      strain, because effects are strain-specific; a study on <em>Lacticaseibacillus rhamnosus</em> GG is evidence for
+      strain GG, not for <em>Lacticaseibacillus rhamnosus</em> in general. ISO 19344 | IDF 232 defines enumeration by
+      flow cytometry in active fluorescent units (AFU).
+    </p>
+    <p>
+      AFU and CFU are not interchangeable one-to-one. Flow cytometry counts cells with an intact membrane and metabolic
+      activity, including viable but non-culturable cells that do not form colonies on a plate, so an AFU figure
+      generally sits above the CFU figure from the same sample. A label that prints AFU where the clinical dose was
+      expressed in CFU has changed the unit without saying so.
+    </p>
+  </section>
+
+  <section id="signals">
+    <h2>03 · Objective Verification Signals</h2>
+    <p>
+      Four pieces of printed information settle the claim: the time basis of the count, the strain designation, the
+      counting method and the storage condition.
+    </p>
+    <ul>
+      <li>The words used next to the count: "at time of manufacture" against "guaranteed through expiry".</li>
+      <li>A three-part taxonomic designation (genus, species, strain) for each organism, and the strain-specific
+        reference cited.</li>
+      <li>The method: plate count in CFU, or flow cytometry in AFU under ISO 19344 | IDF 232.</li>
+      <li>The storage condition and the stability data behind the expiry count.</li>
+      <li>A reference standard cited on the specification sheet (USP &lt;64&gt;, FAO/WHO, ISAPP).</li>
+    </ul>
+    <p>
+      The <a href="/coa-check/">COA PDF Inspector</a> checks whether the certificate reports a count at release only;
+      the <a href="/evidence-check/">Bibliography &amp; Citation Integrity Auditor</a> classifies the study cited for a
+      strain-specific effect, including whether it studied the strain designated on the label.
+    </p>
+  </section>
+
+  <section id="exceptions">
+    <h2>04 · Legitimate Exceptions &amp; Boundaries</h2>
+    <p>
+      A technological overage at manufacture is legitimate when it exists to guarantee the labelled count at the end of
+      the shelf life. The legitimate case has two attached elements: the label states the guaranteed count at expiry or
+      the expiry date carries the guaranteed count, and a stability study shows the count at the last timepoint. An
+      overage without that study is an undisclosed assumption about loss rate.
+    </p>
+    <p>
+      Inactivated postbiotics are the second legitimate case. Cells that are no longer viable, or their cell-wall
+      fractions, are sold as postbiotics and have their own evidence base; they are labelled in inactivated cells or
+      total fluorescent units (TFU) and described as non-viable. That is a different product from a live probiotic and
+      is read on its own label terms.
+    </p>
+    <p>
+      The boundary is the unit and the time basis. A product with 30 billion CFU at manufacture and twelve months to
+      expiry is not accused; it is read with the count scaled to the month of use. A product printed in AFU while the
+      cited trial used CFU is asked for the plate count on the same lot. Where both figures exist on the certificate,
+      the comparison is arithmetic and settles the question.
+    </p>
+  </section>
+
+  <section id="references">
+    <h2>05 · Primary References</h2>
+    <ul>
+      <li><a href="https://doi.usp.org/USPNF/USPNF_M11076_03_01.html">USP &lt;64&gt; Probiotic Tests</a> — enumeration and identification of probiotic articles.</li>
+      <li><a href="https://www.iso.org/standard/64658.html">ISO 19344 | IDF 232</a> — lactic acid bacteria by flow cytometry (AFU).</li>
+      <li><a href="https://isappscience.org/">ISAPP</a> — consensus statements on probiotics, strain specificity and AFU counting.</li>
+      <li><a href="https://www.fao.org/">FAO / WHO</a> — guidelines on probiotic evaluation in food.</li>
+    </ul>
+    <p class="note">
+      Pillar: <a href="/pillars/formulation-physics/">P4 · Formulation &amp; Packaging Physics</a> · Neighbouring
+      specifications: <a href="/specs/ap-m28/">AP-M28</a>, <a href="/specs/ap-m31/">AP-M31</a>,
+      <a href="/specs/ap-m32/">AP-M32</a> · Tools: <a href="/coa-check/">COA PDF Inspector</a>,
+      <a href="/evidence-check/">Bibliography &amp; Citation Integrity Auditor</a>.
+    </p>
+  </section>
+</BaseLayout>

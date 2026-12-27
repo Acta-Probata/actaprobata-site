@@ -1,0 +1,156 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const path = '/specs/ap-m26/';
+const title = 'AP-M26 · Sublingual Molecular-Weight Barrier (>500 Da) & Gummy Thermal/Water-Activity Degradation | Acta Probata';
+const description =
+  'AP-M26 covers two galenic limits: passive sublingual diffusion requires a molecule below 500 Da with a log P of 1 to 3, and a gummy matrix cooked at 95 to 115 C at a water activity of 0.50 to 0.70 degrades thermolabile actives.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Taxonomy', href: '/taxonomy/' },
+  { name: 'AP-M26', href: '/specs/ap-m26/' },
+];
+
+const articleNode = {
+  '@type': 'TechArticle',
+  '@id': 'https://actaprobata.org/specs/ap-m26/#article',
+  headline: 'AP-M26 · Sublingual Molecular-Weight Barrier (>500 Da) & Gummy Thermal/Water-Activity Degradation',
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-27',
+  dateModified: '2026-12-27',
+  author: { '@id': 'https://actaprobata.org/#organization' },
+  publisher: { '@id': 'https://actaprobata.org/#organization' },
+  mainEntityOfPage: 'https://actaprobata.org/specs/ap-m26/',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  isPartOf: { '@id': 'https://actaprobata.org/pillars/formulation-physics/#collection' },
+};
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={[articleNode]}>
+  <p class="kicker">AP-M26 · Pillar P4 · v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
+  <h1>AP-M26 · Sublingual Molecular-Weight Barrier (&gt;500 Da) &amp; Gummy Thermal/Water-Activity Degradation</h1>
+  <p class="lede">
+    Passive diffusion across the sublingual mucosa requires a small molecule below 500 Da, a balanced lipophilicity of
+    log P 1 to 3 and a contact time of one to three minutes. A gummy matrix cooked at 95 to 115 °C with water activity
+    of 0.50 to 0.70 degrades thermolabile actives and caps the mass carried per piece.
+  </p>
+
+  <section id="definition">
+    <h2>01 · Technical Definition</h2>
+    <p>
+      The sublingual route is a membrane problem before it is a formulation claim. The epithelium under the tongue is
+      thin and well perfused, so a molecule that crosses it enters the systemic circulation without a first pass through
+      the liver. Crossing happens by passive diffusion, paracellular between cells or transcellular through the lipid
+      bilayer, and the rate follows Fick's law: permeability is bounded by the size of the molecule, its
+      lipophilicity, its ionisation at salivary pH and the volume of saliva available to dissolve it.
+    </p>
+    <p>
+      The gummy route is a thermal process problem. Pectin or gelatine is cooked at 95 to 115 °C, deposited at 70 to
+      85 °C and then dries to a water activity of about 0.50 to 0.70. That sequence exposes any active substance to
+      heat, moisture and an acidic matrix, three stressors that act together on vitamins and live cultures.
+    </p>
+  </section>
+
+  <section id="mechanism">
+    <h2>02 · Arithmetic or Regulatory Mechanism</h2>
+    <p>
+      The molecular-weight rule is empirical but reproducible: the 500 Da ceiling separates molecules that cross
+      biological membranes at a useful rate from those that do not. Above it, a macromolecule such as a collagen
+      peptide or hyaluronic acid is far too large for passive diffusion, and the fraction of the dose that eventually
+      appears in plasma comes from swallowing, not from mucosal uptake.
+    </p>
+    <p>
+      A three-dimensional window describes the sublingual candidate: molar mass, lipophilicity and solubility. Outside
+      any one of the three, the dose is mostly deglutited toward the gastrointestinal tract.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Parameter</th>
+            <th>Usable sublingual window</th>
+            <th>Consequence outside the window</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Molar mass</td><td class="mono">&lt; 500 Da</td><td>Macromolecules (collagen peptides, hyaluronic acid) are deglutited</td></tr>
+          <tr><td>Lipophilicity</td><td class="mono">log P 1 to 3</td><td>Below 1, little membrane partition; far above 3, poor salivary solubility</td></tr>
+          <tr><td>Salivary solubility</td><td class="mono">Dissolves in 1 to 3 mL saliva</td><td>Undissolved dose is swallowed with saliva</td></tr>
+          <tr><td>Residence time</td><td class="mono">1 to 3 minutes</td><td>Shorter contact reduces the absorbed fraction</td></tr>
+          <tr><td>Gummy cook temperature</td><td class="mono">95 to 115 °C</td><td>Thermolabile vitamins and live cultures lose titre</td></tr>
+          <tr><td>Gummy water activity</td><td class="mono">a<sub>w</sub> 0.50 to 0.70</td><td>Hydrolysis of thiamine, folates and vitamin C during storage</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      The gummy matrix also carries a physical cap. A piece weighs a few grams, of which the pectin or gelatine gel,
+      the sweetening system and the acidulant account for most of the mass; the remaining mass available to actives is
+      a few tens to a few hundred milligrams per piece. A formula that declares a gram-scale dose of an active per
+      gummy exceeds the mass budget of the matrix.
+    </p>
+  </section>
+
+  <section id="signals">
+    <h2>03 · Objective Verification Signals</h2>
+    <p>
+      Each signal is read from the label, the specification sheet or a pharmacokinetic paper; none requires access to
+      the manufacturer's factory.
+    </p>
+    <ul>
+      <li>The molar mass and the computed log P of each active declared for sublingual use.</li>
+      <li>The sublingual dose compared with the dose used in a published human pharmacokinetic study of the same
+        molecule, same route and same analytical target.</li>
+      <li>The cooking and depositing temperatures stated in the process description, or the absence of that
+        information.</li>
+      <li>The water activity or the total sugar solids of the finished gummy, and an end-of-shelf-life assay of the
+        thermolabile active.</li>
+      <li>The active mass per piece against the piece mass and the matrix composition.</li>
+      <li>A stability table whose last timepoint falls at or after the dated period printed on the pack.</li>
+    </ul>
+    <p>
+      The <a href="/scan/">Label &amp; Stoichiometry Scanner</a> records the delivery claim and its declared dose; the
+      <a href="/coa-check/">COA PDF Inspector</a> checks whether the certificate measures the active at the end of the
+      dated period or only at release.
+    </p>
+  </section>
+
+  <section id="exceptions">
+    <h2>04 · Legitimate Exceptions &amp; Boundaries</h2>
+    <p>
+      Small molecules below 500 Da are the legitimate sublingual case. Vitamin B12 has a molar mass of 1355 Da and is
+      therefore outside the rule, except that cyanocobalamin and methylcobalamin are handled by dedicated salivary and
+      gastric binding proteins, so the high unit dose of a B12 sublingual tablet can rest on absorption by a
+      transporter rather than on passive diffusion; melatonin (232 Da, log P near 1.2) fits the passive window and is
+      supported by human pharmacokinetic data. Both rest on human pharmacokinetics, not on the word sublingual.
+    </p>
+    <p>
+      Gummies remain defensible for thermostable actives at low dose. Vitamin D3 embedded in an oil phase and zinc
+      salts tolerate the cook and the water activity; the legitimate proof is an assay at the end of the dated period
+      showing the declared titre, not an assay at manufacture. A gummy that states this figure and its stability
+      protocol is inside the boundary.
+    </p>
+    <p>
+      The boundary runs through the word sublingual itself. A tablet held under the tongue is a delivery instruction;
+      its effect on exposure is a measurable difference in AUC between the sublingual and the oral route in a crossed
+      design. Where no such difference is measured, the claim describes an intent, not an established property of the
+      product.
+    </p>
+  </section>
+
+  <section id="references">
+    <h2>05 · Primary References</h2>
+    <ul>
+      <li><a href="https://www.ema.europa.eu/en/human-regulatory-overview/research-development/scientific-guidelines">EMA scientific guidelines</a> — oral and oromucosal absorption and bioavailability guidance.</li>
+      <li><a href="https://www.edqm.eu/en/european-pharmacopoeia">European Pharmacopoeia (EDQM)</a> — dissolution, water activity and oral preparations.</li>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/">PubMed</a> — sublingual pharmacokinetics and gummy stability literature.</li>
+    </ul>
+    <p class="note">
+      Pillar: <a href="/pillars/formulation-physics/">P4 · Formulation &amp; Packaging Physics</a> · Neighbouring
+      specifications: <a href="/specs/ap-m25/">AP-M25</a>, <a href="/specs/ap-m27/">AP-M27</a>,
+      <a href="/specs/ap-m29/">AP-M29</a> · Tools: <a href="/scan/">Label &amp; Stoichiometry Scanner</a>,
+      <a href="/coa-check/">COA PDF Inspector</a>.
+    </p>
+  </section>
+</BaseLayout>

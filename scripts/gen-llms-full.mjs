@@ -114,6 +114,11 @@ const pages = [
     title: 'Multi-Bottle Stack Auditor (/audit)',
     url: 'https://actaprobata.org/audit/',
   },
+  {
+    file: 'evidence-check/index.html',
+    title: 'Bibliography & Citation Integrity Auditor (/evidence-check)',
+    url: 'https://actaprobata.org/evidence-check/',
+  },
   ...PILLARS.map((pillar) => ({
     file: `pillars/${pillar.route.replace('/pillars/', '').replace(/\/$/, '')}/index.html`,
     title: `${pillar.id} · ${pillar.name}`,

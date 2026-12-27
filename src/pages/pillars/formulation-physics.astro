@@ -4,7 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 const path = '/pillars/formulation-physics/';
 const title = 'P4 · Formulation & Packaging Physics | Pillars | Acta Probata';
 const description =
-  'Pillar P4 covers the measurable physics of a finished container: water vapour and oxygen transmission, photostability, moisture and the PPWR packaging framework.';
+  'Pillar P4 covers the measurable physics of a finished container: water vapour and oxygen transmission, photostability, moisture and the PPWR packaging framework. Eight published specifications, AP-M25 to AP-M32.';
 
 const crumbs = [
   { name: 'Home', href: '/' },
@@ -23,7 +23,11 @@ const collectionNode = {
   dateModified: '2026-12-27',
   isPartOf: { '@id': 'https://actaprobata.org/#website' },
   publisher: { '@id': 'https://actaprobata.org/#organization' },
-  hasPart: [],
+  hasPart: ['ap-m25', 'ap-m26', 'ap-m27', 'ap-m28', 'ap-m29', 'ap-m30', 'ap-m31', 'ap-m32'].map((slug) => ({
+    '@type': 'TechArticle',
+    '@id': `https://actaprobata.org/specs/${slug}/#article`,
+    url: `https://actaprobata.org/specs/${slug}/`,
+  })),
 };
 ---
 
@@ -32,7 +36,8 @@ const collectionNode = {
   <h1>P4 · Formulation &amp; Packaging Physics</h1>
   <p class="lede">
     Pillar P4 covers the measurable physics of a finished container: water vapour and oxygen transmission,
-    photostability, moisture and the packaging rules of the PPWR framework.
+    photostability, moisture and the packaging rules of the PPWR framework. Eight specifications are published, AP-M25
+    to AP-M32.
   </p>
 
   <h2>Scope of the pillar</h2>
@@ -40,20 +45,18 @@ const collectionNode = {
     Packaging claims are testable quantities. Water vapour transmission rate (WVTR) is expressed in grams per square
     metre per day; oxygen transmission rate (OTR) in cubic centimetres per square metre per day at a stated
     temperature and relative humidity. A blister film, a high-density polyethylene bottle and a desiccant cartridge
-    differ by orders of magnitude on these two figures, and the difference sets the shelf life of hygroscopic
-    actives.
+    differ by orders of magnitude on these two figures, and the difference sets the shelf life of hygroscopic actives.
   </p>
   <p>
     The pillar holds the specifications that compare a packaging claim with a measured transmission rate, a
     photostability result (ICH Q1B light exposure) and the moisture or water activity of the finished blend. It also
-    covers the packaging and packaging waste framework (PPWR): recyclability design, recycled content and
-    recyclate quality are physical parameters, not marketing descriptors.
+    covers the packaging and packaging waste framework (PPWR): recyclability design, recycled content and recyclate
+    quality are physical parameters, not marketing descriptors.
   </p>
   <p>
-    Identifiers AP-M25 to AP-M32 are reserved and scheduled. They are listed below with no page: a specification is
-    published only when its text, table and references are complete.
+    All eight identifiers, AP-M25 to AP-M32, are published with a full page. The pillar is complete in version 1.0 and
+    no identifier is scheduled.
   </p>
-
 
   <p>
     Three quantities organise the pillar. WVTR states how much water vapour crosses the barrier per unit area and
@@ -73,20 +76,19 @@ const collectionNode = {
     pillar follows the measurable part: material, barrier, closure, recyclate.
   </p>
 
-
   <p>
     Barrier measurements are reported under stated conditions, because transmission depends on temperature and
     relative humidity. A figure printed without those conditions cannot be compared with a second figure. The pillar
     treats the stated condition as part of the number.
   </p>
-
   <p>
     A container claim is testable without opening the product: the material, the wall thickness and the closure are
     readable, and the transmission figures of the material are published by the converter. The pillar compares the two
     numbers under the stated test conditions; where the conditions differ, the comparison stops.
   </p>
+
   <h2>Specifications in this pillar</h2>
-  <p>No specification is published in version 1.0; eight identifiers are scheduled.</p>
+  <p>Eight specifications are published in version 1.0; the pillar is complete and no identifier is scheduled.</p>
   <div class="table-wrap">
     <table>
       <thead>
@@ -97,14 +99,14 @@ const collectionNode = {
         </tr>
       </thead>
       <tbody>
-        <tr><td class="mono">AP-M25</td><td>Scheduled — identifier reserved</td><td><span class="badge badge-neutral">Scheduled</span></td></tr>
-        <tr><td class="mono">AP-M26</td><td>Scheduled — identifier reserved</td><td><span class="badge badge-neutral">Scheduled</span></td></tr>
-        <tr><td class="mono">AP-M27</td><td>Scheduled — identifier reserved</td><td><span class="badge badge-neutral">Scheduled</span></td></tr>
-        <tr><td class="mono">AP-M28</td><td>Scheduled — identifier reserved</td><td><span class="badge badge-neutral">Scheduled</span></td></tr>
-        <tr><td class="mono">AP-M29</td><td>Scheduled — identifier reserved</td><td><span class="badge badge-neutral">Scheduled</span></td></tr>
-        <tr><td class="mono">AP-M30</td><td>Scheduled — identifier reserved</td><td><span class="badge badge-neutral">Scheduled</span></td></tr>
-        <tr><td class="mono">AP-M31</td><td>Scheduled — identifier reserved</td><td><span class="badge badge-neutral">Scheduled</span></td></tr>
-        <tr><td class="mono">AP-M32</td><td>Scheduled — identifier reserved</td><td><span class="badge badge-neutral">Scheduled</span></td></tr>
+        <tr><td class="mono"><a href="/specs/ap-m25/">AP-M25</a></td><td>Unverified "Dry Liposomal" Powders Without Vesicle Characterization (TEM/DLS/EE%)</td><td><span class="badge badge-pass">Published · v1.0</span></td></tr>
+        <tr><td class="mono"><a href="/specs/ap-m26/">AP-M26</a></td><td>Sublingual Molecular-Weight Barrier (&gt;500 Da) &amp; Gummy Thermal/Water-Activity Degradation</td><td><span class="badge badge-pass">Published · v1.0</span></td></tr>
+        <tr><td class="mono"><a href="/specs/ap-m27/">AP-M27</a></td><td>Fasted Malabsorption of Poorly Water-Soluble Lipophilic Actives (BCS Class II/IV &amp; INFOGEST)</td><td><span class="badge badge-pass">Published · v1.0</span></td></tr>
+        <tr><td class="mono"><a href="/specs/ap-m28/">AP-M28</a></td><td>Solid-State Chemical Incompatibilities (Micro-pH, Hygroscopicity, Redox &amp; Maillard)</td><td><span class="badge badge-pass">Published · v1.0</span></td></tr>
+        <tr><td class="mono"><a href="/specs/ap-m29/">AP-M29</a></td><td>Probiotic Viability Claims ("CFU at Time of Manufacture") &amp; Missing Strain Designations</td><td><span class="badge badge-pass">Published · v1.0</span></td></tr>
+        <tr><td class="mono"><a href="/specs/ap-m30/">AP-M30</a></td><td>Unreported Lipid Oxidation in Omega-3 &amp; Marine Oils (PV, p-AV &amp; TOTOX)</td><td><span class="badge badge-pass">Published · v1.0</span></td></tr>
+        <tr><td class="mono"><a href="/specs/ap-m31/">AP-M31</a></td><td>High-WVTR Packaging, Multi-Layer "Kraft" Greenwashing &amp; 40 °C Supply-Chain Thermal Abuse</td><td><span class="badge badge-pass">Published · v1.0</span></td></tr>
+        <tr><td class="mono"><a href="/specs/ap-m32/">AP-M32</a></td><td>UV Photodegradation in Clear Containers &amp; Missing Real-Time Stability (T0 vs. M+12/M+24)</td><td><span class="badge badge-pass">Published · v1.0</span></td></tr>
       </tbody>
     </table>
   </div>
@@ -121,7 +123,9 @@ const collectionNode = {
   <h2>Tools</h2>
   <ul>
     <li><a href="/standards/opencoa/#validator">OpenCOA v1.0 validator</a>.</li>
-    <li><a href="/coa-check/">COA PDF Inspector</a>.</li>
+    <li><a href="/coa-check/">COA PDF Inspector</a> — release assay date, batch traceability and method fields.</li>
+    <li><a href="/scan/">Label &amp; Stoichiometry Scanner</a> — delivery claims and declared doses.</li>
+    <li><a href="/audit/">Multi-Bottle Stack Auditor</a> — cumulative actives across a stack.</li>
     <li><a href="/taxonomy/">Forensic Taxonomy</a> — the six pillars and the 42 canonical identifiers.</li>
   </ul>
 </BaseLayout>

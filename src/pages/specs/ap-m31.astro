@@ -1,0 +1,152 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const path = '/specs/ap-m31/';
+const title = 'AP-M31 · High-WVTR Packaging, Multi-Layer "Kraft" Greenwashing & 40 °C Supply-Chain Thermal Abuse | Acta Probata';
+const description =
+  'AP-M31 compares packaging water vapour transmission rates at 38 C and 90% RH, the recyclability limits of Regulation (EU) 2025/40 (PPWR), ICH Q1A(R2) climatic zones and the Arrhenius factor of a 40 C warehouse.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Taxonomy', href: '/taxonomy/' },
+  { name: 'AP-M31', href: '/specs/ap-m31/' },
+];
+
+const articleNode = {
+  '@type': 'TechArticle',
+  '@id': 'https://actaprobata.org/specs/ap-m31/#article',
+  headline: 'AP-M31 · High-WVTR Packaging, Multi-Layer "Kraft" Greenwashing & 40 °C Supply-Chain Thermal Abuse',
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-27',
+  dateModified: '2026-12-27',
+  author: { '@id': 'https://actaprobata.org/#organization' },
+  publisher: { '@id': 'https://actaprobata.org/#organization' },
+  mainEntityOfPage: 'https://actaprobata.org/specs/ap-m31/',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  isPartOf: { '@id': 'https://actaprobata.org/pillars/formulation-physics/#collection' },
+};
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={[articleNode]}>
+  <p class="kicker">AP-M31 · Pillar P4 · v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
+  <h1>AP-M31 · High-WVTR Packaging, Multi-Layer "Kraft" Greenwashing &amp; 40 °C Supply-Chain Thermal Abuse</h1>
+  <p class="lede">
+    Water vapour transmission rate at 38 °C and 90% RH separates a near-zero barrier from a bare polylactic acid film
+    at 10 to 100 g/m²/day. A multilayer kraft laminate keeps moisture out and is not recyclable in the paper stream
+    under Regulation (EU) 2025/40, and a 40 °C warehouse multiplies degradation rate by three to five.
+  </p>
+
+  <section id="definition">
+    <h2>01 · Technical Definition</h2>
+    <p>
+      Water vapour transmission rate (WVTR) is the mass of water crossing a unit area of film per day at a stated
+      temperature and relative humidity, expressed in g·m⁻²·day⁻¹. It is an intrinsic property of the layer structure
+      and thickness, quoted for aluminium, glass, polyethylene, paper and polylactic acid (PLA) under the same test
+      standard. Recyclability is a separate property defined by the material stream a container can enter, not by its
+      barrier performance.
+    </p>
+    <p>
+      A multilayer laminate and a monolithic material differ in both. A kraft paper sachet with a polyethylene and
+      aluminium layer has low WVTR and is not a paper product at the end of life, because the layers cannot be
+      separated in a standard paper pulper. A mono-material aluminium tube has near-zero WVTR and can be recycled in
+      the aluminium stream when its label and closure are separable.
+    </p>
+  </section>
+
+  <section id="mechanism">
+    <h2>02 · Arithmetic or Regulatory Mechanism</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Construct</th>
+            <th>WVTR at 38 °C / 90% RH</th>
+            <th>Recyclability, EU stream</th>
+            <th>Consequence for a hygroscopic active</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Monolithic aluminium, sealed glass vial, Alu-Alu blister</td><td class="mono">≈ 0</td><td>High in mono-material streams (aluminium, glass)</td><td>Water ingress set by the seal and the closure, not by the wall</td></tr>
+          <tr><td>Laminated kraft + PE + aluminium sachet</td><td class="mono">Low</td><td>Not recyclable in the standard paper stream; multilayer inseparable under PPWR design criteria</td><td>Barrier holds; the paper claim does not</td></tr>
+          <tr><td>Bare PLA (compostable), thin PET, thin HDPE</td><td class="mono">10 to 100+ g·m⁻²·day⁻¹</td><td>Depends on thickness and stream; PLA limited in mechanical recycling</td><td>Desiccant saturated within weeks; caking and hydrolysis</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      The desiccant budget is arithmetic. A sachet of 0.01 m² with a WVTR of 20 g·m⁻²·day⁻¹ admits 0.2 g of water per
+      day, about 72 g over twelve months; a one-gram silica gel cartridge holds roughly 0.2 g before it is spent. The
+      calculation returns a saturated desiccant in a few weeks, whatever the desiccant label says.
+    </p>
+    <p>
+      The regulatory frame is Regulation (EU) 2025/40, the Packaging and Packaging Waste Regulation (PPWR), adopted on
+      19 December 2024 and published in the Official Journal on 22 January 2025. It entered into force on 11 February
+      2025 and applies generally from 12 August 2026, including the per- and polyfluoroalkyl substance limits for
+      food-contact packaging. Harmonised labelling applies from 12 August 2028, and the first design-for-recycling and
+      recycled-content thresholds apply from 1 January 2030.
+    </p>
+    <p>
+      Thermal exposure in transit completes the picture. ICH Q1A(R2) defines climatic zone II at 25 °C / 60% RH, zone
+      IVb at 30 °C / 75% RH and an accelerated condition at 40 °C / 75% RH. With a Q<sub>10</sub> of 2 to 3, an
+      unairconditioned warehouse at 40 °C instead of 25 °C multiplies the rate of hydrolysis and oxidation by roughly
+      three to five.
+    </p>
+  </section>
+
+  <section id="signals">
+    <h2>03 · Objective Verification Signals</h2>
+    <p>
+      Each signal is printed on the pack, on the converter data sheet or on the certificate, and each is checkable
+      without opening the container.
+    </p>
+    <ul>
+      <li>The material of the primary container and its WVTR in g·m⁻²·day⁻¹ at 38 °C and 90% RH, with the test standard
+        (ASTM E96 or ISO 15106).</li>
+      <li>The layer structure of a laminated sachet, if laminated, and the stream its design allows.</li>
+      <li>Desiccant present, with mass, and the WVTR times surface area calculation behind it.</li>
+      <li>The storage condition printed on the label and the ICH Q1A(R2) zone it corresponds to.</li>
+      <li>Recycled content, mono-material construction, and a separable label or closure.</li>
+    </ul>
+    <p>
+      The <a href="/scan/">Label &amp; Stoichiometry Scanner</a> records the delivery claim; the
+      <a href="/coa-check/">COA PDF Inspector</a> checks whether the stability data was produced at the storage
+      condition the label states.
+    </p>
+  </section>
+
+  <section id="exceptions">
+    <h2>04 · Legitimate Exceptions &amp; Boundaries</h2>
+    <p>
+      A recyclable mono-material high barrier reconciles both properties and is the reference case. Amber glass or a
+      mono-aluminium tube or cartridge, with a label removable in the stream and a closure of the same material,
+      combines a WVTR near zero with conformity to the 2030 PPWR design thresholds. The claim is verifiable from the
+      material specification and the label specification.
+    </p>
+    <p>
+      The second legitimate case is an honest laminate. A multilayer sachet that names its barrier layer, reports its
+      WVTR and states the take-back or energy-recovery route it relies on is a disclosed engineering choice. It is read
+      as what it is. The boundary is crossed when the same sachet is sold as eco-responsible on the strength of the
+      kraft paper in its outermost layer, which cannot be separated from the polyethylene and aluminium it is bonded to.
+    </p>
+    <p>
+      The specification does not rank packaging as good or bad. It compares three measurable quantities: transmission
+      rate, water absorbed over the shelf life and the material stream the pack actually enters. A paper look is not a
+      recyclability property, and an aluminium barrier is not a defect.
+    </p>
+  </section>
+
+  <section id="references">
+    <h2>05 · Primary References</h2>
+    <ul>
+      <li><a href="https://eur-lex.europa.eu/eli/reg/2025/40/oj">Regulation (EU) 2025/40</a> — Packaging and Packaging Waste Regulation (PPWR).</li>
+      <li><a href="https://database.ich.org/sites/default/files/Q1A%28R2%29%20Guideline.pdf">ICH Q1A(R2)</a> — Stability Testing of New Drug Substances and Products, climatic zones.</li>
+      <li><a href="https://www.edqm.eu/en/european-pharmacopoeia">European Pharmacopoeia (EDQM)</a> — container and closure materials.</li>
+    </ul>
+    <p class="note">
+      Pillar: <a href="/pillars/formulation-physics/">P4 · Formulation &amp; Packaging Physics</a> · Neighbouring
+      specifications: <a href="/specs/ap-m29/">AP-M29</a>, <a href="/specs/ap-m30/">AP-M30</a>,
+      <a href="/specs/ap-m32/">AP-M32</a> · Tools: <a href="/scan/">Label &amp; Stoichiometry Scanner</a>,
+      <a href="/coa-check/">COA PDF Inspector</a>.
+    </p>
+  </section>
+</BaseLayout>

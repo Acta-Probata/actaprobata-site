@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { SPECIFICATIONS } from '../data/api-source.mjs';
 
 const path = '/';
 const title = 'Acta Probata — Open Forensic Standards for Dietary Supplements';
@@ -38,10 +39,11 @@ const webPageNode = {
     <a class="button" href="/taxonomy/">Browse AP-M Taxonomy</a>
     <a class="button" href="/coa-check/">Run the COA inspector</a>
     <a class="button" href="/scan/">Scan a label</a>
+    <a class="button" href="/evidence-check/">Audit a bibliography</a>
   </div>
 
   <h2>Standard architecture</h2>
-  <p>The standard is published in four components: governance, a certificate schema with a browser-side validator, a forensic taxonomy of six pillars and twenty-four published specifications, and a client-side tools suite.</p>
+  <p>The standard is published in four components: governance, a certificate schema with a browser-side validator, a forensic taxonomy of six pillars and {SPECIFICATIONS.length} published specifications, and a client-side tools suite.</p>
   <div class="table-wrap">
     <table>
       <thead>
@@ -74,7 +76,7 @@ const webPageNode = {
         <tr>
           <td>Client-Side Verification Tools</td>
           <td><a href="/tools/">/tools</a></td>
-          <td>HTML · <a href="/coa-check/">/coa-check</a> · <a href="/scan/">/scan</a> · <a href="/audit/">/audit</a> · CC BY 4.0</td>
+          <td>HTML · <a href="/coa-check/">/coa-check</a> · <a href="/scan/">/scan</a> · <a href="/audit/">/audit</a> · <a href="/evidence-check/">/evidence-check</a> · CC BY 4.0</td>
           <td><span class="badge badge-pass">Live · v1.0</span></td>
         </tr>
         <tr>

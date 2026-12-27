@@ -5,7 +5,7 @@ import { PILLARS, SPECIFICATIONS, buildTaxonomyMap } from '../data/api-source.mj
 const path = '/taxonomy/';
 const title = 'Forensic Taxonomy (AP-M Series) | Acta Probata';
 const description =
-  'The AP-M taxonomy: six structural pillars, 42 canonical identifiers (AP-M01 to AP-M42) and 17 published specifications for the forensic documentation audit of dietary supplements.';
+  'The AP-M taxonomy: six structural pillars, 42 canonical identifiers (AP-M01 to AP-M42) and 32 published specifications for the forensic documentation audit of dietary supplements.';
 
 const crumbs = [
   { name: 'Home', href: '/' },
@@ -56,8 +56,8 @@ const webPageNode = {
   <h1>Forensic Taxonomy (AP-M Series)</h1>
   <p class="lede">
     The AP-M series is a taxonomy of measurable information asymmetries in dietary supplement documentation. Six
-    structural pillars hold 42 canonical identifiers, AP-M01 to AP-M42; 17 of them are published with a full page and
-    the others are scheduled.
+    structural pillars hold 42 canonical identifiers, AP-M01 to AP-M42; {SPECIFICATIONS.length} of them are published
+    with a full page and the others are scheduled.
   </p>
   <p>
     Machine-readable copies: <a href="/api/v1/taxonomy.json">/api/v1/taxonomy.json</a> (pillars, published

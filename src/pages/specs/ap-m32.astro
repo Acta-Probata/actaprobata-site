@@ -1,0 +1,147 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const path = '/specs/ap-m32/';
+const title = 'AP-M32 · UV Photodegradation in Clear Containers & Missing Real-Time Stability (T0 vs. M+12/M+24) | Acta Probata';
+const description =
+  'AP-M32 gives the ICH Q1B confirmatory thresholds of 1.2 million lux hours and 200 Wh/m2, lists the photolabile actives sold in clear containers, and separates a release assay at T0 from a stability file at M+12 or M+24.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Taxonomy', href: '/taxonomy/' },
+  { name: 'AP-M32', href: '/specs/ap-m32/' },
+];
+
+const articleNode = {
+  '@type': 'TechArticle',
+  '@id': 'https://actaprobata.org/specs/ap-m32/#article',
+  headline: 'AP-M32 · UV Photodegradation in Clear Containers & Missing Real-Time Stability (T0 vs. M+12/M+24)',
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-27',
+  dateModified: '2026-12-27',
+  author: { '@id': 'https://actaprobata.org/#organization' },
+  publisher: { '@id': 'https://actaprobata.org/#organization' },
+  mainEntityOfPage: 'https://actaprobata.org/specs/ap-m32/',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  isPartOf: { '@id': 'https://actaprobata.org/pillars/formulation-physics/#collection' },
+};
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={[articleNode]}>
+  <p class="kicker">AP-M32 · Pillar P4 · v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
+  <h1>AP-M32 · UV Photodegradation in Clear Containers &amp; Missing Real-Time Stability (T0 vs. M+12/M+24)</h1>
+  <p class="lede">
+    ICH Q1B requires a cumulative exposure of at least 1.2 million lux hours of visible light and at least 200 Wh/m² of
+    near-UV energy. A single release assay at T0 does not show that a photolabile active stays within specification at
+    12 or 24 months, and a clear container states a protection claim that is measured, not asserted.
+  </p>
+
+  <section id="definition">
+    <h2>01 · Technical Definition</h2>
+    <p>
+      Photodegradation is a chemical reaction driven by absorbed photons. The energy of near-UV light between 320 and
+      400 nm is sufficient to break bonds in conjugated systems: the isoalloxazine ring of riboflavin, the polyene chain
+      of retinol and carotenoids, the double bonds of the K2 side chain, the pteridine ring of folates. The rate depends
+      on the emission spectrum of the container, the illuminated surface area and the duration.
+    </p>
+    <p>
+      Container colour is therefore a functional specification. Amber glass filters below roughly 450 nm; clear PET and
+      clear glass transmit most of the near-UV and visible range. Whether a clear container is acceptable is decided by
+      an exposure test on the packaged product, not by the appearance of the bottle.
+    </p>
+  </section>
+
+  <section id="mechanism">
+    <h2>02 · Arithmetic or Regulatory Mechanism</h2>
+    <p>
+      ICH Q1B defines the confirmatory light exposure for a photostability study. Both thresholds must be reached on the
+      same sample, alongside a dark control kept in the same chamber.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Parameter</th>
+            <th>ICH Q1B confirmatory threshold</th>
+            <th>Reading</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Visible light, 400 to 800 nm</td><td class="mono">&ge; 1.2 million lux hours</td><td>Cumulative exposure, both options of the guideline</td></tr>
+          <tr><td>Near-UV energy, 320 to 400 nm</td><td class="mono">&ge; 200 Wh/m²</td><td>Integrated irradiance, measured with a calibrated radiometer</td></tr>
+          <tr><td>Control</td><td class="mono">Dark control, same chamber</td><td>Separates light degradation from thermal degradation</td></tr>
+          <tr><td>Stability timepoints</td><td class="mono">T0, M+3, M+6, M+12, M+24</td><td>ICH Q1A(R2) long-term condition, real time</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      A release assay at T0 measures the content of a batch on the day it is released. It does not bound the content
+      twelve or twenty-four months later, because loss over time depends on the container, the storage condition and
+      the degradation pathway. ICH Q1A(R2) asks for a stability protocol with timepoints at the long-term storage
+      condition of the declared climatic zone, and the accelerated condition gives a first indication of the shelf life.
+    </p>
+    <p>
+      The actives concerned by this risk are a defined list: riboflavin (B2), retinol, vitamin D3, folates (5-MTHF and
+      folic acid), carotenoids including astaxanthin and lutein, ubiquinol and coenzyme Q10, and vitamin K2 as MK-7,
+      which isomerises from the all-trans to cis forms under light. Each is routinely sold in a clear PET or clear glass
+      container.
+    </p>
+  </section>
+
+  <section id="signals">
+    <h2>03 · Objective Verification Signals</h2>
+    <p>
+      Two documents are needed: the container specification and the stability file. Both are requested from the
+      manufacturer or published with the product.
+    </p>
+    <ul>
+      <li>Container colour, its light transmission curve, and whether a secondary opaque carton is supplied.</li>
+      <li>An ICH Q1B result with the lux hours, the Wh/m², the dark control and the assay at the end of exposure.</li>
+      <li>A stability table listing timepoints, temperature and relative humidity (ICH Q1A(R2)).</li>
+      <li>Isomer ratio after exposure where the active is stereospecific (all-trans MK-7 against cis forms).</li>
+      <li>The dated period printed on the pack and the last timepoint of the stability study.</li>
+    </ul>
+    <p>
+      The <a href="/coa-check/">COA PDF Inspector</a> reads the assay date and the batch identity; the
+      <a href="/evidence-check/">Bibliography &amp; Citation Integrity Auditor</a> classifies any study cited for a
+      stability or photostability claim.
+    </p>
+  </section>
+
+  <section id="exceptions">
+    <h2>04 · Legitimate Exceptions &amp; Boundaries</h2>
+    <p>
+      A clear container is defensible when it is protected. If the bottle sits inside an opaque carton that is kept
+      until use and carries the storage instruction, the package presented to light is the carton, and ICH Q1B data
+      produced on the cartoned form applies. The condition is that the outer carton is part of the pack and stays with
+      the product; a carton used for transport and discarded at retail does not protect anything.
+    </p>
+    <p>
+      Inorganic mineral powders are the second legitimate case. Calcium carbonate, magnesium oxide, zinc oxide and
+      similar salts do not absorb in the near-UV range and show photostable behaviour under ICH Q1B conditions; a real
+      stability file supports the clear container for those actives.
+    </p>
+    <p>
+      The specification does not require amber glass for every formula. It asks which measurement supports the
+      protection claim: an ICH Q1B result on the packaged product, a stability file to the dated period, or nothing.
+      Where a photolabile active is sold in a clear container with neither, the protection is a design assumption, and
+      the arithmetic of loss over twenty-four months is unmeasured.
+    </p>
+  </section>
+
+  <section id="references">
+    <h2>05 · Primary References</h2>
+    <ul>
+      <li><a href="https://ich.org/guidelines/q1b/">ICH Q1B</a> — Photostability Testing of New Drug Substances and Products.</li>
+      <li><a href="https://database.ich.org/sites/default/files/Q1A%28R2%29%20Guideline.pdf">ICH Q1A(R2)</a> — Stability Testing of New Drug Substances and Products.</li>
+      <li><a href="https://www.edqm.eu/en/european-pharmacopoeia">European Pharmacopoeia (EDQM)</a> — container light transmission and photostability chapters.</li>
+    </ul>
+    <p class="note">
+      Pillar: <a href="/pillars/formulation-physics/">P4 · Formulation &amp; Packaging Physics</a> · Neighbouring
+      specifications: <a href="/specs/ap-m27/">AP-M27</a>, <a href="/specs/ap-m31/">AP-M31</a>,
+      <a href="/specs/ap-m30/">AP-M30</a> · Tools: <a href="/coa-check/">COA PDF Inspector</a>,
+      <a href="/evidence-check/">Bibliography &amp; Citation Integrity Auditor</a>.
+    </p>
+  </section>
+</BaseLayout>

@@ -158,6 +158,28 @@
         }
       }
     },
+    "/evidence-check/": {
+      "get": {
+        "operationId": "getEvidenceCheckTool",
+        "tags": [
+          "tools"
+        ],
+        "summary": "Bibliography & Citation Integrity Auditor (HTML tool)",
+        "description": "Static HTML page of the bibliography auditor: offline paste mode, live Europe PMC lookup with a CrossRef fallback for DOIs, seven evidence tiers, signals and portfolio proportions.",
+        "responses": {
+          "200": {
+            "description": "HTML page of the bibliography auditor.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/scan/": {
       "get": {
         "operationId": "getScanTool",

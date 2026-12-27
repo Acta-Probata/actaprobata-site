@@ -20,6 +20,10 @@
         {
           "href": "https://actaprobata.org/audit/",
           "type": "text/html"
+        },
+        {
+          "href": "https://actaprobata.org/evidence-check/",
+          "type": "text/html"
         }
       ],
       "service-meta": [

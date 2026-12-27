@@ -64,8 +64,7 @@
       "url": "https://actaprobata.org/pillars/formulation-physics/",
       "route": "/pillars/formulation-physics/",
       "scope": "WVTR, OTR, photostability, moisture and the PPWR framework applied to the finished container.",
-      "published": [],
-      "scheduled": [
+      "published": [
         "AP-M25",
         "AP-M26",
         "AP-M27",
@@ -74,7 +73,8 @@
         "AP-M30",
         "AP-M31",
         "AP-M32"
-      ]
+      ],
+      "scheduled": []
     },
     {
       "id": "P5",
@@ -986,6 +986,290 @@
       ],
       "status": "published",
       "version": "1.0.0"
+    },
+    {
+      "id": "AP-M25",
+      "pillar": "P4",
+      "title": "Unverified \"Dry Liposomal\" Powders Without Vesicle Characterization (TEM/DLS/EE%)",
+      "canonical_url": "https://actaprobata.org/specs/ap-m25/",
+      "summary": "Phospholipids mixed dry with an active do not form vesicles; a liposomal claim is verifiable only with a Z-average diameter, a PDI below 0.30, a zeta potential, a bilayer image by cryo-TEM and an encapsulation efficiency measured against the free fraction.",
+      "verification_signals": [
+        "Hydrodynamic diameter (Z-average, nm) and polydispersity index (PDI below 0.30) by dynamic light scattering after reconstitution in the stated medium",
+        "Zeta potential (mV) with the dispersion medium, pH and ionic strength",
+        "Bilayer morphology by cryo-TEM or negative-stain TEM with a scale bar",
+        "Encapsulation efficiency (EE%) separating the free fraction from the encapsulated fraction by ultrafiltration or dialysis",
+        "Cryoprotectant named (trehalose, sucrose) with its share of the dried powder"
+      ],
+      "legitimate_exceptions": [
+        "Proliposomes: dry powders of phospholipids and cryoprotectants that self-assemble into vesicles, verified by DLS and cryo-TEM after hydration in simulated gastric and intestinal fluid",
+        "Phytosomes and documented lipid dispersions characterised by a human pharmacokinetic crossover against the unformulated form"
+      ],
+      "primary_references": [
+        {
+          "label": "FDA guidance — Liposome Drug Products",
+          "url": "https://www.fda.gov/media/70837/download"
+        },
+        {
+          "label": "ISO 22412:2017 — Dynamic light scattering (DLS)",
+          "url": "https://www.iso.org/standard/65410.html"
+        },
+        {
+          "label": "European Pharmacopoeia (EDQM)",
+          "url": "https://www.edqm.eu/en/european-pharmacopoeia"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/"
+        }
+      ],
+      "status": "published",
+      "version": "1.0.0"
+    },
+    {
+      "id": "AP-M26",
+      "pillar": "P4",
+      "title": "Sublingual Molecular-Weight Barrier (>500 Da) & Gummy Thermal/Water-Activity Degradation",
+      "canonical_url": "https://actaprobata.org/specs/ap-m26/",
+      "summary": "Passive diffusion across the sublingual mucosa requires a small molecule below 500 Da, a log P of 1 to 3 and a residence time of 1 to 3 minutes, while a gummy cooked at 95 to 115 °C at a water activity of 0.50 to 0.70 degrades thermolabile actives and caps the mass per piece.",
+      "verification_signals": [
+        "Molar mass and log P of the declared active against the 500 Da and log P 1 to 3 window",
+        "Declared dose compared with the sublingual dose used in a published human pharmacokinetic study",
+        "Process temperatures stated for the matrix (95 to 115 °C cooking, 70 to 85 °C depositing)",
+        "Water activity (0.50 to 0.70) and end-of-shelf-life assay of the thermolabile active",
+        "Active mass per gummy against the pectin or gelatine matrix mass"
+      ],
+      "legitimate_exceptions": [
+        "Sublingual formats for small molecules below 500 Da at high unit dose (vitamin B12, melatonin) with a human pharmacokinetic reference",
+        "Chewable or gummy formats for thermostable actives at low dose (vitamin D3, zinc) with an end-of-dated-period assay proving the label titre"
+      ],
+      "primary_references": [
+        {
+          "label": "EMA scientific guidelines",
+          "url": "https://www.ema.europa.eu/en/human-regulatory-overview/research-development/scientific-guidelines"
+        },
+        {
+          "label": "European Pharmacopoeia (EDQM)",
+          "url": "https://www.edqm.eu/en/european-pharmacopoeia"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/"
+        }
+      ],
+      "status": "published",
+      "version": "1.0.0"
+    },
+    {
+      "id": "AP-M27",
+      "pillar": "P4",
+      "title": "Fasted Malabsorption of Poorly Water-Soluble Lipophilic Actives (BCS Class II/IV & INFOGEST)",
+      "canonical_url": "https://actaprobata.org/specs/ap-m27/",
+      "summary": "Highly lipophilic actives (log P above 5) are practically insoluble in fasted intestinal fluid; micellar solubilisation depends on the postprandial bile salts, phospholipids and pancreatic lipase reproduced in FeSSIF and is measured in the INFOGEST 2.0 static digestion protocol.",
+      "verification_signals": [
+        "log P and aqueous solubility in fasted-state simulated intestinal fluid at pH 6.5",
+        "Micellar bioaccessibility measured in FaSSIF and FeSSIF and reported as two separate figures",
+        "Posology instruction: taken with or without a meal containing lipids",
+        "Presence of a self-emulsifying lipid system with an INFOGEST fasted bioaccessibility value",
+        "Human pharmacokinetic crossover in the fasted state where a fasted claim is made"
+      ],
+      "legitimate_exceptions": [
+        "Self-emulsifying and self-microemulsifying systems (SEDDS, SMEDDS) and lipo-micellar solid dispersions showing fasted micellar bioaccessibility by INFOGEST and ideally a fasted human pharmacokinetic crossover",
+        "Conventional formulas whose label states a posology taken with a meal containing lipids"
+      ],
+      "primary_references": [
+        {
+          "label": "Brodkorb et al. 2019 — INFOGEST 2.0, Nature Protocols 14:991–1014",
+          "url": "https://doi.org/10.1038/s41596-019-0128-8"
+        },
+        {
+          "label": "European Pharmacopoeia (EDQM)",
+          "url": "https://www.edqm.eu/en/european-pharmacopoeia"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/"
+        }
+      ],
+      "status": "published",
+      "version": "1.0.0"
+    },
+    {
+      "id": "AP-M28",
+      "pillar": "P4",
+      "title": "Solid-State Chemical Incompatibilities (Micro-pH, Hygroscopicity, Redox & Maillard)",
+      "canonical_url": "https://actaprobata.org/specs/ap-m28/",
+      "summary": "A dry blend is not chemically inert: an acidic or alkaline micro-environment hydrolyses labile precursors, hygroscopic salts raise water activity, reducing sugars react with amines by Maillard and free minerals catalyse oxidation of ascorbic acid and polyphenols.",
+      "verification_signals": [
+        "Micro-pH of the blend measured on a suspension and the salt forms that set it",
+        "Water activity and loss on drying of the finished powder, and the hygroscopicity of each salt",
+        "Ascorbic acid, NAD+ precursors, methylcobalamin, 5-MTHF or B vitamins declared in the same capsule",
+        "Reducing sugar in the formula or the excipient list together with an amine or an amino acid",
+        "Stability protocol from T0 to M+12 or M+24 with the assay of both members of the pair"
+      ],
+      "legitimate_exceptions": [
+        "Documented barrier strategies: low-moisture HPMC capsules (loss on drying 1.5 to 2.5%), micro-encapsulation, buffered neutral forms (calcium ascorbate), chelated minerals, a 4A desiccant and stability data from T0 to M+12",
+        "Two actives with a documented incompatibility packed in separate blisters or sachets rather than in one capsule"
+      ],
+      "primary_references": [
+        {
+          "label": "ICH Q1A(R2) — Stability Testing of New Drug Substances and Products",
+          "url": "https://database.ich.org/sites/default/files/Q1A%28R2%29%20Guideline.pdf"
+        },
+        {
+          "label": "ICH Q3C residual solvents",
+          "url": "https://www.ich.org/page/quality-guidelines"
+        },
+        {
+          "label": "European Pharmacopoeia (EDQM)",
+          "url": "https://www.edqm.eu/en/european-pharmacopoeia"
+        }
+      ],
+      "status": "published",
+      "version": "1.0.0"
+    },
+    {
+      "id": "AP-M29",
+      "pillar": "P4",
+      "title": "Probiotic Viability Claims (\"CFU at Time of Manufacture\") & Missing Strain Designations",
+      "canonical_url": "https://actaprobata.org/specs/ap-m29/",
+      "summary": "Viable counts of probiotic bacteria decline logarithmically with water activity, temperature and oxygen; a count stated at time of manufacture can fall below the studied dose before expiry, and a genus and species without a strain designation does not identify the strain the evidence tested.",
+      "verification_signals": [
+        "Count basis printed on the label: at time of manufacture against guaranteed through the expiry date",
+        "Three-part taxonomy designation (genus, species, strain) and the strain-specific clinical reference",
+        "Counting method: plate count CFU against flow cytometry AFU under ISO 19344 | IDF 232",
+        "Storage condition on the pack and the declared loss over the shelf life",
+        "Reference standard cited: USP <64>, FAO/WHO and ISAPP guidance"
+      ],
+      "legitimate_exceptions": [
+        "Technological overage at manufacture where it exists to guarantee the labelled count at the end of the shelf life, supported by stability data",
+        "Inactivated postbiotics labelled explicitly in inactivated cells (TFU or non-viable cell count) and not as live probiotics"
+      ],
+      "primary_references": [
+        {
+          "label": "USP <64> Probiotic Tests",
+          "url": "https://doi.usp.org/USPNF/USPNF_M11076_03_01.html"
+        },
+        {
+          "label": "ISO 19344 | IDF 232 — Lactic acid bacteria by flow cytometry",
+          "url": "https://www.iso.org/standard/64658.html"
+        },
+        {
+          "label": "International Scientific Association for Probiotics and Prebiotics (ISAPP)",
+          "url": "https://isappscience.org/"
+        },
+        {
+          "label": "FAO / WHO",
+          "url": "https://www.fao.org/"
+        }
+      ],
+      "status": "published",
+      "version": "1.0.0"
+    },
+    {
+      "id": "AP-M30",
+      "pillar": "P4",
+      "title": "Unreported Lipid Oxidation in Omega-3 & Marine Oils (PV, p-AV & TOTOX)",
+      "canonical_url": "https://actaprobata.org/specs/ap-m30/",
+      "summary": "TOTOX equals twice the peroxide value plus the p-anisidine value; the GOED Voluntary Monograph sets maxima of 5.0 meq/kg for PV, 20.0 for p-AV and 26.0 for TOTOX, and the p-anisidine test is analytically invalid on flavoured and naturally pigmented oils.",
+      "verification_signals": [
+        "Peroxide value in meq O2/kg with the method named (AOCS Cd 8b-90, Ph. Eur. 2.5.5)",
+        "p-Anisidine value with the method named (AOCS Cd 18-90, Ph. Eur. 2.5.36) on the same sample and timepoint",
+        "TOTOX computed as 2 x PV + p-AV and compared with the maxima separately",
+        "Flavour or pigment declared on the label (lemon, orange, rosemary, krill, salmon, astaxanthin)",
+        "Batch and analysis date on the certificate against the dated period"
+      ],
+      "legitimate_exceptions": [
+        "Flavoured or naturally pigmented oils: oxidation controlled on the base oil before flavouring or colouring, or by PV with headspace volatile analysis by gas chromatography",
+        "An oil whose European Pharmacopoeia monograph sets a different limit, where the report cites the monograph it applies"
+      ],
+      "primary_references": [
+        {
+          "label": "GOED Voluntary Monograph",
+          "url": "https://goedomega3.com/goed-monograph"
+        },
+        {
+          "label": "GOED Technical Guidance Documents",
+          "url": "https://goedomega3.com/storage/app/media/technical%20reports/Technical%20Guidance%20Documents/TGD%202026%2007%2016.pdf"
+        },
+        {
+          "label": "European Pharmacopoeia (EDQM)",
+          "url": "https://www.edqm.eu/en/european-pharmacopoeia"
+        },
+        {
+          "label": "AOCS official methods",
+          "url": "https://www.aocs.org/"
+        }
+      ],
+      "status": "published",
+      "version": "1.0.0"
+    },
+    {
+      "id": "AP-M31",
+      "pillar": "P4",
+      "title": "High-WVTR Packaging, Multi-Layer \"Kraft\" Greenwashing & 40 °C Supply-Chain Thermal Abuse",
+      "canonical_url": "https://actaprobata.org/specs/ap-m31/",
+      "summary": "Water vapour transmission rate at 38 °C and 90% RH separates an aluminium or glass barrier (WVTR near zero) from a bare PLA film (10 to 100 g/m2/day), and a multilayer kraft laminate is not recyclable in the paper stream under Regulation (EU) 2025/40.",
+      "verification_signals": [
+        "Material of the primary container and its WVTR in g/m2/day at 38 °C and 90% RH with the test standard",
+        "Layer structure of a laminated sachet and its recyclability under the PPWR design-for-recycling criteria",
+        "Desiccant present and its capacity against WVTR times surface area times shelf life",
+        "Climatic zone of the label storage condition under ICH Q1A(R2) (25 °C / 60% RH Zone II, 30 °C / 75% RH Zone IVb, accelerated 40 °C / 75% RH)",
+        "Recycled content, mono-material construction and separable label or closure"
+      ],
+      "legitimate_exceptions": [
+        "Recyclable mono-material high barrier: amber glass or a mono-aluminium tube or cartridge with a separable label, reconciling WVTR near zero with the 2030 PPWR thresholds",
+        "A multilayer laminate that names its barrier layer, reports its WVTR and states the take-back or energy-recovery route it relies on instead of claiming paper recyclability"
+      ],
+      "primary_references": [
+        {
+          "label": "Regulation (EU) 2025/40 — Packaging and Packaging Waste Regulation",
+          "url": "https://eur-lex.europa.eu/eli/reg/2025/40/oj"
+        },
+        {
+          "label": "ICH Q1A(R2) — Stability Testing of New Drug Substances and Products",
+          "url": "https://database.ich.org/sites/default/files/Q1A%28R2%29%20Guideline.pdf"
+        },
+        {
+          "label": "European Pharmacopoeia (EDQM)",
+          "url": "https://www.edqm.eu/en/european-pharmacopoeia"
+        }
+      ],
+      "status": "published",
+      "version": "1.0.0"
+    },
+    {
+      "id": "AP-M32",
+      "pillar": "P4",
+      "title": "UV Photodegradation in Clear Containers & Missing Real-Time Stability (T0 vs. M+12/M+24)",
+      "canonical_url": "https://actaprobata.org/specs/ap-m32/",
+      "summary": "ICH Q1B requires a cumulative exposure of at least 1.2 million lux hours of visible light and at least 200 Wh/m2 of near-UV energy; a single release assay at T0 does not show that a photolabile active stays within specification at 12 or 24 months.",
+      "verification_signals": [
+        "Container colour and light transmission, and whether an opaque secondary carton is supplied",
+        "ICH Q1B exposure values in lux hours and Wh/m2 with the dark control result",
+        "Stability protocol with timepoints (T0, M+3, M+6, M+12, M+24), temperature and relative humidity under ICH Q1A(R2)",
+        "Photolabile actives declared: riboflavin, retinol, vitamin D3, 5-MTHF, carotenoids, ubiquinol, MK-7",
+        "Isomer ratio measured after light exposure (all-trans MK-7 against cis forms)"
+      ],
+      "legitimate_exceptions": [
+        "A clear container protected by an opaque secondary carton kept until use, with ICH Q1B data on the packaged form",
+        "Inorganic mineral powders shown photostable under ICH Q1B conditions with a real-time stability file"
+      ],
+      "primary_references": [
+        {
+          "label": "ICH Q1B — Photostability Testing of New Drug Substances and Products",
+          "url": "https://ich.org/guidelines/q1b/"
+        },
+        {
+          "label": "ICH Q1A(R2) — Stability Testing of New Drug Substances and Products",
+          "url": "https://database.ich.org/sites/default/files/Q1A%28R2%29%20Guideline.pdf"
+        },
+        {
+          "label": "European Pharmacopoeia (EDQM)",
+          "url": "https://www.edqm.eu/en/european-pharmacopoeia"
+        }
+      ],
+      "status": "published",
+      "version": "1.0.0"
     }
   ],
   "map": [
@@ -1160,58 +1444,58 @@
     {
       "id": "AP-M25",
       "pillar": "P4",
-      "status": "scheduled",
-      "title": null,
-      "url": null
+      "status": "published",
+      "title": "Unverified \"Dry Liposomal\" Powders Without Vesicle Characterization (TEM/DLS/EE%)",
+      "url": "https://actaprobata.org/specs/ap-m25/"
     },
     {
       "id": "AP-M26",
       "pillar": "P4",
-      "status": "scheduled",
-      "title": null,
-      "url": null
+      "status": "published",
+      "title": "Sublingual Molecular-Weight Barrier (>500 Da) & Gummy Thermal/Water-Activity Degradation",
+      "url": "https://actaprobata.org/specs/ap-m26/"
     },
     {
       "id": "AP-M27",
       "pillar": "P4",
-      "status": "scheduled",
-      "title": null,
-      "url": null
+      "status": "published",
+      "title": "Fasted Malabsorption of Poorly Water-Soluble Lipophilic Actives (BCS Class II/IV & INFOGEST)",
+      "url": "https://actaprobata.org/specs/ap-m27/"
     },
     {
       "id": "AP-M28",
       "pillar": "P4",
-      "status": "scheduled",
-      "title": null,
-      "url": null
+      "status": "published",
+      "title": "Solid-State Chemical Incompatibilities (Micro-pH, Hygroscopicity, Redox & Maillard)",
+      "url": "https://actaprobata.org/specs/ap-m28/"
     },
     {
       "id": "AP-M29",
       "pillar": "P4",
-      "status": "scheduled",
-      "title": null,
-      "url": null
+      "status": "published",
+      "title": "Probiotic Viability Claims (\"CFU at Time of Manufacture\") & Missing Strain Designations",
+      "url": "https://actaprobata.org/specs/ap-m29/"
     },
     {
       "id": "AP-M30",
       "pillar": "P4",
-      "status": "scheduled",
-      "title": null,
-      "url": null
+      "status": "published",
+      "title": "Unreported Lipid Oxidation in Omega-3 & Marine Oils (PV, p-AV & TOTOX)",
+      "url": "https://actaprobata.org/specs/ap-m30/"
     },
     {
       "id": "AP-M31",
       "pillar": "P4",
-      "status": "scheduled",
-      "title": null,
-      "url": null
+      "status": "published",
+      "title": "High-WVTR Packaging, Multi-Layer \"Kraft\" Greenwashing & 40 °C Supply-Chain Thermal Abuse",
+      "url": "https://actaprobata.org/specs/ap-m31/"
     },
     {
       "id": "AP-M32",
       "pillar": "P4",
-      "status": "scheduled",
-      "title": null,
-      "url": null
+      "status": "published",
+      "title": "UV Photodegradation in Clear Containers & Missing Real-Time Stability (T0 vs. M+12/M+24)",
+      "url": "https://actaprobata.org/specs/ap-m32/"
     },
     {
       "id": "AP-M33",

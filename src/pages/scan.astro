@@ -77,8 +77,7 @@ const ENGINES = [
     title: 'Extraction ratios, form disclosures & delivery claims',
     checks:
       'Flags untitrated extract ratios, notes synthetic forms and oxide salts as INFO, and notes dry liposomal claims without TEM/DLS characterisation.',
-    scheduledNote: 'P4',
-    pillarHref: '/pillars/formulation-physics/',
+    extraLinks: [{ id: 'AP-M25', href: '/specs/ap-m25/' }],
   },
   {
     id: 'AP-M33, AP-M36',
@@ -241,6 +240,12 @@ const SSR_SALTS = MINERAL_SALTS.filter((salt) => salt.hydration === 'anhydrous')
               <tr>
                 <td class="mono">
                   <a href={engine.href}>{engine.id}</a>
+                  {engine.extraLinks && engine.extraLinks.map((link) => (
+                    <>
+                      {' · '}
+                      <a href={link.href}>{link.id}</a>
+                    </>
+                  ))}
                   {engine.scheduledNote && (
                     <>
                       {' '}
@@ -344,6 +349,7 @@ const SSR_SALTS = MINERAL_SALTS.filter((salt) => salt.hydration === 'anhydrous')
     'AP-M03': '/specs/ap-m03/',
     'AP-M07': '/specs/ap-m07/',
     'AP-M08': '/specs/ap-m08/',
+    'AP-M25': '/specs/ap-m25/',
   };
 
   const EXAMPLES = {
