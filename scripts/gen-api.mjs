@@ -453,6 +453,23 @@ const openapi = {
         properties: {
           name: { type: 'string' },
           version: { type: 'string' },
+          release_archived: { type: 'string' },
+          validator_patch: { type: 'string' },
+          next_minor: { type: 'string' },
+          versioning_note: { type: 'string' },
+          version_history: {
+            type: 'array',
+            items: {
+              type: 'object',
+              properties: {
+                version: { type: 'string' },
+                status: { type: 'string' },
+                date: { type: 'string' },
+                doi: { type: ['string', 'null'] },
+                note: { type: 'string' },
+              },
+            },
+          },
           canonical_url: { type: 'string', format: 'uri' },
           schema_url: { type: 'string', format: 'uri' },
           example_url: { type: 'string', format: 'uri' },

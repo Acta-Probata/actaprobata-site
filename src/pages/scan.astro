@@ -69,7 +69,7 @@ const ENGINES = [
     href: '/specs/ap-m02/',
     title: 'Hard-capsule fill-volume physics',
     checks:
-      'Divides the counted powder mass by the serving count and compares mg per capsule with the size 00 hard-capsule capacity: 520 to 760 mg at 0.55 to 0.80 g/mL, 700 to 950 mg INFO (upper fill zone, dense mineral powders or size 000), above 950 mg WARN.',
+      'Divides the counted powder mass by the serving count and compares mg per capsule with the physical fill window capsule volume (mL) x assumed bulk density (g/mL): size 00 standard 522.5 to 760 mg, size 00 mineral 807.5 to 950 mg, size 000 standard 753.5 to 1096 mg. Inside the window is INFO, above the window maximum is WARN.',
   },
   {
     id: 'AP-M07, AP-M08, AP-M25',
@@ -145,6 +145,28 @@ const SSR_SALTS = MINERAL_SALTS.filter((salt) => salt.hydration === 'anhydrous')
         <button type="button" class="btn" id="btn-ocr-synthetic">Run synthetic PNG label OCR test</button>
       </div>
       <p id="ocr-progress" class="progress" role="status" aria-live="polite">OCR idle — nothing loaded.</p>
+    </div>
+
+    <h3>Hard-capsule fill-volume assumptions (AP-M02)</h3>
+    <p class="small">
+      The fill window is computed as capsule volume (mL) times the assumed powder bulk density (g/mL). Size 00 holds
+      0.95 mL; at 0.55 to 0.80 g/mL that is 522.5 to 760 mg of botanical or standard powder, and only a dense mineral
+      salt at 0.85 to 1.00 g/mL reaches 807.5 to 950 mg.
+    </p>
+    <div class="field">
+      <label for="capsule-size">Capsule size</label>
+      <select id="capsule-size">
+        <option value="0">Size 0 (0.68 mL)</option>
+        <option value="00" selected>Size 00 (0.95 mL, default)</option>
+        <option value="000">Size 000 (1.37 mL)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="density-assumption">Assumed powder bulk density</label>
+      <select id="density-assumption">
+        <option value="standard" selected>Standard / Botanical (0.55–0.80 g/mL, default)</option>
+        <option value="mineral">High-density mineral (0.85–1.00 g/mL)</option>
+      </select>
     </div>
 
     <div class="btn-row">
@@ -257,10 +279,11 @@ const SSR_SALTS = MINERAL_SALTS.filter((salt) => salt.hydration === 'anhydrous')
     </div>
 
     <p class="note">
-      Capsule fill physics (AP-M02): a size 00 capsule holds 0.95 mL. At 0.55 to 0.80 g/mL that is 520 to 760 mg of
-      botanical or standard powder; about 900 to 950 mg is reachable only with dense mineral salts at 0.95 to 1.0 g/mL,
-      before any flow excipient. The scanner therefore reports 700 to 950 mg per capsule as INFO and above 950 mg as
-      WARN.
+      Capsule fill physics (AP-M02): the fill window is capsule volume (mL) times the assumed powder bulk density
+      (g/mL). For a size 00 capsule at 0.55 to 0.80 g/mL the window is 522.5 to 760 mg; at 0.85 to 1.00 g/mL it is
+      807.5 to 950 mg. A mass inside the window is reported INFO (the top of the range requires the assumed density to
+      be met), a mass above the window maximum is WARN, and the two selectors above state the size and the density
+      used, in the verdict and in both exports.
     </p>
 
     <h2>Mineral stoichiometry constants (AP-M08 parity)</h2>
@@ -422,7 +445,11 @@ Ashwagandha root extract (Withania somnifera) 300 mg`,
 
   function render(result) {
     reportEl.hidden = false;
-    summaryEl.textContent = `Form: ${result.meta.format} · serving: ${result.meta.servingCount ?? 'not stated'} · counted powder mass: ${result.meta.totalActiveMassMg.toFixed(2)} mg · findings: ${result.summary.PASS} PASS / ${result.summary.INFO} INFO / ${result.summary.WARN} WARN / ${result.summary.MISSING} MISSING`;
+    const fill = result.meta.fillAssumptions;
+    const fillText = fill
+      ? ` · fill assumption: ${fill.capsuleLabel} capsule (${fill.volumeMl} mL) x ${fill.densityMin}-${fill.densityMax} g/mL = window ${fill.windowMinMg}-${fill.windowMaxMg} mg per capsule`
+      : '';
+    summaryEl.textContent = `Form: ${result.meta.format} · serving: ${result.meta.servingCount ?? 'not stated'} · counted powder mass: ${result.meta.totalActiveMassMg.toFixed(2)} mg${fillText} · findings: ${result.summary.PASS} PASS / ${result.summary.INFO} INFO / ${result.summary.WARN} WARN / ${result.summary.MISSING} MISSING`;
 
     enginesBody.replaceChildren();
     for (const engine of result.engines) {
@@ -474,18 +501,31 @@ Ashwagandha root extract (Withania somnifera) 300 mg`,
     setStatus(`Analysis complete: ${result.meta.ingredientCount} ingredient entries counted.`);
   }
 
+  function fillOptions() {
+    return {
+      capsuleSize: document.getElementById('capsule-size')?.value ?? '00',
+      density: document.getElementById('density-assumption')?.value ?? 'standard',
+    };
+  }
+
   function analyze() {
     lastText = textArea.value;
     if (lastText.trim().length < 3) {
       setStatus('Paste a label or load a synthetic example first.');
       return null;
     }
-    lastResult = analyzeLabel(lastText);
+    lastResult = analyzeLabel(lastText, fillOptions());
     render(lastResult);
     return lastResult;
   }
 
   document.getElementById('btn-analyze')?.addEventListener('click', () => analyze());
+
+  for (const id of ['capsule-size', 'density-assumption']) {
+    document.getElementById(id)?.addEventListener('change', () => {
+      if (textArea && textArea.value.trim().length >= 3) analyze();
+    });
+  }
 
   document.getElementById('btn-example-compliant')?.addEventListener('click', () => {
     selectTab('text');

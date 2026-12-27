@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { PILLARS, SPECIFICATIONS, OPENCOA_STANDARD, buildTaxonomyMap } from '../src/data/api-source.mjs';
 import { JURISDICTIONS, ANSES_NOTE } from '../src/lib/audit-engine.mjs';
-import { analyzeLabel } from '../src/lib/scan-engine.mjs';
+import { analyzeLabel, capsuleCapacityWindow, toScanMarkdownReport } from '../src/lib/scan-engine.mjs';
 
 const ROOT = new URL('..', import.meta.url);
 const read = (relative) => readFileSync(new URL(relative, ROOT), 'utf8');
@@ -49,34 +49,60 @@ test('counters: the rendered taxonomy lede follows the data, not a typed number'
   assert.ok(taxonomy.includes('{publishedCount} of them are published with a full page and {scheduledCount} are scheduled.'));
 });
 
-test('AP-M02 and /scan share the capsule density scale and the 700/950 mg thresholds', () => {
+test('AP-M02 and /scan share the capsule fill window: volume x bulk density', () => {
   const spec = read('src/pages/specs/ap-m02.astro');
+  assert.ok(spec.includes('522.5 to 760 mg'));
+  assert.ok(spec.includes('807.5 to 950 mg'));
+  assert.ok(spec.includes('753.5 to 1096 mg'));
   assert.ok(spec.includes('0.55 to 0.80 g/mL'));
-  assert.ok(spec.includes('520 to 760 mg'));
-  assert.ok(spec.includes('900 to 950 mg'));
-  assert.ok(spec.includes('0.95 to 1.0 g/mL'));
+  assert.ok(spec.includes('0.85 to 1.00 g/mL'));
 
   const scanPage = read('src/pages/scan.astro');
-  assert.ok(scanPage.includes('520 to 760 mg'));
-  assert.ok(scanPage.includes('0.95 to 1.0 g/mL'));
+  assert.ok(scanPage.includes('522.5 to 760 mg'));
+  assert.ok(scanPage.includes('807.5 to 950 mg'));
+  assert.ok(scanPage.includes('id="capsule-size"'));
+  assert.ok(scanPage.includes('id="density-assumption"'));
+  assert.ok(scanPage.includes('Size 00 (0.95 mL, default)'));
+  assert.ok(scanPage.includes('Standard / Botanical (0.55–0.80 g/mL, default)'));
 
-  const engine = read('src/lib/scan-engine.mjs');
-  assert.ok(engine.includes('upper fill zone for a standard size 00 capsule (0.95 mL); feasible only with high-density mineral powders or size 000 capsules'));
-  assert.ok(engine.includes('exceeds the physical capacity of a size 00 hard capsule even at high powder density (~1.0 g/mL)'));
+  assert.equal(capsuleCapacityWindow({ capsuleSize: '00', density: 'standard' }).windowMinMg, 522.5);
+  assert.equal(capsuleCapacityWindow({ capsuleSize: '00', density: 'standard' }).windowMaxMg, 760);
+  assert.equal(capsuleCapacityWindow({ capsuleSize: '00', density: 'mineral' }).windowMinMg, 807.5);
+  assert.equal(capsuleCapacityWindow({ capsuleSize: '00', density: 'mineral' }).windowMaxMg, 950);
+  assert.equal(capsuleCapacityWindow({ capsuleSize: '000', density: 'standard' }).windowMaxMg, 1096);
+  assert.equal(capsuleCapacityWindow({ capsuleSize: '0', density: 'standard' }).windowMaxMg, 544);
+  assert.equal(capsuleCapacityWindow().capsuleSize, '00', 'the default capsule size is size 00');
+  assert.equal(capsuleCapacityWindow().density, 'standard', 'the default density is the standard assumption');
 });
 
-test('scan engine: 700 mg per capsule is INFO, 960 mg is WARN with the AP-M02 wording', () => {
-  const info = analyzeLabel('Serving size: 1 capsule\nMagnesium bisglycinate 700 mg (providing 84 mg elemental magnesium)');
-  const infoFill = info.findings.find((finding) => finding.spec === 'AP-M02' && /mg\/capsule/.test(finding.text));
-  assert.ok(infoFill, 'expected a fill-volume finding at 700 mg per capsule');
-  assert.equal(infoFill.status, 'INFO');
-  assert.match(infoFill.text, /upper fill zone for a standard size 00 capsule/);
+test('scan engine: the fill verdict follows the stated assumptions and names them', () => {
+  const label = (mg) => `Serving size: 1 capsule\nMagnesium bisglycinate ${mg} mg (providing ${Math.round(mg * 0.141)} mg elemental magnesium)`;
+  const finding = (result) => result.findings.find((item) => item.spec === 'AP-M02' && /mg\/capsule/.test(item.text));
 
-  const warn = analyzeLabel('Serving size: 1 capsule\nMagnesium bisglycinate 960 mg (providing 115 mg elemental magnesium)');
-  const warnFill = warn.findings.find((finding) => finding.spec === 'AP-M02' && /960/.test(finding.text));
-  assert.ok(warnFill, 'expected a fill-volume finding at 960 mg per capsule');
-  assert.equal(warnFill.status, 'WARN');
-  assert.match(warnFill.text, /exceeds the physical capacity of a size 00 hard capsule even at high powder density/);
+  const info = analyzeLabel(label(700));
+  assert.equal(finding(info).status, 'INFO');
+  assert.match(finding(info).text, /Size 00 capsule \(0\.95 mL\) at an assumed bulk density of 0\.55 to 0\.8 g\/mL/);
+  assert.match(finding(info).text, /522\.5 to 760 mg/);
+
+  const warn = analyzeLabel(label(960));
+  assert.equal(finding(warn).status, 'WARN');
+  assert.match(finding(warn).text, /exceeds the physical capacity/);
+
+  const pass = analyzeLabel(label(400));
+  assert.equal(finding(pass).status, 'PASS');
+  assert.match(finding(pass).text, /below the fill window floor of 522\.5 mg/);
+
+  // the same mass on a bigger capsule or under the mineral assumption changes the verdict and says so
+  const bigCapsule = analyzeLabel(label(960), { capsuleSize: '000', density: 'mineral' });
+  assert.equal(finding(bigCapsule).status, 'PASS');
+  assert.match(finding(bigCapsule).text, /Size 000 capsule \(1\.37 mL\) at an assumed bulk density of 0\.85 to 1 g\/mL/);
+  const mineral = analyzeLabel(label(960), { capsuleSize: '00', density: 'mineral' });
+  assert.equal(finding(mineral).status, 'WARN');
+  assert.equal(mineral.meta.fillAssumptions.windowMaxMg, 950);
+
+  // the markdown export carries the assumptions line
+  const report = toScanMarkdownReport(info, label(700));
+  assert.match(report, /Fill assumption \(AP-M02\): Size 00 capsule \(0\.95 mL\) x 0\.55 to 0\.8 g\/mL = window 522\.5 to 760 mg per capsule/);
 });
 
 test('AP-M12: UV-Vis is not intrinsically invalid; selectivity of the validated method is the boundary', () => {

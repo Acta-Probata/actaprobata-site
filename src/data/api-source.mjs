@@ -1209,6 +1209,34 @@ export function buildTaxonomyMap() {
 export const OPENCOA_STANDARD = {
   name: 'OpenCOA',
   version: '1.0.0',
+  release_archived: '1.0.0',
+  validator_patch: '1.0.1',
+  next_minor: '1.1.0',
+  versioning_note:
+    'OpenCOA v1.0.0 is the archived release (DOI 10.5281/zenodo.25690121). The v1.0.1 patch updates the validator and the rules without changing a conforming document: left-censored results encoded as null with qualifier <LOQ, exposure E = LOQ x serving, accreditation scope fields. v1.1.0 is the next minor release and will add the Ed25519 signature and the .well-known/opencoa.json discovery document.',
+  version_history: [
+    {
+      version: '1.0.0',
+      status: 'Archived release',
+      date: '2026-12-27',
+      doi: '10.5281/zenodo.25690121',
+      note: 'Specification, JSON Schema Draft 2020-12, generic example and validator; Zenodo record 25690121.',
+    },
+    {
+      version: '1.0.1',
+      status: 'Retro-compatible validator and rule patch',
+      date: '2026-12-27',
+      doi: null,
+      note: 'Nine validation rules; <LOQ encoded as null with qualifier; E = LOQ x serving against the AP-M05 benchmarks; accreditation scope fields. No field name or type of a conforming document changes.',
+    },
+    {
+      version: '1.1.0',
+      status: 'Next minor release (planned)',
+      date: null,
+      doi: null,
+      note: 'Ed25519 signature of the schema and the .well-known/opencoa.json discovery document.',
+    },
+  ],
   canonical_url: 'https://actaprobata.org/standards/opencoa/',
   charter_url: 'https://actaprobata.org/charter/',
   schema_url: 'https://actaprobata.org/schemas/opencoa-v1.0.schema.json',

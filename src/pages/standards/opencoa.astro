@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { OPENCOA_STANDARD } from '../../data/api-source.mjs';
 
 const path = '/standards/opencoa/';
 const title = 'OpenCOA v1.0 Specification & JSON Validator | Acta Probata';
@@ -441,6 +442,50 @@ const datasetNode = {
         <tbody id="validator-results"></tbody>
       </table>
     </div>
+  </section>
+
+  <section id="versioning">
+    <h2>Versions: archived release, validator patch, next minor</h2>
+    <p>
+      Three version numbers coexist and describe different things. {OPENCOA_STANDARD.version} is the archived release
+      of record: specification, JSON Schema and DOI. {OPENCOA_STANDARD.validator_patch} is a retro-compatible patch of
+      the validator and of the rules, with no new archive and no change to a document that already conforms.
+      {OPENCOA_STANDARD.next_minor} is the next minor release, planned with the Ed25519 signature and the
+      <code>.well-known/opencoa.json</code> discovery document.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Version</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>DOI</th>
+            <th>Scope</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            OPENCOA_STANDARD.version_history.map((entry) => (
+              <tr>
+                <td class="mono">v{entry.version}</td>
+                <td>{entry.status}</td>
+                <td class="mono">{entry.date ?? 'planned'}</td>
+                <td class="mono">
+                  {entry.doi ? <a href={`https://doi.org/${entry.doi}`}>{entry.doi}</a> : '—'}
+                </td>
+                <td>{entry.note}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="note">
+      A document that validates under v1.0.0 still validates under the v1.0.1 patch: the patch adds the
+      <code>&lt;LOQ</code> encoding rule, the exposure arithmetic E = LOQ x serving and the accreditation scope fields,
+      and it repeats the same <code>schema_version</code> value, <code>1.0.0</code>, inside the document.
+    </p>
   </section>
 
   <section id="cite">

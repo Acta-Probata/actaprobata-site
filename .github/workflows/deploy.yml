@@ -29,6 +29,8 @@ jobs:
         run: npm ci
       - name: Build site
         run: npm run build
+      - name: Run test suite (includes the coherence gate on dist/)
+        run: npm test
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Build Pages artifact archive (includes .well-known)

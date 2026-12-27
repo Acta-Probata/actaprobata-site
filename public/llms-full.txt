@@ -221,6 +221,18 @@ No validation run yet.
 
 RuleCheckStatusDetail
 
+## Versions: archived release, validator patch, next minor
+
+Three version numbers coexist and describe different things. 1.0.0 is the archived release of record: specification, JSON Schema and DOI. 1.0.1 is a retro-compatible patch of the validator and of the rules, with no new archive and no change to a document that already conforms.1.1.0 is the next minor release, planned with the Ed25519 signature and the`.well-known/opencoa.json` discovery document.
+
+| Version | Status | Date | DOI | Scope |
+| --- | --- | --- | --- | --- |
+| v1.0.0 | Archived release | 2026-12-27 | [10.5281/zenodo.25690121](https://doi.org/10.5281/zenodo.25690121) | Specification, JSON Schema Draft 2020-12, generic example and validator; Zenodo record 25690121. |
+| v1.0.1 | Retro-compatible validator and rule patch | 2026-12-27 | — | Nine validation rules; <LOQ encoded as null with qualifier; E = LOQ x serving against the AP-M05 benchmarks; accreditation scope fields. No field name or type of a conforming document changes. |
+| v1.1.0 | Next minor release (planned) | planned | — | Ed25519 signature of the schema and the .well-known/opencoa.json discovery document. |
+
+A document that validates under v1.0.0 still validates under the v1.0.1 patch: the patch adds the`<LOQ` encoding rule, the exposure arithmetic E = LOQ x serving and the accreditation scope fields, and it repeats the same `schema_version` value, `1.0.0`, inside the document.
+
 ## How to Cite
 
 OpenCOA v1.0.0 is archived on Zenodo with a version DOI and a concept DOI that represents all versions. Cite the version DOI for this release; use the concept DOI when a citation must remain valid across future versions.
@@ -268,6 +280,11 @@ Drag and drop an image here, or use the picker. The image stays in browser memor
 
 OCR idle — nothing loaded.
 
+### Hard-capsule fill-volume assumptions (AP-M02)
+
+The fill window is computed as capsule volume (mL) times the assumed powder bulk density (g/mL). Size 00 holds 0.95 mL; at 0.55 to 0.80 g/mL that is 522.5 to 760 mg of botanical or standard powder, and only a dense mineral salt at 0.85 to 1.00 g/mL reaches 807.5 to 950 mg.
+<label for="capsule-size">Capsule size</label><label for="density-assumption">Assumed powder bulk density</label>
+
 No label analysed yet.
 
 ### Report
@@ -291,11 +308,11 @@ Specification references: [AP-M03](https://actaprobata.org/specs/ap-m03/) (buffe
 | --- | --- | --- | --- |
 | [AP-M01](https://actaprobata.org/specs/ap-m01/) | Proprietary blend & minimum-bound arithmetic | Counts N ingredients in a named blend with a single total mass and computes the mathematical ceiling total / N for each ingredient. | PASS · INFO · WARN · MISSING |
 | [AP-M03, AP-M08](https://actaprobata.org/specs/ap-m03/) | Mineral stoichiometry & buffered chelate verification | Compares the elemental ratio of a declared salt with the theoretical ceiling of AP-M08 (14.10% magnesium bisglycinate, di-magnesium malate band, hydration ceilings). | PASS · INFO · WARN · MISSING |
-| [AP-M02](https://actaprobata.org/specs/ap-m02/) | Hard-capsule fill-volume physics | Divides the counted powder mass by the serving count and compares mg per capsule with the size 00 hard-capsule capacity: 520 to 760 mg at 0.55 to 0.80 g/mL, 700 to 950 mg INFO (upper fill zone, dense mineral powders or size 000), above 950 mg WARN. | PASS · INFO · WARN · MISSING |
+| [AP-M02](https://actaprobata.org/specs/ap-m02/) | Hard-capsule fill-volume physics | Divides the counted powder mass by the serving count and compares mg per capsule with the physical fill window capsule volume (mL) x assumed bulk density (g/mL): size 00 standard 522.5 to 760 mg, size 00 mineral 807.5 to 950 mg, size 000 standard 753.5 to 1096 mg. Inside the window is INFO, above the window maximum is WARN. | PASS · INFO · WARN · MISSING |
 | [AP-M07, AP-M08, AP-M25](https://actaprobata.org/specs/ap-m07/) · [AP-M25](https://actaprobata.org/specs/ap-m25/) | Extraction ratios, form disclosures & delivery claims | Flags untitrated extract ratios, notes synthetic forms and oxide salts as INFO, and notes dry liposomal claims without TEM/DLS characterisation. | PASS · INFO · WARN · MISSING |
 | [AP-M33, AP-M36](https://actaprobata.org/specs/ap-m33/) · [AP-M36](https://actaprobata.org/specs/ap-m36/) | EU regulatory, novel food & Annex III screening | Compares declared amounts with EU Novel Food ceilings (NMN, NR, PQQ, ergothioneine, astaxanthin, citicoline, resveratrol, magnesium L-threonate, spermidine) and Annex III entries. | PASS · INFO · WARN · MISSING |
 
-Capsule fill physics (AP-M02): a size 00 capsule holds 0.95 mL. At 0.55 to 0.80 g/mL that is 520 to 760 mg of botanical or standard powder; about 900 to 950 mg is reachable only with dense mineral salts at 0.95 to 1.0 g/mL, before any flow excipient. The scanner therefore reports 700 to 950 mg per capsule as INFO and above 950 mg as WARN.
+Capsule fill physics (AP-M02): the fill window is capsule volume (mL) times the assumed powder bulk density (g/mL). For a size 00 capsule at 0.55 to 0.80 g/mL the window is 522.5 to 760 mg; at 0.85 to 1.00 g/mL it is 807.5 to 950 mg. A mass inside the window is reported INFO (the top of the range requires the assumed density to be met), a mass above the window maximum is WARN, and the two selectors above state the size and the density used, in the verdict and in both exports.
 
 ## Mineral stoichiometry constants (AP-M08 parity)
 
@@ -582,13 +599,18 @@ Correction process: GitHub issues or pull requests on the two repositories, or e
 
 ## Chronological log
 
-Three entries at this date: the initial publication, the patch that followed an external technical review, and the closure of the taxonomy with six pillars, 42 specifications and five tools.
+Four entries at this date: the initial publication, the patch that followed an external technical review, the closure of the taxonomy with six pillars and 42 specifications, and the reliability patch that followed the live control.
 
 | Version | Date | Scope | Classes of change | Primary sources |
 | --- | --- | --- | --- | --- |
+| v1.1.1 | 2026-12-27 | Reliability patch: live control, coherence test, wording | Live control of the production pages and machine artefacts: 42 identifiers, 42 published, 0 scheduled, and no residual count string from an earlier release in any served page.New blocking test tests/coherence.test.mjs, executed by npm test and by the deployment workflow: taxonomy.json, ap-taxonomy-v1.0.json, llms-full.txt and the six pillar pages must expose 42 published identifiers and 0 scheduled, and every AP-Mxx cited by a tool must exist as published.Croissant 1.0 hashes and sizes are verified byte for byte against the built files.AP-M12: the chunk-ready block and section 01 now state that the validity of a UV-Vis assay rests on the selectivity demonstrated for the target matrix, instead of presenting a chromatographic separation as always required.AP-M02 and /scan: the capsule fill window is computed from capsule size (0, 00, 000) and an explicit bulk density assumption (standard 0.55 to 0.80 g/mL, or high-density mineral 0.85 to 1.00 g/mL), and both assumptions appear in the verdict and in the Markdown and JSON exports.OpenCOA versioning is stated on /standards/opencoa, in /api/v1/standards/opencoa.json and here: v1.0.0 is the archived release (DOI 10.5281/zenodo.25690121), v1.0.1 is the retro-compatible validator and rule patch, v1.1.0 is the next minor release planned with the Ed25519 signature and .well-known/opencoa.json. | AP-M02 · AP-M12 · OpenCOA v1.0.0 DOI 10.5281/zenodo.25690121 · MLCommons Croissant 1.0 |
 | v1.1.0 | 2026-12-27 | Taxonomy and tools | Closing pillars P5 and P6: the ten remaining specifications AP-M33 to AP-M42 are published, completing the six pillars and the 42 canonical identifiers with 0 scheduled.Launch of /stability-calc: WVTR moisture ingress scaled by the water vapour pressure ratio, desiccant saturation, and the Arrhenius acceleration factor.Launch of /corrections-log and of GOVERNANCE.md.All counters are computed from the single source; the machine artefacts are regenerated at build. | EUR-Lex · EFSA · USP · ISO · ICH Q1A(R2) |
 | v1.0.1 | 2026-12-27 | Corrections after external technical review | OpenCOA: a left-censored result below the LOQ is encoded as null with qualifier "<LOQ"; numeric zero is flagged and explained.OpenCOA: the maximum non-excluded exposure E = LOQ x serving is computed and compared with the AP-M05 benchmarks; the generic LOQ >= 0.5 mg/kg heuristic applies only when the daily serving mass is absent.OpenCOA: accreditation scope fields (matrix_method_in_scope, accreditation_scope_url) added; an ISO/IEC 17025 number alone does not prove the scope.Physics harmonisation between AP-M02 and /scan: size 00 capsule 0.95 mL, 520 to 760 mg at 0.55 to 0.80 g/mL, 900 to 950 mg only for dense mineral salts.AP-M12: UV-Vis is not intrinsically invalid; the boundary is the demonstrated selectivity of the validated method.AP-M14: label similarity and price gap are a documentary indicator, not proof of the absence of internal R&D.AP-M19: predatory venues distinguished from legitimate gold open access journals charging an APC.AP-M05, AP-M06, AP-M09, AP-M18, AP-M20: link to the bibliography auditor./audit: explicit legal status, primary source, date and population per jurisdiction, with the consultative ANSES opinion of 31 July 2024 (saisine 2023-SA-0165) as a draft-order reading.Counters generated from the single source (llms.txt generator); llms-full conversion no longer truncates text containing a comparison sign. | Commission Regulation (EU) 2023/915 · USP <2232> · California Proposition 65 list · ANSES saisine 2023-SA-0165 · BfR 006/2024 · ICH Q1A(R2) |
 | v1.0.0 | 2026-12-27 | Initial publication | Publication of the Charter and the four methodological guardrails.OpenCOA v1.0: specification, JSON Schema Draft 2020-12, generic example and validator; archived on Zenodo with DOI 10.5281/zenodo.25690121 (concept DOI 10.5281/zenodo.25690120).Launch of /coa-check (PDF inspector, client-side) and of the static API under /api/v1/ with its OpenAPI 3.1.0 description.Publication of the AP-M taxonomy and of the first specifications, pillars and tools. | OpenCOA v1.0 specification · Regulation (EU) No 1169/2011 · 21 CFR 101.36 · ISO/IEC 17025:2017 |
+
+## OpenCOA standard: three version numbers
+
+The version of the site and the version of the OpenCOA standard are two separate series. On the standard:**v1.0.0** is the archived release of record (DOI 10.5281/zenodo.25690121, concept DOI 10.5281/zenodo.25690120); **v1.0.1** is a retro-compatible patch of the validator and of the rules, which adds the left-censored encoding, the exposure arithmetic and the accreditation scope fields without changing a conforming document; **v1.1.0** is the next minor release of the standard, planned with the Ed25519 signature and the `.well-known/opencoa.json` discovery document. The site release v1.1.0 (closure of the 42 specifications) is a different series and carries no new OpenCOA DOI.
 
 ## Policy
 
@@ -1015,7 +1037,7 @@ For one capsule of internal volume V and a blend of tapped density ρ, the fill 
 | 3 | 0.30 | 0.17 g | 0.24 g |
 | 4 | 0.21 | 0.12 g | 0.17 g |
 
-The density scale is part of the number. For a size 00 capsule (0.95 mL) a tapped density of 0.55 to 0.80 g/mL gives 520 to 760 mg of botanical or standard powder; the 900 to 950 mg band requires 0.95 to 1.0 g/mL, which is reachable only with dense mineral salts before any flow excipient, or else a size 000 capsule (1.37 mL). The scanner therefore reads 700 to 950 mg per capsule as an upper fill zone and above 950 mg as a breach of the physical capacity of a size 00 capsule.
+The density scale is part of the number. The fill window is the capsule volume times the assumed bulk density: a size 00 capsule (0.95 mL) at 0.55 to 0.80 g/mL gives 522.5 to 760 mg of botanical or standard powder, and at 0.85 to 1.00 g/mL it gives 807.5 to 950 mg, which only a dense mineral salt reaches before any flow excipient. A size 000 capsule (1.37 mL) at 0.55 to 0.80 g/mL gives 753.5 to 1096 mg. A mass inside the window is reported INFO, because the top of the range depends on the density actually met; a mass above the window maximum is reported WARN. The scanner states the size and the density it assumed, in the verdict and in both exports.
 
 A serving declared as two size 0 capsules can hold at most about 1.1 g of powder at the upper density. A serving that lists 3 g of gram-level ingredients in two size 0 capsules is therefore not fillable, and a 30-ingredient blend at 100 mg each totals 3,000 mg, which requires at least six size 0 capsules at 0.54 g per capsule.
 
@@ -1650,11 +1672,11 @@ AP-M12 · Pillar P2 · v1.0 · Published 2026-12-27
 
 # AP-M12 · UV-Vis Spectrophotometry Inflation vs. HPLC/UPLC Assay
 
-UV-Vis spectrophotometry measures every chromophore absorbing in the same band, so it inflates the apparent content of a single compound. A chromatographic separation is required to isolate the molecule from its degradation products and from its isomers.
+A UV-Vis reading sums every chromophore absorbing in the same band, so its validity as an assay rests on the selectivity demonstrated for the target matrix, not on the detector. On a validated pure substance the reading is exact; on a complex botanical matrix, or when degradation products co-absorb, a separation is needed to attribute the signal.
 
 ## 01 · Technical Definition
 
-A UV-Vis reading applies the Beer-Lambert law to the total absorbance of a sample at a given wavelength. Every species in the cuvette that absorbs at that wavelength contributes additively, whether or not it is the declared compound. A chromatographic assay first separates the mixture on a column and then quantifies the resolved peak: only what elutes at the retention time of the standard counts.
+A UV-Vis reading applies the Beer-Lambert law to the total absorbance of a sample at a given wavelength. Every species in the cuvette that absorbs at that wavelength contributes additively, whether or not it is the declared compound, so the reading is a quantitative assay only where the validated method has shown that nothing else absorbs there. A chromatographic assay first separates the mixture on a column and then quantifies the resolved peak: only what elutes at the retention time of the standard counts, which is the reference method when no selectivity data exist for the matrix.
 
 Spectrophotometric inflation is the difference between the two results when a non-separative reading is reported as the content of a single substance. The reading can exceed the true content because co-absorbing molecules are counted in the same number.
 
@@ -1686,17 +1708,17 @@ Four fields of a certificate expose the method: the method name, the wavelength,
 
 UV-Vis remains a legitimate compendial control of identity when it is used as a secondary check next to a chromatographic assay. The specification for the disodium salt of pyrroloquinoline quinone under (EU) 2018/1122 includes an absorbance ratio A322/A259 of 0.56 ± 0.03, an identity parameter; it complements an HPLC assay and does not replace it.
 
-The finding concerns the substitution of a non-separative result for a quantitative assay of a single molecule. An identity ratio used as an identity ratio, and a chromatographic assay used as an assay, fall outside the mechanism.
+The finding concerns the substitution of a non-separative result for a quantitative assay of a single molecule; an identity ratio used as an identity ratio falls outside the mechanism.
 
 The boundary is therefore selectivity, established in a validation dossier: specificity against placebos, degradation products and matrix components, linearity against a reference standard, accuracy by spike recovery. Where that dossier exists for the declared matrix, a UV-Vis assay is a validated assay and reads like any other; where it is absent or borrowed from a pure substance, the same reading stays method-unverified.
 
-An assay that separates the analyte states its column, mobile phase, wavelength, retention time and system suitability acceptance criteria. When a certificate prints a single wavelength and no chromatographic condition, the reading is non-separative by construction; when it prints an assay by HPLC with a reference substance, the content claim rests on a separation.
+An assay that separates the analyte states its column, mobile phase, wavelength and system suitability criteria. When a certificate prints a single wavelength and no chromatographic condition, the reading is non-separative by construction; when it prints an assay by HPLC with a reference substance, the content claim rests on a separation.
 
-The order of magnitude explains why the distinction matters. A 20% inflation shifts the label comparison; a 300% inflation can turn a sub-clinical product into an apparently standardised one. Both effects disappear when the method separates the molecule from the rest of the mixture that absorbs in the same band.
+The order of magnitude explains why the distinction matters: a 20% inflation shifts the label comparison, a 300% inflation can turn a sub-clinical product into an apparently standardised one. Both effects disappear when the method separates the molecule from the rest of the mixture absorbing in the same band.
 
-A certificate that reports an assay value without naming the method cannot be placed in either column. The neutral treatment is to record the value as method-unverified and to request the analytical procedure; the comparison with the label claim then waits on a document.
+A certificate that reports an assay value without naming the method cannot be placed in either column: the value is recorded as method-unverified and the comparison with the label claim waits on the analytical procedure.
 
-A label claim in milligrams and a spectrophotometric reading in absorbance units are not the same quantity: the conversion goes through a calibration curve of a single standard and assumes that only that standard absorbs in the band. The assumption is the part that a chromatographic separation tests.
+A label claim in milligrams and a spectrophotometric reading in absorbance units are not the same quantity: the conversion goes through a calibration curve of one standard and assumes that only that standard absorbs in the band. Selectivity testing is the part that checks the assumption.
 
 ## 05 · Primary References
 

@@ -26,6 +26,20 @@ const webPageNode = {
 
 const ENTRIES = [
   {
+    version: 'v1.1.1',
+    date: '2026-12-27',
+    scope: 'Reliability patch: live control, coherence test, wording',
+    changes: [
+      'Live control of the production pages and machine artefacts: 42 identifiers, 42 published, 0 scheduled, and no residual count string from an earlier release in any served page.',
+      'New blocking test tests/coherence.test.mjs, executed by npm test and by the deployment workflow: taxonomy.json, ap-taxonomy-v1.0.json, llms-full.txt and the six pillar pages must expose 42 published identifiers and 0 scheduled, and every AP-Mxx cited by a tool must exist as published.',
+      'Croissant 1.0 hashes and sizes are verified byte for byte against the built files.',
+      'AP-M12: the chunk-ready block and section 01 now state that the validity of a UV-Vis assay rests on the selectivity demonstrated for the target matrix, instead of presenting a chromatographic separation as always required.',
+      'AP-M02 and /scan: the capsule fill window is computed from capsule size (0, 00, 000) and an explicit bulk density assumption (standard 0.55 to 0.80 g/mL, or high-density mineral 0.85 to 1.00 g/mL), and both assumptions appear in the verdict and in the Markdown and JSON exports.',
+      'OpenCOA versioning is stated on /standards/opencoa, in /api/v1/standards/opencoa.json and here: v1.0.0 is the archived release (DOI 10.5281/zenodo.25690121), v1.0.1 is the retro-compatible validator and rule patch, v1.1.0 is the next minor release planned with the Ed25519 signature and .well-known/opencoa.json.',
+    ],
+    sources: ['AP-M02', 'AP-M12', 'OpenCOA v1.0.0 DOI 10.5281/zenodo.25690121', 'MLCommons Croissant 1.0'],
+  },
+  {
     version: 'v1.1.0',
     date: '2026-12-27',
     scope: 'Taxonomy and tools',
@@ -94,8 +108,9 @@ const ENTRIES = [
   <section id="log">
     <h2>Chronological log</h2>
     <p>
-      Three entries at this date: the initial publication, the patch that followed an external technical review, and
-      the closure of the taxonomy with six pillars, 42 specifications and five tools.
+      Four entries at this date: the initial publication, the patch that followed an external technical review, the
+      closure of the taxonomy with six pillars and 42 specifications, and the reliability patch that followed the
+      live control.
     </p>
     <div class="table-wrap">
       <table>
@@ -131,6 +146,19 @@ const ENTRIES = [
         </tbody>
       </table>
     </div>
+  </section>
+
+  <section id="opencoa-versions">
+    <h2>OpenCOA standard: three version numbers</h2>
+    <p>
+      The version of the site and the version of the OpenCOA standard are two separate series. On the standard:
+      <strong>v1.0.0</strong> is the archived release of record (DOI 10.5281/zenodo.25690121, concept DOI
+      10.5281/zenodo.25690120); <strong>v1.0.1</strong> is a retro-compatible patch of the validator and of the rules,
+      which adds the left-censored encoding, the exposure arithmetic and the accreditation scope fields without
+      changing a conforming document; <strong>v1.1.0</strong> is the next minor release of the standard, planned with
+      the Ed25519 signature and the <code>.well-known/opencoa.json</code> discovery document. The site release v1.1.0
+      (closure of the 42 specifications) is a different series and carries no new OpenCOA DOI.
+    </p>
   </section>
 
   <section id="policy">

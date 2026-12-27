@@ -537,7 +537,49 @@ function engineStoichiometry(lines) {
   };
 }
 
-function engineFill(lines, meta) {
+/** Capsule volumes (AP-M02) and the two documented bulk density assumptions. */
+export const CAPSULE_SIZES = {
+  '0': { id: '0', label: 'Size 0', volumeMl: 0.68 },
+  '00': { id: '00', label: 'Size 00', volumeMl: 0.95 },
+  '000': { id: '000', label: 'Size 000', volumeMl: 1.37 },
+};
+
+export const DENSITY_ASSUMPTIONS = {
+  standard: { id: 'standard', label: 'Standard / botanical', min: 0.55, max: 0.80 },
+  mineral: { id: 'mineral', label: 'High-density mineral', min: 0.85, max: 1.00 },
+};
+
+export const DEFAULT_FILL_ASSUMPTIONS = { capsuleSize: '00', density: 'standard' };
+
+const round1 = (value) => Math.round(value * 10) / 10;
+const numberText = (value) => (Number.isInteger(value) ? String(value) : value.toFixed(1));
+
+/**
+ * Physical fill window of a two-piece capsule: volume (mL) x bulk density (g/mL) = mass (mg).
+ * The window is the interval between the low and the high density of the stated assumption.
+ */
+export function capsuleCapacityWindow(options = {}) {
+  const capsuleSize = CAPSULE_SIZES[options.capsuleSize] ? options.capsuleSize : DEFAULT_FILL_ASSUMPTIONS.capsuleSize;
+  const densityKey = DENSITY_ASSUMPTIONS[options.density] ? options.density : DEFAULT_FILL_ASSUMPTIONS.density;
+  const capsule = CAPSULE_SIZES[capsuleSize];
+  const density = DENSITY_ASSUMPTIONS[densityKey];
+  const windowMinMg = round1(capsule.volumeMl * density.min * 1000);
+  const windowMaxMg = round1(capsule.volumeMl * density.max * 1000);
+  return {
+    capsuleSize,
+    capsuleLabel: capsule.label,
+    volumeMl: capsule.volumeMl,
+    density: density.id,
+    densityLabel: density.label,
+    densityMin: density.min,
+    densityMax: density.max,
+    windowMinMg,
+    windowMaxMg,
+    note: `${capsule.label} capsule (${capsule.volumeMl} mL) at an assumed bulk density of ${density.min} to ${density.max} g/mL: window ${numberText(windowMinMg)} to ${numberText(windowMaxMg)} mg per capsule`,
+  };
+}
+
+function engineFill(lines, meta, fillOptions) {
   const findings = [];
   const { format, servingCount, totalActiveMassMg, ingredientCount } = meta;
 
@@ -550,23 +592,26 @@ function engineFill(lines, meta) {
       });
     } else {
       const perCapsule = totalActiveMassMg / servingCount;
-      if (perCapsule > 950) {
+      const windowInfo = capsuleCapacityWindow(fillOptions);
+      const windowRange = `${numberText(windowInfo.windowMinMg)} to ${numberText(windowInfo.windowMaxMg)} mg`;
+      const assumptionText = `${windowInfo.capsuleLabel} capsule (${windowInfo.volumeMl} mL) at an assumed bulk density of ${windowInfo.densityMin} to ${windowInfo.densityMax} g/mL (${windowInfo.densityLabel})`;
+      if (perCapsule > windowInfo.windowMaxMg) {
         findings.push({
           status: 'WARN',
           spec: 'AP-M02',
-          text: `Declared powder mass is ${totalActiveMassMg.toFixed(1)} mg for ${servingCount} capsule(s) = ${perCapsule.toFixed(1)} mg/capsule — exceeds the physical capacity of a size 00 hard capsule even at high powder density (~1.0 g/mL). A size 00 capsule (0.95 mL) holds 520 to 760 mg of standard or botanical powder (0.55 to 0.80 g/mL) and about 900 to 950 mg only for dense mineral salts; verify whether dry-herb equivalents were summed or whether the serving size or form differs.`,
+          text: `Declared powder mass is ${totalActiveMassMg.toFixed(1)} mg for ${servingCount} capsule(s) = ${perCapsule.toFixed(1)} mg/capsule — exceeds the physical capacity of a ${assumptionText}: the fill window is ${windowRange}. Verify whether dry-herb equivalents were summed or whether the serving size or form differs, or state a larger capsule size or the high-density mineral assumption.`,
         });
-      } else if (perCapsule >= 700) {
+      } else if (perCapsule >= windowInfo.windowMinMg) {
         findings.push({
           status: 'INFO',
           spec: 'AP-M02',
-          text: `Declared powder mass is ${totalActiveMassMg.toFixed(1)} mg for ${servingCount} capsule(s) = ${perCapsule.toFixed(1)} mg/capsule — upper fill zone for a standard size 00 capsule (0.95 mL); feasible only with high-density mineral powders or size 000 capsules.`,
+          text: `Declared powder mass is ${totalActiveMassMg.toFixed(1)} mg for ${servingCount} capsule(s) = ${perCapsule.toFixed(1)} mg/capsule — within the fill window of a ${assumptionText}: ${windowRange}. The upper part of the range requires the assumed density to be met by the powder.`,
         });
       } else {
         findings.push({
           status: 'PASS',
           spec: 'AP-M02',
-          text: `Declared powder mass is ${totalActiveMassMg.toFixed(1)} mg for ${servingCount} capsule(s) = ${perCapsule.toFixed(1)} mg/capsule, within the standard two-piece capsule fill capacity (520 to 760 mg for a size 00 capsule at 0.55 to 0.80 g/mL).`,
+          text: `Declared powder mass is ${totalActiveMassMg.toFixed(1)} mg for ${servingCount} capsule(s) = ${perCapsule.toFixed(1)} mg/capsule, below the fill window floor of ${numberText(windowInfo.windowMinMg)} mg for a ${assumptionText}.`,
         });
       }
     }
@@ -898,8 +943,12 @@ function engineRegulatory(lines) {
 // Public entry point
 // ---------------------------------------------------------------------------
 
-export function analyzeLabel(rawText) {
+export function analyzeLabel(rawText, options = {}) {
   const text = String(rawText ?? '');
+  const fillOptions = {
+    capsuleSize: options.capsuleSize ?? DEFAULT_FILL_ASSUMPTIONS.capsuleSize,
+    density: options.density ?? DEFAULT_FILL_ASSUMPTIONS.density,
+  };
   const rawLines = text
     .split(/\r?\n/)
     .map((line) => line.replace(/\s+/g, ' ').trim())
@@ -984,13 +1033,14 @@ export function analyzeLabel(rawText) {
     servingCount,
     totalActiveMassMg,
     mgPerCapsule: format === 'capsule' && servingCount ? totalActiveMassMg / servingCount : null,
+    fillAssumptions: capsuleCapacityWindow(fillOptions),
     ingredientCount,
   };
 
   const engines = [
     engineBlend(lines),
     engineStoichiometry(lines),
-    engineFill(lines, meta),
+    engineFill(lines, meta, fillOptions),
     engineExtracts(lines, meta),
     engineRegulatory(lines),
   ];
@@ -1024,6 +1074,12 @@ export function toScanMarkdownReport(result, labelText = '') {
   rows.push(`- Dosage form: ${result.meta.format}${result.meta.servingCount ? ` (${result.meta.servingCount} per serving)` : ''}`);
   rows.push(`- Declared powder mass counted: ${result.meta.totalActiveMassMg.toFixed(2)} mg`);
   if (result.meta.mgPerCapsule) rows.push(`- Mass per capsule: ${result.meta.mgPerCapsule.toFixed(1)} mg`);
+  if (result.meta.fillAssumptions) {
+    const fill = result.meta.fillAssumptions;
+    rows.push(
+      `- Fill assumption (AP-M02): ${fill.capsuleLabel} capsule (${fill.volumeMl} mL) x ${fill.densityMin} to ${fill.densityMax} g/mL = window ${numberText(fill.windowMinMg)} to ${numberText(fill.windowMaxMg)} mg per capsule`,
+    );
+  }
   rows.push(`- Distinct ingredient entries: ${result.meta.ingredientCount}`);
   rows.push(`- Findings: ${result.summary.PASS} PASS · ${result.summary.INFO} INFO · ${result.summary.WARN} WARN · ${result.summary.MISSING} MISSING`);
   rows.push('');
