@@ -1,9 +1,10 @@
 /**
- * Lexical audit: zero tolerance for the banned editorial vocabulary and for exclamation marks
- * in published prose. Run with `npm run audit:lexical`; exit code 1 on any hit.
+ * Lexical audit: zero tolerance for the banned editorial vocabulary, for competitor brand names
+ * and for exclamation marks in published prose. Scans actaprobata-site and, when present, the
+ * OpenCOA standard repository (/root/opencoa). Run with `npm run audit:lexical`.
  */
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
-import { join, extname, relative } from 'node:path';
+import { join, extname, relative, isAbsolute } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -27,22 +28,43 @@ export const BANNED_TERMS = [
   'red flag alert',
 ];
 
+// Competitor brand names that must never appear (case-sensitive whole words).
+export const COMPETITOR_BRANDS = [
+  'Thorne',
+  'NOW Foods',
+  'Nature Made',
+  'Centrum',
+  'Optimum Nutrition',
+  'Garden of Life',
+  'Pure Encapsulations',
+  'Solgar',
+  'Swisse',
+  'Vitabiotics',
+  'Myprotein',
+  'Arkopharma',
+  'Nutri&Co',
+  'D-LAB',
+  'Alvityl',
+  'Granions',
+  'Biocyte',
+];
+
 // The doctrine quotation in the Charter is reproduced verbatim and is the single allowed exception
 // for the word 'fraudulent'; it is not part of the banned list above.
-const TARGETS = ['src', 'public', 'DOCTRINE.md', 'README.md'];
-const TEXT_EXT = new Set(['.astro', '.md', '.json', '.txt', '.css', '.svg']);
+const TARGETS = ['src', 'public', 'DOCTRINE.md', 'README.md', 'tests'];
+const TEXT_EXT = new Set(['.astro', '.md', '.json', '.txt', '.css', '.svg', '.mjs']);
 const PROSE_EXT = new Set(['.astro', '.md', '.txt']);
 
 function walk(target, files) {
-  const full = join(ROOT, target);
+  const full = isAbsolute(target) ? target : join(ROOT, target);
   if (!existsSync(full)) return;
   const info = statSync(full);
   if (info.isFile()) {
-    if (TEXT_EXT.has(extname(full))) files.push(full);
+    if (TEXT_EXT.has(extname(full))) files.push({ file: full, label: isAbsolute(target) ? full : relative(ROOT, full) });
     return;
   }
   for (const entry of readdirSync(full)) {
-    walk(join(target, entry), files);
+    walk(join(full, entry), files);
   }
 }
 
@@ -63,27 +85,44 @@ function stripCodeBlocks(text) {
 const files = [];
 for (const target of TARGETS) walk(target, files);
 
-const violations = [];
+// Second repository: the OpenCOA standard package (optional outside the VPS).
+const OPENCOA_REPO = process.env.OPENCOA_REPO || '/root/opencoa';
+if (existsSync(OPENCOA_REPO)) walk(OPENCOA_REPO, files);
 
-for (const file of files) {
+const violations = [];
+const skipExclamation = (label) => label.includes('tests/') || label.includes('lexical-audit');
+
+for (const { file, label } of files) {
   const text = readFileSync(file, 'utf8');
-  const rel = relative(ROOT, file);
 
   for (const term of BANNED_TERMS) {
+    if (label.includes('lexical-audit')) break;
     const pattern = new RegExp(`\\b${escapeRegExp(term)}\\b`, 'i');
     const lines = text.split('\n');
     lines.forEach((line, index) => {
       if (pattern.test(line)) {
-        violations.push(`${rel}:${index + 1} banned term "${term}"`);
+        violations.push(`${label}:${index + 1} banned term "${term}"`);
       }
     });
   }
 
-  if (PROSE_EXT.has(extname(file))) {
+  // Brand list is skipped inside this audit file itself (it holds the list).
+  if (!skipExclamation(label)) {
+    for (const brand of COMPETITOR_BRANDS) {
+      const pattern = new RegExp(`(?<![A-Za-z0-9])${escapeRegExp(brand)}(?![A-Za-z0-9])`);
+      text.split('\n').forEach((line, index) => {
+        if (pattern.test(line)) {
+          violations.push(`${label}:${index + 1} competitor brand "${brand}"`);
+        }
+      });
+    }
+  }
+
+  if (PROSE_EXT.has(extname(file)) && !label.includes('tests/')) {
     const prose = stripCodeBlocks(text);
     prose.split('\n').forEach((line, index) => {
       if (line.includes('!')) {
-        violations.push(`${rel}:${index + 1} exclamation mark in prose`);
+        violations.push(`${label}:${index + 1} exclamation mark in prose`);
       }
     });
   }
@@ -95,4 +134,6 @@ if (violations.length > 0) {
   process.exit(1);
 }
 
-console.log(`Lexical audit passed: ${files.length} files, 0 banned terms, 0 exclamation marks in prose.`);
+console.log(
+  `Lexical audit passed: ${files.length} files, 0 banned terms, 0 competitor brand names, 0 exclamation marks in prose.`,
+);

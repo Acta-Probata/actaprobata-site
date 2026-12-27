@@ -1,6 +1,6 @@
 # Acta Probata
 
-> Open forensic documentation standards for dietary supplements: the OpenCOA v1.0 certificate-of-analysis specification and JSON schema, and the AP-M forensic taxonomy. Initiated and funded by Maison XIX. Zero advertising, zero affiliate links, zero paid seals. Specifications and data are published under CC BY 4.0.
+> Open forensic documentation standards for dietary supplements: the OpenCOA v1.0 certificate-of-analysis specification and JSON schema, the AP-M forensic taxonomy, a client-side COA PDF inspector, and a static JSON API. Initiated and funded by Maison XIX. Zero advertising, zero affiliate links, zero paid seals. Specifications and data are published under CC BY 4.0.
 
 ## Core documents
 
@@ -10,7 +10,20 @@
 - [OpenCOA v1.0 example document](https://actaprobata.org/schemas/opencoa-v1.0.example.json): generic example, no commercial brand.
 - [Forensic Taxonomy — AP-M series](https://actaprobata.org/taxonomy/): six structural pillars and the six published specifications.
 - [AP-M taxonomy dataset](https://actaprobata.org/data/ap-taxonomy-v1.0.json): machine-readable index of AP-M01 to AP-M06, CC BY 4.0.
-- [Forensic Verification Tools](https://actaprobata.org/tools/): active validator and Sprint 1 roadmap.
+- [Forensic Verification Tools](https://actaprobata.org/tools/): active tools and roadmap.
+
+## Tools
+
+- [COA PDF Inspector](https://actaprobata.org/coa-check/): client-side inspection of a PDF certificate of analysis (SHA-256 fingerprint, metadata editing trace, ISO/IEC 17025 signals, assay vs by-input, LOQ sensitivity, batch traceability). Files are parsed in the browser and never uploaded. Supports `?embed=1` for embedding.
+- [OpenCOA v1.0 JSON Validator](https://actaprobata.org/standards/opencoa/#validator): validates an OpenCOA JSON certificate against six deterministic rules.
+
+## Machine-readable API
+
+- [API root manifest](https://actaprobata.org/api/v1/index.json)
+- [OpenAPI 3.1.0 description](https://actaprobata.org/api/v1/openapi.json)
+- [AP-M taxonomy JSON](https://actaprobata.org/api/v1/taxonomy.json)
+- [OpenCOA v1.0 metadata JSON](https://actaprobata.org/api/v1/standards/opencoa.json)
+- [Public Evidence Ledger schema (pre-launch, entries empty)](https://actaprobata.org/api/v1/registry.json)
 
 ## Specifications
 

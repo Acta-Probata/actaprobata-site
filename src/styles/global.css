@@ -207,3 +207,18 @@ button.btn-primary:hover { color: #ffffff; text-decoration: underline; }
   .site-header .inner { padding: 0.8rem 0.9rem; }
   table { font-size: 0.82rem; }
 }
+
+/* /coa-check */
+.dropzone {
+  border: 1px dashed var(--line);
+  background: var(--surface);
+  padding: 1rem 1.25rem;
+  margin: 0.75rem 0 1rem;
+}
+.dropzone.is-dragover { border-color: var(--accent); background: #eef3f8; }
+input[type="file"] { font-family: var(--mono); font-size: 0.8rem; margin: 0.25rem 0 0.5rem; max-width: 100%; }
+.embed-bar { margin: 0 0 1rem; font-family: var(--mono); font-size: 0.75rem; }
+html.embed .site-header,
+html.embed .site-footer,
+html.embed nav[aria-label="Breadcrumb"] { display: none; }
+html.embed main { padding-top: 1rem; }

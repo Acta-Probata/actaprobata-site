@@ -4,7 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 const path = '/tools/';
 const title = 'Forensic Verification Tools | Acta Probata';
 const description =
-  'Browser-side verification tools published by Acta Probata: OpenCOA v1.0 JSON validator, with the Sprint 1 roadmap.';
+  'Browser-side verification tools published by Acta Probata: OpenCOA v1.0 JSON validator, COA PDF inspector, and the machine-readable API under /api/v1/.';
 
 const crumbs = [
   { name: 'Home', href: '/' },
@@ -32,9 +32,10 @@ const webPageNode = {
     no account is created.
   </p>
 
-  <h2>Active tool</h2>
+  <h2>Active tools</h2>
+
   <div class="card">
-    <h3>OpenCOA v1.0 JSON Validator</h3>
+    <h3>OpenCOA v1.0 JSON Validator <span class="badge badge-pass">Live · v1.0</span></h3>
     <p>
       Validates an OpenCOA v1.0 certificate document against the published rules: required fields, declared scope,
       measured assays, LOQ values for the four metals, and SHA-256 format. Results use three factual statuses: PASS,
@@ -43,8 +44,19 @@ const webPageNode = {
     <p><a class="button button-solid" href="/standards/opencoa/#validator">Open the validator</a></p>
   </div>
 
-  <h2>Sprint 1 roadmap</h2>
-  <p>Three additional tools are planned for Sprint 1; each row describes the intended verification and carries no live link until the page exists.</p>
+  <div class="card">
+    <h3>COA PDF Inspector <span class="badge badge-pass">Live · v1.0</span></h3>
+    <p>
+      Reads a certificate of analysis published as a PDF and reports six families of observable technical signals:
+      SHA-256 fingerprint, metadata editing trace, ISO/IEC 17025 signals, assay method against by-input wording, heavy
+      metal LOQ sensitivity, and batch traceability. The file is parsed in the browser and never uploaded. The page
+      includes two synthetic demo PDFs and a <code>?embed=1</code> mode for embedding.
+    </p>
+    <p><a class="button button-solid" href="/coa-check/">Open the COA PDF inspector</a></p>
+  </div>
+
+  <h2>Roadmap</h2>
+  <p>Two further tools are planned for Sprint 1; each row describes the intended verification and carries no live link until the page exists.</p>
   <div class="table-wrap">
     <table>
       <thead>
@@ -57,10 +69,10 @@ const webPageNode = {
       </thead>
       <tbody>
         <tr>
-          <td class="mono">/coa-check</td>
-          <td>Client-Side PDF COA Metadata &amp; Structure Inspector</td>
-          <td>Reads the metadata and structure of a certificate PDF in the browser: sample identification, dates, certificate number, page count and digest.</td>
-          <td><span class="badge badge-neutral">Planned · Sprint 1</span></td>
+          <td class="mono"><a href="/coa-check/">/coa-check</a></td>
+          <td>COA PDF Inspector</td>
+          <td>Client-side metadata, text layer and SHA-256 inspection of a PDF certificate of analysis.</td>
+          <td><span class="badge badge-pass">Live · v1.0</span></td>
         </tr>
         <tr>
           <td class="mono">/scan</td>
@@ -77,6 +89,51 @@ const webPageNode = {
       </tbody>
     </table>
   </div>
+
+  <h2>Machine-Readable API &amp; AI Integration</h2>
+  <p>
+    The taxonomy, the OpenCOA metadata and the registry schema are published as static JSON endpoints under
+    <code>/api/v1/</code> (CC BY 4.0, no authentication, no rate limit, no tracking). An OpenAPI 3.1.0 description of
+    every endpoint is published alongside them for agents, scripts and retrieval pipelines.
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Endpoint</th>
+          <th>Content</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="mono"><a href="/api/v1/index.json">/api/v1/index.json</a></td>
+          <td>Root manifest: endpoints, API version, license, contact.</td>
+        </tr>
+        <tr>
+          <td class="mono"><a href="/api/v1/openapi.json">/api/v1/openapi.json</a></td>
+          <td>OpenAPI 3.1.0 description of the read-only endpoints.</td>
+        </tr>
+        <tr>
+          <td class="mono"><a href="/api/v1/taxonomy.json">/api/v1/taxonomy.json</a></td>
+          <td>Six pillars and every published AP-M specification with verification signals, legitimate exceptions and primary references.</td>
+        </tr>
+        <tr>
+          <td class="mono"><a href="/api/v1/standards/opencoa.json">/api/v1/standards/opencoa.json</a></td>
+          <td>OpenCOA v1.0 metadata, schema links and normative validation rules.</td>
+        </tr>
+        <tr>
+          <td class="mono"><a href="/api/v1/registry.json">/api/v1/registry.json</a></td>
+          <td>Pre-launch schema of the Public Evidence Ledger (entries empty by design).</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Example requests</h3>
+<pre><code>curl https://actaprobata.org/api/v1/index.json
+curl https://actaprobata.org/api/v1/openapi.json
+curl https://actaprobata.org/api/v1/taxonomy.json
+curl https://actaprobata.org/api/v1/registry.json</code></pre>
 
   <p class="note">No tool on this site computes a health recommendation. Output is a documentary status, not medical advice.</p>
 </BaseLayout>

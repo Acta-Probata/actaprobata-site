@@ -1,0 +1,120 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+
+const readApi = (relative) =>
+  JSON.parse(readFileSync(new URL(`../public/api/v1/${relative}`, import.meta.url), 'utf8'));
+
+const API_FILES = [
+  'index.json',
+  'taxonomy.json',
+  'standards/opencoa.json',
+  'registry.json',
+  'openapi.json',
+];
+
+test('static API: every /api/v1/ file exists and parses as JSON', () => {
+  for (const file of API_FILES) {
+    const url = new URL(`../public/api/v1/${file}`, import.meta.url);
+    assert.ok(existsSync(url), `missing ${file}`);
+    assert.doesNotThrow(() => JSON.parse(readFileSync(url, 'utf8')), `invalid JSON in ${file}`);
+  }
+});
+
+test('api index manifest: version, license, openapi link and endpoint list', () => {
+  const index = readApi('index.json');
+  assert.equal(index.api_version, '1.0.0');
+  assert.equal(index.license, 'https://creativecommons.org/licenses/by/4.0/');
+  assert.equal(index.charter_url, 'https://actaprobata.org/charter/');
+  assert.equal(index.openapi_url, 'https://actaprobata.org/api/v1/openapi.json');
+  assert.equal(index.updated_at, '2026-12-27');
+  const paths = index.endpoints.map((entry) => entry.path).sort();
+  assert.deepEqual(paths, [
+    '/api/v1/index.json',
+    '/api/v1/openapi.json',
+    '/api/v1/registry.json',
+    '/api/v1/standards/opencoa.json',
+    '/api/v1/taxonomy.json',
+  ]);
+});
+
+test('api taxonomy export: six pillars, six specifications with signals, exceptions, references', () => {
+  const taxonomy = readApi('taxonomy.json');
+  assert.equal(taxonomy.pillars.length, 6);
+  assert.equal(taxonomy.specifications.length, 6);
+  assert.deepEqual(
+    taxonomy.specifications.map((spec) => spec.id),
+    ['AP-M01', 'AP-M02', 'AP-M03', 'AP-M04', 'AP-M05', 'AP-M06'],
+  );
+  for (const spec of taxonomy.specifications) {
+    assert.ok(spec.canonical_url.startsWith('https://actaprobata.org/specs/'));
+    assert.ok(spec.verification_signals.length >= 3);
+    assert.ok(spec.legitimate_exceptions.length >= 2);
+    assert.ok(spec.primary_references.length >= 1);
+    assert.ok(spec.primary_references.every((reference) => reference.url.startsWith('https://')));
+    assert.equal(spec.status, 'published');
+    assert.equal(spec.version, '1.0.0');
+  }
+});
+
+test('api OpenCOA standard metadata: schema links and normative rules', () => {
+  const standard = readApi('standards/opencoa.json');
+  assert.equal(standard.name, 'OpenCOA');
+  assert.equal(standard.version, '1.0.0');
+  assert.equal(standard.schema_url, 'https://actaprobata.org/schemas/opencoa-v1.0.schema.json');
+  assert.equal(standard.example_url, 'https://actaprobata.org/schemas/opencoa-v1.0.example.json');
+  assert.equal(standard.schema_dialect, 'https://json-schema.org/draft/2020-12/schema');
+  assert.equal(standard.validation_rules.length, 6);
+  assert.deepEqual(
+    standard.validation_rules.map((rule) => rule.id),
+    ['syntax', 'required', 'scope', 'assay', 'loq', 'sha256'],
+  );
+});
+
+test('api registry: pre-launch schema with the documented entry fields and empty entries', () => {
+  const registry = readApi('registry.json');
+  assert.equal(registry.schema_version, '1.0.0');
+  assert.equal(registry.status, 'pre_launch_schema_only');
+  assert.equal(registry.methodology_url, 'https://actaprobata.org/charter/');
+  assert.equal(registry.pre_publication_notice_days, 7);
+  assert.deepEqual(registry.entries, []);
+  for (const field of [
+    'brand_slug',
+    'jurisdiction',
+    'opencoa_conformance',
+    'iso_17025_verified',
+    'assay_verified',
+    'loq_adequate',
+    'citations_audited',
+    'last_verified_at',
+    'evidence_urls',
+    'right_of_reply_log',
+  ]) {
+    assert.ok(registry.entry_schema[field], `entry_schema missing ${field}`);
+  }
+});
+
+test('api openapi: valid OpenAPI 3.1.0 covering every static endpoint', () => {
+  const openapi = readApi('openapi.json');
+  assert.equal(openapi.openapi, '3.1.0');
+  assert.ok(openapi.info?.title);
+  assert.ok(openapi.info?.version);
+  assert.equal(openapi.info.license.identifier, 'CC-BY-4.0');
+  assert.equal(openapi.servers[0].url, 'https://actaprobata.org');
+  const paths = Object.keys(openapi.paths).sort();
+  assert.deepEqual(paths, [
+    '/api/v1/index.json',
+    '/api/v1/registry.json',
+    '/api/v1/standards/opencoa.json',
+    '/api/v1/taxonomy.json',
+  ]);
+  for (const path of paths) {
+    const operation = openapi.paths[path].get;
+    assert.ok(operation, `missing get on ${path}`);
+    assert.ok(operation.operationId, `missing operationId on ${path}`);
+    assert.ok(operation.responses?.['200'], `missing 200 response on ${path}`);
+    const ref = operation.responses['200'].content['application/json'].schema.$ref;
+    const name = ref.split('/').pop();
+    assert.ok(openapi.components.schemas[name], `missing schema ${name} for ${path}`);
+  }
+});

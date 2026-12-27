@@ -6,6 +6,9 @@
   "description": "Acta Probata — open forensic standards for dietary supplements (static site)",
   "scripts": {
     "dev": "astro dev",
+    "gen:api": "node scripts/gen-api.mjs",
+    "prebuild": "node scripts/gen-api.mjs",
+    "pretest": "node scripts/gen-api.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "test": "node --test tests/*.test.mjs",
@@ -13,6 +16,7 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
-    "astro": "^7.5.3"
+    "astro": "^7.5.3",
+    "pdfjs-dist": "^6.5.438"
   }
 }

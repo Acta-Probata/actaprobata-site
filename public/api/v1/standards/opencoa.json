@@ -1,0 +1,50 @@
+{
+  "api_version": "1.0.0",
+  "updated_at": "2026-12-27",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "name": "OpenCOA",
+  "version": "1.0.0",
+  "canonical_url": "https://actaprobata.org/standards/opencoa/",
+  "charter_url": "https://actaprobata.org/charter/",
+  "schema_url": "https://actaprobata.org/schemas/opencoa-v1.0.schema.json",
+  "example_url": "https://actaprobata.org/schemas/opencoa-v1.0.example.json",
+  "schema_dialect": "https://json-schema.org/draft/2020-12/schema",
+  "validation_rules": [
+    {
+      "id": "syntax",
+      "label": "JSON syntax",
+      "status_on_failure": "FAIL",
+      "description": "The document must parse as JSON."
+    },
+    {
+      "id": "required",
+      "label": "Required fields present",
+      "status_on_failure": "FAIL",
+      "description": "schema_version, product.batch_number and laboratory.iso_17025_certificate_number are mandatory."
+    },
+    {
+      "id": "scope",
+      "label": "Scope covers the finished product",
+      "status_on_failure": "WARN",
+      "description": "scope finished_product covers the assembled lot; raw_material leaves the finished lot unverified."
+    },
+    {
+      "id": "assay",
+      "label": "At least one measured assay",
+      "status_on_failure": "WARN",
+      "description": "At least one assays entry must declare by_input_only false with a method."
+    },
+    {
+      "id": "loq",
+      "label": "LOQ declared for the four metals",
+      "status_on_failure": "WARN",
+      "description": "LOQ values are required for lead, cadmium, mercury and arsenic; a below_loq entry at or above 0.5 mg/kg is flagged."
+    },
+    {
+      "id": "sha256",
+      "label": "SHA-256 format",
+      "status_on_failure": "FAIL",
+      "description": "When provided, source_integrity.pdf_sha256 must be 64 hexadecimal characters."
+    }
+  ]
+}

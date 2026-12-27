@@ -1,0 +1,41 @@
+{
+  "name": "Acta Probata Static API",
+  "api_version": "1.0.0",
+  "description": "Read-only static JSON endpoints published by Acta Probata: forensic taxonomy, OpenCOA v1.0 metadata and the pre-launch registry schema.",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "charter_url": "https://actaprobata.org/charter/",
+  "openapi_url": "https://actaprobata.org/api/v1/openapi.json",
+  "updated_at": "2026-12-27",
+  "endpoints": [
+    {
+      "path": "/api/v1/index.json",
+      "url": "https://actaprobata.org/api/v1/index.json",
+      "description": "Root manifest of the static API: endpoints, version, license and contacts.",
+      "updated_at": "2026-12-27"
+    },
+    {
+      "path": "/api/v1/taxonomy.json",
+      "url": "https://actaprobata.org/api/v1/taxonomy.json",
+      "description": "Structured export of the six structural pillars and every published AP-M specification.",
+      "updated_at": "2026-12-27"
+    },
+    {
+      "path": "/api/v1/standards/opencoa.json",
+      "url": "https://actaprobata.org/api/v1/standards/opencoa.json",
+      "description": "Machine metadata of the OpenCOA v1.0 standard: schema links and normative validation rules.",
+      "updated_at": "2026-12-27"
+    },
+    {
+      "path": "/api/v1/registry.json",
+      "url": "https://actaprobata.org/api/v1/registry.json",
+      "description": "Pre-launch data schema of the Public Evidence Ledger (entries empty by design).",
+      "updated_at": "2026-12-27"
+    },
+    {
+      "path": "/api/v1/openapi.json",
+      "url": "https://actaprobata.org/api/v1/openapi.json",
+      "description": "OpenAPI 3.1.0 description of every read-only endpoint on this site.",
+      "updated_at": "2026-12-27"
+    }
+  ]
+}

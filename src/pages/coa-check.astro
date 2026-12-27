@@ -1,0 +1,434 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const path = '/coa-check/';
+const title = 'COA PDF Inspector — Client-Side Certificate Check | Acta Probata';
+const description =
+  'Client-side PDF certificate of analysis inspector: SHA-256 fingerprint, metadata editing trace, ISO/IEC 17025 signals, assay and LOQ checks. Files are parsed in the browser and never uploaded.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Tools', href: '/tools/' },
+  { name: 'COA PDF Inspector', href: '/coa-check/' },
+];
+
+const softwareNode = {
+  '@type': 'SoftwareApplication',
+  '@id': 'https://actaprobata.org/coa-check/#app',
+  name: 'Acta Probata COA PDF Inspector',
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Web Browser',
+  url: 'https://actaprobata.org/coa-check/',
+  description,
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+  featureList: [
+    'SHA-256 fingerprint computed in the browser (Web Crypto API)',
+    'PDF metadata and post-issuance editing trace',
+    'ISO/IEC 17025 accreditation signals',
+    'Active assay against by-input signals (AP-M04)',
+    'Heavy metal LOQ sensitivity (AP-M05)',
+    'Batch traceability, report age and microbiology markers',
+  ],
+  publisher: { '@id': 'https://actaprobata.org/#organization' },
+};
+
+const articleNode = {
+  '@type': 'TechArticle',
+  '@id': 'https://actaprobata.org/coa-check/#article',
+  headline: 'COA PDF Inspector — methodology and limits',
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-27',
+  dateModified: '2026-12-27',
+  author: { '@id': 'https://actaprobata.org/#organization' },
+  publisher: { '@id': 'https://actaprobata.org/#organization' },
+  mainEntityOfPage: 'https://actaprobata.org/coa-check/',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  about: { '@id': 'https://actaprobata.org/coa-check/#app' },
+};
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={[softwareNode, articleNode]}>
+  <div id="embed-bar" class="embed-bar" hidden>
+    <a href="https://actaprobata.org/coa-check/">Powered by Acta Probata — actaprobata.org/coa-check</a>
+  </div>
+
+  <p class="kicker">Tool · v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
+  <h1>COA PDF Inspector</h1>
+  <p class="lede">
+    The inspector reads a certificate of analysis published as a PDF and reports six families of observable technical
+    signals: SHA-256 fingerprint, metadata editing trace, ISO/IEC 17025 signals, assay method against by-input wording,
+    heavy metal LOQ sensitivity, and batch traceability.
+  </p>
+  <p class="mono small" id="privacy-banner">100% client-side analysis — files are parsed locally in your browser memory and never uploaded.</p>
+
+  <section id="inspector">
+    <h2>Inspect a certificate</h2>
+    <p>
+      Drop a PDF below or select a file. Nothing is sent to a server: the parser and the SHA-256 computation both run in
+      this tab.
+    </p>
+
+    <div class="dropzone" id="dropzone">
+      <label for="file-input">PDF certificate of analysis</label>
+      <input type="file" id="file-input" accept="application/pdf,.pdf" />
+      <p class="small">Drag and drop a PDF on this area, or use the file picker. Files are read into browser memory only.</p>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="btn" id="btn-synthetic-compliant">Run synthetic compliant COA PDF</button>
+      <button type="button" class="btn" id="btn-synthetic-flagged">Run synthetic flagged COA PDF</button>
+    </div>
+
+    <p id="coa-status" class="small" role="status" aria-live="polite">No file analysed yet.</p>
+
+    <div id="coa-report" hidden>
+      <h3>Report</h3>
+      <p id="coa-summary" class="mono small"></p>
+
+      <div class="table-wrap">
+        <table id="coa-metadata-table">
+          <thead>
+            <tr>
+              <th>Metadata field</th>
+              <th>Value</th>
+            </tr>
+          </thead>
+          <tbody id="coa-metadata-body"></tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap">
+        <table id="coa-results-table">
+          <thead>
+            <tr>
+              <th>Control</th>
+              <th>Check</th>
+              <th>Status</th>
+              <th>Detail</th>
+            </tr>
+          </thead>
+          <tbody id="coa-results-body"></tbody>
+        </table>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn" id="btn-copy-markdown">Copy Markdown Summary</button>
+        <button type="button" class="btn" id="btn-export-json">Export JSON Diagnostic</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="methodology">
+    <h2>What the inspector checks</h2>
+    <p>
+      Six control families are evaluated deterministically. Every result is a technical observation about the document
+      with one of four neutral statuses: PASS, INFO, WARN or MISSING.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Control family</th>
+            <th>Observable signals</th>
+            <th>Status vocabulary</th>
+            <th>Reference</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1 · Cryptographic fingerprint and file integrity</td>
+            <td>SHA-256 digest of the file computed with the Web Crypto API; presence of an embedded text layer</td>
+            <td>PASS (text layer extracted), WARN (image-only PDF)</td>
+            <td><a href="/standards/opencoa/">OpenCOA v1.0</a> field <code>source_integrity.pdf_sha256</code></td>
+          </tr>
+          <tr>
+            <td>2 · PDF metadata and post-issuance editing trace</td>
+            <td>Creator, Producer, CreationDate, ModDate; delta between creation and modification; editing tools such as Adobe Photoshop, Illustrator, Canva, InDesign, Figma, Smallpdf, iLovePDF, Sejda, PDFescape, Preview, Microsoft Word, Google Docs</td>
+            <td>PASS, WARN, INFO</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>3 · ISO/IEC 17025 accreditation signals</td>
+            <td>ISO/IEC 17025 mention; accreditation body (COFRAC, DAkkS, UKAS, ANAB, A2LA, IAS, ACCREDIA, ENAC, RvA, SAS, SCC, BELAC, ILAC-MRA); certificate number</td>
+            <td>PASS, WARN, MISSING</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>4 · Active assay against by-input signals</td>
+            <td>HPLC, UHPLC, UPLC, LC-MS, GC-MS, ICP-OES, NMR, ELISA, assay, potency; by input, confirmed by input, formulated, theoretical</td>
+            <td>PASS, WARN, INFO, MISSING</td>
+            <td><a href="/specs/ap-m04/">AP-M04</a></td>
+          </tr>
+          <tr>
+            <td>5 · Heavy metals and LOQ sensitivity</td>
+            <td>Lead (Pb), Cadmium (Cd), Mercury (Hg), Arsenic (As); ICP-MS; LOQ, LOD, RL, reporting limit; limits below 0.5 mg/kg</td>
+            <td>PASS, WARN, INFO, MISSING</td>
+            <td><a href="/specs/ap-m05/">AP-M05</a></td>
+          </tr>
+          <tr>
+            <td>6 · Batch traceability, report age and microbiology</td>
+            <td>Batch or lot identifier; analysis date (older than 18 months is flagged); TAMC, TYMC, E. coli, Salmonella, Staphylococcus, pharmacopoeial reference</td>
+            <td>PASS, WARN, INFO, MISSING</td>
+            <td>—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Limits of automated PDF inspection</h2>
+    <ul>
+      <li>A keyword check reports what the document contains, not whether the laboratory exists or whether a certificate number is valid. Confirm the certificate number with the accrediting body named in the report.</li>
+      <li>An edit trace is not evidence of alteration. Brands open laboratory PDFs to redact contract manufacturer identities; the neutral question is whether the redaction is disclosed and whether the report reference matches the laboratory.</li>
+      <li>An image-only scan has no text layer: automated keyword checks are skipped and the report states this instead of guessing.</li>
+      <li>A PDF is not a structured record. The SHA-256 covers the file as inspected, so any re-issued file has a different digest. <a href="/standards/opencoa/">OpenCOA v1.0</a> defines the JSON certificate, the field names and the validation rules.</li>
+      <li>Statuses are technical observations about a document. They are not medical advice, not a safety assessment and not a ranking.</li>
+    </ul>
+
+    <h2>Why unstructured PDFs create this ambiguity</h2>
+    <p>
+      In a PDF certificate, the fields a reader needs — laboratory accreditation number, method, limit of quantification,
+      batch identifier, analysis date — are prose placed on a page, not named fields that a machine can verify. The same
+      document can carry a recomputed hash, a redacted logo, or an image-only scan with no text at all. OpenCOA v1.0
+      closes the gap by naming the fields, publishing a JSON Schema and requiring a SHA-256 digest of the source PDF; the
+      <a href="/standards/opencoa/#validator">validator</a> checks a submitted document against those rules.
+    </p>
+    <p class="note">
+      See also <a href="/specs/ap-m04/">AP-M04</a> (assay omission and by-input certificates of analysis) and
+      <a href="/specs/ap-m05/">AP-M05</a> (limit of quantification and daily exposure arithmetic).
+    </p>
+  </section>
+</BaseLayout>
+
+<script>
+  import * as pdfjsLib from 'pdfjs-dist';
+  import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
+  import { analyzeCoa, toCoaMarkdownReport } from '../lib/coa-check.mjs';
+  import { compliantSyntheticPdf, flaggedSyntheticPdf } from '../lib/synthetic-pdf.mjs';
+
+  pdfjsLib.GlobalWorkerOptions.workerSrc = workerUrl;
+
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('embed') === '1') {
+    document.documentElement.classList.add('embed');
+    const bar = document.getElementById('embed-bar');
+    if (bar) bar.hidden = false;
+  }
+
+  const fileInput = document.getElementById('file-input');
+  const dropzone = document.getElementById('dropzone');
+  const statusEl = document.getElementById('coa-status');
+  const reportEl = document.getElementById('coa-report');
+  const summaryEl = document.getElementById('coa-summary');
+  const metaBody = document.getElementById('coa-metadata-body');
+  const resultsBody = document.getElementById('coa-results-body');
+
+  let lastResult = null;
+  let lastName = '';
+  let lastMetaInfo = {};
+
+  const STATUS_CLASS = {
+    PASS: 'badge badge-pass',
+    INFO: 'badge badge-neutral',
+    WARN: 'badge badge-warn',
+    MISSING: 'badge badge-fail',
+  };
+
+  function setStatus(text) {
+    if (statusEl) statusEl.textContent = text;
+  }
+
+  function cell(text, className) {
+    const td = document.createElement('td');
+    if (className) td.className = className;
+    td.textContent = text;
+    return td;
+  }
+
+  async function sha256Hex(bytes) {
+    const digest = await crypto.subtle.digest('SHA-256', bytes);
+    return Array.from(new Uint8Array(digest))
+      .map((byte) => byte.toString(16).padStart(2, '0'))
+      .join('');
+  }
+
+  async function extractPdf(bytes) {
+    const doc = await pdfjsLib.getDocument({ data: bytes.slice() }).promise;
+    const meta = await doc.getMetadata();
+    const info = meta.info ?? {};
+    let text = '';
+    for (let pageNumber = 1; pageNumber <= doc.numPages; pageNumber += 1) {
+      const page = await doc.getPage(pageNumber);
+      const content = await page.getTextContent();
+      text += content.items.map((item) => `${item.str}${item.hasEOL ? '\n' : ' '}`).join('');
+    }
+    return { metadata: info, text, pageCount: doc.numPages };
+  }
+
+  function renderReport(result, name) {
+    if (!reportEl || !summaryEl || !metaBody || !resultsBody) return;
+    reportEl.hidden = false;
+    summaryEl.textContent = `Result: ${result.summary.PASS} PASS · ${result.summary.INFO} INFO · ${result.summary.WARN} WARN · ${result.summary.MISSING} MISSING`;
+
+    metaBody.replaceChildren();
+    const rows = [
+      ['File', name],
+      ['Size', `${result.meta.sizeBytes} bytes`],
+      ['Pages', String(result.meta.pageCount)],
+      ['SHA-256', result.meta.sha256 || 'not computed'],
+      ['Title', result.meta.title ?? 'not set'],
+      ['Author', result.meta.author ?? 'not set'],
+      ['Creator', result.meta.creator ?? 'not set'],
+      ['Producer', result.meta.producer ?? 'not set'],
+      ['CreationDate', result.meta.creationDate ?? 'not set'],
+      ['ModDate', result.meta.modDate ?? 'not set'],
+    ];
+    for (const [key, value] of rows) {
+      const tr = document.createElement('tr');
+      tr.append(cell(key, 'mono'), cell(String(value), key === 'SHA-256' ? 'mono' : ''));
+      metaBody.appendChild(tr);
+    }
+
+    resultsBody.replaceChildren();
+    for (const check of result.checks) {
+      const tr = document.createElement('tr');
+      const family = cell(check.family ?? '', 'mono');
+      const label = cell(check.label);
+      const statusCell = document.createElement('td');
+      const badge = document.createElement('span');
+      badge.className = STATUS_CLASS[check.status] ?? 'badge badge-neutral';
+      badge.textContent = check.status;
+      statusCell.appendChild(badge);
+      const detailCell = document.createElement('td');
+      detailCell.textContent = check.detail;
+      if (check.extra) {
+        const extra = document.createElement('p');
+        extra.className = 'small';
+        extra.textContent = check.extra;
+        detailCell.appendChild(extra);
+      }
+      if (check.ref) {
+        const link = document.createElement('a');
+        link.href = check.ref.href;
+        link.textContent = ` ${check.ref.label}`;
+        link.className = 'mono';
+        detailCell.appendChild(link);
+      }
+      tr.append(family, label, statusCell, detailCell);
+      resultsBody.appendChild(tr);
+    }
+  }
+
+  async function inspectBytes(bytes, name) {
+    try {
+      setStatus(`Analysing ${name} in the browser…`);
+      const sha256 = await sha256Hex(bytes);
+      const extracted = await extractPdf(bytes);
+      lastResult = analyzeCoa({
+        metadata: extracted.metadata,
+        text: extracted.text,
+        pageCount: extracted.pageCount,
+        sizeBytes: bytes.length,
+        sha256,
+      });
+      lastMetaInfo = extracted.metadata;
+      lastName = name;
+      renderReport(lastResult, name);
+      setStatus(`Analysis complete: ${name} (${bytes.length} bytes, ${extracted.pageCount} page(s)). Nothing was uploaded.`);
+    } catch (error) {
+      setStatus(`Could not read this PDF in the browser: ${error instanceof Error ? error.message : String(error)}`);
+    }
+  }
+
+  fileInput?.addEventListener('change', async () => {
+    const file = fileInput.files && fileInput.files[0];
+    if (!file) return;
+    const buffer = await file.arrayBuffer();
+    await inspectBytes(new Uint8Array(buffer), file.name);
+  });
+
+  if (dropzone) {
+    dropzone.addEventListener('dragover', (event) => {
+      event.preventDefault();
+      dropzone.classList.add('is-dragover');
+    });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('is-dragover'));
+    dropzone.addEventListener('drop', async (event) => {
+      event.preventDefault();
+      dropzone.classList.remove('is-dragover');
+      const file = event.dataTransfer?.files?.[0];
+      if (!file) return;
+      const buffer = await file.arrayBuffer();
+      await inspectBytes(new Uint8Array(buffer), file.name);
+    });
+  }
+
+  document.getElementById('btn-synthetic-compliant')?.addEventListener('click', async () => {
+    await inspectBytes(compliantSyntheticPdf(), 'synthetic-compliant-coa.pdf');
+  });
+
+  document.getElementById('btn-synthetic-flagged')?.addEventListener('click', async () => {
+    await inspectBytes(flaggedSyntheticPdf(), 'synthetic-flagged-coa.pdf');
+  });
+
+  async function copyText(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // fallback for contexts where the Clipboard API is refused
+    }
+    const helper = document.createElement('textarea');
+    helper.value = text;
+    helper.style.position = 'fixed';
+    helper.style.opacity = '0';
+    document.body.appendChild(helper);
+    helper.select();
+    let ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } catch {
+      ok = false;
+    }
+    helper.remove();
+    return ok;
+  }
+
+  document.getElementById('btn-copy-markdown')?.addEventListener('click', async () => {
+    if (!lastResult) {
+      setStatus('Run an inspection first.');
+      return;
+    }
+    const ok = await copyText(toCoaMarkdownReport(lastResult, lastName));
+    setStatus(ok ? 'Markdown summary copied to the clipboard.' : 'Clipboard access was refused by the browser.');
+  });
+
+  document.getElementById('btn-export-json')?.addEventListener('click', () => {
+    if (!lastResult) {
+      setStatus('Run an inspection first.');
+      return;
+    }
+    const payload = {
+      tool: 'actaprobata-coa-check',
+      tool_version: '1.0.0',
+      file: lastName,
+      generated_at: lastResult.generatedAt,
+      sha256: lastResult.meta.sha256,
+      summary: lastResult.summary,
+      metadata: lastMetaInfo,
+      checks: lastResult.checks,
+      meta: lastResult.meta,
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = 'coa-check-report.json';
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    URL.revokeObjectURL(url);
+    setStatus('JSON diagnostic exported locally.');
+  });
+</script>
