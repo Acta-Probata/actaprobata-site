@@ -10,12 +10,17 @@ import { GRID_FIELDS as REGISTRY_GRID } from '../src/data/registry-grid.mjs';
 import {
   API_VERSION,
   LICENSE_URL,
+  OPENCOA_SCHEMA_VERSION,
   OPENCOA_STANDARD,
+  OPENCOA_VALIDATOR_ERRATA,
   PILLARS,
+  PLATFORM_VERSION,
   REGISTRY_SCHEMA,
   SITE,
   SPECIFICATIONS,
+  TAXONOMY_VERSION,
   UPDATED_AT,
+  ZENODO_DOIS,
   buildTaxonomyMap,
 } from '../src/data/api-source.mjs';
 
@@ -186,8 +191,12 @@ const endpoints = [
 writeFile('index.json', {
   name: 'Acta Probata Static API',
   api_version: API_VERSION,
+  platform_version: PLATFORM_VERSION,
+  taxonomy_version: TAXONOMY_VERSION,
+  opencoa_schema_version: OPENCOA_SCHEMA_VERSION,
+  validator_errata: OPENCOA_VALIDATOR_ERRATA,
   description:
-    'Read-only static JSON endpoints published by Acta Probata: forensic taxonomy, OpenCOA v1.0 metadata and the pre-launch registry schema.',
+    'Read-only static JSON endpoints published by Acta Probata: forensic taxonomy, OpenCOA v1.0 metadata, the Documented Brands registry, regulatory signals and the benchmark mirror.',
   license: LICENSE_URL,
   charter_url: `${SITE}/charter/`,
   openapi_url: `${SITE}/api/v1/openapi.json`,
@@ -195,6 +204,13 @@ writeFile('index.json', {
   concept_doi: OPENCOA_STANDARD.concept_doi,
   zenodo_url: OPENCOA_STANDARD.zenodo_url,
   repository_url: OPENCOA_STANDARD.repository_url,
+  zenodo_dois: ZENODO_DOIS,
+  pages: {
+    benchmark: `${SITE}/benchmark/`,
+    signals: `${SITE}/signals/`,
+    registry: `${SITE}/registry/`,
+    registry_status: 'infrastructure live · 0 brand entries published yet',
+  },
   llms_full_url: `${SITE}/llms-full.txt`,
   croissant_url: `${SITE}/data/croissant.json`,
   api_catalog_url: `${SITE}/api/v1/api-catalog.json`,

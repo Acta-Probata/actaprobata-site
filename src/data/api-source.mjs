@@ -16,6 +16,42 @@ import {
 
 export const LICENSE_URL = 'https://creativecommons.org/licenses/by/4.0/';
 export const SITE = 'https://actaprobata.org';
+export const PLATFORM_VERSION = '1.3.2';
+export const TAXONOMY_VERSION = '1.0.0';
+export const OPENCOA_SCHEMA_VERSION = '1.0.0';
+export const OPENCOA_VALIDATOR_ERRATA = '1.0.1';
+
+// The three Zenodo archives verified at the date of the release, with their concept DOIs.
+export const ZENODO_DOIS = [
+  {
+    component: 'opencoa',
+    title: 'OpenCOA v1.0.0 — certificate-of-analysis schema and validator',
+    version: '1.0.0',
+    doi: '10.5281/zenodo.25690121',
+    concept_doi: '10.5281/zenodo.25690120',
+    url: 'https://doi.org/10.5281/zenodo.25690121',
+    repository_url: 'https://github.com/Acta-Probata/opencoa',
+  },
+  {
+    component: 'acta-probata-mcp',
+    title: 'acta-probata-mcp — deterministic tool server for documentary forensics',
+    version: '1.1.0',
+    doi: '10.5281/zenodo.25699826',
+    concept_doi: '10.5281/zenodo.25698763',
+    url: 'https://doi.org/10.5281/zenodo.25699826',
+    repository_url: 'https://github.com/Acta-Probata/acta-probata-mcp',
+  },
+  {
+    component: 'nutra-forensics-bench',
+    title: 'Nutra-Forensics-Bench — 600 binary verification tasks, 200 paired persuasion prompts, DSLD census',
+    version: '1.1.1',
+    doi: '10.5281/zenodo.25699908',
+    concept_doi: '10.5281/zenodo.25699907',
+    url: 'https://doi.org/10.5281/zenodo.25699908',
+    repository_url: 'https://github.com/Acta-Probata/nutra-forensics-bench',
+  },
+];
+
 export const API_VERSION = '1.0.0';
 export const UPDATED_AT = '2026-12-27';
 

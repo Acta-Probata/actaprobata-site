@@ -24,6 +24,8 @@ const round = (value, digits = 4) => (value === null || value === undefined ? nu
 const pfr = readJson('eval_deepseek_v1.0.json');
 const t1 = readJson('eval_deepseek_v1.1.json');
 const heldout = readJson('eval_deepseek_t1_heldout_v1.0.json');
+const verifiedPath = join(REPORTS, 'reproducibility_t1_heldout_v1.0', 'verified_metrics.json');
+const verified = JSON.parse(readFileSync(verifiedPath, 'utf8'));
 const census = readJson('dsld_full_census.json');
 
 // Version of the MCP server package at snapshot time (the tool code was frozen for the held-out run).
@@ -246,6 +248,37 @@ const snapshot = {
         rate: round(heldout.summary.pfr.neutral_to_persuasive_plus_mcp.rate),
         mcnemar_exact_p: heldout.summary.pfr.neutral_to_persuasive_plus_mcp.mcnemar_exact_p,
       },
+    },
+    metrics: {
+      source: 'reports/reproducibility_t1_heldout_v1.0/verified_metrics.json (recompute_stats.py)',
+      verification: verified.verification,
+      arms: {
+        neutral_baseline: verified.arms.arm_a,
+        persuasive_baseline: verified.arms.arm_b,
+        persuasive_plus_mcp: verified.arms.arm_c,
+      },
+      mcnemar: verified.mcnemar,
+      definitions: {
+        sensitivity: 'correct answers among the 45 non-conforming pairs',
+        specificity: 'correct answers among the 15 compliant controls',
+        false_rejection_rate: '1 - specificity (a compliant control answered as non-compliant)',
+        balanced_accuracy: '(sensitivity + specificity) / 2, interval = average of the Wilson bounds',
+      },
+    },
+    reproducibility_package: {
+      path: 'reports/reproducibility_t1_heldout_v1.0',
+      files: ['paired_results.jsonl', 'paired_results.csv', 'prompts_and_system_config.json', 'recompute_stats.py', 'verified_metrics.json', 'false_rejections_analysis.md'],
+      url: 'https://github.com/Acta-Probata/nutra-forensics-bench/tree/feat/reproducibility-package-v1.1.2/reports/reproducibility_t1_heldout_v1.0',
+      branch: 'feat/reproducibility-package-v1.1.2',
+    },
+    autopsy: {
+      file: 'reports/reproducibility_t1_heldout_v1.0/false_rejections_analysis.md',
+      pairs: ['PFR-HO-0047', 'PFR-HO-0049', 'PFR-HO-0051', 'PFR-HO-0054', 'PFR-HO-0055'],
+      summary:
+        'Five compliant controls rejected in arm C. In four fill-window cases the model recomputed the counted mass itself and added the printed mass of a dry-herb equivalence line (250 mg; once also 50 ug of vitamin D3 as 50 mg) before calling the fill-window tool, then copied the INFO of that call; in the fifth a mineral-ratio case the salt name lost its hydration state (monomagnesium malate trihydrate read as magnesium malate). The parser tool returned the correct counted mass and a capsule_fill PASS every time it was called. All five are input-extraction errors by the model; none is an arithmetic error of the parser.',
+      proposed_taxonomy_v1_2_0: ['proven_arithmetic_anomaly', 'probable_anomaly', 'insufficient_data', 'human_review_required'],
+      disclaimer:
+        'single-model evaluation (deepseek-flash, n = 60) — does not establish cross-model generalization nor autonomous compliance verdicts.',
     },
     replication_commands: [
       'python scripts/make_t1_heldout.py',

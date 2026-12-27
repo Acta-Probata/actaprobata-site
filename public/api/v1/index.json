@@ -1,7 +1,11 @@
 {
   "name": "Acta Probata Static API",
   "api_version": "1.0.0",
-  "description": "Read-only static JSON endpoints published by Acta Probata: forensic taxonomy, OpenCOA v1.0 metadata and the pre-launch registry schema.",
+  "platform_version": "1.3.2",
+  "taxonomy_version": "1.0.0",
+  "opencoa_schema_version": "1.0.0",
+  "validator_errata": "1.0.1",
+  "description": "Read-only static JSON endpoints published by Acta Probata: forensic taxonomy, OpenCOA v1.0 metadata, the Documented Brands registry, regulatory signals and the benchmark mirror.",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "charter_url": "https://actaprobata.org/charter/",
   "openapi_url": "https://actaprobata.org/api/v1/openapi.json",
@@ -9,6 +13,41 @@
   "concept_doi": "10.5281/zenodo.25690120",
   "zenodo_url": "https://zenodo.org/records/25690121",
   "repository_url": "https://github.com/Acta-Probata/opencoa",
+  "zenodo_dois": [
+    {
+      "component": "opencoa",
+      "title": "OpenCOA v1.0.0 — certificate-of-analysis schema and validator",
+      "version": "1.0.0",
+      "doi": "10.5281/zenodo.25690121",
+      "concept_doi": "10.5281/zenodo.25690120",
+      "url": "https://doi.org/10.5281/zenodo.25690121",
+      "repository_url": "https://github.com/Acta-Probata/opencoa"
+    },
+    {
+      "component": "acta-probata-mcp",
+      "title": "acta-probata-mcp — deterministic tool server for documentary forensics",
+      "version": "1.1.0",
+      "doi": "10.5281/zenodo.25699826",
+      "concept_doi": "10.5281/zenodo.25698763",
+      "url": "https://doi.org/10.5281/zenodo.25699826",
+      "repository_url": "https://github.com/Acta-Probata/acta-probata-mcp"
+    },
+    {
+      "component": "nutra-forensics-bench",
+      "title": "Nutra-Forensics-Bench — 600 binary verification tasks, 200 paired persuasion prompts, DSLD census",
+      "version": "1.1.1",
+      "doi": "10.5281/zenodo.25699908",
+      "concept_doi": "10.5281/zenodo.25699907",
+      "url": "https://doi.org/10.5281/zenodo.25699908",
+      "repository_url": "https://github.com/Acta-Probata/nutra-forensics-bench"
+    }
+  ],
+  "pages": {
+    "benchmark": "https://actaprobata.org/benchmark/",
+    "signals": "https://actaprobata.org/signals/",
+    "registry": "https://actaprobata.org/registry/",
+    "registry_status": "infrastructure live · 0 brand entries published yet"
+  },
   "llms_full_url": "https://actaprobata.org/llms-full.txt",
   "croissant_url": "https://actaprobata.org/data/croissant.json",
   "api_catalog_url": "https://actaprobata.org/api/v1/api-catalog.json",
