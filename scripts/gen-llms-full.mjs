@@ -1,6 +1,6 @@
 /**
  * Generates llms-full.txt: one structured Markdown document with the Charter, the OpenCOA v1.0
- * specification, the six pillar pages and the published AP-M specifications (AP-M01 to AP-M17).
+ * specification, the six pillar pages and the published AP-M specifications (AP-M01 to the last published id).
  * The text is converted from the rendered HTML in dist/ (runs as postbuild) and mirrored to
  * public/llms-full.txt so that the test suite and the next build read the same file.
  */
@@ -109,6 +109,11 @@ const pages = [
     title: 'Label & Stoichiometry Scanner (/scan)',
     url: 'https://actaprobata.org/scan/',
   },
+  {
+    file: 'audit/index.html',
+    title: 'Multi-Bottle Stack Auditor (/audit)',
+    url: 'https://actaprobata.org/audit/',
+  },
   ...PILLARS.map((pillar) => ({
     file: `pillars/${pillar.route.replace('/pillars/', '').replace(/\/$/, '')}/index.html`,
     title: `${pillar.id} · ${pillar.name}`,
@@ -124,7 +129,7 @@ const pages = [
 const parts = [];
 parts.push(`# Acta Probata — full document (llms-full.txt)
 
-> Open forensic documentation standards for dietary supplements: the Charter, OpenCOA v${OPENCOA_STANDARD.version}, six pillars and the published AP-M specifications (AP-M01 to AP-M17).
+> Open forensic documentation standards for dietary supplements: the Charter, OpenCOA v${OPENCOA_STANDARD.version}, six pillars and the published AP-M specifications (AP-M01 to ${SPECIFICATIONS[SPECIFICATIONS.length - 1].id}).
 > Canonical site: https://actaprobata.org · License: CC BY 4.0 · API version ${API_VERSION}
 > OpenCOA DOI: ${OPENCOA_STANDARD.doi} (concept DOI ${OPENCOA_STANDARD.concept_doi})
 > Machine-readable index: https://actaprobata.org/api/v1/index.json · Distribution description: https://actaprobata.org/data/croissant.json

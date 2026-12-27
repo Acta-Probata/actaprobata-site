@@ -1,0 +1,603 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { NUTRIENTS, JURISDICTIONS, REFERENCE_LINKS } from '../lib/audit-engine.mjs';
+
+const path = '/audit/';
+const title = 'Multi-Bottle Stack Auditor — Cumulative Intake & Cost Audit | Acta Probata';
+const description =
+  'Client-side stack auditor: cumulative micronutrient totals across up to 12 products compared with EU NRV, EFSA UL v11 (August 2025), France, Germany BfR 006/2024, Luxembourg (binding) and Switzerland VNem (binding), plus duplicates, interactions and 90-day cost.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Tools', href: '/tools/' },
+  { name: 'Multi-Bottle Stack Auditor', href: '/audit/' },
+];
+
+const softwareNode = {
+  '@type': 'SoftwareApplication',
+  '@id': 'https://actaprobata.org/audit/#app',
+  name: 'Acta Probata Multi-Bottle Stack Auditor',
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Web Browser',
+  url: 'https://actaprobata.org/audit/',
+  description,
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+  featureList: [
+    'Silent duplicate detector across up to 12 products',
+    'Cumulative regulatory and UL matrix against EFSA UL v11 and four national tables',
+    'Deterministic interaction and absorption conflict screen',
+    '90-day cost and pill-burden ledger',
+    'Unit conversion: IU to µg (vitamin D3, 1 µg = 40 IU), IU to µg RE (retinol, 1 IU = 0.3 µg RE)',
+  ],
+  publisher: { '@id': 'https://actaprobata.org/#organization' },
+};
+
+const articleNode = {
+  '@type': 'TechArticle',
+  '@id': 'https://actaprobata.org/audit/#article',
+  headline: 'Multi-Bottle Stack Auditor — reference tables and limits',
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-27',
+  dateModified: '2026-12-27',
+  author: { '@id': 'https://actaprobata.org/#organization' },
+  publisher: { '@id': 'https://actaprobata.org/#organization' },
+  mainEntityOfPage: 'https://actaprobata.org/audit/',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  about: { '@id': 'https://actaprobata.org/audit/#app' },
+};
+
+const fmt = (value, unit) => (value === null || value === undefined ? '—' : `${value} ${unit}`);
+const fmtUl = (nutrient) => (nutrient.efsaUl === null ? 'No UL established' : `${nutrient.efsaUl} ${nutrient.unit}`);
+
+const INTERACTIONS = [
+  ['Zinc >= 25 mg/day without copper', 'WARN', 'Chronic high zinc intake may impair copper absorption via metallothionein induction.'],
+  ['Iron with calcium or polyphenols / green tea', 'INFO', 'Luminal chelation and competitive absorption — separate timing by 2+ hours.'],
+  ['Vitamin K', 'INFO', 'Documented interaction with coumarin / VKA anticoagulants.'],
+  ["St. John's Wort", 'WARN', 'CYP450 and P-gp induction — check concomitant prescription medications.'],
+  ['Piperine or berberine', 'INFO', 'CYP450 and P-gp modulation — check concomitant prescription medications.'],
+  ['EGCG >= 800 mg/day cumulative', 'WARN', 'Regulation (EU) 2022/2340 (Annex III Part B), daily EGCG below 800 mg/day with warnings.'],
+  ['Astaxanthin > 8 mg/day cumulative', 'WARN', 'Regulation (EU) 2023/1581 ceiling of 8 mg/day above 14 years.'],
+];
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={[softwareNode, articleNode]}>
+  <div id="embed-bar" class="embed-bar" hidden>
+    <a href="https://actaprobata.org/audit/">Powered by Acta Probata — actaprobata.org/audit</a>
+  </div>
+
+  <p class="kicker">Tool · v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
+  <h1>Multi-Bottle Stack Auditor</h1>
+  <p class="lede">
+    The auditor totals the micronutrients declared across up to twelve products, compares the cumulative intake with
+    the EFSA tolerable upper intake levels and four national tables, flags silent duplicates, screens deterministic
+    interactions, and computes the 90-day cost and pill burden.
+  </p>
+  <p class="mono small" id="privacy-banner">
+    100% client-side analysis — your supplement stack is evaluated locally in your browser memory and never
+    transmitted to any server.
+  </p>
+
+  <section id="auditor">
+    <h2>Audit a stack</h2>
+
+    <div class="field">
+      <label for="jurisdiction-select">Jurisdiction for the legal comparison</label>
+      <select id="jurisdiction-select">
+        {
+          JURISDICTIONS.map((entry) => (
+            <option value={entry.code}>{entry.label}</option>
+          ))
+        }
+      </select>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="btn" id="btn-demo-balanced">Load balanced single-protocol stack</button>
+      <button type="button" class="btn" id="btn-demo-overlapping">Load typical 5-bottle overlapping stack</button>
+      <button type="button" class="btn" id="btn-demo-crossborder">Load cross-border high-dose stack</button>
+    </div>
+
+    <div id="products-container"></div>
+
+    <div class="btn-row">
+      <button type="button" class="btn" id="btn-add-product">Add product</button>
+      <button type="button" class="btn btn-primary" id="btn-audit">Audit stack</button>
+      <button type="button" class="btn" id="btn-copy-md">Copy Markdown Audit</button>
+      <button type="button" class="btn" id="btn-export-json">Export JSON Stack</button>
+    </div>
+
+    <p id="audit-status" class="small" role="status" aria-live="polite">No stack audited yet.</p>
+
+    <div id="audit-report" hidden>
+      <h3>Report</h3>
+      <p id="audit-summary" class="mono small"></p>
+
+      <h4>Silent Duplicate Detector</h4>
+      <div class="table-wrap">
+        <table id="audit-duplicates-table">
+          <thead>
+            <tr>
+              <th>Nutrient</th>
+              <th>Total</th>
+              <th>Products contributing</th>
+            </tr>
+          </thead>
+          <tbody id="audit-duplicates-body"></tbody>
+        </table>
+      </div>
+
+      <h4>Cumulative Regulatory &amp; UL Matrix</h4>
+      <div class="table-wrap">
+        <table id="audit-matrix-table">
+          <thead>
+            <tr>
+              <th>Nutrient</th>
+              <th>Total</th>
+              <th>% EU NRV</th>
+              <th>vs EFSA UL</th>
+              <th id="jurisdiction-column">vs selected jurisdiction</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="audit-matrix-body"></tbody>
+        </table>
+      </div>
+
+      <h4>Deterministic Interaction &amp; Absorption Conflict Screen</h4>
+      <ul id="audit-interactions-list"></ul>
+
+      <h4>90-Day Cost &amp; Pill-Burden Ledger</h4>
+      <p id="audit-ledger" class="mono small"></p>
+
+      <p id="audit-references" class="note"></p>
+    </div>
+  </section>
+
+  <section id="reference">
+    <h2>Micronutrient reference table (12 nutrients)</h2>
+    <p>
+      EU NRV from Regulation (EU) No 1169/2011. EFSA UL / Safe Level from the EFSA UL summary report v11 (August
+      2025). France: DGCCRF/DGAL recommendation. Germany: BfR 006/2024, non-binding recommendation. Luxembourg: August
+      2026, binding. Switzerland: VNem, binding.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Nutrient</th>
+            <th>EU NRV (1169/2011)</th>
+            <th>EFSA UL / Safe Level (v11 Aug 2025)</th>
+            <th>France (DGCCRF/DGAL · rec.)</th>
+            <th>Germany (BfR 006/2024 · rec.)</th>
+            <th>Luxembourg (Aug 2026 · binding)</th>
+            <th>Switzerland (VNem · binding)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            NUTRIENTS.map((nutrient) => (
+              <tr>
+                <td>{nutrient.name}</td>
+                <td class="mono">{fmt(nutrient.nrv, nutrient.unit)}</td>
+                <td class="mono">{fmtUl(nutrient)}</td>
+                <td class="mono">{fmt(nutrient.limits.fr, nutrient.unit)}</td>
+                <td class="mono">{fmt(nutrient.limits.de, nutrient.unit)}</td>
+                <td class="mono">{fmt(nutrient.limits.lu, nutrient.unit)}</td>
+                <td class="mono">{fmt(nutrient.limits.ch, nutrient.unit)}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Deterministic interaction screen</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Pattern</th>
+            <th>Status</th>
+            <th>Detail</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            INTERACTIONS.map(([pattern, status, detail]) => (
+              <tr>
+                <td>{pattern}</td>
+                <td class="mono">{status}</td>
+                <td>{detail}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Methodological limitations</h2>
+    <p>
+      This tool is a documentary check on the values entered by the user. It is not a medical opinion on an
+      individual. The EFSA tolerable upper intake levels cover total intake from food and supplements together, so a
+      stack below the UL is not thereby adequate, and a stack above a national recommendation is not thereby harmful
+      when that recommendation is non-binding. Only an EFSA UL or a binding national ceiling is reported as an
+      exceeded level.
+    </p>
+    <p>
+      Vitamin D3 is converted at 1 µg = 40 IU and preformed retinol at 1 IU = 0.3 µg RE. Beta-carotene is not
+      retinol and is not counted in the vitamin A line. Interactions are listed as deterministic patterns, not as
+      individual advice; any concomitant medication belongs with a prescriber or pharmacist.
+    </p>
+    <p class="note">
+      Related specifications: <a href="/pillars/clinical-evidence/">Pillar P3</a>,
+      <a href="/specs/ap-m02/">AP-M02</a>, <a href="/specs/ap-m05/">AP-M05</a> · Tools:
+      <a href="/scan/">Label &amp; Stoichiometry Scanner</a>, <a href="/coa-check/">COA PDF Inspector</a>.
+    </p>
+  </section>
+</BaseLayout>
+
+<script>
+  import {
+    auditStack,
+    toAuditMarkdown,
+    DEMO_STACKS,
+    REFERENCE_LINKS,
+  } from '../lib/audit-engine.mjs';
+
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('embed') === '1') {
+    document.documentElement.classList.add('embed');
+    const bar = document.getElementById('embed-bar');
+    if (bar) bar.hidden = false;
+  }
+
+  const MAX_PRODUCTS = 12;
+  const UNIT_OPTIONS = ['mg', 'µg', 'µg RE', 'IU'];
+
+  const productsContainer = document.getElementById('products-container');
+  const jurisdictionSelect = document.getElementById('jurisdiction-select');
+  const statusEl = document.getElementById('audit-status');
+  const reportEl = document.getElementById('audit-report');
+
+  const STATUS_CLASS = {
+    PASS: 'badge badge-pass',
+    INFO: 'badge badge-neutral',
+    WARN: 'badge badge-warn',
+    CRITICAL: 'badge badge-fail',
+  };
+
+  function setStatus(text) {
+    statusEl.textContent = text;
+  }
+
+  function badge(status) {
+    const span = document.createElement('span');
+    span.className = STATUS_CLASS[status] ?? 'badge badge-neutral';
+    span.textContent = status;
+    return span;
+  }
+
+  function field(labelText, input) {
+    const wrap = document.createElement('div');
+    wrap.className = 'field';
+    const label = document.createElement('label');
+    label.textContent = labelText;
+    label.htmlFor = input.id;
+    wrap.append(label, input);
+    return wrap;
+  }
+
+  let idCounter = 0;
+  const nextId = (prefix) => `${prefix}-${++idCounter}`;
+
+  function makeInput(type, value, placeholder) {
+    const input = document.createElement('input');
+    input.type = type;
+    input.id = nextId('f');
+    if (type === 'number') {
+      input.min = '0';
+      input.step = 'any';
+      input.inputMode = 'decimal';
+    }
+    input.value = value === undefined || value === null ? '' : String(value);
+    if (placeholder) input.placeholder = placeholder;
+    return input;
+  }
+
+  function makeUnitSelect(value) {
+    const select = document.createElement('select');
+    select.id = nextId('u');
+    for (const unit of UNIT_OPTIONS) {
+      const option = document.createElement('option');
+      option.value = unit;
+      option.textContent = unit;
+      if (unit === value) option.selected = true;
+      select.append(option);
+    }
+    return select;
+  }
+
+  function makeIngredientRow(data = {}) {
+    const row = document.createElement('div');
+    row.className = 'ing-row';
+    row.dataset.role = 'ingredient';
+
+    const name = makeInput('text', data.name ?? '', 'Ingredient name');
+    const dose = makeInput('number', data.dose ?? '', 'Dose');
+    const unit = makeUnitSelect(data.unit ?? 'mg');
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'btn';
+    remove.textContent = '×';
+    remove.title = 'Remove ingredient';
+    remove.addEventListener('click', () => row.remove());
+
+    row.append(field('Ingredient', name), field('Dose', dose), field('Unit', unit), remove);
+    return row;
+  }
+
+  function makeProductCard(data = {}) {
+    const card = document.createElement('div');
+    card.className = 'product-card';
+    card.dataset.role = 'product';
+
+    const heading = document.createElement('p');
+    heading.className = 'mono small';
+    heading.textContent = `Product ${productsContainer.querySelectorAll('[data-role="product"]').length + 1}`;
+    card.append(heading);
+
+    const grid = document.createElement('div');
+    grid.className = 'product-grid';
+    grid.append(
+      field('Product name', makeInput('text', data.name ?? '', 'Generic product name')),
+      field('Monthly price (EUR)', makeInput('number', data.monthlyPrice ?? '', '0')),
+      field('Capsules or servings per day', makeInput('number', data.capsulesPerDay ?? '', '0')),
+    );
+    card.append(grid);
+
+    const ingredients = document.createElement('div');
+    ingredients.dataset.role = 'ingredients';
+    for (const ingredient of data.ingredients ?? [{}]) {
+      ingredients.append(makeIngredientRow(ingredient));
+    }
+    card.append(ingredients);
+
+    const row = document.createElement('div');
+    row.className = 'btn-row';
+    const addIngredient = document.createElement('button');
+    addIngredient.type = 'button';
+    addIngredient.className = 'btn';
+    addIngredient.textContent = 'Add ingredient';
+    addIngredient.addEventListener('click', () => ingredients.append(makeIngredientRow()));
+    const removeProduct = document.createElement('button');
+    removeProduct.type = 'button';
+    removeProduct.className = 'btn';
+    removeProduct.textContent = 'Remove product';
+    removeProduct.addEventListener('click', () => {
+      card.remove();
+      updateAddButton();
+    });
+    row.append(addIngredient, removeProduct);
+    card.append(row);
+
+    return card;
+  }
+
+  function updateAddButton() {
+    const count = productsContainer.querySelectorAll('[data-role="product"]').length;
+    const addButton = document.getElementById('btn-add-product');
+    if (addButton) addButton.disabled = count >= MAX_PRODUCTS;
+  }
+
+  function addProduct(data) {
+    if (productsContainer.querySelectorAll('[data-role="product"]').length >= MAX_PRODUCTS) {
+      setStatus(`Maximum of ${MAX_PRODUCTS} products reached.`);
+      return;
+    }
+    productsContainer.append(makeProductCard(data));
+    updateAddButton();
+  }
+
+  function loadStack(stack) {
+    productsContainer.replaceChildren();
+    if (stack.jurisdiction) jurisdictionSelect.value = stack.jurisdiction;
+    for (const product of stack.products) addProduct(product);
+    updateAddButton();
+    runAudit();
+  }
+
+  function collectStack() {
+    const products = [];
+    for (const card of productsContainer.querySelectorAll('[data-role="product"]')) {
+      const grid = card.querySelector('.product-grid');
+      const inputs = grid.querySelectorAll('input');
+      const name = inputs[0]?.value ?? '';
+      const monthlyPrice = Number(inputs[1]?.value) || 0;
+      const capsulesPerDay = Number(inputs[2]?.value) || 0;
+      const ingredients = [];
+      for (const row of card.querySelectorAll('[data-role="ingredient"]')) {
+        const fields = row.querySelectorAll('input');
+        const unit = row.querySelector('select')?.value ?? 'mg';
+        const ingredientName = fields[0]?.value?.trim() ?? '';
+        const dose = Number(fields[1]?.value) || 0;
+        if (ingredientName && dose > 0) ingredients.push({ name: ingredientName, dose, unit });
+      }
+      if (name || ingredients.length > 0) products.push({ name: name || 'Product', monthlyPrice, capsulesPerDay, ingredients });
+    }
+    return { jurisdiction: jurisdictionSelect.value, products };
+  }
+
+  let lastResult = null;
+  let lastStack = null;
+
+  function render(result, stack) {
+    reportEl.hidden = false;
+    document.getElementById('audit-summary').textContent = `Jurisdiction: ${result.jurisdiction.label} · products: ${stack.products.length} · capsules or servings per day: ${result.ledger.capsulesPerDay} · rows: ${result.summary.PASS} PASS / ${result.summary.INFO} INFO / ${result.summary.WARN} WARN / ${result.summary.CRITICAL} CRITICAL`;
+
+    const duplicatesBody = document.getElementById('audit-duplicates-body');
+    duplicatesBody.replaceChildren();
+    if (result.duplicates.length === 0) {
+      const tr = document.createElement('tr');
+      const td = document.createElement('td');
+      td.colSpan = 3;
+      td.textContent = 'No nutrient appears in two or more products.';
+      tr.append(td);
+      duplicatesBody.append(tr);
+    }
+    for (const duplicate of result.duplicates) {
+      const tr = document.createElement('tr');
+      const cells = [
+        duplicate.name,
+        `${Math.round(duplicate.total * 100) / 100} ${duplicate.unit}`,
+        duplicate.products.join(' + '),
+      ];
+      for (const value of cells) {
+        const td = document.createElement('td');
+        td.textContent = value;
+        tr.append(td);
+      }
+      duplicatesBody.append(tr);
+    }
+
+    document.getElementById('jurisdiction-column').textContent = `vs ${result.jurisdiction.label}`;
+    const matrixBody = document.getElementById('audit-matrix-body');
+    matrixBody.replaceChildren();
+    for (const row of result.rows) {
+      const tr = document.createElement('tr');
+      const values = [
+        row.name,
+        `${Math.round(row.total * 100) / 100} ${row.unit}`,
+        row.pctNrv === null ? '—' : `${row.pctNrv.toFixed(0)}%`,
+        row.efsaUl === null ? 'No EFSA UL established' : `${row.efsaText}${row.pctUl === null ? '' : ` (${row.pctUl.toFixed(0)}%)`}`,
+        row.jurisdictionLimit === null
+          ? '—'
+          : `${row.jurisdictionLimit} ${row.unit}${row.jurisdictionPct === null ? '' : ` (${row.jurisdictionPct.toFixed(0)}%)`}`,
+      ];
+      values.forEach((value, index) => {
+        const td = document.createElement('td');
+        if (index === 1 || index === 2) td.className = 'mono';
+        td.textContent = value;
+        tr.append(td);
+      });
+      const tdStatus = document.createElement('td');
+      tdStatus.append(badge(row.status));
+      tr.append(tdStatus);
+      matrixBody.append(tr);
+    }
+
+    const interactionsList = document.getElementById('audit-interactions-list');
+    interactionsList.replaceChildren();
+    if (result.interactions.length === 0) {
+      const li = document.createElement('li');
+      li.textContent = 'No deterministic interaction pattern detected.';
+      interactionsList.append(li);
+    }
+    for (const interaction of result.interactions) {
+      const li = document.createElement('li');
+      li.append(badge(interaction.status), document.createTextNode(` ${interaction.text}`));
+      interactionsList.append(li);
+    }
+
+    document.getElementById('audit-ledger').textContent = `Capsules or servings per day: ${result.ledger.capsulesPerDay} · monthly cost: ${result.ledger.monthlyCost.toFixed(2)} EUR · 90-day cost: ${result.ledger.cost90.toFixed(2)} EUR · annual cost: ${result.ledger.annualCost.toFixed(2)} EUR`;
+
+    const refs = document.getElementById('audit-references');
+    refs.replaceChildren();
+    refs.append(document.createTextNode('References: '));
+    const efsaLink = document.createElement('a');
+    efsaLink.href = REFERENCE_LINKS.efsa;
+    efsaLink.textContent = 'EFSA UL summary report (v11, August 2025)';
+    efsaLink.rel = 'noopener';
+    const nrvLink = document.createElement('a');
+    nrvLink.href = REFERENCE_LINKS.euNrv;
+    nrvLink.textContent = 'Regulation (EU) No 1169/2011';
+    nrvLink.rel = 'noopener';
+    const xixLink = document.createElement('a');
+    xixLink.href = REFERENCE_LINKS.xixChecker;
+    xixLink.textContent = 'EU vitamin and mineral limit checker';
+    xixLink.rel = 'noopener';
+    refs.append(efsaLink, document.createTextNode(' · '), nrvLink, document.createTextNode(' · '), xixLink);
+  }
+
+  function runAudit() {
+    const stack = collectStack();
+    if (stack.products.length === 0) {
+      setStatus('Add at least one product with an ingredient.');
+      return null;
+    }
+    lastStack = stack;
+    lastResult = auditStack(stack);
+    render(lastResult, stack);
+    setStatus(`Audit complete: ${stack.products.length} product(s) evaluated.`);
+    return lastResult;
+  }
+
+  document.getElementById('btn-audit')?.addEventListener('click', () => runAudit());
+  document.getElementById('btn-add-product')?.addEventListener('click', () => addProduct());
+  jurisdictionSelect?.addEventListener('change', () => {
+    if (lastResult) runAudit();
+  });
+
+  document.getElementById('btn-demo-balanced')?.addEventListener('click', () => loadStack(DEMO_STACKS.balanced));
+  document.getElementById('btn-demo-overlapping')?.addEventListener('click', () => loadStack(DEMO_STACKS.overlapping));
+  document.getElementById('btn-demo-crossborder')?.addEventListener('click', () => loadStack(DEMO_STACKS.crossBorder));
+
+  async function copyText(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // fallback for contexts where the Clipboard API is refused
+    }
+    const helper = document.createElement('textarea');
+    helper.value = text;
+    helper.style.position = 'fixed';
+    helper.style.opacity = '0';
+    document.body.appendChild(helper);
+    helper.select();
+    let ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } catch {
+      ok = false;
+    }
+    helper.remove();
+    return ok;
+  }
+
+  document.getElementById('btn-copy-md')?.addEventListener('click', async () => {
+    if (!lastResult) {
+      setStatus('Run an audit first.');
+      return;
+    }
+    const ok = await copyText(toAuditMarkdown(lastResult));
+    setStatus(ok ? 'Markdown audit copied to the clipboard.' : 'Clipboard access was refused by the browser.');
+  });
+
+  document.getElementById('btn-export-json')?.addEventListener('click', () => {
+    if (!lastResult) {
+      setStatus('Run an audit first.');
+      return;
+    }
+    const payload = {
+      tool: 'https://actaprobata.org/audit/',
+      generated_at: new Date().toISOString(),
+      stack: lastStack,
+      result: lastResult,
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'actaprobata-stack-audit.json';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+    setStatus('JSON stack exported.');
+  });
+
+  // Initial state: one empty product card.
+  addProduct();
+</script>

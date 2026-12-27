@@ -1,0 +1,170 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const path = '/specs/ap-m21/';
+const title = 'AP-M21 · Pre-Analytical Biases in Single-Blood-Draw "Personalized" Supplement Algorithms | Acta Probata';
+const description =
+  'AP-M21 quantifies the pre-analytical limits of a single blood draw: serum magnesium below 1% of body stores, zinc circadian and inflammatory variation, B12 haptocorrin share, and actives with no validated deficiency marker.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Taxonomy', href: '/taxonomy/' },
+  { name: 'AP-M21', href: '/specs/ap-m21/' },
+];
+
+const articleNode = {
+  '@type': 'TechArticle',
+  '@id': 'https://actaprobata.org/specs/ap-m21/#article',
+  headline: 'AP-M21 · Pre-Analytical Biases in Single-Blood-Draw "Personalized" Supplement Algorithms',
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-27',
+  dateModified: '2026-12-27',
+  author: { '@id': 'https://actaprobata.org/#organization' },
+  publisher: { '@id': 'https://actaprobata.org/#organization' },
+  mainEntityOfPage: 'https://actaprobata.org/specs/ap-m21/',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  isPartOf: { '@id': 'https://actaprobata.org/pillars/clinical-evidence/#collection' },
+};
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={[articleNode]}>
+  <p class="kicker">AP-M21 · Pillar P3 · v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
+  <h1>AP-M21 · Pre-Analytical Biases in Single-Blood-Draw "Personalized" Supplement Algorithms</h1>
+  <p class="lede">
+    A single blood draw measures a concentration at an instant, and often not the compartment that matters. Serum
+    magnesium represents less than one percent of body magnesium, and many marketed actives have no validated
+    deficiency threshold to test.
+  </p>
+
+  <section id="definition">
+    <h2>01 · Technical Definition</h2>
+    <p>
+      A pre-analytical bias is a distortion introduced before the assay runs: the compartment sampled, the time of
+      day, the fasting state, recent inflammation or a non-specific form of the analyte. A personalised algorithm
+      that converts one random blood draw into a supplement prescription depends on the assumption that the number
+      measures the body store it is used to justify.
+    </p>
+    <p>
+      The specification lists the documented cases where that assumption fails, then states the cases where a
+      targeted blood test with a validated marker does answer a clinical question.
+    </p>
+  </section>
+
+  <section id="mechanism">
+    <h2>02 · Arithmetic or Regulatory Mechanism</h2>
+    <p>
+      The table summarises the share and variation figures documented for four common analytes, and the better
+      marker when one exists.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Analyte</th>
+            <th>Documented share or variation</th>
+            <th>What the single draw can show</th>
+            <th>Functional marker</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Serum magnesium</td>
+            <td>Less than 1% of total body magnesium; about 99% is intracellular or bone</td>
+            <td>Circulating concentration at the instant of the draw</td>
+            <td>No validated routine marker of tissue depletion</td>
+          </tr>
+          <tr>
+            <td>Plasma or serum zinc</td>
+            <td>Circadian variation up to about 15 to 20%; postprandial fall; acute drop in inflammation (negative acute-phase protein, elevated CRP)</td>
+            <td>Status only if fasting, timed and reported with CRP</td>
+            <td>Repeated fasting sample with CRP</td>
+          </tr>
+          <tr>
+            <td>Total serum vitamin B12</td>
+            <td>Includes inactive haptocorrin, about 70 to 80% of the measured pool</td>
+            <td>Total circulating pool, not cellular availability</td>
+            <td>Holotranscobalamin (HoloTC) and methylmalonic acid (MMA)</td>
+          </tr>
+          <tr>
+            <td>Most polyphenols, specialised carotenoids, cellular cofactors</td>
+            <td>No validated clinical deficiency threshold, no routine assay in a city laboratory</td>
+            <td>Nothing that supports a dose recommendation</td>
+            <td>Not measurable in routine care</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      The arithmetic behind the magnesium line is a fraction: a normal serum magnesium is compatible with depleted
+      total stores because the circulating pool is below one percent of the whole. For zinc, the same blood draw
+      taken during an infection reads low because zinc is a negative acute-phase reactant; without CRP the reading
+      confounds inflammation with deficiency. For B12, the total assay counts the haptocorrin-bound fraction, and the
+      two functional markers (HoloTC, MMA) answer the question the total does not.
+    </p>
+  </section>
+
+  <section id="signals">
+    <h2>03 · Objective Verification Signals</h2>
+    <p>
+      Four questions are asked of any algorithm that turns a blood result into doses: what was measured, when, with
+      which context, and against which validated threshold.
+    </p>
+    <ul>
+      <li>The analyte named with its assay method, not a panel label.</li>
+      <li>The sampling conditions: fasting state, time of day, time since the last dose.</li>
+      <li>Context markers reported alongside (CRP with zinc, HoloTC and MMA with B12, 25(OH)D for vitamin D).</li>
+      <li>The dose recommendation compared with the EFSA tolerable upper intake level for the same nutrient.</li>
+    </ul>
+    <p>
+      <a href="/audit/">/audit</a> performs the cumulative check on the receiving end: it totals a stack against the
+      EFSA UL and the binding national ceilings, whatever the blood result was claimed to show.
+    </p>
+  </section>
+
+  <section id="exceptions">
+    <h2>04 · Legitimate Exceptions &amp; Boundaries</h2>
+    <p>
+      Targeted medical biology, interpreted by a physician for an established deficiency with a validated marker,
+      falls outside the finding: ferritin with CRP for iron status, 25(OH)D for vitamin D, HoloTC and MMA for
+      vitamin B12, and therapeutic drug monitoring under medical supervision.
+    </p>
+    <p>
+      The specification does not declare a blood test useless. It distinguishes a measurement that has a validated
+      interpretation from a measurement used as a sales trigger.
+    </p>
+
+    <p>
+      The consequence for an algorithm is arithmetic. If the measured liquid or serum pool is a small fraction of
+      the body store, then a dose derived from a single concentration cannot be checked against the store it is
+      meant to correct. The algorithm produces a number; the number describes a sample, not a compartment.
+    </p>
+    <p>
+      A second check is the sampling protocol itself: a fasting morning draw, documented on the requisition, is the
+      standard for zinc and for lipids; a random afternoon draw carries the circadian and postprandial variation
+      described above. Where the report omits the fasting state, the comparison with any reference interval stays
+      uncertain.
+    </p>
+
+    <p>
+      The neutral conclusion is not that blood tests are uninformative. It is that a validated marker answers a
+      defined question, and that a panel assembled to justify a product often contains markers whose interpretation
+      has not been validated for that use. The validation question is asked of the test before it is asked of the dose.
+    </p>
+  </section>
+
+  <section id="references">
+    <h2>05 · Primary References</h2>
+    <ul>
+      <li><a href="https://ods.od.nih.gov/factsheets/list-all/">NIH Office of Dietary Supplements — fact sheets</a> (magnesium, zinc, vitamin B12).</li>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/">PubMed</a> — pre-analytical variation studies.</li>
+      <li><a href="https://www.efsa.europa.eu/en/topics/topic/tolerable-upper-intake-levels">EFSA tolerable upper intake levels</a>.</li>
+      <li><a href="/pillars/clinical-evidence/">Pillar P3 · Clinical Evidence &amp; Scientific Authority</a>.</li>
+    </ul>
+    <p class="note">
+      Pillar: <a href="/pillars/clinical-evidence/">P3 · Clinical Evidence &amp; Scientific Authority</a> · Neighbouring
+      specifications: <a href="/specs/ap-m20/">AP-M20</a>, <a href="/specs/ap-m22/">AP-M22</a>,
+      <a href="/specs/ap-m18/">AP-M18</a> · Tool: <a href="/audit/">Multi-Bottle Stack Auditor</a>.
+    </p>
+  </section>
+</BaseLayout>

@@ -73,6 +73,12 @@
       "url": "https://actaprobata.org/scan/",
       "description": "Label & Stoichiometry Scanner: client-side label audit tool with five deterministic engines and self-hosted OCR.",
       "updated_at": "2026-12-27"
+    },
+    {
+      "path": "/audit/",
+      "url": "https://actaprobata.org/audit/",
+      "description": "Multi-Bottle Stack Auditor: cumulative micronutrient totals against EFSA UL, national ceilings, duplicates, interactions and 90-day cost.",
+      "updated_at": "2026-12-27"
     }
   ]
 }

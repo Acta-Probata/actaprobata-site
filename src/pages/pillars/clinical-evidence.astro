@@ -4,7 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 const path = '/pillars/clinical-evidence/';
 const title = 'P3 · Clinical Evidence & Scientific Authority | Pillars | Acta Probata';
 const description =
-  'Pillar P3 covers the design, dose, chemical form and provenance of the studies and authorities cited in support of a supplement formula.';
+  'Pillar P3 covers the design, dose, chemical form and provenance of the studies and authorities cited in support of a supplement formula: eight published specifications, AP-M06 and AP-M18 to AP-M24.';
 
 const crumbs = [
   { name: 'Home', href: '/' },
@@ -23,7 +23,7 @@ const collectionNode = {
   dateModified: '2026-12-27',
   isPartOf: { '@id': 'https://actaprobata.org/#website' },
   publisher: { '@id': 'https://actaprobata.org/#organization' },
-  hasPart: ['ap-m06'].map((slug) => ({
+  hasPart: ['ap-m06', 'ap-m18', 'ap-m19', 'ap-m20', 'ap-m21', 'ap-m22', 'ap-m23', 'ap-m24'].map((slug) => ({
     '@type': 'TechArticle',
     '@id': `https://actaprobata.org/specs/${slug}/#article`,
     url: `https://actaprobata.org/specs/${slug}/`,
@@ -52,12 +52,13 @@ const collectionNode = {
     a characterised or patented extract while formulating with an uncharacterised generic or a fraction of the dose.
   </p>
   <p>
-    Identifiers AP-M18 to AP-M24 are reserved for the remaining classes of the pillar: study quality, population and
-    duration, authority and expert-endorsement claims, and the citation practices built on them. They are
-    scheduled and carry no page until the text is complete.
+    The seven following specifications carry the pillar through the forms that evidence takes in practice:
+    uncontrolled consumer surveys presented as clinical studies (AP-M18), journals outside selective indexing and
+    unreviewed preprints (AP-M19), bioavailability multipliers built on dissolution or conjugated metabolites
+    (AP-M20), single-blood-draw personalisation (AP-M21), epigenetic age clocks as unvalidated surrogate endpoints
+    (AP-M22), intravenous NAD+ and direct-to-consumer test subscriptions (AP-M23), and paid practitioner endorsements
+    or ghost advisory boards (AP-M24).
   </p>
-
-
   <p>
     The method of the pillar is bibliographic. A citation is opened, the design is read from the abstract, the dose
     and chemical form are extracted, and the comparison with the label is written as a ratio. Where the paper is not
@@ -70,26 +71,12 @@ const collectionNode = {
     ingredient-level evidence when species, grade, form and dose match.
   </p>
   <p>
-    Seven identifiers remain scheduled. They will cover the remaining classes of the pillar: study quality,
-    population and duration, authority claims and endorsement practices. Until each text is complete, the identifier
-    carries no page and no link.
-  </p>
-
-
-  <p>
-    A ratio is the smallest readable unit of the pillar: one number for the dose, one for the form. Where the study,
-    the label and the ratio are printed together, the reader needs no trust in the brand: the arithmetic exposes the
-    gap between the claim and the paper it cites.
-  </p>
-
-  <p>
     A citation list is read as a list of claims about a paper, not as a paper. Each line is opened, classified and
-    compared with the label; the pillar publishes ratios and classifications, not verdicts on a brand. Where the
-    design is unclear in the abstract, the record marks the design as not established and states that the paper was
-    not accessible in full.
+    compared with the label; the pillar publishes ratios and classifications, not verdicts on a brand.
   </p>
+
   <h2>Specifications in this pillar</h2>
-  <p>One specification is published in version 1.0; seven identifiers are scheduled.</p>
+  <p>Eight specifications are published in version 1.0; the pillar is complete and no identifier is scheduled.</p>
   <div class="table-wrap">
     <table>
       <thead>
@@ -101,13 +88,13 @@ const collectionNode = {
       </thead>
       <tbody>
         <tr><td class="mono"><a href="/specs/ap-m06/">AP-M06</a></td><td>Citation Laundering (Preclinical Inflation &amp; Borrowed Ingredient Claims)</td><td><span class="badge badge-pass">Published · v1.0</span></td></tr>
-        <tr><td class="mono">AP-M18</td><td>Scheduled — identifier reserved</td><td><span class="badge badge-neutral">Scheduled</span></td></tr>
-        <tr><td class="mono">AP-M19</td><td>Scheduled — identifier reserved</td><td><span class="badge badge-neutral">Scheduled</span></td></tr>
-        <tr><td class="mono">AP-M20</td><td>Scheduled — identifier reserved</td><td><span class="badge badge-neutral">Scheduled</span></td></tr>
-        <tr><td class="mono">AP-M21</td><td>Scheduled — identifier reserved</td><td><span class="badge badge-neutral">Scheduled</span></td></tr>
-        <tr><td class="mono">AP-M22</td><td>Scheduled — identifier reserved</td><td><span class="badge badge-neutral">Scheduled</span></td></tr>
-        <tr><td class="mono">AP-M23</td><td>Scheduled — identifier reserved</td><td><span class="badge badge-neutral">Scheduled</span></td></tr>
-        <tr><td class="mono">AP-M24</td><td>Scheduled — identifier reserved</td><td><span class="badge badge-neutral">Scheduled</span></td></tr>
+        <tr><td class="mono"><a href="/specs/ap-m18/">AP-M18</a></td><td>Uncontrolled Consumer Surveys Marketed as "Clinical Studies"</td><td><span class="badge badge-pass">Published · v1.0</span></td></tr>
+        <tr><td class="mono"><a href="/specs/ap-m19/">AP-M19</a></td><td>Predatory Journals, Unreviewed Preprints &amp; Unrealistic Onset Timelines</td><td><span class="badge badge-pass">Published · v1.0</span></td></tr>
+        <tr><td class="mono"><a href="/specs/ap-m20/">AP-M20</a></td><td>Bioavailability Multipliers ("20x–100x Absorption") from In Vitro or Conjugated-AUC Models</td><td><span class="badge badge-pass">Published · v1.0</span></td></tr>
+        <tr><td class="mono"><a href="/specs/ap-m21/">AP-M21</a></td><td>Pre-Analytical Biases in Single-Blood-Draw "Personalized" Supplement Algorithms</td><td><span class="badge badge-pass">Published · v1.0</span></td></tr>
+        <tr><td class="mono"><a href="/specs/ap-m22/">AP-M22</a></td><td>Epigenetic Biological-Age Clocks &amp; Unvalidated Surrogate Endpoints ("-12 Years")</td><td><span class="badge badge-pass">Published · v1.0</span></td></tr>
+        <tr><td class="mono"><a href="/specs/ap-m23/">AP-M23</a></td><td>Intravenous NAD+ Pharmacokinetics &amp; Direct-to-Consumer DNA/Microbiome Upsells</td><td><span class="badge badge-pass">Published · v1.0</span></td></tr>
+        <tr><td class="mono"><a href="/specs/ap-m24/">AP-M24</a></td><td>Ghost Advisory Boards, Specialty Mismatch &amp; Paid Practitioner Endorsements</td><td><span class="badge badge-pass">Published · v1.0</span></td></tr>
       </tbody>
     </table>
   </div>
@@ -116,12 +103,15 @@ const collectionNode = {
   <p>
     The laboratory question belongs to <a href="/pillars/coa-analytics/">P2</a>: whether the certificate measures
     the finished lot and with which method. The dose arithmetic of a blend or a capsule belongs to
-    <a href="/pillars/dosing/">P1</a>. The pillar does not judge a product; it records whether the evidence cited
-    matches the ingredient, dose and form declared.
+    <a href="/pillars/dosing/">P1</a>. Cumulative intakes across several bottles are checked by the
+    <a href="/audit/">Multi-Bottle Stack Auditor</a>. The pillar does not judge a product; it records whether the
+    evidence cited matches the ingredient, dose and form declared.
   </p>
 
   <h2>Tools</h2>
   <ul>
+    <li><a href="/audit/">Multi-Bottle Stack Auditor</a> — cumulative intakes against EFSA UL and national ceilings.</li>
+    <li><a href="/scan/">Label &amp; Stoichiometry Scanner</a> — five deterministic engines on a pasted or photographed label.</li>
     <li><a href="/standards/opencoa/#validator">OpenCOA v1.0 validator</a> — checks a structured certificate.</li>
     <li><a href="/coa-check/">COA PDF Inspector</a> — reads a PDF certificate.</li>
     <li><a href="/taxonomy/">Forensic Taxonomy</a> — the six pillars and the 42 canonical identifiers.</li>

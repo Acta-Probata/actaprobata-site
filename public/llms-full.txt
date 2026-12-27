@@ -1,6 +1,6 @@
 # Acta Probata — full document (llms-full.txt)
 
-> Open forensic documentation standards for dietary supplements: the Charter, OpenCOA v1.0.0, six pillars and the published AP-M specifications (AP-M01 to AP-M17).
+> Open forensic documentation standards for dietary supplements: the Charter, OpenCOA v1.0.0, six pillars and the published AP-M specifications (AP-M01 to AP-M24).
 > Canonical site: https://actaprobata.org · License: CC BY 4.0 · API version 1.0.0
 > OpenCOA DOI: 10.5281/zenodo.25690121 (concept DOI 10.5281/zenodo.25690120)
 > Machine-readable index: https://actaprobata.org/api/v1/index.json · Distribution description: https://actaprobata.org/data/croissant.json
@@ -11,29 +11,37 @@
 1. Charter & Editorial Governance — https://actaprobata.org/charter/
 2. OpenCOA v1.0 Specification & Validator — https://actaprobata.org/standards/opencoa/
 3. Label & Stoichiometry Scanner (/scan) — https://actaprobata.org/scan/
-4. P1 · Dosing & Stoichiometry — https://actaprobata.org/pillars/dosing/
-5. P2 · Analytical & Supply-Chain Integrity — https://actaprobata.org/pillars/coa-analytics/
-6. P3 · Clinical Evidence & Scientific Authority — https://actaprobata.org/pillars/clinical-evidence/
-7. P4 · Formulation & Packaging Physics — https://actaprobata.org/pillars/formulation-physics/
-8. P5 · Regulatory & Cross-Border Safety — https://actaprobata.org/pillars/regulatory/
-9. P6 · Commercial & Authority Patterns — https://actaprobata.org/pillars/commercial-patterns/
-10. AP-M01 · Opaque Proprietary Blends & Minimum-Bound Concentration — https://actaprobata.org/specs/ap-m01/
-11. AP-M02 · Sub-Clinical Dosing & Capsule Fill-Volume Physics — https://actaprobata.org/specs/ap-m02/
-12. AP-M03 · Buffered & Oxide-Spiked Chelated Minerals (Stoichiometric Inflation) — https://actaprobata.org/specs/ap-m03/
-13. AP-M04 · Assay Omission & Unverified By-Input Certificates of Analysis — https://actaprobata.org/specs/ap-m04/
-14. AP-M05 · Insensitive Contaminant LOQ Thresholds (Unprovable Heavy-Metal Compliance) — https://actaprobata.org/specs/ap-m05/
-15. AP-M06 · Citation Laundering (Preclinical Inflation & Borrowed Ingredient Claims) — https://actaprobata.org/specs/ap-m06/
-16. AP-M07 · Unstandardized Extraction Ratios ("10:1 / 20:1") & Carrier Excipient Dilution — https://actaprobata.org/specs/ap-m07/
-17. AP-M08 · Compound Salt Weight vs. Elemental Labeling & Stereoisomer Dilution — https://actaprobata.org/specs/ap-m08/
-18. AP-M09 · Borrowed Ingredient Science (Generic Substitutions Citing Patented Trials) — https://actaprobata.org/specs/ap-m09/
-19. AP-M10 · The "100% Natural / Organic" Purity Fallacy — https://actaprobata.org/specs/ap-m10/
-20. AP-M11 · Raw-Material Supplier COAs Presented as Finished-Batch Testing — https://actaprobata.org/specs/ap-m11/
-21. AP-M12 · UV-Vis Spectrophotometry Inflation vs. HPLC/UPLC Assay — https://actaprobata.org/specs/ap-m12/
-22. AP-M13 · Missing Contaminant Speciation, MOAH Omissions & Expired Certificates (>18 Months) — https://actaprobata.org/specs/ap-m13/
-23. AP-M14 · White-Label Contract Catalogs Marketed as Proprietary R&D — https://actaprobata.org/specs/ap-m14/
-24. AP-M15 · Dry-Labbing, Undisclosed PDF Redactions & Unaccredited Lab Claims — https://actaprobata.org/specs/ap-m15/
-25. AP-M16 · Botanical Adulteration (Wrong Plant Part, Spent Marc & DNA Barcoding vs. HPTLC) — https://actaprobata.org/specs/ap-m16/
-26. AP-M17 · Protein Amino Spiking, "Mycelium on Grain" Starch Dilution & Hidden Adulterants — https://actaprobata.org/specs/ap-m17/
+4. Multi-Bottle Stack Auditor (/audit) — https://actaprobata.org/audit/
+5. P1 · Dosing & Stoichiometry — https://actaprobata.org/pillars/dosing/
+6. P2 · Analytical & Supply-Chain Integrity — https://actaprobata.org/pillars/coa-analytics/
+7. P3 · Clinical Evidence & Scientific Authority — https://actaprobata.org/pillars/clinical-evidence/
+8. P4 · Formulation & Packaging Physics — https://actaprobata.org/pillars/formulation-physics/
+9. P5 · Regulatory & Cross-Border Safety — https://actaprobata.org/pillars/regulatory/
+10. P6 · Commercial & Authority Patterns — https://actaprobata.org/pillars/commercial-patterns/
+11. AP-M01 · Opaque Proprietary Blends & Minimum-Bound Concentration — https://actaprobata.org/specs/ap-m01/
+12. AP-M02 · Sub-Clinical Dosing & Capsule Fill-Volume Physics — https://actaprobata.org/specs/ap-m02/
+13. AP-M03 · Buffered & Oxide-Spiked Chelated Minerals (Stoichiometric Inflation) — https://actaprobata.org/specs/ap-m03/
+14. AP-M04 · Assay Omission & Unverified By-Input Certificates of Analysis — https://actaprobata.org/specs/ap-m04/
+15. AP-M05 · Insensitive Contaminant LOQ Thresholds (Unprovable Heavy-Metal Compliance) — https://actaprobata.org/specs/ap-m05/
+16. AP-M06 · Citation Laundering (Preclinical Inflation & Borrowed Ingredient Claims) — https://actaprobata.org/specs/ap-m06/
+17. AP-M07 · Unstandardized Extraction Ratios ("10:1 / 20:1") & Carrier Excipient Dilution — https://actaprobata.org/specs/ap-m07/
+18. AP-M08 · Compound Salt Weight vs. Elemental Labeling & Stereoisomer Dilution — https://actaprobata.org/specs/ap-m08/
+19. AP-M09 · Borrowed Ingredient Science (Generic Substitutions Citing Patented Trials) — https://actaprobata.org/specs/ap-m09/
+20. AP-M10 · The "100% Natural / Organic" Purity Fallacy — https://actaprobata.org/specs/ap-m10/
+21. AP-M11 · Raw-Material Supplier COAs Presented as Finished-Batch Testing — https://actaprobata.org/specs/ap-m11/
+22. AP-M12 · UV-Vis Spectrophotometry Inflation vs. HPLC/UPLC Assay — https://actaprobata.org/specs/ap-m12/
+23. AP-M13 · Missing Contaminant Speciation, MOAH Omissions & Expired Certificates (>18 Months) — https://actaprobata.org/specs/ap-m13/
+24. AP-M14 · White-Label Contract Catalogs Marketed as Proprietary R&D — https://actaprobata.org/specs/ap-m14/
+25. AP-M15 · Dry-Labbing, Undisclosed PDF Redactions & Unaccredited Lab Claims — https://actaprobata.org/specs/ap-m15/
+26. AP-M16 · Botanical Adulteration (Wrong Plant Part, Spent Marc & DNA Barcoding vs. HPTLC) — https://actaprobata.org/specs/ap-m16/
+27. AP-M17 · Protein Amino Spiking, "Mycelium on Grain" Starch Dilution & Hidden Adulterants — https://actaprobata.org/specs/ap-m17/
+28. AP-M18 · Uncontrolled Consumer Surveys Marketed as "Clinical Studies" — https://actaprobata.org/specs/ap-m18/
+29. AP-M19 · Predatory Journals, Unreviewed Preprints & Unrealistic Onset Timelines — https://actaprobata.org/specs/ap-m19/
+30. AP-M20 · Bioavailability Multipliers ("20x–100x Absorption") from In Vitro or Conjugated-AUC Models — https://actaprobata.org/specs/ap-m20/
+31. AP-M21 · Pre-Analytical Biases in Single-Blood-Draw "Personalized" Supplement Algorithms — https://actaprobata.org/specs/ap-m21/
+32. AP-M22 · Epigenetic Biological-Age Clocks & Unvalidated Surrogate Endpoints ("-12 Years") — https://actaprobata.org/specs/ap-m22/
+33. AP-M23 · Intravenous NAD+ Pharmacokinetics & Direct-to-Consumer DNA/Microbiome Upsells — https://actaprobata.org/specs/ap-m23/
+34. AP-M24 · Ghost Advisory Boards, Specialty Mismatch & Paid Practitioner Endorsements — https://actaprobata.org/specs/ap-m24/
 
 ---
 
@@ -285,6 +293,72 @@ Related specifications: [Pillar P1 · Dosing & Stoichiometry](https://actaprobat
 
 ---
 
+# Multi-Bottle Stack Auditor (/audit)
+
+Canonical URL: https://actaprobata.org/audit/
+
+Powered by Acta Probata — actaprobata.org/audit
+
+Tool · v1.0 · Published 2026-12-27
+
+# Multi-Bottle Stack Auditor
+
+The auditor totals the micronutrients declared across up to twelve products, compares the cumulative intake with the EFSA tolerable upper intake levels and four national tables, flags silent duplicates, screens deterministic interactions, and computes the 90-day cost and pill burden.
+
+100% client-side analysis — your supplement stack is evaluated locally in your browser memory and never transmitted to any server.
+
+## Audit a stack
+Jurisdiction for the legal comparison
+
+No stack audited yet.
+
+### Report
+
+Silent Duplicate DetectorNutrientTotalProducts contributingCumulative Regulatory & UL MatrixNutrientTotal% EU NRVvs EFSA ULvs selected jurisdictionStatusDeterministic Interaction & Absorption Conflict Screen
+
+90-Day Cost & Pill-Burden Ledger
+
+## Micronutrient reference table (12 nutrients)
+
+EU NRV from Regulation (EU) No 1169/2011. EFSA UL / Safe Level from the EFSA UL summary report v11 (August 2025). France: DGCCRF/DGAL recommendation. Germany: BfR 006/2024, non-binding recommendation. Luxembourg: August 2026, binding. Switzerland: VNem, binding.
+
+| Nutrient | EU NRV (1169/2011) | EFSA UL / Safe Level (v11 Aug 2025) | France (DGCCRF/DGAL · rec.) | Germany (BfR 006/2024 · rec.) | Luxembourg (Aug 2026 · binding) | Switzerland (VNem · binding) |
+| --- | --- | --- | --- | --- | --- | --- |
+| Vitamin C | 80 mg | No UL established | 1000 mg | 250 mg | 1000 mg | 750 mg |
+| Vitamin D3 | 5 µg | 100 µg | 50 µg | 20 µg | 50 µg | 70 µg |
+| Vitamin K (K1/K2) | 75 µg | No UL established | 25 µg | 25 µg | 112.5 µg | 225 µg |
+| Vitamin B5 | 6 mg | No UL established | — | — | — | — |
+| Vitamin B6 | 1.4 mg | 12 mg | 12.5 mg | 0.9 mg | 4.2 mg | 15 mg |
+| Folate (B9, added forms) | 200 µg | 1000 µg | 500 µg | 200 µg | 400 µg | 750 µg |
+| Vitamin B12 | 2.5 µg | No UL established | — | 25 µg | — | — |
+| Vitamin A (preformed retinol) | 800 µg RE | 3000 µg RE | 1000 µg RE | 200 µg RE | 1200 µg RE | 0 µg RE |
+| Zinc | 10 mg | 25 mg | 15 mg | 6.5 mg | 15 mg | 5.3 mg |
+| Magnesium (dissociable salts) | 375 mg | 250 mg | 360 mg | 250 mg | 562.5 mg | 375 mg |
+| Selenium | 55 µg | 255 µg | 150 µg | 40 µg | 82.5 µg | 165 µg |
+| Iron | 14 mg | 40 mg | 14 mg | 6 mg | 28 mg | 21 mg |
+
+## Deterministic interaction screen
+
+| Pattern | Status | Detail |
+| --- | --- | --- |
+| Zinc >= 25 mg/day without copper | WARN | Chronic high zinc intake may impair copper absorption via metallothionein induction. |
+| Iron with calcium or polyphenols / green tea | INFO | Luminal chelation and competitive absorption — separate timing by 2+ hours. |
+| Vitamin K | INFO | Documented interaction with coumarin / VKA anticoagulants. |
+| St. John's Wort | WARN | CYP450 and P-gp induction — check concomitant prescription medications. |
+| Piperine or berberine | INFO | CYP450 and P-gp modulation — check concomitant prescription medications. |
+| EGCG >= 800 mg/day cumulative | WARN | Regulation (EU) 2022/2340 (Annex III Part B), daily EGCG below 800 mg/day with warnings. |
+| Astaxanthin > 8 mg/day cumulative | WARN | Regulation (EU) 2023/1581 ceiling of 8 mg/day above 14 years. |
+
+## Methodological limitations
+
+This tool is a documentary check on the values entered by the user. It is not a medical opinion on an individual. The EFSA tolerable upper intake levels cover total intake from food and supplements together, so a stack below the UL is not thereby adequate, and a stack above a national recommendation is not thereby harmful when that recommendation is non-binding. Only an EFSA UL or a binding national ceiling is reported as an exceeded level.
+
+Vitamin D3 is converted at 1 µg = 40 IU and preformed retinol at 1 IU = 0.3 µg RE. Beta-carotene is not retinol and is not counted in the vitamin A line. Interactions are listed as deterministic patterns, not as individual advice; any concomitant medication belongs with a prescriber or pharmacist.
+
+Related specifications: [Pillar P3](https://actaprobata.org/pillars/clinical-evidence/),[AP-M02](https://actaprobata.org/specs/ap-m02/), [AP-M05](https://actaprobata.org/specs/ap-m05/) · Tools:[Label & Stoichiometry Scanner](https://actaprobata.org/scan/), [COA PDF Inspector](https://actaprobata.org/coa-check/).
+
+---
+
 # P1 · Dosing & Stoichiometry
 
 Canonical URL: https://actaprobata.org/pillars/dosing/
@@ -332,6 +406,7 @@ Laboratory method questions belong to pillar [P2 · Analytical & Supply-Chain In
 ## Tools
 
 - [Label & Stoichiometry Scanner](https://actaprobata.org/scan/) — applies the dosing arithmetic to a label: blend bounds, capsule fill, elemental share, extraction ratios.
+- [Multi-Bottle Stack Auditor](https://actaprobata.org/audit/) — totals declared intakes across up to 12 products against EFSA UL and national ceilings.
 - [COA PDF Inspector](https://actaprobata.org/coa-check/) — reads a certificate and reports the assay, LOQ and batch signals.
 - [OpenCOA v1.0 validator](https://actaprobata.org/standards/opencoa/#validator) — checks a structured certificate against six rules.
 - [Forensic Taxonomy](https://actaprobata.org/taxonomy/) — the six pillars and the 42 canonical identifiers.
@@ -404,39 +479,37 @@ A trial supports a statement only for the material, dose and population it studi
 
 The first specification, AP-M06, classifies citations by design, dose and chemical form. Its neighbour on the dosing side, AP-M09 in pillar [P1](https://actaprobata.org/pillars/dosing/), treats the commercial variant: citing trials of a characterised or patented extract while formulating with an uncharacterised generic or a fraction of the dose.
 
-Identifiers AP-M18 to AP-M24 are reserved for the remaining classes of the pillar: study quality, population and duration, authority and expert-endorsement claims, and the citation practices built on them. They are scheduled and carry no page until the text is complete.
+The seven following specifications carry the pillar through the forms that evidence takes in practice: uncontrolled consumer surveys presented as clinical studies (AP-M18), journals outside selective indexing and unreviewed preprints (AP-M19), bioavailability multipliers built on dissolution or conjugated metabolites (AP-M20), single-blood-draw personalisation (AP-M21), epigenetic age clocks as unvalidated surrogate endpoints (AP-M22), intravenous NAD+ and direct-to-consumer test subscriptions (AP-M23), and paid practitioner endorsements or ghost advisory boards (AP-M24).
 
 The method of the pillar is bibliographic. A citation is opened, the design is read from the abstract, the dose and chemical form are extracted, and the comparison with the label is written as a ratio. Where the paper is not accessible, the record states what could not be verified rather than assuming a value.
 
 The pillar also guards against two symmetric errors: treating a published trial as proof for every product that shares an ingredient name, and treating a formula without its own randomised trial as invalid. The first is the mechanism of AP-M06 and AP-M09; the second is excluded by the second charter guardrail, which admits transparent ingredient-level evidence when species, grade, form and dose match.
 
-Seven identifiers remain scheduled. They will cover the remaining classes of the pillar: study quality, population and duration, authority claims and endorsement practices. Until each text is complete, the identifier carries no page and no link.
-
-A ratio is the smallest readable unit of the pillar: one number for the dose, one for the form. Where the study, the label and the ratio are printed together, the reader needs no trust in the brand: the arithmetic exposes the gap between the claim and the paper it cites.
-
-A citation list is read as a list of claims about a paper, not as a paper. Each line is opened, classified and compared with the label; the pillar publishes ratios and classifications, not verdicts on a brand. Where the design is unclear in the abstract, the record marks the design as not established and states that the paper was not accessible in full.
+A citation list is read as a list of claims about a paper, not as a paper. Each line is opened, classified and compared with the label; the pillar publishes ratios and classifications, not verdicts on a brand.
 
 ## Specifications in this pillar
 
-One specification is published in version 1.0; seven identifiers are scheduled.
+Eight specifications are published in version 1.0; the pillar is complete and no identifier is scheduled.
 
 | ID | Title | Status |
 | --- | --- | --- |
 | [AP-M06](https://actaprobata.org/specs/ap-m06/) | Citation Laundering (Preclinical Inflation & Borrowed Ingredient Claims) | Published · v1.0 |
-| AP-M18 | Scheduled — identifier reserved | Scheduled |
-| AP-M19 | Scheduled — identifier reserved | Scheduled |
-| AP-M20 | Scheduled — identifier reserved | Scheduled |
-| AP-M21 | Scheduled — identifier reserved | Scheduled |
-| AP-M22 | Scheduled — identifier reserved | Scheduled |
-| AP-M23 | Scheduled — identifier reserved | Scheduled |
-| AP-M24 | Scheduled — identifier reserved | Scheduled |
+| [AP-M18](https://actaprobata.org/specs/ap-m18/) | Uncontrolled Consumer Surveys Marketed as "Clinical Studies" | Published · v1.0 |
+| [AP-M19](https://actaprobata.org/specs/ap-m19/) | Predatory Journals, Unreviewed Preprints & Unrealistic Onset Timelines | Published · v1.0 |
+| [AP-M20](https://actaprobata.org/specs/ap-m20/) | Bioavailability Multipliers ("20x–100x Absorption") from In Vitro or Conjugated-AUC Models | Published · v1.0 |
+| [AP-M21](https://actaprobata.org/specs/ap-m21/) | Pre-Analytical Biases in Single-Blood-Draw "Personalized" Supplement Algorithms | Published · v1.0 |
+| [AP-M22](https://actaprobata.org/specs/ap-m22/) | Epigenetic Biological-Age Clocks & Unvalidated Surrogate Endpoints ("-12 Years") | Published · v1.0 |
+| [AP-M23](https://actaprobata.org/specs/ap-m23/) | Intravenous NAD+ Pharmacokinetics & Direct-to-Consumer DNA/Microbiome Upsells | Published · v1.0 |
+| [AP-M24](https://actaprobata.org/specs/ap-m24/) | Ghost Advisory Boards, Specialty Mismatch & Paid Practitioner Endorsements | Published · v1.0 |
 
 ## What the pillar does not cover
 
-The laboratory question belongs to [P2](https://actaprobata.org/pillars/coa-analytics/): whether the certificate measures the finished lot and with which method. The dose arithmetic of a blend or a capsule belongs to[P1](https://actaprobata.org/pillars/dosing/). The pillar does not judge a product; it records whether the evidence cited matches the ingredient, dose and form declared.
+The laboratory question belongs to [P2](https://actaprobata.org/pillars/coa-analytics/): whether the certificate measures the finished lot and with which method. The dose arithmetic of a blend or a capsule belongs to[P1](https://actaprobata.org/pillars/dosing/). Cumulative intakes across several bottles are checked by the[Multi-Bottle Stack Auditor](https://actaprobata.org/audit/). The pillar does not judge a product; it records whether the evidence cited matches the ingredient, dose and form declared.
 
 ## Tools
 
+- [Multi-Bottle Stack Auditor](https://actaprobata.org/audit/) — cumulative intakes against EFSA UL and national ceilings.
+- [Label & Stoichiometry Scanner](https://actaprobata.org/scan/) — five deterministic engines on a pasted or photographed label.
 - [OpenCOA v1.0 validator](https://actaprobata.org/standards/opencoa/#validator) — checks a structured certificate.
 - [COA PDF Inspector](https://actaprobata.org/coa-check/) — reads a PDF certificate.
 - [Forensic Taxonomy](https://actaprobata.org/taxonomy/) — the six pillars and the 42 canonical identifiers.
@@ -544,6 +617,7 @@ The pillar does not treat jurisdictional differences as defects. A structure and
 
 ## Tools
 
+- [Multi-Bottle Stack Auditor](https://actaprobata.org/audit/) — cumulative intakes against EFSA UL and binding national ceilings.
 - [OpenCOA v1.0 validator](https://actaprobata.org/standards/opencoa/#validator).
 - [COA PDF Inspector](https://actaprobata.org/coa-check/).
 - [Forensic Taxonomy](https://actaprobata.org/taxonomy/) — the six pillars and the 42 canonical identifiers.
@@ -732,7 +806,7 @@ Capsule volumes vary with the fill technique and with powder flow; the specifica
 - [21 CFR 101.36 — Nutrition labeling of dietary supplements](https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-C/section-101.36).
 - [PubMed](https://pubmed.ncbi.nlm.nih.gov/) — bibliographic index used to retrieve the trial dose D.
 
-Pillar: [P1 · Dosing & Stoichiometry](https://actaprobata.org/pillars/dosing/) · Neighbouring specifications:[AP-M01](https://actaprobata.org/specs/ap-m01/), [AP-M03](https://actaprobata.org/specs/ap-m03/), [AP-M08](https://actaprobata.org/specs/ap-m08/) · Tools: [Label & Stoichiometry Scanner](https://actaprobata.org/scan/), [COA PDF Inspector](https://actaprobata.org/coa-check/).
+Pillar: [P1 · Dosing & Stoichiometry](https://actaprobata.org/pillars/dosing/) · Neighbouring specifications:[AP-M01](https://actaprobata.org/specs/ap-m01/), [AP-M03](https://actaprobata.org/specs/ap-m03/), [AP-M08](https://actaprobata.org/specs/ap-m08/) · Tools: [Label & Stoichiometry Scanner](https://actaprobata.org/scan/), [Multi-Bottle Stack Auditor](https://actaprobata.org/audit/), [COA PDF Inspector](https://actaprobata.org/coa-check/).
 
 ---
 
@@ -929,7 +1003,7 @@ Regulation (EU) 2023/915 sets no specific maximum level for arsenic in food supp
 - [USP  Elemental Contaminants in Dietary Supplements](https://doi.usp.org/USPNF/USPNF_M5291_02_01.html).
 - A conversion aid for certificate values is maintained separately at[xix.maison/en/tools/coa-heavy-metals-calculator](https://xix.maison/en/tools/coa-heavy-metals-calculator)(EU thresholds, ppm to µg/day).
 
-Pillar: [P2 · Analytical & Supply-Chain Integrity](https://actaprobata.org/pillars/coa-analytics/) · Neighbouring specifications:[AP-M04](https://actaprobata.org/specs/ap-m04/), [AP-M13](https://actaprobata.org/specs/ap-m13/), [AP-M12](https://actaprobata.org/specs/ap-m12/) · Tool: [COA PDF Inspector](https://actaprobata.org/coa-check/).
+Pillar: [P2 · Analytical & Supply-Chain Integrity](https://actaprobata.org/pillars/coa-analytics/) · Neighbouring specifications:[AP-M04](https://actaprobata.org/specs/ap-m04/), [AP-M13](https://actaprobata.org/specs/ap-m13/), [AP-M12](https://actaprobata.org/specs/ap-m12/) · Tools: [Multi-Bottle Stack Auditor](https://actaprobata.org/audit/), [COA PDF Inspector](https://actaprobata.org/coa-check/).
 
 ---
 
@@ -1716,4 +1790,453 @@ A protein claim is not invalidated by a declared amino acid blend or a declared 
 - European Commission — RASFF (Rapid Alert System for Food and Feed) portal.
 
 Pillar: [P2 · Analytical & Supply-Chain Integrity](https://actaprobata.org/pillars/coa-analytics/) · Neighbouring specifications: [AP-M09](https://actaprobata.org/specs/ap-m09/), [AP-M12](https://actaprobata.org/specs/ap-m12/),[AP-M16](https://actaprobata.org/specs/ap-m16/) · Tool: [COA PDF Inspector](https://actaprobata.org/coa-check/).
+
+---
+
+# AP-M18 · Uncontrolled Consumer Surveys Marketed as "Clinical Studies"
+
+Canonical URL: https://actaprobata.org/specs/ap-m18/
+
+AP-M18 · Pillar P3 · v1.0 · Published 2026-12-27
+
+# AP-M18 · Uncontrolled Consumer Surveys Marketed as "Clinical Studies"
+
+An uncontrolled consumer survey records self-reported perception after a product is used without a comparator arm, blinding or a pre-specified endpoint. It is not a clinical study. The label can be compared with the design of the study it cites.
+
+## 01 · Technical Definition
+
+A randomised controlled trial (RCT) allocates participants by chance to a control and an intervention arm, pre-specifies a primary endpoint and an analysis plan before enrolment, registers the protocol on a public registry (ClinicalTrials.gov, EU CTIS or ISRCTN), and reports the result on the intention-to-treat population when possible. Its design elements are declared in the report and can be checked.
+
+A consumer perception survey is a single-arm questionnaire completed by people who bought or received the product under review. A typical sentence such as "92% felt more energized after 30 days" describes the proportion of respondents who answered in the affirmative on a self-reported scale. There is no randomisation, no placebo arm, no blinding, no pre-specified primary endpoint and no registry entry. The denominator may be all enrolled participants or only those who answered.
+
+## 02 · Arithmetic or Regulatory Mechanism
+
+The biases that inflate self-reported outcomes in a single-arm design are documented in the methodological literature. They operate together, and each one can be named and measured on the study report.
+
+| Design element | Randomised placebo-controlled trial | Consumer perception survey | Where to verify |
+| --- | --- | --- | --- |
+| Comparator arm | Placebo or active comparator | None | Methods section |
+| Allocation | Randomised with concealment | Self-selected | Registry entry |
+| Blinding | Double-blind | Open-label | Methods section |
+| Primary endpoint | Pre-specified, with power calculation | Chosen after collection | Protocol or registry |
+| Registration | ClinicalTrials.gov, EU CTIS or ISRCTN identifier | None | Registry lookup |
+| Denominator | Intention-to-treat population | Respondents or completers | Flow diagram / n reported |
+| Funding and operator | Declared | Usually the seller | Conflict-of-interest statement |
+
+The placebo response on subjective endpoints such as energy, mood or perceived well-being is commonly reported in the 30 to 50 percent range: a substantial share of participants improve without an active ingredient. The Hawthorne effect describes a change in behaviour caused by being observed, and it is not removed by a single-arm design. Regression to the mean follows from enrolling people selected because their symptom score is high: the next measurement regresses toward the average whatever was administered.
+
+Attrition adds a denominator problem. If a survey enrols 100 people and 60 complete it, "92% felt a benefit" could mean 55 of 60 completers or 55 of 100 enrolled participants. Per-protocol and intention-to-treat analyses give different answers, and only the second one preserves the original allocation when dropouts are counted as non-responders.
+
+## 03 · Objective Verification Signals
+
+Six elements of the quoted study can be checked without an opinion on the product: the design words, the registry identifier, the endpoint status, the denominator, the wording, and who ran the study.
+
+- Design terms actually printed: randomised, double-blind, placebo-controlled, and their absence.
+- Registry identifier (NCT, CTIS or ISRCTN) or an explicit statement that the study was not registered.
+- Primary endpoint named before the results, with the timepoint it was measured at.
+- Denominator reported: enrolled, completed, analysed, with dropouts counted.
+- The self-description of the study: "consumer perception survey" against "clinical study".
+- Whether the study tested the finished product or a single ingredient.
+
+## 04 · Legitimate Exceptions & Boundaries
+
+A tolerance or adherence survey of consumers is acceptable when it is presented as what it is: a consumer perception survey, with sample size, dropout rate and the absence of a control arm clearly stated. A brand that publishes the questionnaire, the number of invited and responding participants and the exact sentence asked gives a reader the tool to read the figure correctly.
+
+The specification does not classify a single-arm survey as a finding on the product. It records the difference between the design claimed and the design described, and it cites the same vocabulary that the trial reporting standard (CONSORT) requires for a clinical study.
+
+The percentage is a fraction with a denominator. A figure of 92% computed on 25 respondents is 23 people, and one respondent changes that figure by four points. Where the survey invited 500 people and 63 answered, the 92% describes those 63, not the invited panel. Reading the fraction with its denominator is the first step of the check.
+
+The label phrase to compare is the noun: a survey reports perception, and a trial reports an endpoint measured against a comparator. The two documents are both legitimate; only one of them is a clinical study.
+
+## 05 · Primary References
+
+- [CONSORT 2010 statement](https://www.equator-network.org/reporting-guidelines/consort/) — reporting standard for randomised trials.
+- [ClinicalTrials.gov](https://clinicaltrials.gov/) — public trial registry.
+- [EU Clinical Trials Information System (CTIS)](https://euclinicaltrials.eu/).
+- [ISRCTN registry](https://www.isrctn.com/).
+- [Regulation (EC) No 1924/2006](https://eur-lex.europa.eu/eli/reg/1924/2006/oj) on nutrition and health claims.
+
+Pillar: [P3 · Clinical Evidence & Scientific Authority](https://actaprobata.org/pillars/clinical-evidence/) · Neighbouring specifications: [AP-M06](https://actaprobata.org/specs/ap-m06/), [AP-M19](https://actaprobata.org/specs/ap-m19/),[AP-M22](https://actaprobata.org/specs/ap-m22/) · Tool: [COA PDF Inspector](https://actaprobata.org/coa-check/).
+
+---
+
+# AP-M19 · Predatory Journals, Unreviewed Preprints & Unrealistic Onset Timelines
+
+Canonical URL: https://actaprobata.org/specs/ap-m19/
+
+AP-M19 · Pillar P3 · v1.0 · Published 2026-12-27
+
+# AP-M19 · Predatory Journals, Unreviewed Preprints & Unrealistic Onset Timelines
+
+Peer-review status is a verifiable property of a journal, and a preprint is not a validated result. Marketing onset claims of three to seven days are compared with the measurement windows of the human trials cited for them.
+
+## 01 · Technical Definition
+
+A predatory journal is a pay-to-publish venue that charges an article processing fee without providing the editorial screening, peer review and indexing of a recognised journal. Its titles are usually absent from selective indexes: MEDLINE (PubMed), Web of Science and the Directory of Open Access Journals (DOAJ). A preprint is a manuscript deposited on bioRxiv or medRxiv before peer review; it carries a DOI and a version history, and it is labelled as not peer-reviewed.
+
+An onset claim is a statement about when an effect appears, such as "visible results in three to seven days". It is testable against the measurement window of the trial cited: the timepoint of the primary endpoint and the duration of the intervention. A claim and a cited study answer two different questions unless the endpoint was measured at the claimed time.
+
+## 02 · Arithmetic or Regulatory Mechanism
+
+Journal quality is checked on public registers rather than on the journal website. The publication record gives the editorial history: submission date, acceptance date, number of review rounds. A submission accepted in three days, an editor whose publication record sits in an unrelated field, and a scope that accepts every category together are observable facts.
+
+| Claim type | Typical measurement window in human trials | What the claim requires to be testable |
+| --- | --- | --- |
+| Acute pharmacodynamics | 1 to 4 hours | Endpoint measured within the session (caffeine, L-theanine and similar acute protocols) |
+| Visible onset in days | Rarely measured; no standard endpoint | A cited trial with an endpoint at day 3 to day 7 |
+| Tissue and skin markers | 4 to 12 weeks | Primary endpoint at week 4 to week 12 |
+| Metabolic markers | 8 to 12 weeks or longer | Endpoint at week 8 or beyond |
+
+The arithmetic is a comparison of two dates. A trial that measures its primary endpoint at week 8 supports a statement about week 8 and says nothing about day 3. A marketing page that prints both the week-8 study and a day-3 promise has borrowed a result outside its measurement window.
+
+For preprints the distinction is documentary: the deposit carries the label "not peer-reviewed" and a version date. Citing a preprint is legitimate when the citation says so; presenting it as a peer-reviewed result removes the one label that lets a reader weigh it.
+
+## 03 · Objective Verification Signals
+
+Five checks can be made from the citation alone: indexation, DOI type, review timing, endpoint timepoint and the preprint label.
+
+- The journal is listed in MEDLINE/PubMed, Web of Science or DOAJ, checked on the register, not on the journal site.
+- DOI prefix and publisher membership: COPE membership, transparent article processing charge.
+- Submission and acceptance dates, number of review rounds, and editor-in-chief matching the field.
+- The timepoint of the trial's primary endpoint compared with the onset claim on the label.
+- For a repository DOI (for example bioRxiv or medRxiv): the explicit label "not peer-reviewed".
+
+The [Label & Stoichiometry Scanner](https://actaprobata.org/scan/) and the [OpenCOA v1.0](https://actaprobata.org/standards/opencoa/)schema impose the same discipline on the document side: a claim is tied to a named document with an identifier.
+
+## 04 · Legitimate Exceptions & Boundaries
+
+A compound with documented acute pharmacodynamics in one to four hours — caffeine, L-theanine and some neuro-active extracts studied in acute protocols — supports an onset claim within the window that was actually measured. Slow-kinetics actives that require accumulation or cellular turnover over several weeks are in a different class, and their own trials state the window.
+
+A preprint remains citable when it is explicitly labelled not peer-reviewed, with its version and date. The specification compares the described status with the claimed status; it does not disqualify non-indexed venues by name.
+
+The editorial history is public on the article page: received date, accepted date, published date. A gap of a few days between receipt and acceptance is incompatible with external review for a clinical study, and it is visible without an investigation.
+
+Indexing is checked on the register rather than on the journal page: a title that announces peer review does not appear in MEDLINE, Web of Science or DOAJ unless it was accepted there.
+
+## 05 · Primary References
+
+- [PubMed / MEDLINE](https://pubmed.ncbi.nlm.nih.gov/) — bibliographic index of record.
+- [Directory of Open Access Journals (DOAJ)](https://doaj.org/).
+- [Web of Science Master Journal List](https://mjl.clarivate.com/).
+- [Committee on Publication Ethics (COPE)](https://publicationethics.org/).
+- [bioRxiv](https://www.biorxiv.org/) and [medRxiv](https://www.medrxiv.org/) — preprint servers with versioned DOIs.
+
+Pillar: [P3 · Clinical Evidence & Scientific Authority](https://actaprobata.org/pillars/clinical-evidence/) · Neighbouring specifications: [AP-M06](https://actaprobata.org/specs/ap-m06/), [AP-M18](https://actaprobata.org/specs/ap-m18/),[AP-M23](https://actaprobata.org/specs/ap-m23/) · Tool: [Label & Stoichiometry Scanner](https://actaprobata.org/scan/).
+
+---
+
+# AP-M20 · Bioavailability Multipliers ("20x–100x Absorption") from In Vitro or Conjugated-AUC Models
+
+Canonical URL: https://actaprobata.org/specs/ap-m20/
+
+AP-M20 · Pillar P3 · v1.0 · Published 2026-12-27
+
+# AP-M20 · Bioavailability Multipliers ("20x–100x Absorption") from In Vitro or Conjugated-AUC Models
+
+An absorption multiplier compares two exposures only when the analyte, matrix, subject and fasting state are the same. Many 20x to 100x claims compare a formulated product with an unformulated powder, or measure conjugated metabolites instead of the free molecule.
+
+## 01 · Technical Definition
+
+Bioavailability is the rate and extent to which an active reaches the systemic circulation. In a human study it is described by the area under the plasma concentration-time curve (AUC), the peak concentration (Cmax) and the time to peak (Tmax). A multiplier is a ratio: AUC of the test product divided by AUC of the reference product, at the same dose, in the same subjects, with the same analyte measured the same way.
+
+The three words that decide whether a multiplier exists are analyte, design and comparator. Analyte: the free parent molecule, not the sum of parent plus glucuronide and sulfate conjugates. Design: a crossover study in humans, ideally fasted and standardised. Comparator: a reference product with a known specification, not an arbitrary raw material.
+
+## 02 · Arithmetic or Regulatory Mechanism
+
+Three substitution mechanisms generate most published multipliers.
+
+| Source of the multiplier | What is actually compared | What it does not show |
+| --- | --- | --- |
+| Beaker dissolution | Fraction dissolved at 60 minutes in buffer | Enterocyte transport, first-pass metabolism, free fraction, systemic exposure |
+| Rodent pharmacokinetics | AUC in a rodent model | Human hepatic metabolism and absorption; allometric scaling is not a bioavailability study |
+| Enzymatic hydrolysis before assay | Total analyte after deconjugation (free + glucuronide + sulfate) | Concentration of the free, active molecule at the target |
+| Unformulated comparator, fasted | Formulated product against raw powder | Performance against a standardised extract at the same dose |
+
+The conjugated-AUC case deserves a careful reading. A major share of a polyphenol dose circulates as glucuronides and sulfates after first-pass metabolism. An assay that hydrolyses the sample before LC-MS/MS reports the total; the figure is legitimate for a mass-balance question, and it is not the free analyte. A multiplier computed on the total can be several-fold above the ratio computed on the parent compound.
+
+The safety consequence is documented. In a June 2022 opinion on curcumin with enhanced bioavailability, the French food safety agency (ANSES) noted that a strong increase in systemic exposure changes the safety margin established on the conventional extract: the tolerated intake of the standard form does not transfer to a form that multiplies exposure. The same reasoning applies to any multiplier claim.
+
+## 03 · Objective Verification Signals
+
+Five elements of a pharmacokinetic report make the multiplier checkable: the analyte definition, the design, the comparator, the dose and the assay.
+
+- Analyte: parent free fraction measured by LC-MS/MS without hydrolysis, with metabolites reported separately.
+- Design: human crossover PK with a washout period, reported Cmax, Tmax and AUC0-24h.
+- Comparator: a named standardised extract at the same dose.
+- Sample size and fasting state, plus the standardisation of the meal or fast.
+- The exact multiplier definition: which AUC, which dose, which analyte.
+
+The [Label & Stoichiometry Scanner](https://actaprobata.org/scan/) applies the same reading to a label sentence: a multiplier printed without analyte, dose and comparator cannot be tested.
+
+## 04 · Legitimate Exceptions & Boundaries
+
+A human crossover pharmacokinetic study that measures, by LC-MS/MS, the parent free analyte and the metabolites separately against a standardised comparator is the reference format. It is admissible, it is comparable, and it states its own limits (dose, population, fasted or fed).
+
+The specification does not reject dissolution or animal data; it records what each design can answer. A dissolution curve answers a formulation question, an animal study answers a preclinical question, and the multiplier printed on a label answers a human exposure question.
+
+Dose scaling is the second arithmetic trap. Doubling the dose of an unformulated extract and reading the AUC does not create a multiplier; the comparison is valid only at equal doses of the same molecular entity. When a formulation test uses twice the quantity of the reference, the ratio measures the dose, not the formulation.
+
+A paper that reports only a percentage increase, without the absolute AUC values, the analyte definition and the comparator, cannot be recalculated. The neutral response is to record the figure as unverifiable and to request the two AUC values.
+
+The multiplier is meaningful only for the analyte and the dose named; outside those two coordinates it is an advertisement, not a measurement.
+
+## 05 · Primary References
+
+- [ANSES](https://www.anses.fr/) — opinion of June 2022 on the safety of curcumin with enhanced bioavailability.
+- [EMA scientific guidelines](https://www.ema.europa.eu/en/human-regulatory-overview/research-development/scientific-guidelines) — investigation of bioavailability and bioequivalence.
+- [PubMed](https://pubmed.ncbi.nlm.nih.gov/) — pharmacokinetic studies and their design fields.
+- [Pillar P3 · Clinical Evidence & Scientific Authority](https://actaprobata.org/pillars/clinical-evidence/).
+
+Pillar: [P3 · Clinical Evidence & Scientific Authority](https://actaprobata.org/pillars/clinical-evidence/) · Neighbouring specifications: [AP-M19](https://actaprobata.org/specs/ap-m19/), [AP-M24](https://actaprobata.org/specs/ap-m24/),[AP-M21](https://actaprobata.org/specs/ap-m21/) · Tool: [Label & Stoichiometry Scanner](https://actaprobata.org/scan/).
+
+---
+
+# AP-M21 · Pre-Analytical Biases in Single-Blood-Draw "Personalized" Supplement Algorithms
+
+Canonical URL: https://actaprobata.org/specs/ap-m21/
+
+AP-M21 · Pillar P3 · v1.0 · Published 2026-12-27
+
+# AP-M21 · Pre-Analytical Biases in Single-Blood-Draw "Personalized" Supplement Algorithms
+
+A single blood draw measures a concentration at an instant, and often not the compartment that matters. Serum magnesium represents less than one percent of body magnesium, and many marketed actives have no validated deficiency threshold to test.
+
+## 01 · Technical Definition
+
+A pre-analytical bias is a distortion introduced before the assay runs: the compartment sampled, the time of day, the fasting state, recent inflammation or a non-specific form of the analyte. A personalised algorithm that converts one random blood draw into a supplement prescription depends on the assumption that the number measures the body store it is used to justify.
+
+The specification lists the documented cases where that assumption fails, then states the cases where a targeted blood test with a validated marker does answer a clinical question.
+
+## 02 · Arithmetic or Regulatory Mechanism
+
+The table summarises the share and variation figures documented for four common analytes, and the better marker when one exists.
+
+| Analyte | Documented share or variation | What the single draw can show | Functional marker |
+| --- | --- | --- | --- |
+| Serum magnesium | Less than 1% of total body magnesium; about 99% is intracellular or bone | Circulating concentration at the instant of the draw | No validated routine marker of tissue depletion |
+| Plasma or serum zinc | Circadian variation up to about 15 to 20%; postprandial fall; acute drop in inflammation (negative acute-phase protein, elevated CRP) | Status only if fasting, timed and reported with CRP | Repeated fasting sample with CRP |
+| Total serum vitamin B12 | Includes inactive haptocorrin, about 70 to 80% of the measured pool | Total circulating pool, not cellular availability | Holotranscobalamin (HoloTC) and methylmalonic acid (MMA) |
+| Most polyphenols, specialised carotenoids, cellular cofactors | No validated clinical deficiency threshold, no routine assay in a city laboratory | Nothing that supports a dose recommendation | Not measurable in routine care |
+
+The arithmetic behind the magnesium line is a fraction: a normal serum magnesium is compatible with depleted total stores because the circulating pool is below one percent of the whole. For zinc, the same blood draw taken during an infection reads low because zinc is a negative acute-phase reactant; without CRP the reading confounds inflammation with deficiency. For B12, the total assay counts the haptocorrin-bound fraction, and the two functional markers (HoloTC, MMA) answer the question the total does not.
+
+## 03 · Objective Verification Signals
+
+Four questions are asked of any algorithm that turns a blood result into doses: what was measured, when, with which context, and against which validated threshold.
+
+- The analyte named with its assay method, not a panel label.
+- The sampling conditions: fasting state, time of day, time since the last dose.
+- Context markers reported alongside (CRP with zinc, HoloTC and MMA with B12, 25(OH)D for vitamin D).
+- The dose recommendation compared with the EFSA tolerable upper intake level for the same nutrient.
+
+[/audit](https://actaprobata.org/audit/) performs the cumulative check on the receiving end: it totals a stack against the EFSA UL and the binding national ceilings, whatever the blood result was claimed to show.
+
+## 04 · Legitimate Exceptions & Boundaries
+
+Targeted medical biology, interpreted by a physician for an established deficiency with a validated marker, falls outside the finding: ferritin with CRP for iron status, 25(OH)D for vitamin D, HoloTC and MMA for vitamin B12, and therapeutic drug monitoring under medical supervision.
+
+The specification does not declare a blood test useless. It distinguishes a measurement that has a validated interpretation from a measurement used as a sales trigger.
+
+The consequence for an algorithm is arithmetic. If the measured liquid or serum pool is a small fraction of the body store, then a dose derived from a single concentration cannot be checked against the store it is meant to correct. The algorithm produces a number; the number describes a sample, not a compartment.
+
+A second check is the sampling protocol itself: a fasting morning draw, documented on the requisition, is the standard for zinc and for lipids; a random afternoon draw carries the circadian and postprandial variation described above. Where the report omits the fasting state, the comparison with any reference interval stays uncertain.
+
+The neutral conclusion is not that blood tests are uninformative. It is that a validated marker answers a defined question, and that a panel assembled to justify a product often contains markers whose interpretation has not been validated for that use. The validation question is asked of the test before it is asked of the dose.
+
+## 05 · Primary References
+
+- [NIH Office of Dietary Supplements — fact sheets](https://ods.od.nih.gov/factsheets/list-all/) (magnesium, zinc, vitamin B12).
+- [PubMed](https://pubmed.ncbi.nlm.nih.gov/) — pre-analytical variation studies.
+- [EFSA tolerable upper intake levels](https://www.efsa.europa.eu/en/topics/topic/tolerable-upper-intake-levels).
+- [Pillar P3 · Clinical Evidence & Scientific Authority](https://actaprobata.org/pillars/clinical-evidence/).
+
+Pillar: [P3 · Clinical Evidence & Scientific Authority](https://actaprobata.org/pillars/clinical-evidence/) · Neighbouring specifications: [AP-M20](https://actaprobata.org/specs/ap-m20/), [AP-M22](https://actaprobata.org/specs/ap-m22/),[AP-M18](https://actaprobata.org/specs/ap-m18/) · Tool: [Multi-Bottle Stack Auditor](https://actaprobata.org/audit/).
+
+---
+
+# AP-M22 · Epigenetic Biological-Age Clocks & Unvalidated Surrogate Endpoints ("-12 Years")
+
+Canonical URL: https://actaprobata.org/specs/ap-m22/
+
+AP-M22 · Pillar P3 · v1.0 · Published 2026-12-27
+
+# AP-M22 · Epigenetic Biological-Age Clocks & Unvalidated Surrogate Endpoints ("-12 Years")
+
+A DNA methylation clock reports a statistical estimate of biological age, not a validated clinical endpoint for longevity. A difference of twelve years is compared with the technical noise of the assay and with the absence of regulatory recognition.
+
+## 01 · Technical Definition
+
+A DNA methylation age clock is a prediction model trained on methylation measured at selected cytosines, most often on a hybridisation array, to estimate an age-related outcome. First-generation clocks (Horvath, Hannum) were trained on chronological age. Second-generation clocks (PhenoAge, GrimAge) were trained on mortality or morbidity proxies. Third-generation clocks (DunedinPACE) estimate a pace of ageing from longitudinal change.
+
+A surrogate endpoint is a laboratory measurement intended to substitute for a clinical outcome such as mortality or disease. The European Medicines Agency and the US Food and Drug Administration recognise surrogate endpoints only after a formal qualification, in a defined indication. A DNA methylation clock has not been qualified for supplement claims in either framework.
+
+## 02 · Arithmetic or Regulatory Mechanism
+
+The metrological problem is the size of the reported difference compared with the noise of the measurement. On a single sample, replicate estimates from different arrays or pipelines can differ by two to five years or more; principal-component versions of the clocks reduce part of that technical variance. A claimed reduction of twelve years from a single before-and-after measurement therefore has to be read against the technical and biological variation of the assay itself.
+
+| Clock generation | Training target | Known limit |
+| --- | --- | --- |
+| First generation (Horvath, Hannum) | Chronological age | Predicts age, not a clinical outcome |
+| Second generation (PhenoAge, GrimAge) | Mortality or morbidity proxies | Population-level association; not qualified as a surrogate endpoint |
+| Third generation (DunedinPACE) | Pace of ageing from longitudinal change | Needs repeated measurement; not validated for individual claims |
+
+Two further limits are methodological. Correlation is not causation: an intervention that changes a clock value has demonstrated a change in the clock, not a change in health outcome. And blood cell composition contributes to methylation values, so a shift in leukocyte proportions can move the estimate without any change in the organism's ageing. Finally, a claim that a food supplement slows or reverses ageing is a health claim within Regulation (EC) No 1924/2006 and requires authorisation.
+
+## 03 · Objective Verification Signals
+
+Four items of a clock claim can be checked on the report: platform and pipeline, replicate variability, confidence interval of the difference, and the claim wording.
+
+- The clock name and generation, the array or sequencing platform and the analysis pipeline.
+- Whether replicate variability or assay standard deviation is reported.
+- Whether the delta is reported with a confidence interval and whether the comparison arm is controlled.
+- The consumer-facing wording, read against Regulation (EC) No 1924/2006 and the authorised claims register.
+
+The [OpenCOA v1.0](https://actaprobata.org/standards/opencoa/) schema applies the same documentary rule to a laboratory report: method, scope, date and a digest of the source file.
+
+## 04 · Legitimate Exceptions & Boundaries
+
+Longitudinal academic research uses methylation clocks as exploratory biomarkers. That use is legitimate when it is published with confidence intervals, states the laboratory technical variability, is designed as a repeated-measures study with a comparator, and makes no individual clinical promise.
+
+The specification does not treat the clocks as without research value; it separates an exploratory biomarker from a qualified surrogate endpoint, and it asks a marketing sentence to stay inside the claim it can support.
+
+A single before-and-after pair of clock values has no control group. Without a comparison arm the change can come from the assay, the season, the laboratory batch or the participant's blood cell composition. A difference of twelve years reported from two samples is therefore described as a change in two estimates, not as an ageing outcome.
+
+The second-generation clocks were trained on mortality proxies in cohorts of a given age range; extrapolating them to a supplement trial on younger participants moves the model outside the population it was fitted on. That is a property of the model, stated in its own validation papers.
+
+Where a clock difference is published, the minimum disclosure is the platform, the pipeline, the replicate variability and the confidence interval of the difference. Without those four items the number cannot be compared with the noise of the assay, and the comparison is the whole claim. A clock value reported without its interval is a point estimate with an unstated error.
+
+## 05 · Primary References
+
+- [Regulation (EC) No 1924/2006](https://eur-lex.europa.eu/eli/reg/1924/2006/oj) — nutrition and health claims.
+- [EMA scientific guidelines](https://www.ema.europa.eu/en/human-regulatory-overview/research-development/scientific-guidelines) — qualification of novel methodologies and surrogate endpoints.
+- [US Food and Drug Administration](https://www.fda.gov/) — biomarker qualification programme.
+- [PubMed](https://pubmed.ncbi.nlm.nih.gov/) — clock validation and reliability studies.
+
+Pillar: [P3 · Clinical Evidence & Scientific Authority](https://actaprobata.org/pillars/clinical-evidence/) · Neighbouring specifications: [AP-M18](https://actaprobata.org/specs/ap-m18/), [AP-M23](https://actaprobata.org/specs/ap-m23/),[AP-M20](https://actaprobata.org/specs/ap-m20/) · Tool: [OpenCOA v1.0](https://actaprobata.org/standards/opencoa/).
+
+---
+
+# AP-M23 · Intravenous NAD+ Pharmacokinetics & Direct-to-Consumer DNA/Microbiome Upsells
+
+Canonical URL: https://actaprobata.org/specs/ap-m23/
+
+AP-M23 · Pillar P3 · v1.0 · Published 2026-12-27
+
+# AP-M23 · Intravenous NAD+ Pharmacokinetics & Direct-to-Consumer DNA/Microbiome Upsells
+
+NAD+ infused into a vein is hydrolysed in the extracellular compartment before entering cells, and consumer DNA or microbiome tests lack validated thresholds for nutraceutical dosing. The two patterns share a common structure: a measurement turned into a subscription.
+
+## 01 · Technical Definition
+
+This specification covers two commercial forms of the same mechanism. The first is intravenous (IV) infusion of nicotinamide adenine dinucleotide (NAD+), sold as an infusion protocol with an hourly price. The second is the direct-to-consumer genetic or microbiome test used to justify a personalised supplement subscription.
+
+In both cases the argument runs from a measurement or a molecular story to a recurring product. The verification question is the same: does the measurement have a validated link to the dose it is used to prescribe.
+
+## 02 · Arithmetic or Regulatory Mechanism
+
+Two pharmacokinetic facts and one measurement problem are documented.
+
+| Object | What it measures or does | Evidence status for dosing |
+| --- | --- | --- |
+| Intravenous NAD+ | Exogenous NAD+ is rapidly hydrolysed in the extracellular compartment by ectonucleotidases (CD38, CD73) into nicotinamide, adenosine and nucleosides before cellular entry | Acute adverse effects related to infusion rate are frequent; no human clinical superiority over oral precursors evaluated |
+| Direct-to-consumer SNP panel | Genotypes at selected single-nucleotide polymorphisms | Pharmacogenetic dosing is validated only for specific drug-gene pairs; no validated thresholds for supplement doses |
+| Direct-to-consumer microbiome test | 16S relative abundance from a single stool sample | High intra-individual variability; research use, not validated for personalised nutraceutical dosing |
+
+The NAD+ pathway is the core of the first mechanism. NAD+ is a large, charged dinucleotide that does not cross the plasma membrane freely; circulating enzymes CD38 and CD73 cleave it in the extracellular space. The infused molecule therefore raises plasma NAD+ transiently and delivers metabolites, and the infusion is accompanied by acute reactions whose frequency depends on the rate of administration. Against this background, an hourly price is a cost statement, not an efficacy result.
+
+For genetic panels the arithmetic is the size of the evidence base: a validated pharmacogenetic recommendation exists for a defined list of drug-gene pairs published by the Clinical Pharmacogenetics Implementation Consortium (CPIC) and the Dutch Pharmacogenetics Working Group (DPWG). No such list covers personalised doses of vitamins or botanicals. For microbiome tests, the variance of a single 16S profile within an individual is large enough that a second sample can reclassify the same person.
+
+## 03 · Objective Verification Signals
+
+Four observable elements separate a clinical use from a subscription mechanism: the protocol, the analyte, the guideline, and the reporting of variability.
+
+- For an IV infusion: the rate, the monitoring and the cited human study, if any, comparing it with an oral precursor.
+- For a genetic test: the genes and variants covered, and whether the recommendation maps to a CPIC or DPWG guidance.
+- For a microbiome test: 16S or shotgun sequencing, number of samples per person, and whether variability is reported.
+- The link between the test result and the dose recommended, with the dose compared with EFSA upper intake levels.
+
+The [Multi-Bottle Stack Auditor](https://actaprobata.org/audit/) checks the dose side of the same question: what the sum of the prescribed products adds up to against the EFSA upper intake levels.
+
+## 04 · Legitimate Exceptions & Boundaries
+
+Medical genetics practised inside a clinical framework and pharmacogenetics validated by CPIC or DPWG are legitimate. Clinical research on the microbiome conducted under a controlled protocol, with repeated sampling and pre-specified endpoints, is a research design and is not a subscription recommendation.
+
+The specification does not judge the molecular plausibility of NAD+ precursors; it records that the IV route lacks the human comparative evidence claimed for the price, and that a test without validated thresholds is a different object from a medical measurement.
+
+The commercial link between the measurement and the dose is the common structure. A test result produces a recommendation, the recommendation is a product, and the next test is offered to check the effect. Each step is a separate claim, and the evidence required at each step is different from the evidence published for the preceding one.
+
+A test that does not change a decision has no clinical function; it functions as a sales instrument. The question to ask of any personalised panel is which validated decision rule its result would trigger, and where that rule is published. A validated pharmacogenetic pair names a drug, a genotype and an actionable recommendation; consumer panels usually name only a genotype.
+
+## 05 · Primary References
+
+- [Clinical Pharmacogenetics Implementation Consortium (CPIC)](https://cpicpgx.org/) — guideline list.
+- [Royal Dutch Pharmacists Association (KNMP)](https://www.knmp.nl/) — DPWG guidance.
+- [PubMed](https://pubmed.ncbi.nlm.nih.gov/) — NAD+ metabolism and microbiome variability studies.
+- [US Food and Drug Administration](https://www.fda.gov/) — direct-to-consumer test guidance.
+
+Pillar: [P3 · Clinical Evidence & Scientific Authority](https://actaprobata.org/pillars/clinical-evidence/) · Neighbouring specifications: [AP-M22](https://actaprobata.org/specs/ap-m22/), [AP-M24](https://actaprobata.org/specs/ap-m24/),[AP-M21](https://actaprobata.org/specs/ap-m21/) · Tool: [Multi-Bottle Stack Auditor](https://actaprobata.org/audit/).
+
+---
+
+# AP-M24 · Ghost Advisory Boards, Specialty Mismatch & Paid Practitioner Endorsements
+
+Canonical URL: https://actaprobata.org/specs/ap-m24/
+
+AP-M24 · Pillar P3 · v1.0 · Published 2026-12-27
+
+# AP-M24 · Ghost Advisory Boards, Specialty Mismatch & Paid Practitioner Endorsements
+
+An advisory board is verifiable when its members publish on the formula, hold expertise in the relevant field and disclose their compensation. Regulation (EC) 1924/2006 Article 12(c) forbids health claims that refer to the recommendations of individual doctors or health professionals.
+
+## 01 · Technical Definition
+
+A ghost advisory board is a list of names attached to a marketing page without a documented scientific role: no publications on the formula, no meeting record, no declared compensation. Specialty mismatch is the gap between the listed qualification of a practitioner and the field the product claims, for example a surgeon endorsing a pharmacokinetics or toxicology argument. Multi-board occurs when the same names sit simultaneously on several competing brands.
+
+## 02 · Arithmetic or Regulatory Mechanism
+
+Two legal frames apply and both are checkable on the page itself.
+
+| Signal | Observable | Reading |
+| --- | --- | --- |
+| Publications on the formula | Bibliographic search by member name and product | Zero results leaves the scientific role undocumented |
+| Specialty match | Listed qualification against the claimed field | Different field requires an explicit rationale |
+| Simultaneous boards | Same member names across competing brands | Common pattern in endorsement portfolios |
+| Compensation disclosure | Payment, consulting fees, equity stated on the page or in terms | Missing disclosure fails the FTC material-connection rule in the United States |
+
+In the European Union, Regulation (EC) No 1924/2006, Article 12(c) provides that health claims shall not refer to recommendations of individual doctors or health professionals. The consequence is direct: a commercial page that quotes a named physician recommending the product for a health outcome relies on a statement that the regulation excludes from health claims.
+
+In the United States, the Federal Trade Commission Endorsement Guides (16 CFR Part 255) require a clear and conspicuous disclosure of any material connection between the endorser and the seller: fees, consulting contracts, equity. The test of materiality is whether the connection would affect the weight a consumer gives the endorsement.
+
+## 03 · Objective Verification Signals
+
+Four checks are made from public documents: publication record, qualification, overlap and disclosure.
+
+- A bibliographic search of the member name with the product name or the claimed mechanism.
+- The listed qualification and its specialty, compared with the function attributed to the member.
+- The same names searched across the pages of competing products in the same category.
+- Compensation and equity disclosures on the page, the terms or a footnote.
+- Whether the wording turns a consultant role into an individual medical recommendation.
+
+The [Label & Stoichiometry Scanner](https://actaprobata.org/scan/) and the [OpenCOA v1.0](https://actaprobata.org/standards/opencoa/)specification use the same documentary approach on the product side: a claim is tied to a named study, a named dose and a named document.
+
+## 04 · Legitimate Exceptions & Boundaries
+
+A genuine scientific advisory board is legitimate: its members publish verifiable work on the topic, disclose their compensation and equity in full, and their role is not converted into a commercial medical recommendation in the European Union. A disclosed consultant who explains a mechanism that is also described in peer-reviewed literature sits inside that boundary.
+
+The specification addresses the verifiable documentation, not the title. A board cannot be assessed by its size; it is assessed by the publications, the specialty and the disclosure attached to the names.
+
+The number of board members is not the variable to read. A page listing twelve names with no publication and no disclosure carries less information than a page listing two names with a citation and a disclosed payment line. The verification is a search per name, not a count.
+
+Where a practitioner is paid for an endorsement, the disclosure should appear where the endorsement is seen, not only in the terms. In the United States the guide asks for a disclosure that is clear and conspicuous in the communication itself; in the European Union the same page is read against Article 12(c) as soon as it references an individual professional's recommendation.
+
+The observable that settles the case is the pairing: a named professional, a claimed function and a disclosed relationship. Where the three are present and documented, the endorsement is a disclosed testimonial; where the relationship is missing, the same sentence reads as an independent medical recommendation, which is exactly what Article 12(c) excludes from a health claim. The same search is repeated for each brand in the category, which takes minutes and needs no insider information and no contact with the brand.
+
+## 05 · Primary References
+
+- [Regulation (EC) No 1924/2006](https://eur-lex.europa.eu/eli/reg/1924/2006/oj), Article 12(c).
+- [16 CFR Part 255](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-255) — FTC Guides Concerning the Use of Endorsements and Testimonials in Advertising.
+- [FTC Endorsement Guides](https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking) — questions and answers.
+- [PubMed](https://pubmed.ncbi.nlm.nih.gov/) — publication record check.
+
+Pillar: [P3 · Clinical Evidence & Scientific Authority](https://actaprobata.org/pillars/clinical-evidence/) · Neighbouring specifications: [AP-M23](https://actaprobata.org/specs/ap-m23/), [AP-M09](https://actaprobata.org/specs/ap-m09/),[AP-M14](https://actaprobata.org/specs/ap-m14/) · Tool: [Label & Stoichiometry Scanner](https://actaprobata.org/scan/).
 

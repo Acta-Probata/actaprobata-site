@@ -37,19 +37,20 @@ test('api index manifest: version, license, openapi link and endpoint list', () 
     '/api/v1/registry.json',
     '/api/v1/standards/opencoa.json',
     '/api/v1/taxonomy.json',
+    '/audit/',
     '/data/croissant.json',
     '/llms-full.txt',
     '/scan/',
   ]);
 });
 
-test('api taxonomy export: six pillars, 17 published specifications with signals, exceptions, references', () => {
+test('api taxonomy export: six pillars, 24 published specifications with signals, exceptions, references', () => {
   const taxonomy = readApi('taxonomy.json');
   assert.equal(taxonomy.pillars.length, 6);
-  assert.equal(taxonomy.specifications.length, 17);
+  assert.equal(taxonomy.specifications.length, 24);
   assert.deepEqual(
     taxonomy.specifications.map((spec) => spec.id),
-    Array.from({ length: 17 }, (_, index) => `AP-M${String(index + 1).padStart(2, '0')}`),
+    Array.from({ length: 24 }, (_, index) => `AP-M${String(index + 1).padStart(2, '0')}`),
   );
   for (const pillar of taxonomy.pillars) {
     assert.ok(pillar.url.startsWith('https://actaprobata.org/pillars/'));
@@ -67,7 +68,7 @@ test('api taxonomy export: six pillars, 17 published specifications with signals
   }
 });
 
-test('api taxonomy map: 42 canonical identifiers, 17 published and 25 scheduled', () => {
+test('api taxonomy map: 42 canonical identifiers, 24 published and 18 scheduled', () => {
   const taxonomy = readApi('taxonomy.json');
   assert.equal(taxonomy.map.length, 42);
   assert.deepEqual(
@@ -76,8 +77,8 @@ test('api taxonomy map: 42 canonical identifiers, 17 published and 25 scheduled'
   );
   const published = taxonomy.map.filter((entry) => entry.status === 'published');
   const scheduled = taxonomy.map.filter((entry) => entry.status === 'scheduled');
-  assert.equal(published.length, 17);
-  assert.equal(scheduled.length, 25);
+  assert.equal(published.length, 24);
+  assert.equal(scheduled.length, 18);
   for (const entry of published) {
     assert.ok(entry.url.startsWith('https://actaprobata.org/specs/'));
     assert.ok(typeof entry.title === 'string' && entry.title.length > 0);
@@ -92,6 +93,7 @@ test('api taxonomy map: 42 canonical identifiers, 17 published and 25 scheduled'
   assert.equal(pillarOf['AP-M11'], 'P2');
   assert.equal(pillarOf['AP-M17'], 'P2');
   assert.equal(pillarOf['AP-M18'], 'P3');
+  assert.equal(pillarOf['AP-M24'], 'P3');
   assert.equal(pillarOf['AP-M25'], 'P4');
   assert.equal(pillarOf['AP-M33'], 'P5');
   assert.equal(pillarOf['AP-M42'], 'P6');
@@ -160,6 +162,7 @@ test('api openapi: valid OpenAPI 3.1.0 covering every static endpoint', () => {
     '/api/v1/registry.json',
     '/api/v1/standards/opencoa.json',
     '/api/v1/taxonomy.json',
+    '/audit/',
     '/scan/',
   ]);
   for (const path of paths) {
@@ -167,8 +170,8 @@ test('api openapi: valid OpenAPI 3.1.0 covering every static endpoint', () => {
     assert.ok(operation, `missing get on ${path}`);
     assert.ok(operation.operationId, `missing operationId on ${path}`);
     assert.ok(operation.responses?.['200'], `missing 200 response on ${path}`);
-    if (path === '/scan/') {
-      assert.ok(operation.responses['200'].content['text/html'], 'scan page must declare text/html');
+    if (path === '/scan/' || path === '/audit/') {
+      assert.ok(operation.responses['200'].content['text/html'], `${path} must declare text/html`);
       continue;
     }
     const ref = operation.responses['200'].content['application/json'].schema.$ref;

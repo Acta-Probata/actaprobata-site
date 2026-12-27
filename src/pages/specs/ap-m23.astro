@@ -1,0 +1,161 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const path = '/specs/ap-m23/';
+const title = 'AP-M23 · Intravenous NAD+ Pharmacokinetics & Direct-to-Consumer DNA/Microbiome Upsells | Acta Probata';
+const description =
+  'AP-M23 covers the extracellular hydrolysis of infused NAD+ and the offer of DNA or microbiome tests used to justify personalised supplement subscriptions.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Taxonomy', href: '/taxonomy/' },
+  { name: 'AP-M23', href: '/specs/ap-m23/' },
+];
+
+const articleNode = {
+  '@type': 'TechArticle',
+  '@id': 'https://actaprobata.org/specs/ap-m23/#article',
+  headline: 'AP-M23 · Intravenous NAD+ Pharmacokinetics & Direct-to-Consumer DNA/Microbiome Upsells',
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-27',
+  dateModified: '2026-12-27',
+  author: { '@id': 'https://actaprobata.org/#organization' },
+  publisher: { '@id': 'https://actaprobata.org/#organization' },
+  mainEntityOfPage: 'https://actaprobata.org/specs/ap-m23/',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  isPartOf: { '@id': 'https://actaprobata.org/pillars/clinical-evidence/#collection' },
+};
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={[articleNode]}>
+  <p class="kicker">AP-M23 · Pillar P3 · v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
+  <h1>AP-M23 · Intravenous NAD+ Pharmacokinetics &amp; Direct-to-Consumer DNA/Microbiome Upsells</h1>
+  <p class="lede">
+    NAD+ infused into a vein is hydrolysed in the extracellular compartment before entering cells, and consumer DNA
+    or microbiome tests lack validated thresholds for nutraceutical dosing. The two patterns share a common
+    structure: a measurement turned into a subscription.
+  </p>
+
+  <section id="definition">
+    <h2>01 · Technical Definition</h2>
+    <p>
+      This specification covers two commercial forms of the same mechanism. The first is intravenous (IV) infusion
+      of nicotinamide adenine dinucleotide (NAD+), sold as an infusion protocol with an hourly price. The second is
+      the direct-to-consumer genetic or microbiome test used to justify a personalised supplement subscription.
+    </p>
+    <p>
+      In both cases the argument runs from a measurement or a molecular story to a recurring product. The
+      verification question is the same: does the measurement have a validated link to the dose it is used to
+      prescribe.
+    </p>
+  </section>
+
+  <section id="mechanism">
+    <h2>02 · Arithmetic or Regulatory Mechanism</h2>
+    <p>
+      Two pharmacokinetic facts and one measurement problem are documented.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Object</th>
+            <th>What it measures or does</th>
+            <th>Evidence status for dosing</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Intravenous NAD+</td>
+            <td>Exogenous NAD+ is rapidly hydrolysed in the extracellular compartment by ectonucleotidases (CD38, CD73) into nicotinamide, adenosine and nucleosides before cellular entry</td>
+            <td>Acute adverse effects related to infusion rate are frequent; no human clinical superiority over oral precursors evaluated</td>
+          </tr>
+          <tr>
+            <td>Direct-to-consumer SNP panel</td>
+            <td>Genotypes at selected single-nucleotide polymorphisms</td>
+            <td>Pharmacogenetic dosing is validated only for specific drug-gene pairs; no validated thresholds for supplement doses</td>
+          </tr>
+          <tr>
+            <td>Direct-to-consumer microbiome test</td>
+            <td>16S relative abundance from a single stool sample</td>
+            <td>High intra-individual variability; research use, not validated for personalised nutraceutical dosing</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      The NAD+ pathway is the core of the first mechanism. NAD+ is a large, charged dinucleotide that does not cross
+      the plasma membrane freely; circulating enzymes CD38 and CD73 cleave it in the extracellular space. The
+      infused molecule therefore raises plasma NAD+ transiently and delivers metabolites, and the infusion is
+      accompanied by acute reactions whose frequency depends on the rate of administration. Against this background,
+      an hourly price is a cost statement, not an efficacy result.
+    </p>
+    <p>
+      For genetic panels the arithmetic is the size of the evidence base: a validated pharmacogenetic recommendation
+      exists for a defined list of drug-gene pairs published by the Clinical Pharmacogenetics Implementation
+      Consortium (CPIC) and the Dutch Pharmacogenetics Working Group (DPWG). No such list covers personalised doses
+      of vitamins or botanicals. For microbiome tests, the variance of a single 16S profile within an individual is
+      large enough that a second sample can reclassify the same person.
+    </p>
+  </section>
+
+  <section id="signals">
+    <h2>03 · Objective Verification Signals</h2>
+    <p>
+      Four observable elements separate a clinical use from a subscription mechanism: the protocol, the analyte, the
+      guideline, and the reporting of variability.
+    </p>
+    <ul>
+      <li>For an IV infusion: the rate, the monitoring and the cited human study, if any, comparing it with an oral precursor.</li>
+      <li>For a genetic test: the genes and variants covered, and whether the recommendation maps to a CPIC or DPWG guidance.</li>
+      <li>For a microbiome test: 16S or shotgun sequencing, number of samples per person, and whether variability is reported.</li>
+      <li>The link between the test result and the dose recommended, with the dose compared with EFSA upper intake levels.</li>
+    </ul>
+    <p>
+      The <a href="/audit/">Multi-Bottle Stack Auditor</a> checks the dose side of the same question: what the sum of
+      the prescribed products adds up to against the EFSA upper intake levels.
+    </p>
+  </section>
+
+  <section id="exceptions">
+    <h2>04 · Legitimate Exceptions &amp; Boundaries</h2>
+    <p>
+      Medical genetics practised inside a clinical framework and pharmacogenetics validated by CPIC or DPWG are
+      legitimate. Clinical research on the microbiome conducted under a controlled protocol, with repeated sampling
+      and pre-specified endpoints, is a research design and is not a subscription recommendation.
+    </p>
+    <p>
+      The specification does not judge the molecular plausibility of NAD+ precursors; it records that the IV route
+      lacks the human comparative evidence claimed for the price, and that a test without validated thresholds is a
+      different object from a medical measurement.
+    </p>
+
+    <p>
+      The commercial link between the measurement and the dose is the common structure. A test result produces a
+      recommendation, the recommendation is a product, and the next test is offered to check the effect. Each step
+      is a separate claim, and the evidence required at each step is different from the evidence published for the
+      preceding one.
+    </p>
+
+    <p>
+      A test that does not change a decision has no clinical function; it functions as a sales instrument. The
+      question to ask of any personalised panel is which validated decision rule its result would trigger, and where that rule is published. A validated pharmacogenetic pair names a drug, a genotype and an actionable recommendation; consumer panels usually name only a genotype.
+    </p>
+  </section>
+
+  <section id="references">
+    <h2>05 · Primary References</h2>
+    <ul>
+      <li><a href="https://cpicpgx.org/">Clinical Pharmacogenetics Implementation Consortium (CPIC)</a> — guideline list.</li>
+      <li><a href="https://www.knmp.nl/">Royal Dutch Pharmacists Association (KNMP)</a> — DPWG guidance.</li>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/">PubMed</a> — NAD+ metabolism and microbiome variability studies.</li>
+      <li><a href="https://www.fda.gov/">US Food and Drug Administration</a> — direct-to-consumer test guidance.</li>
+    </ul>
+    <p class="note">
+      Pillar: <a href="/pillars/clinical-evidence/">P3 · Clinical Evidence &amp; Scientific Authority</a> · Neighbouring
+      specifications: <a href="/specs/ap-m22/">AP-M22</a>, <a href="/specs/ap-m24/">AP-M24</a>,
+      <a href="/specs/ap-m21/">AP-M21</a> · Tool: <a href="/audit/">Multi-Bottle Stack Auditor</a>.
+    </p>
+  </section>
+</BaseLayout>

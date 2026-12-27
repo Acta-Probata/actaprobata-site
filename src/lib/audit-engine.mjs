@@ -1,0 +1,529 @@
+/**
+ * Multi-bottle stack audit engine — pure module, no DOM.
+ * Twelve micronutrients with EU NRV, EFSA UL / Safe Level (v11, August 2025), France DGCCRF/DGAL,
+ * Germany BfR 006/2024, Luxembourg (August 2026, binding) and Switzerland (VNem, binding).
+ * Statuses: PASS, INFO, WARN, CRITICAL.
+ */
+
+export const STATUS_ORDER = { PASS: 0, INFO: 1, WARN: 2, CRITICAL: 3 };
+
+export const JURISDICTIONS = [
+  { code: 'eu', label: 'EU / EFSA', binding: true, usesEfsa: true },
+  { code: 'fr', label: 'France (DGCCRF/DGAL · recommendation)', binding: false },
+  { code: 'de', label: 'Germany (BfR 006/2024 · recommendation)', binding: false },
+  { code: 'lu', label: 'Luxembourg (Aug 2026 · binding)', binding: true },
+  { code: 'ch', label: 'Switzerland (VNem · binding)', binding: true },
+];
+
+export const REFERENCE_LINKS = {
+  efsa: 'https://www.efsa.europa.eu/en/topics/topic/tolerable-upper-intake-levels',
+  euNrv: 'https://eur-lex.europa.eu/eli/reg/2011/1169/oj',
+  xixChecker: 'https://xix.maison/en/tools/eu-vitamin-mineral-limit-checker',
+};
+
+/**
+ * Nutrient table. `limits` holds the national ceilings; `null` means no ceiling established.
+ * Units are canonical per nutrient: mg for C, B5, B6, zinc, magnesium, iron; µg (or µg RE) otherwise.
+ */
+export const NUTRIENTS = [
+  {
+    id: 'vitamin-c',
+    name: 'Vitamin C',
+    unit: 'mg',
+    nrv: 80,
+    efsaUl: null,
+    limits: { fr: 1000, de: 250, lu: 1000, ch: 750 },
+    notes: 'France: DGCCRF/DGAL recommendation. Germany: BfR 250 mg. No EFSA UL established.',
+  },
+  {
+    id: 'vitamin-d',
+    name: 'Vitamin D3',
+    unit: 'µg',
+    nrv: 5,
+    efsaUl: 100,
+    limits: { fr: 50, de: 20, lu: 50, ch: 70 },
+    notes: 'EFSA UL 100 µg (4000 IU). 1 µg = 40 IU.',
+  },
+  {
+    id: 'vitamin-k',
+    name: 'Vitamin K (K1/K2)',
+    unit: 'µg',
+    nrv: 75,
+    efsaUl: null,
+    limits: { fr: 25, de: 25, lu: 112.5, ch: 225 },
+    notes: 'France: legacy 2006 value with VKA warning. Germany: BfR 25 µg K2 / 80 µg K1. No EFSA UL established.',
+  },
+  {
+    id: 'vitamin-b5',
+    name: 'Vitamin B5',
+    unit: 'mg',
+    nrv: 6,
+    efsaUl: null,
+    limits: { fr: null, de: null, lu: null, ch: null },
+    notes: 'France: Group A low risk. No EFSA UL established.',
+  },
+  {
+    id: 'vitamin-b6',
+    name: 'Vitamin B6',
+    unit: 'mg',
+    nrv: 1.4,
+    efsaUl: 12,
+    limits: { fr: 12.5, de: 0.9, lu: 4.2, ch: 15 },
+    notes: 'EFSA UL revised in 2023 to 12 mg. France keeps the pre-2023 value 12.5 mg. BfR 0.9 mg.',
+  },
+  {
+    id: 'folate',
+    name: 'Folate (B9, added forms)',
+    unit: 'µg',
+    nrv: 200,
+    efsaUl: 1000,
+    limits: { fr: 500, de: 200, lu: 400, ch: 750 },
+    notes: 'EFSA UL 1000 µg for folic acid and 5-MTHF added forms. BfR 200 µg (400 µg in pregnancy).',
+  },
+  {
+    id: 'vitamin-b12',
+    name: 'Vitamin B12',
+    unit: 'µg',
+    nrv: 2.5,
+    efsaUl: null,
+    limits: { fr: null, de: 25, lu: null, ch: null },
+    notes: 'France: Group A low risk. BfR 25 µg. No EFSA UL established.',
+  },
+  {
+    id: 'vitamin-a',
+    name: 'Vitamin A (preformed retinol)',
+    unit: 'µg RE',
+    nrv: 800,
+    efsaUl: 3000,
+    limits: { fr: 1000, de: 200, lu: 1200, ch: 0 },
+    notes: 'Preformed retinol only. EFSA UL 3000 µg RE. BfR 200 µg RE (0 preferred). Switzerland bars retinol (0 µg; beta-carotene only).',
+  },
+  {
+    id: 'zinc',
+    name: 'Zinc',
+    unit: 'mg',
+    nrv: 10,
+    efsaUl: 25,
+    limits: { fr: 15, de: 6.5, lu: 15, ch: 5.3 },
+    notes: 'EFSA UL 25 mg. BfR 6.5 mg. Swiss VNem 5.3 mg.',
+  },
+  {
+    id: 'magnesium',
+    name: 'Magnesium (dissociable salts)',
+    unit: 'mg',
+    nrv: 375,
+    efsaUl: 250,
+    limits: { fr: 360, de: 250, lu: 562.5, ch: 375 },
+    notes: 'EFSA UL 250 mg from supplemental salts only, excludes food. Switzerland: laxative notice above 250 mg.',
+  },
+  {
+    id: 'selenium',
+    name: 'Selenium',
+    unit: 'µg',
+    nrv: 55,
+    efsaUl: 255,
+    limits: { fr: 150, de: 40, lu: 82.5, ch: 165 },
+    notes: 'EFSA UL revised in 2023 to 255 µg.',
+  },
+  {
+    id: 'iron',
+    name: 'Iron',
+    unit: 'mg',
+    nrv: 14,
+    efsaUl: 40,
+    limits: { fr: 14, de: 6, lu: 28, ch: 21 },
+    notes: 'EFSA safe level 40 mg (2024).',
+  },
+];
+
+const NUTRIENT_PATTERNS = [
+  [/vitamin\s*d\s*3?|cholecalciferol|\bd3\b/i, 'vitamin-d'],
+  [/vitamin\s*k|menaquinone|\bmk-?7\b|phylloquinone/i, 'vitamin-k'],
+  [/vitamin\s*c|ascorbic\s+acid|\bascorbate\b/i, 'vitamin-c'],
+  [/vitamin\s*b\s*-?\s*5|pantothenic/i, 'vitamin-b5'],
+  [/vitamin\s*b\s*-?\s*6|pyridox/i, 'vitamin-b6'],
+  [/folate|folic\s+acid|5-?mthf|methylfolate/i, 'folate'],
+  [/vitamin\s*b\s*-?\s*12|cyanocobalamin|methylcobalamin|cobalamin/i, 'vitamin-b12'],
+  [/vitamin\s*a\b|retinol|retinyl/i, 'vitamin-a'],
+  [/\bzinc\b/i, 'zinc'],
+  [/magnesium/i, 'magnesium'],
+  [/selenium|selenomethionine|selenite/i, 'selenium'],
+  [/\biron\b|ferrous|ferric/i, 'iron'],
+];
+
+const OTHER_PATTERNS = {
+  copper: [/\bcopper\b|cu\b/i],
+  calcium: [/calcium/i],
+  egcg: [/\begcg\b|green\s+tea/i],
+  astaxanthin: [/astaxanthin/i],
+  polyphenols: [/polyphenol|green\s+tea|\begcg\b|curcumin|turmeric/i],
+  piperine: [/piperine|bioperine/i],
+  berberine: [/berberine/i],
+  stJohnsWort: [/st\.?\s*john'?s?\s*wort|hypericum/i],
+  curcumin: [/curcumin|turmeric/i],
+};
+
+const UNIT_ALIASES = {
+  mg: 'mg',
+  g: 'g',
+  mcg: 'µg',
+  'µg': 'µg',
+  μg: 'µg',
+  ug: 'µg',
+  iu: 'IU',
+};
+
+export function findNutrient(name) {
+  const text = String(name ?? '');
+  for (const [pattern, id] of NUTRIENT_PATTERNS) {
+    if (pattern.test(text)) return NUTRIENTS.find((nutrient) => nutrient.id === id);
+  }
+  return null;
+}
+
+/** Convert an amount to the canonical unit of the nutrient. Returns null when not convertible. */
+export function toCanonical(nutrient, amount, unit) {
+  const value = Number(amount);
+  const rawUnit = String(unit ?? '').trim().toLowerCase().replace(/\s*re$/, '');
+  const normalizedUnit = UNIT_ALIASES[rawUnit] ?? rawUnit;
+  if (!Number.isFinite(value) || value <= 0) return null;
+
+  if (normalizedUnit === 'IU') {
+    if (nutrient.id === 'vitamin-d') return value / 40;
+    if (nutrient.id === 'vitamin-a') return value * 0.3;
+    return null;
+  }
+  if (normalizedUnit === 'g') return value * 1000 * (nutrient.unit === 'µg' || nutrient.unit === 'µg RE' ? 1000 : 1);
+  const isMicro = nutrient.unit === 'µg' || nutrient.unit === 'µg RE';
+  if (normalizedUnit === 'mg') return isMicro ? value * 1000 : value;
+  if (normalizedUnit === 'µg') return isMicro ? value : value / 1000;
+  return null;
+}
+
+function formatAmount(value, unit) {
+  if (value === null || value === undefined || !Number.isFinite(value)) return '—';
+  const rounded = Math.round(value * 100) / 100;
+  return `${rounded} ${unit}`;
+}
+
+function jurisdictionLimit(nutrient, code) {
+  if (code === 'eu') return nutrient.efsaUl;
+  return nutrient.limits[code] ?? null;
+}
+
+function classifyRow(nutrient, total, jurisdiction) {
+  const efsaLimit = nutrient.efsaUl;
+  const efsaExceeded = efsaLimit !== null && total > efsaLimit;
+  const limit = jurisdictionLimit(nutrient, jurisdiction.code);
+  const exceedsLimit = limit !== null && total > limit;
+
+  let status = 'PASS';
+  if (efsaExceeded) status = 'CRITICAL';
+
+  if (exceedsLimit && jurisdiction.code !== 'eu') {
+    if (jurisdiction.binding && status !== 'CRITICAL') status = 'WARN';
+    if (!jurisdiction.binding && status === 'PASS') status = 'INFO';
+  }
+
+  const pctNrv = nutrient.nrv ? (total / nutrient.nrv) * 100 : null;
+  const pctUl = efsaLimit ? (total / efsaLimit) * 100 : null;
+  const pctLimit = limit && limit > 0 ? (total / limit) * 100 : null;
+
+  return {
+    efsaUl: efsaLimit,
+    efsaText: efsaLimit === null ? 'No EFSA UL established' : formatAmount(efsaLimit, nutrient.unit),
+    pctNrv,
+    pctUl,
+    jurisdictionLimit: limit,
+    jurisdictionPct: pctLimit,
+    status,
+  };
+}
+
+/**
+ * Audit a stack: { products: [{ name, monthlyPrice, capsulesPerDay, ingredients: [{ name, dose, unit }] }], jurisdiction }
+ */
+export function auditStack(stack) {
+  const jurisdictionCode = stack?.jurisdiction ?? 'eu';
+  const jurisdiction = JURISDICTIONS.find((entry) => entry.code === jurisdictionCode) ?? JURISDICTIONS[0];
+  const products = (stack?.products ?? []).map((product) => ({
+    name: String(product.name ?? 'Product'),
+    monthlyPrice: Number(product.monthlyPrice) || 0,
+    capsulesPerDay: Number(product.capsulesPerDay) || 0,
+    ingredients: (product.ingredients ?? []).map((ingredient) => ({
+      name: String(ingredient.name ?? ''),
+      dose: Number(ingredient.dose) || 0,
+      unit: String(ingredient.unit ?? 'mg'),
+    })),
+  }));
+
+  const totals = new Map();
+  const presence = {};
+  const otherTotals = { copper: 0, calcium: 0, egcg: 0, astaxanthin: 0, piperine: 0, berberine: 0, stJohnsWort: 0 };
+  let polyphenolsOrGreenTea = false;
+
+  for (const product of products) {
+    for (const ingredient of product.ingredients) {
+      const nutrient = findNutrient(ingredient.name);
+      if (nutrient) {
+        const converted = toCanonical(nutrient, ingredient.dose, ingredient.unit);
+        if (converted === null) continue;
+        const entry = totals.get(nutrient.id) ?? { total: 0, products: [] };
+        entry.total += converted;
+        entry.products.push(product.name);
+        totals.set(nutrient.id, entry);
+      }
+      const text = ingredient.name;
+      if (OTHER_PATTERNS.copper[0].test(text)) otherTotals.copper += 1;
+      if (OTHER_PATTERNS.calcium[0].test(text)) otherTotals.calcium += 1;
+      if (OTHER_PATTERNS.egcg[0].test(text)) {
+        const mg = convertSimpleMg(ingredient.dose, ingredient.unit);
+        if (mg !== null) otherTotals.egcg += mg;
+      }
+      if (OTHER_PATTERNS.astaxanthin[0].test(text)) {
+        const mg = convertSimpleMg(ingredient.dose, ingredient.unit);
+        if (mg !== null) otherTotals.astaxanthin += mg;
+      }
+      if (OTHER_PATTERNS.piperine[0].test(text)) otherTotals.piperine += 1;
+      if (OTHER_PATTERNS.berberine[0].test(text)) otherTotals.berberine += 1;
+      if (OTHER_PATTERNS.stJohnsWort[0].test(text)) otherTotals.stJohnsWort += 1;
+      if (OTHER_PATTERNS.polyphenols[0].test(text)) polyphenolsOrGreenTea = true;
+    }
+  }
+
+  const rows = NUTRIENTS.map((nutrient) => {
+    const entry = totals.get(nutrient.id) ?? { total: 0, products: [] };
+    const row = classifyRow(nutrient, entry.total, jurisdiction);
+    return {
+      id: nutrient.id,
+      name: nutrient.name,
+      unit: nutrient.unit,
+      total: entry.total,
+      products: [...new Set(entry.products)],
+      nrv: nutrient.nrv,
+      ...row,
+      notes: nutrient.notes,
+    };
+  });
+
+  // Silent duplicates: nutrient present in 2 or more products.
+  const duplicates = rows
+    .filter((row) => row.products.length >= 2)
+    .map((row) => ({
+      id: row.id,
+      name: row.name,
+      total: row.total,
+      unit: row.unit,
+      products: row.products,
+    }));
+
+  const byId = Object.fromEntries(rows.map((row) => [row.id, row]));
+  const interactions = [];
+
+  const zinc = byId.zinc?.total ?? 0;
+  if (zinc >= 25 && otherTotals.copper === 0) {
+    interactions.push({
+      status: 'WARN',
+      text: `Zinc total ${formatAmount(zinc, 'mg')} per day with no copper source in the stack: chronic high zinc intake may impair copper absorption via metallothionein induction.`,
+    });
+  }
+  const iron = byId.iron?.total ?? 0;
+  if (iron > 0 && (otherTotals.calcium > 0 || polyphenolsOrGreenTea)) {
+    interactions.push({
+      status: 'INFO',
+      text: 'Iron with calcium or polyphenols / green tea in the same stack: luminal chelation and competitive absorption — separate timing by 2+ hours.',
+    });
+  }
+  if ((byId['vitamin-k']?.total ?? 0) > 0) {
+    interactions.push({
+      status: 'INFO',
+      text: 'Vitamin K: documented interaction with coumarin / VKA anticoagulants.',
+    });
+  }
+  if (otherTotals.stJohnsWort > 0) {
+    interactions.push({
+      status: 'WARN',
+      text: "St. John's Wort: CYP450 and P-gp induction — check concomitant prescription medications.",
+    });
+  } else if (otherTotals.piperine > 0 || otherTotals.berberine > 0) {
+    interactions.push({
+      status: 'INFO',
+      text: 'Piperine / berberine: CYP450 and P-gp modulation — check concomitant prescription medications.',
+    });
+  }
+  if (otherTotals.egcg >= 800) {
+    interactions.push({
+      status: 'WARN',
+      text: `Cumulative EGCG ${formatAmount(otherTotals.egcg, 'mg')} per day at or above 800 mg/day: Regulation (EU) 2022/2340 (Annex III Part B).`,
+    });
+  }
+  if (otherTotals.astaxanthin > 8) {
+    interactions.push({
+      status: 'WARN',
+      text: `Cumulative astaxanthin ${formatAmount(otherTotals.astaxanthin, 'mg')} per day above 8 mg/day: Regulation (EU) 2023/1581.`,
+    });
+  }
+
+  const ledger = {
+    capsulesPerDay: products.reduce((sum, product) => sum + product.capsulesPerDay, 0),
+    monthlyCost: products.reduce((sum, product) => sum + product.monthlyPrice, 0),
+    cost90: 0,
+    annualCost: 0,
+  };
+  ledger.cost90 = ledger.monthlyCost * 3;
+  ledger.annualCost = ledger.monthlyCost * 12;
+
+  const summary = { PASS: 0, INFO: 0, WARN: 0, CRITICAL: 0 };
+  for (const row of rows) summary[row.status] += 1;
+  for (const interaction of interactions) {
+    if (interaction.status === 'WARN') summary.WARN += 1;
+    else if (interaction.status === 'INFO') summary.INFO += 1;
+  }
+
+  return { jurisdiction, rows, duplicates, interactions, ledger, summary };
+}
+
+function convertSimpleMg(dose, unit) {
+  const value = Number(dose);
+  if (!Number.isFinite(value) || value <= 0) return null;
+  const normalized = UNIT_ALIASES[String(unit ?? '').trim().toLowerCase()] ?? String(unit ?? '').toLowerCase();
+  if (normalized === 'mg') return value;
+  if (normalized === 'µg') return value / 1000;
+  if (normalized === 'g') return value * 1000;
+  return null;
+}
+
+/** Markdown report for clipboard export. */
+export function toAuditMarkdown(result) {
+  const lines = [];
+  lines.push('# Acta Probata — Multi-Bottle Stack Audit');
+  lines.push('');
+  lines.push(`- Jurisdiction selected: ${result.jurisdiction.label}`);
+  lines.push(`- Capsules or servings per day: ${result.ledger.capsulesPerDay}`);
+  lines.push(`- Monthly cost: ${result.ledger.monthlyCost.toFixed(2)} EUR · 90 days: ${result.ledger.cost90.toFixed(2)} EUR · year: ${result.ledger.annualCost.toFixed(2)} EUR`);
+  lines.push(`- Row findings: ${result.summary.PASS} PASS · ${result.summary.INFO} INFO · ${result.summary.WARN} WARN · ${result.summary.CRITICAL} CRITICAL`);
+  lines.push('');
+  lines.push('| Nutrient | Total | % EU NRV | vs EFSA UL | vs jurisdiction | Status |');
+  lines.push('| --- | --- | --- | --- | --- | --- |');
+  for (const row of result.rows) {
+    lines.push(
+      `| ${row.name} | ${formatAmount(row.total, row.unit)} | ${row.pctNrv === null ? '—' : `${row.pctNrv.toFixed(0)}%`} | ${row.efsaText}${row.pctUl === null ? '' : ` (${row.pctUl.toFixed(0)}%)`} | ${row.jurisdictionLimit === null ? '—' : formatAmount(row.jurisdictionLimit, row.unit)} | ${row.status} |`,
+    );
+  }
+  lines.push('');
+  lines.push('## Duplicates');
+  lines.push('');
+  if (result.duplicates.length === 0) lines.push('- None.');
+  for (const duplicate of result.duplicates) {
+    lines.push(`- ${duplicate.name}: ${formatAmount(duplicate.total, duplicate.unit)} across ${duplicate.products.join(' + ')}`);
+  }
+  lines.push('');
+  lines.push('## Interactions');
+  lines.push('');
+  if (result.interactions.length === 0) lines.push('- None detected.');
+  for (const interaction of result.interactions) lines.push(`- **${interaction.status}** — ${interaction.text}`);
+  lines.push('');
+  lines.push('Tool: https://actaprobata.org/audit/ · EFSA UL summary report v11 (August 2025) · EU NRV Regulation (EU) No 1169/2011');
+  return lines.join('\n');
+}
+
+/** Three synthetic demonstration stacks (generic names only, no commercial brand). */
+export const DEMO_STACKS = {
+  balanced: {
+    jurisdiction: 'eu',
+    products: [
+      {
+        name: 'Daily four-capsule protocol',
+        monthlyPrice: 32,
+        capsulesPerDay: 4,
+        ingredients: [
+          { name: 'Magnesium (as bisglycinate)', dose: 100, unit: 'mg' },
+          { name: 'Vitamin D3', dose: 1000, unit: 'IU' },
+          { name: 'Vitamin K2 (MK-7)', dose: 20, unit: 'µg' },
+          { name: 'Zinc (as bisglycinate)', dose: 5, unit: 'mg' },
+          { name: 'Vitamin B12 (methylcobalamin)', dose: 10, unit: 'µg' },
+          { name: 'Selenium (selenomethionine)', dose: 50, unit: 'µg' },
+          { name: 'Vitamin C', dose: 100, unit: 'mg' },
+        ],
+      },
+    ],
+  },
+  overlapping: {
+    jurisdiction: 'eu',
+    products: [
+      {
+        name: 'Daily Multivitamin',
+        monthlyPrice: 18,
+        capsulesPerDay: 2,
+        ingredients: [
+          { name: 'Vitamin A (retinol)', dose: 800, unit: 'µg RE' },
+          { name: 'Vitamin C', dose: 80, unit: 'mg' },
+          { name: 'Vitamin D3', dose: 800, unit: 'IU' },
+          { name: 'Vitamin B6', dose: 5, unit: 'mg' },
+          { name: 'Zinc', dose: 15, unit: 'mg' },
+          { name: 'Magnesium', dose: 50, unit: 'mg' },
+        ],
+      },
+      {
+        name: 'Magnesium Complex',
+        monthlyPrice: 15,
+        capsulesPerDay: 4,
+        ingredients: [{ name: 'Magnesium (as bisglycinate)', dose: 200, unit: 'mg' }],
+      },
+      {
+        name: 'B-Complex',
+        monthlyPrice: 12,
+        capsulesPerDay: 1,
+        ingredients: [
+          { name: 'Vitamin B6', dose: 10, unit: 'mg' },
+          { name: 'Vitamin B12', dose: 50, unit: 'µg' },
+          { name: 'Folate (5-MTHF)', dose: 400, unit: 'µg' },
+          { name: 'Vitamin B5', dose: 5, unit: 'mg' },
+        ],
+      },
+      {
+        name: 'Immunity Zinc and D3',
+        monthlyPrice: 14,
+        capsulesPerDay: 2,
+        ingredients: [
+          { name: 'Zinc', dose: 15, unit: 'mg' },
+          { name: 'Vitamin D3', dose: 2000, unit: 'IU' },
+        ],
+      },
+      {
+        name: 'Curcumin Booster with Piperine',
+        monthlyPrice: 22,
+        capsulesPerDay: 2,
+        ingredients: [
+          { name: 'Curcumin', dose: 500, unit: 'mg' },
+          { name: 'Piperine', dose: 5, unit: 'mg' },
+        ],
+      },
+    ],
+  },
+  crossBorder: {
+    jurisdiction: 'eu',
+    products: [
+      {
+        name: 'High-Dose D3, K2 and Selenium',
+        monthlyPrice: 20,
+        capsulesPerDay: 1,
+        ingredients: [
+          { name: 'Vitamin D3', dose: 5000, unit: 'IU' },
+          { name: 'Vitamin K2 (MK-7)', dose: 100, unit: 'µg' },
+          { name: 'Selenium', dose: 300, unit: 'µg' },
+        ],
+      },
+      {
+        name: 'Iron, Calcium and Retinol',
+        monthlyPrice: 16,
+        capsulesPerDay: 2,
+        ingredients: [
+          { name: 'Iron (as bisglycinate)', dose: 45, unit: 'mg' },
+          { name: 'Calcium', dose: 200, unit: 'mg' },
+          { name: 'Vitamin A (retinol)', dose: 1500, unit: 'µg RE' },
+        ],
+      },
+    ],
+  },
+};

@@ -1,6 +1,6 @@
 # Acta Probata
 
-> Open forensic documentation standards for dietary supplements: the OpenCOA v1.0 certificate-of-analysis specification and JSON schema, the AP-M forensic taxonomy (six pillars, 42 canonical identifiers, 17 published specifications), a client-side COA PDF inspector, and a static JSON API. Initiated and funded by Maison XIX. Zero advertising, zero affiliate links, zero paid seals. Specifications and data are published under CC BY 4.0. Full single-document digest: https://actaprobata.org/llms-full.txt
+> Open forensic documentation standards for dietary supplements: the OpenCOA v1.0 certificate-of-analysis specification and JSON schema, the AP-M forensic taxonomy (six pillars, 42 canonical identifiers, 24 published specifications), a client-side COA PDF inspector, a label scanner, a multi-bottle stack auditor, and a static JSON API. Initiated and funded by Maison XIX. Zero advertising, zero affiliate links, zero paid seals. Specifications and data are published under CC BY 4.0. Full single-document digest: https://actaprobata.org/llms-full.txt
 
 ## Core documents
 
@@ -8,7 +8,7 @@
 - [OpenCOA v1.0 Specification & Validator](https://actaprobata.org/standards/opencoa/): schema fields, validation rules and a browser-side JSON validator. DOI 10.5281/zenodo.25690121 (concept DOI 10.5281/zenodo.25690120) · source repository https://github.com/Acta-Probata/opencoa
 - [OpenCOA v1.0 JSON Schema](https://actaprobata.org/schemas/opencoa-v1.0.schema.json): JSON Schema Draft 2020-12, CC BY 4.0.
 - [OpenCOA v1.0 example document](https://actaprobata.org/schemas/opencoa-v1.0.example.json): generic example, no commercial brand.
-- [Forensic Taxonomy — AP-M series](https://actaprobata.org/taxonomy/): six structural pillars, 42 canonical identifiers (AP-M01 to AP-M42), 17 published specifications.
+- [Forensic Taxonomy — AP-M series](https://actaprobata.org/taxonomy/): six structural pillars, 42 canonical identifiers (AP-M01 to AP-M42), 24 published specifications.
 - [AP-M taxonomy dataset](https://actaprobata.org/data/ap-taxonomy-v1.0.json): machine-readable index of the pillars and specifications, CC BY 4.0.
 - [Forensic Verification Tools](https://actaprobata.org/tools/): active tools, roadmap and machine-readable endpoints.
 
@@ -16,7 +16,7 @@
 
 - [P1 · Dosing & Stoichiometry](https://actaprobata.org/pillars/dosing/): AP-M01–AP-M03, AP-M07–AP-M10 (7 published).
 - [P2 · Analytical & Supply-Chain Integrity](https://actaprobata.org/pillars/coa-analytics/): AP-M04–AP-M05, AP-M11–AP-M17 (9 published).
-- [P3 · Clinical Evidence & Scientific Authority](https://actaprobata.org/pillars/clinical-evidence/): AP-M06 published; AP-M18–AP-M24 scheduled.
+- [P3 · Clinical Evidence & Scientific Authority](https://actaprobata.org/pillars/clinical-evidence/): AP-M06, AP-M18–AP-M24 published (8).
 - [P4 · Formulation & Packaging Physics](https://actaprobata.org/pillars/formulation-physics/): AP-M25–AP-M32 scheduled.
 - [P5 · Regulatory & Cross-Border Safety](https://actaprobata.org/pillars/regulatory/): AP-M33–AP-M37 scheduled.
 - [P6 · Commercial & Authority Patterns](https://actaprobata.org/pillars/commercial-patterns/): AP-M38–AP-M42 scheduled.
@@ -25,6 +25,7 @@
 
 - [Label & Stoichiometry Scanner](https://actaprobata.org/scan/): client-side label audit with five deterministic engines (proprietary blend bounds AP-M01, mineral stoichiometry AP-M03/AP-M08, hard-capsule fill volume AP-M02, extraction ratios AP-M07, EU novel food screening AP-M33/AP-M36), a manual stoichiometry calculator and self-hosted OCR served from the same origin.
 - [COA PDF Inspector](https://actaprobata.org/coa-check/): client-side inspection of a PDF certificate of analysis (SHA-256 fingerprint, metadata editing trace, ISO/IEC 17025 signals, assay vs by-input, LOQ sensitivity, batch traceability). Files are parsed in the browser and never uploaded. Supports `?embed=1` for embedding.
+- [Multi-Bottle Stack Auditor](https://actaprobata.org/audit/): cumulative micronutrient totals across up to 12 products against EU NRV, EFSA UL v11 (August 2025), France, Germany BfR 006/2024, Luxembourg (binding) and Switzerland VNem (binding), with duplicate detector, interaction screen and 90-day cost.
 - [OpenCOA v1.0 JSON Validator](https://actaprobata.org/standards/opencoa/#validator): validates an OpenCOA JSON certificate against six deterministic rules.
 
 ## Machine-readable API
@@ -36,7 +37,7 @@
 - [Public Evidence Ledger schema (pre-launch, entries empty)](https://actaprobata.org/api/v1/registry.json)
 - [RFC 9727 api-catalog linkset](https://actaprobata.org/api/v1/api-catalog.json) (also at https://actaprobata.org/.well-known/api-catalog.json)
 - [Croissant 1.0 dataset description](https://actaprobata.org/data/croissant.json)
-- [llms-full.txt](https://actaprobata.org/llms-full.txt): single-document Markdown digest (Charter, OpenCOA v1.0, six pillars, 17 published specifications).
+- [llms-full.txt](https://actaprobata.org/llms-full.txt): single-document Markdown digest (Charter, OpenCOA v1.0, six pillars, 24 published specifications).
 
 ## Specifications
 
@@ -57,6 +58,13 @@
 - [AP-M15 — Dry-Labbing, Undisclosed PDF Redactions & Unaccredited Lab Claims](https://actaprobata.org/specs/ap-m15/)
 - [AP-M16 — Botanical Adulteration (Wrong Plant Part, Spent Marc & DNA Barcoding vs. HPTLC)](https://actaprobata.org/specs/ap-m16/)
 - [AP-M17 — Protein Amino Spiking, "Mycelium on Grain" Starch Dilution & Hidden Adulterants](https://actaprobata.org/specs/ap-m17/)
+- [AP-M18 — Uncontrolled Consumer Surveys Marketed as "Clinical Studies"](https://actaprobata.org/specs/ap-m18/)
+- [AP-M19 — Predatory Journals, Unreviewed Preprints & Unrealistic Onset Timelines](https://actaprobata.org/specs/ap-m19/)
+- [AP-M20 — Bioavailability Multipliers ("20x–100x Absorption") from In Vitro or Conjugated-AUC Models](https://actaprobata.org/specs/ap-m20/)
+- [AP-M21 — Pre-Analytical Biases in Single-Blood-Draw "Personalized" Supplement Algorithms](https://actaprobata.org/specs/ap-m21/)
+- [AP-M22 — Epigenetic Biological-Age Clocks & Unvalidated Surrogate Endpoints ("-12 Years")](https://actaprobata.org/specs/ap-m22/)
+- [AP-M23 — Intravenous NAD+ Pharmacokinetics & Direct-to-Consumer DNA/Microbiome Upsells](https://actaprobata.org/specs/ap-m23/)
+- [AP-M24 — Ghost Advisory Boards, Specialty Mismatch & Paid Practitioner Endorsements](https://actaprobata.org/specs/ap-m24/)
 
 ## Contact
 

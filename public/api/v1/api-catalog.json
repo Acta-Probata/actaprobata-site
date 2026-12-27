@@ -16,6 +16,10 @@
         {
           "href": "https://actaprobata.org/scan/",
           "type": "text/html"
+        },
+        {
+          "href": "https://actaprobata.org/audit/",
+          "type": "text/html"
         }
       ],
       "service-meta": [

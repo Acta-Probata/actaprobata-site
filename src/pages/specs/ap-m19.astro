@@ -1,0 +1,153 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const path = '/specs/ap-m19/';
+const title = 'AP-M19 · Predatory Journals, Unreviewed Preprints & Unrealistic Onset Timelines | Acta Probata';
+const description =
+  'AP-M19 covers pay-to-publish journals outside selective indexing, preprints cited as validated results, and onset promises compared with the measurement windows of human trials.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Taxonomy', href: '/taxonomy/' },
+  { name: 'AP-M19', href: '/specs/ap-m19/' },
+];
+
+const articleNode = {
+  '@type': 'TechArticle',
+  '@id': 'https://actaprobata.org/specs/ap-m19/#article',
+  headline: 'AP-M19 · Predatory Journals, Unreviewed Preprints & Unrealistic Onset Timelines',
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-27',
+  dateModified: '2026-12-27',
+  author: { '@id': 'https://actaprobata.org/#organization' },
+  publisher: { '@id': 'https://actaprobata.org/#organization' },
+  mainEntityOfPage: 'https://actaprobata.org/specs/ap-m19/',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  isPartOf: { '@id': 'https://actaprobata.org/pillars/clinical-evidence/#collection' },
+};
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={[articleNode]}>
+  <p class="kicker">AP-M19 · Pillar P3 · v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
+  <h1>AP-M19 · Predatory Journals, Unreviewed Preprints &amp; Unrealistic Onset Timelines</h1>
+  <p class="lede">
+    Peer-review status is a verifiable property of a journal, and a preprint is not a validated result. Marketing
+    onset claims of three to seven days are compared with the measurement windows of the human trials cited for them.
+  </p>
+
+  <section id="definition">
+    <h2>01 · Technical Definition</h2>
+    <p>
+      A predatory journal is a pay-to-publish venue that charges an article processing fee without providing the
+      editorial screening, peer review and indexing of a recognised journal. Its titles are usually absent from
+      selective indexes: MEDLINE (PubMed), Web of Science and the Directory of Open Access Journals (DOAJ). A
+      preprint is a manuscript deposited on bioRxiv or medRxiv before peer review; it carries a DOI and a version
+      history, and it is labelled as not peer-reviewed.
+    </p>
+    <p>
+      An onset claim is a statement about when an effect appears, such as "visible results in three to seven days".
+      It is testable against the measurement window of the trial cited: the timepoint of the primary endpoint and the
+      duration of the intervention. A claim and a cited study answer two different questions unless the endpoint was
+      measured at the claimed time.
+    </p>
+  </section>
+
+  <section id="mechanism">
+    <h2>02 · Arithmetic or Regulatory Mechanism</h2>
+    <p>
+      Journal quality is checked on public registers rather than on the journal website. The publication record gives
+      the editorial history: submission date, acceptance date, number of review rounds. A submission accepted in
+      three days, an editor whose publication record sits in an unrelated field, and a scope that accepts every
+      category together are observable facts.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Claim type</th>
+            <th>Typical measurement window in human trials</th>
+            <th>What the claim requires to be testable</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Acute pharmacodynamics</td><td>1 to 4 hours</td><td>Endpoint measured within the session (caffeine, L-theanine and similar acute protocols)</td></tr>
+          <tr><td>Visible onset in days</td><td>Rarely measured; no standard endpoint</td><td>A cited trial with an endpoint at day 3 to day 7</td></tr>
+          <tr><td>Tissue and skin markers</td><td>4 to 12 weeks</td><td>Primary endpoint at week 4 to week 12</td></tr>
+          <tr><td>Metabolic markers</td><td>8 to 12 weeks or longer</td><td>Endpoint at week 8 or beyond</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      The arithmetic is a comparison of two dates. A trial that measures its primary endpoint at week 8 supports a
+      statement about week 8 and says nothing about day 3. A marketing page that prints both the week-8 study and a
+      day-3 promise has borrowed a result outside its measurement window.
+    </p>
+    <p>
+      For preprints the distinction is documentary: the deposit carries the label "not peer-reviewed" and a version
+      date. Citing a preprint is legitimate when the citation says so; presenting it as a peer-reviewed result
+      removes the one label that lets a reader weigh it.
+    </p>
+  </section>
+
+  <section id="signals">
+    <h2>03 · Objective Verification Signals</h2>
+    <p>
+      Five checks can be made from the citation alone: indexation, DOI type, review timing, endpoint timepoint and the
+      preprint label.
+    </p>
+    <ul>
+      <li>The journal is listed in MEDLINE/PubMed, Web of Science or DOAJ, checked on the register, not on the journal site.</li>
+      <li>DOI prefix and publisher membership: COPE membership, transparent article processing charge.</li>
+      <li>Submission and acceptance dates, number of review rounds, and editor-in-chief matching the field.</li>
+      <li>The timepoint of the trial's primary endpoint compared with the onset claim on the label.</li>
+      <li>For a repository DOI (for example bioRxiv or medRxiv): the explicit label "not peer-reviewed".</li>
+    </ul>
+    <p>
+      The <a href="/scan/">Label &amp; Stoichiometry Scanner</a> and the <a href="/standards/opencoa/">OpenCOA v1.0</a>
+      schema impose the same discipline on the document side: a claim is tied to a named document with an identifier.
+    </p>
+  </section>
+
+  <section id="exceptions">
+    <h2>04 · Legitimate Exceptions &amp; Boundaries</h2>
+    <p>
+      A compound with documented acute pharmacodynamics in one to four hours — caffeine, L-theanine and some
+      neuro-active extracts studied in acute protocols — supports an onset claim within the window that was actually
+      measured. Slow-kinetics actives that require accumulation or cellular turnover over several weeks are in a
+      different class, and their own trials state the window.
+    </p>
+    <p>
+      A preprint remains citable when it is explicitly labelled not peer-reviewed, with its version and date. The
+      specification compares the described status with the claimed status; it does not disqualify non-indexed
+      venues by name.
+    </p>
+
+    <p>
+      The editorial history is public on the article page: received date, accepted date, published date. A gap of
+      a few days between receipt and acceptance is incompatible with external review for a clinical study, and it
+      is visible without an investigation.
+    </p>
+
+    <p>
+      Indexing is checked on the register rather than on the journal page: a title that announces peer review does
+      not appear in MEDLINE, Web of Science or DOAJ unless it was accepted there.
+    </p>
+  </section>
+
+  <section id="references">
+    <h2>05 · Primary References</h2>
+    <ul>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/">PubMed / MEDLINE</a> — bibliographic index of record.</li>
+      <li><a href="https://doaj.org/">Directory of Open Access Journals (DOAJ)</a>.</li>
+      <li><a href="https://mjl.clarivate.com/">Web of Science Master Journal List</a>.</li>
+      <li><a href="https://publicationethics.org/">Committee on Publication Ethics (COPE)</a>.</li>
+      <li><a href="https://www.biorxiv.org/">bioRxiv</a> and <a href="https://www.medrxiv.org/">medRxiv</a> — preprint servers with versioned DOIs.</li>
+    </ul>
+    <p class="note">
+      Pillar: <a href="/pillars/clinical-evidence/">P3 · Clinical Evidence &amp; Scientific Authority</a> · Neighbouring
+      specifications: <a href="/specs/ap-m06/">AP-M06</a>, <a href="/specs/ap-m18/">AP-M18</a>,
+      <a href="/specs/ap-m23/">AP-M23</a> · Tool: <a href="/scan/">Label &amp; Stoichiometry Scanner</a>.
+    </p>
+  </section>
+</BaseLayout>

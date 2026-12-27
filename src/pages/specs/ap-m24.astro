@@ -1,0 +1,152 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const path = '/specs/ap-m24/';
+const title = 'AP-M24 · Ghost Advisory Boards, Specialty Mismatch & Paid Practitioner Endorsements | Acta Probata';
+const description =
+  'AP-M24 covers advisory boards whose members publish nothing on the formula, specialty mismatch, multi-board overlaps, and the exact legal frame of Regulation (EC) 1924/2006 Article 12(c) and the FTC Endorsement Guides.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Taxonomy', href: '/taxonomy/' },
+  { name: 'AP-M24', href: '/specs/ap-m24/' },
+];
+
+const articleNode = {
+  '@type': 'TechArticle',
+  '@id': 'https://actaprobata.org/specs/ap-m24/#article',
+  headline: 'AP-M24 · Ghost Advisory Boards, Specialty Mismatch & Paid Practitioner Endorsements',
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-27',
+  dateModified: '2026-12-27',
+  author: { '@id': 'https://actaprobata.org/#organization' },
+  publisher: { '@id': 'https://actaprobata.org/#organization' },
+  mainEntityOfPage: 'https://actaprobata.org/specs/ap-m24/',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  isPartOf: { '@id': 'https://actaprobata.org/pillars/clinical-evidence/#collection' },
+};
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={[articleNode]}>
+  <p class="kicker">AP-M24 · Pillar P3 · v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
+  <h1>AP-M24 · Ghost Advisory Boards, Specialty Mismatch &amp; Paid Practitioner Endorsements</h1>
+  <p class="lede">
+    An advisory board is verifiable when its members publish on the formula, hold expertise in the relevant field
+    and disclose their compensation. Regulation (EC) 1924/2006 Article 12(c) forbids health claims that refer to the
+    recommendations of individual doctors or health professionals.
+  </p>
+
+  <section id="definition">
+    <h2>01 · Technical Definition</h2>
+    <p>
+      A ghost advisory board is a list of names attached to a marketing page without a documented scientific role:
+      no publications on the formula, no meeting record, no declared compensation. Specialty mismatch is the gap
+      between the listed qualification of a practitioner and the field the product claims, for example a surgeon
+      endorsing a pharmacokinetics or toxicology argument. Multi-board occurs when the same names sit simultaneously
+      on several competing brands.
+    </p>
+  </section>
+
+  <section id="mechanism">
+    <h2>02 · Arithmetic or Regulatory Mechanism</h2>
+    <p>
+      Two legal frames apply and both are checkable on the page itself.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Signal</th>
+            <th>Observable</th>
+            <th>Reading</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Publications on the formula</td><td>Bibliographic search by member name and product</td><td>Zero results leaves the scientific role undocumented</td></tr>
+          <tr><td>Specialty match</td><td>Listed qualification against the claimed field</td><td>Different field requires an explicit rationale</td></tr>
+          <tr><td>Simultaneous boards</td><td>Same member names across competing brands</td><td>Common pattern in endorsement portfolios</td></tr>
+          <tr><td>Compensation disclosure</td><td>Payment, consulting fees, equity stated on the page or in terms</td><td>Missing disclosure fails the FTC material-connection rule in the United States</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      In the European Union, Regulation (EC) No 1924/2006, Article 12(c) provides that health claims shall not refer
+      to recommendations of individual doctors or health professionals. The consequence is direct: a commercial page
+      that quotes a named physician recommending the product for a health outcome relies on a statement that the
+      regulation excludes from health claims.
+    </p>
+    <p>
+      In the United States, the Federal Trade Commission Endorsement Guides (16 CFR Part 255) require a clear and
+      conspicuous disclosure of any material connection between the endorser and the seller: fees, consulting
+      contracts, equity. The test of materiality is whether the connection would affect the weight a consumer gives
+      the endorsement.
+    </p>
+  </section>
+
+  <section id="signals">
+    <h2>03 · Objective Verification Signals</h2>
+    <p>
+      Four checks are made from public documents: publication record, qualification, overlap and disclosure.
+    </p>
+    <ul>
+      <li>A bibliographic search of the member name with the product name or the claimed mechanism.</li>
+      <li>The listed qualification and its specialty, compared with the function attributed to the member.</li>
+      <li>The same names searched across the pages of competing products in the same category.</li>
+      <li>Compensation and equity disclosures on the page, the terms or a footnote.</li>
+      <li>Whether the wording turns a consultant role into an individual medical recommendation.</li>
+    </ul>
+    <p>
+      The <a href="/scan/">Label &amp; Stoichiometry Scanner</a> and the <a href="/standards/opencoa/">OpenCOA v1.0</a>
+      specification use the same documentary approach on the product side: a claim is tied to a named study, a named
+      dose and a named document.
+    </p>
+  </section>
+
+  <section id="exceptions">
+    <h2>04 · Legitimate Exceptions &amp; Boundaries</h2>
+    <p>
+      A genuine scientific advisory board is legitimate: its members publish verifiable work on the topic, disclose
+      their compensation and equity in full, and their role is not converted into a commercial medical
+      recommendation in the European Union. A disclosed consultant who explains a mechanism that is also described in
+      peer-reviewed literature sits inside that boundary.
+    </p>
+    <p>
+      The specification addresses the verifiable documentation, not the title. A board cannot be assessed by its
+      size; it is assessed by the publications, the specialty and the disclosure attached to the names.
+    </p>
+
+    <p>
+      The number of board members is not the variable to read. A page listing twelve names with no publication and
+      no disclosure carries less information than a page listing two names with a citation and a disclosed payment
+      line. The verification is a search per name, not a count.
+    </p>
+    <p>
+      Where a practitioner is paid for an endorsement, the disclosure should appear where the endorsement is seen,
+      not only in the terms. In the United States the guide asks for a disclosure that is clear and conspicuous in
+      the communication itself; in the European Union the same page is read against Article 12(c) as soon as it
+      references an individual professional's recommendation.
+    </p>
+
+    <p>
+      The observable that settles the case is the pairing: a named professional, a claimed function and a disclosed
+      relationship. Where the three are present and documented, the endorsement is a disclosed testimonial; where
+      the relationship is missing, the same sentence reads as an independent medical recommendation, which is exactly what Article 12(c) excludes from a health claim. The same search is repeated for each brand in the category, which takes minutes and needs no insider information and no contact with the brand.
+    </p>
+  </section>
+
+  <section id="references">
+    <h2>05 · Primary References</h2>
+    <ul>
+      <li><a href="https://eur-lex.europa.eu/eli/reg/1924/2006/oj">Regulation (EC) No 1924/2006</a>, Article 12(c).</li>
+      <li><a href="https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-255">16 CFR Part 255</a> — FTC Guides Concerning the Use of Endorsements and Testimonials in Advertising.</li>
+      <li><a href="https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking">FTC Endorsement Guides</a> — questions and answers.</li>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/">PubMed</a> — publication record check.</li>
+    </ul>
+    <p class="note">
+      Pillar: <a href="/pillars/clinical-evidence/">P3 · Clinical Evidence &amp; Scientific Authority</a> · Neighbouring
+      specifications: <a href="/specs/ap-m23/">AP-M23</a>, <a href="/specs/ap-m09/">AP-M09</a>,
+      <a href="/specs/ap-m14/">AP-M14</a> · Tool: <a href="/scan/">Label &amp; Stoichiometry Scanner</a>.
+    </p>
+  </section>
+</BaseLayout>

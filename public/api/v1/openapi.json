@@ -136,6 +136,28 @@
         }
       }
     },
+    "/audit/": {
+      "get": {
+        "operationId": "getAuditTool",
+        "tags": [
+          "tools"
+        ],
+        "summary": "Multi-Bottle Stack Auditor (HTML tool)",
+        "description": "Static HTML page of the client-side stack auditor: cumulative micronutrient matrix against EFSA UL v11 and four national tables, duplicate detector, interaction screen and cost ledger.",
+        "responses": {
+          "200": {
+            "description": "HTML page of the stack auditor.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/scan/": {
       "get": {
         "operationId": "getScanTool",

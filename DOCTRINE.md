@@ -73,7 +73,7 @@ comme ligne `Scheduled` sans lien mort.
 | --- | --- | --- | --- |
 | P1 · Dosing & Stoichiometry | `/pillars/dosing/` | AP-M01–AP-M03, AP-M07–AP-M10 (7) | — |
 | P2 · Analytical & Supply-Chain Integrity | `/pillars/coa-analytics/` | AP-M04–AP-M05, AP-M11–AP-M17 (9) | — |
-| P3 · Clinical Evidence & Scientific Authority | `/pillars/clinical-evidence/` | AP-M06 (1) | AP-M18–AP-M24 (7) |
+| P3 · Clinical Evidence & Scientific Authority | `/pillars/clinical-evidence/` | AP-M06, AP-M18–AP-M24 (8) | — |
 | P4 · Formulation & Packaging Physics | `/pillars/formulation-physics/` | — | AP-M25–AP-M32 (8) |
 | P5 · Regulatory & Cross-Border Safety | `/pillars/regulatory/` | — | AP-M33–AP-M37 (5) |
 | P6 · Commercial & Authority Patterns | `/pillars/commercial-patterns/` | — | AP-M38–AP-M42 (5) |
@@ -88,7 +88,7 @@ Regulatory Mechanism`, `03 · Objective Verification Signals`, `04 · Legitimate
 
 - `/api/v1/*.json`, `/data/croissant.json`, `/api/v1/api-catalog.json` et `/.well-known/api-catalog(.json)` :
   `scripts/gen-api.mjs` (hooks `prebuild` et `pretest`).
-- `/llms-full.txt` : `scripts/gen-llms-full.mjs` (concatène Charter, OpenCOA, 6 piliers et les 17 fiches).
+- `/llms-full.txt` : `scripts/gen-llms-full.mjs` (concatène Charter, OpenCOA, 6 piliers et les 24 fiches publiées).
 - Croissant 1.0 : `sha256` et `contentSize` calculés sur les fichiers réellement générés.
 - `api-catalog` = Linkset RFC 9264 / RFC 9727 (`service-desc` OpenAPI 3.1, `service-doc`, `service-meta`) ;
   pas de fausse Agent Card A2A tant qu'aucun serveur A2A n'existe.
@@ -116,8 +116,9 @@ aucun lien vers les pages produit de `xix.maison`.
 - **Sprint 2 — en cours** :
   - Lot 1A-1 — livré : 6 pages piliers, 11 fiches `AP-M07`–`AP-M17`, `llms-full.txt`, Croissant 1.0,
     `api-catalog` RFC 9727, correctif CI `.well-known`.
-  - Lot 1A-2 — à venir : `/scan` (avec OCR local auto-hébergé) et `/audit`. Sur `/tools`, `/scan`
-    reste `Scheduled — Sprint 2`.
+  - Lot 1A-2 — livré : `/scan` (OCR local auto-hébergé, 5 moteurs).
+  - Lot 1B-1 — livré : clôture du pilier P3 (`AP-M18`–`AP-M24`) et `/audit`.
+  - Reste à venir : Lots 1B-2 et suivants (piliers P4–P6).
   - Études primaires anonymisées + DOI Zenodo.
 - **Sprint 3** : registre d'audits, en commençant par des marques européennes transparentes ;
   validation humaine obligatoire et notification préalable de 7 jours ouvrés (Charter 05).

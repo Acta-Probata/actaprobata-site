@@ -89,6 +89,12 @@ const endpoints = [
     description: 'Label & Stoichiometry Scanner: client-side label audit tool with five deterministic engines and self-hosted OCR.',
     updated_at: UPDATED_AT,
   },
+  {
+    path: '/audit/',
+    url: `${SITE}/audit/`,
+    description: 'Multi-Bottle Stack Auditor: cumulative micronutrient totals against EFSA UL, national ceilings, duplicates, interactions and 90-day cost.',
+    updated_at: UPDATED_AT,
+  },
 ];
 
 writeFile('index.json', {
@@ -249,6 +255,21 @@ const openapi = {
         description: 'Pre-launch data schema of the future registry; the entries array is empty by design.',
         responses: {
           200: jsonResponse('#/components/schemas/RegistrySchema', 'Registry schema document.'),
+        },
+      },
+    },
+    '/audit/': {
+      get: {
+        operationId: 'getAuditTool',
+        tags: ['tools'],
+        summary: 'Multi-Bottle Stack Auditor (HTML tool)',
+        description:
+          'Static HTML page of the client-side stack auditor: cumulative micronutrient matrix against EFSA UL v11 and four national tables, duplicate detector, interaction screen and cost ledger.',
+        responses: {
+          200: {
+            description: 'HTML page of the stack auditor.',
+            content: { 'text/html': { schema: { type: 'string' } } },
+          },
         },
       },
     },
@@ -442,7 +463,7 @@ const croissant = {
   '@type': 'sc:Dataset',
   name: 'Acta Probata — AP-M forensic taxonomy and OpenCOA v1.0 schema',
   description:
-    'Machine-readable distribution of the Acta Probata forensic taxonomy (six pillars, 42 canonical identifiers, 17 published AP-M specifications) and of the OpenCOA v1.0 JSON Schema for dietary supplement certificates of analysis.',
+    `Machine-readable distribution of the Acta Probata forensic taxonomy (six pillars, 42 canonical identifiers, ${SPECIFICATIONS.length} published AP-M specifications) and of the OpenCOA v1.0 JSON Schema for dietary supplement certificates of analysis.`,
   url: `${SITE}/taxonomy/`,
   version: '1.0.0',
   datePublished: UPDATED_AT,
@@ -486,6 +507,7 @@ const apiCatalog = {
       'service-doc': [
         { href: `${SITE}/tools/`, type: 'text/html' },
         { href: `${SITE}/scan/`, type: 'text/html' },
+        { href: `${SITE}/audit/`, type: 'text/html' },
       ],
       'service-meta': [
         { href: `${SITE}/api/v1/index.json`, type: 'application/json' },

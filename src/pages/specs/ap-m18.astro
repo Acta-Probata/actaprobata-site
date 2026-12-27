@@ -1,0 +1,157 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const path = '/specs/ap-m18/';
+const title = 'AP-M18 · Uncontrolled Consumer Surveys Marketed as "Clinical Studies" | Acta Probata';
+const description =
+  'AP-M18 separates a registered randomised controlled trial from a self-reported consumer perception survey, with the biases documented on subjective endpoints.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Taxonomy', href: '/taxonomy/' },
+  { name: 'AP-M18', href: '/specs/ap-m18/' },
+];
+
+const articleNode = {
+  '@type': 'TechArticle',
+  '@id': 'https://actaprobata.org/specs/ap-m18/#article',
+  headline: 'AP-M18 · Uncontrolled Consumer Surveys Marketed as "Clinical Studies"',
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-27',
+  dateModified: '2026-12-27',
+  author: { '@id': 'https://actaprobata.org/#organization' },
+  publisher: { '@id': 'https://actaprobata.org/#organization' },
+  mainEntityOfPage: 'https://actaprobata.org/specs/ap-m18/',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  isPartOf: { '@id': 'https://actaprobata.org/pillars/clinical-evidence/#collection' },
+};
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={[articleNode]}>
+  <p class="kicker">AP-M18 · Pillar P3 · v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
+  <h1>AP-M18 · Uncontrolled Consumer Surveys Marketed as "Clinical Studies"</h1>
+  <p class="lede">
+    An uncontrolled consumer survey records self-reported perception after a product is used without a comparator
+    arm, blinding or a pre-specified endpoint. It is not a clinical study. The label can be compared with the design
+    of the study it cites.
+  </p>
+
+  <section id="definition">
+    <h2>01 · Technical Definition</h2>
+    <p>
+      A randomised controlled trial (RCT) allocates participants by chance to a control and an intervention arm,
+      pre-specifies a primary endpoint and an analysis plan before enrolment, registers the protocol on a public
+      registry (ClinicalTrials.gov, EU CTIS or ISRCTN), and reports the result on the intention-to-treat population
+      when possible. Its design elements are declared in the report and can be checked.
+    </p>
+    <p>
+      A consumer perception survey is a single-arm questionnaire completed by people who bought or received the
+      product under review. A typical sentence such as "92% felt more energized after 30 days" describes the
+      proportion of respondents who answered in the affirmative on a self-reported scale. There is no randomisation,
+      no placebo arm, no blinding, no pre-specified primary endpoint and no registry entry. The denominator may be
+      all enrolled participants or only those who answered.
+    </p>
+  </section>
+
+  <section id="mechanism">
+    <h2>02 · Arithmetic or Regulatory Mechanism</h2>
+    <p>
+      The biases that inflate self-reported outcomes in a single-arm design are documented in the methodological
+      literature. They operate together, and each one can be named and measured on the study report.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Design element</th>
+            <th>Randomised placebo-controlled trial</th>
+            <th>Consumer perception survey</th>
+            <th>Where to verify</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Comparator arm</td><td>Placebo or active comparator</td><td>None</td><td>Methods section</td></tr>
+          <tr><td>Allocation</td><td>Randomised with concealment</td><td>Self-selected</td><td>Registry entry</td></tr>
+          <tr><td>Blinding</td><td>Double-blind</td><td>Open-label</td><td>Methods section</td></tr>
+          <tr><td>Primary endpoint</td><td>Pre-specified, with power calculation</td><td>Chosen after collection</td><td>Protocol or registry</td></tr>
+          <tr><td>Registration</td><td>ClinicalTrials.gov, EU CTIS or ISRCTN identifier</td><td>None</td><td>Registry lookup</td></tr>
+          <tr><td>Denominator</td><td>Intention-to-treat population</td><td>Respondents or completers</td><td>Flow diagram / n reported</td></tr>
+          <tr><td>Funding and operator</td><td>Declared</td><td>Usually the seller</td><td>Conflict-of-interest statement</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      The placebo response on subjective endpoints such as energy, mood or perceived well-being is commonly reported
+      in the 30 to 50 percent range: a substantial share of participants improve without an active ingredient. The
+      Hawthorne effect describes a change in behaviour caused by being observed, and it is not removed by a single-arm
+      design. Regression to the mean follows from enrolling people selected because their symptom score is high: the
+      next measurement regresses toward the average whatever was administered.
+    </p>
+    <p>
+      Attrition adds a denominator problem. If a survey enrols 100 people and 60 complete it, "92% felt a benefit"
+      could mean 55 of 60 completers or 55 of 100 enrolled participants. Per-protocol and intention-to-treat analyses
+      give different answers, and only the second one preserves the original allocation when dropouts are counted as
+      non-responders.
+    </p>
+  </section>
+
+  <section id="signals">
+    <h2>03 · Objective Verification Signals</h2>
+    <p>
+      Six elements of the quoted study can be checked without an opinion on the product: the design words, the
+      registry identifier, the endpoint status, the denominator, the wording, and who ran the study.
+    </p>
+    <ul>
+      <li>Design terms actually printed: randomised, double-blind, placebo-controlled, and their absence.</li>
+      <li>Registry identifier (NCT, CTIS or ISRCTN) or an explicit statement that the study was not registered.</li>
+      <li>Primary endpoint named before the results, with the timepoint it was measured at.</li>
+      <li>Denominator reported: enrolled, completed, analysed, with dropouts counted.</li>
+      <li>The self-description of the study: "consumer perception survey" against "clinical study".</li>
+      <li>Whether the study tested the finished product or a single ingredient.</li>
+    </ul>
+  </section>
+
+  <section id="exceptions">
+    <h2>04 · Legitimate Exceptions &amp; Boundaries</h2>
+    <p>
+      A tolerance or adherence survey of consumers is acceptable when it is presented as what it is: a consumer
+      perception survey, with sample size, dropout rate and the absence of a control arm clearly stated. A brand that
+      publishes the questionnaire, the number of invited and responding participants and the exact sentence asked
+      gives a reader the tool to read the figure correctly.
+    </p>
+    <p>
+      The specification does not classify a single-arm survey as a finding on the product. It records the difference
+      between the design claimed and the design described, and it cites the same vocabulary that the trial reporting
+      standard (CONSORT) requires for a clinical study.
+    </p>
+
+    <p>
+      The percentage is a fraction with a denominator. A figure of 92% computed on 25 respondents is 23 people,
+      and one respondent changes that figure by four points. Where the survey invited 500 people and 63 answered,
+      the 92% describes those 63, not the invited panel. Reading the fraction with its denominator is the first
+      step of the check.
+    </p>
+
+    <p>
+      The label phrase to compare is the noun: a survey reports perception, and a trial reports an endpoint measured
+      against a comparator. The two documents are both legitimate; only one of them is a clinical study.
+    </p>
+  </section>
+
+  <section id="references">
+    <h2>05 · Primary References</h2>
+    <ul>
+      <li><a href="https://www.equator-network.org/reporting-guidelines/consort/">CONSORT 2010 statement</a> — reporting standard for randomised trials.</li>
+      <li><a href="https://clinicaltrials.gov/">ClinicalTrials.gov</a> — public trial registry.</li>
+      <li><a href="https://euclinicaltrials.eu/">EU Clinical Trials Information System (CTIS)</a>.</li>
+      <li><a href="https://www.isrctn.com/">ISRCTN registry</a>.</li>
+      <li><a href="https://eur-lex.europa.eu/eli/reg/1924/2006/oj">Regulation (EC) No 1924/2006</a> on nutrition and health claims.</li>
+    </ul>
+    <p class="note">
+      Pillar: <a href="/pillars/clinical-evidence/">P3 · Clinical Evidence &amp; Scientific Authority</a> · Neighbouring
+      specifications: <a href="/specs/ap-m06/">AP-M06</a>, <a href="/specs/ap-m19/">AP-M19</a>,
+      <a href="/specs/ap-m22/">AP-M22</a> · Tool: <a href="/coa-check/">COA PDF Inspector</a>.
+    </p>
+  </section>
+</BaseLayout>

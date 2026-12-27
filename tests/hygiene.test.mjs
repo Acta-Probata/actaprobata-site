@@ -48,15 +48,15 @@ test('taxonomy hygiene: no page still announces six published specifications', (
   const root = read('src/pages/index.astro');
   assert.ok(!/six specifications|6 published|six published/i.test(root));
   const llms = read('public/llms.txt');
-  assert.ok(llms.includes('17 published'));
+  assert.ok(llms.includes('24 published'));
   assert.ok(!/six published specifications|AP-M01 to AP-M06/.test(llms));
 
   const dataset = JSON.parse(read('public/data/ap-taxonomy-v1.0.json'));
-  assert.equal(dataset.specifications.length, 17);
-  assert.equal(dataset.count, 17);
+  assert.equal(dataset.specifications.length, 24);
+  assert.equal(dataset.count, 24);
   assert.equal(dataset.identifiers_total, 42);
   const api = JSON.parse(read('public/api/v1/taxonomy.json'));
-  assert.equal(api.specifications.length, 17);
+  assert.equal(api.specifications.length, 24);
   assert.equal(api.map.length, 42);
 });
 

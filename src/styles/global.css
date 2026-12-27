@@ -241,3 +241,12 @@ input[type="number"], select {
 .grid-2 { display: grid; grid-template-columns: 1fr; gap: 1rem; }
 @media (min-width: 900px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
 .field { margin-bottom: 0.75rem; }
+
+/* /audit tool additions */
+.product-card { border: 1px solid var(--line); padding: 0.75rem; margin: 0 0 1rem; }
+.product-grid { display: grid; grid-template-columns: 1fr; gap: 0.5rem; }
+@media (min-width: 800px) { .product-grid { grid-template-columns: 2fr 1fr 1fr; } }
+.ing-row { display: grid; grid-template-columns: 1fr; gap: 0.4rem; align-items: end; margin: 0.4rem 0; }
+@media (min-width: 800px) { .ing-row { grid-template-columns: 2fr 1fr 0.8fr auto; } }
+.ing-row .field { margin-bottom: 0; }
+button.btn:disabled { opacity: 0.5; cursor: not-allowed; }

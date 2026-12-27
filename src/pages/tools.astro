@@ -66,6 +66,17 @@ const webPageNode = {
     <p><a class="button button-solid" href="/scan/">Open the label scanner</a></p>
   </div>
 
+  <div class="card">
+    <h3>Multi-Bottle Stack Auditor <span class="badge badge-pass">Live · v1.0</span></h3>
+    <p>
+      Totals the micronutrients declared across up to twelve products, compares the cumulative intake with the EFSA
+      tolerable upper intake levels (v11, August 2025) and four national tables (France, Germany BfR 006/2024,
+      Luxembourg, Switzerland), lists silent duplicates, screens deterministic interactions, and computes the 90-day
+      cost and pill burden.
+    </p>
+    <p><a class="button button-solid" href="/audit/">Open the stack auditor</a></p>
+  </div>
+
   <h2>Roadmap</h2>
   <p>Two further tools are planned for Sprint 1; each row describes the intended verification and carries no live link until the page exists.</p>
   <div class="table-wrap">
@@ -92,10 +103,10 @@ const webPageNode = {
           <td><span class="badge badge-pass">Live · v1.0</span></td>
         </tr>
         <tr>
-          <td class="mono">/audit</td>
+          <td class="mono"><a href="/audit/">/audit</a></td>
           <td>Multi-Bottle Stack Auditor</td>
-          <td>Aggregates declared intakes across several products and compares the total with published upper intake levels and exposure limits.</td>
-          <td><span class="badge badge-neutral">Scheduled · Sprint 2</span></td>
+          <td>Aggregates declared intakes across up to 12 products: duplicates, cumulative matrix against EFSA UL and national ceilings, interaction screen, 90-day cost.</td>
+          <td><span class="badge badge-pass">Live · v1.0</span></td>
         </tr>
       </tbody>
     </table>
@@ -106,7 +117,7 @@ const webPageNode = {
   <ul>
     <li><a href="/pillars/dosing/">P1 · Dosing &amp; Stoichiometry</a> — 7 published specifications</li>
     <li><a href="/pillars/coa-analytics/">P2 · Analytical &amp; Supply-Chain Integrity</a> — 9 published specifications</li>
-    <li><a href="/pillars/clinical-evidence/">P3 · Clinical Evidence &amp; Scientific Authority</a> — 1 published, 7 scheduled</li>
+    <li><a href="/pillars/clinical-evidence/">P3 · Clinical Evidence &amp; Scientific Authority</a> — 8 published specifications</li>
     <li><a href="/pillars/formulation-physics/">P4 · Formulation &amp; Packaging Physics</a> — 8 scheduled</li>
     <li><a href="/pillars/regulatory/">P5 · Regulatory &amp; Cross-Border Safety</a> — 5 scheduled</li>
     <li><a href="/pillars/commercial-patterns/">P6 · Commercial &amp; Authority Patterns</a> — 5 scheduled</li>

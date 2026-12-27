@@ -56,9 +56,9 @@ test('croissant.json: Croissant 1.0 conformsTo, DOI citation, distribution sha25
   }
 });
 
-test('llms-full.txt: 17 AP-M codes, Zenodo DOI and the five numbered sections', () => {
+test('llms-full.txt: 24 AP-M codes, Zenodo DOI and the five numbered sections', () => {
   const text = readText('public/llms-full.txt');
-  for (let index = 1; index <= 17; index += 1) {
+  for (let index = 1; index <= 24; index += 1) {
     const code = `AP-M${String(index).padStart(2, '0')}`;
     assert.ok(text.includes(code), `llms-full missing ${code}`);
     assert.ok(text.includes(`# ${code} · `), `llms-full missing the ${code} section heading`);
@@ -94,7 +94,7 @@ test('six pillar pages exist with CollectionPage JSON-LD and published specifica
   const expected = {
     'pillars/dosing': ['ap-m01', 'ap-m02', 'ap-m03', 'ap-m07', 'ap-m08', 'ap-m09', 'ap-m10'],
     'pillars/coa-analytics': ['ap-m04', 'ap-m05', 'ap-m11', 'ap-m12', 'ap-m13', 'ap-m14', 'ap-m15', 'ap-m16', 'ap-m17'],
-    'pillars/clinical-evidence': ['ap-m06'],
+    'pillars/clinical-evidence': ['ap-m06', 'ap-m18', 'ap-m19', 'ap-m20', 'ap-m21', 'ap-m22', 'ap-m23', 'ap-m24'],
     'pillars/formulation-physics': [],
     'pillars/regulatory': [],
     'pillars/commercial-patterns': [],
@@ -104,14 +104,18 @@ test('six pillar pages exist with CollectionPage JSON-LD and published specifica
     assert.ok(existsSync(new URL(file, ROOT)), `missing ${file}`);
     const source = readText(file);
     assert.match(source, /'@type': 'CollectionPage'/);
+    const linked = [...source.matchAll(/href="\/specs\/(ap-m\d+)\//g)].map((match) => match[1]);
     for (const slug of specs) {
-      assert.ok(source.includes(`href="/specs/${slug}/"`), `${route} missing link to ${slug}`);
+      assert.ok(linked.includes(slug), `${route} missing link to ${slug}`);
     }
-    assert.ok(!/href="\/specs\/ap-m(1[89]|2[0-9]|3[0-9]|4[0-2])\/"/.test(source), `${route} links a scheduled identifier`);
+    const allowed = new Set(specs);
+    for (const slug of linked) {
+      assert.ok(allowed.has(slug), `${route} links ${slug} which is not published in this pillar`);
+    }
   }
 });
 
-test('17 published specification pages exist, with a chunk-ready lede and five numbered headings', () => {
+test('24 published specification pages exist, with a chunk-ready lede and five numbered headings', () => {
   for (const spec of SPECIFICATIONS) {
     const slug = spec.canonical_url.replace('https://actaprobata.org/specs/', '').replace(/\/$/, '');
     const file = `src/pages/specs/${slug}.astro`;
