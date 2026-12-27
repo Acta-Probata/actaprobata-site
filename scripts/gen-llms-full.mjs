@@ -78,7 +78,7 @@ function convertMain(html) {
   s = s.replace(/<li[^>]*>([\s\S]*?)<\/li>/g, (_, text) => `\n- ${inline(text)}`);
   s = s.replace(/<\/?(ul|ol|section)[^>]*>/g, '\n');
   s = s.replace(/<blockquote>\s*/g, '\n\n> ').replace(/<\/blockquote>/g, '\n');
-  s = s.replace(/<[^>]+>/g, '');
+  s = s.replace(/<\/?(?:div|span|section|article|figure|figcaption|table|thead|tbody|tr|td|th|ul|ol|li|p|h[1-6]|a|code|strong|b|em|i|sub|sup|br|hr|time|nav|main)(?:\s[^>]*)?\/?>/gi, '');
   s = decode(s);
   s = s.replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n');
   return s.trim();

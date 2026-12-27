@@ -1,0 +1,115 @@
+/**
+ * Generates public/llms.txt from the single source of truth in src/data/api-source.mjs so that every
+ * count (pillars, canonical identifiers, published specifications, validation rules) is computed,
+ * never typed. Run before build (prebuild) and before the test suite (pretest).
+ */
+import { writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import {
+  OPENCOA_STANDARD,
+  PILLARS,
+  SITE,
+  SPECIFICATIONS,
+  buildTaxonomyMap,
+} from '../src/data/api-source.mjs';
+
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
+
+const map = buildTaxonomyMap();
+const totalIds = map.length;
+const lastId = `AP-M${String(totalIds).padStart(2, '0')}`;
+const publishedCount = SPECIFICATIONS.length;
+const scheduledCount = map.filter((entry) => entry.status === 'scheduled').length;
+const rulesCount = OPENCOA_STANDARD.validation_rules.length;
+
+/** Compress AP-M01, AP-M02, AP-M03 into AP-M01–AP-M03 and join groups with commas. */
+function compressIds(ids) {
+  const numbers = ids
+    .map((id) => Number(String(id).replace(/\D/g, '')))
+    .filter((value) => Number.isFinite(value))
+    .sort((a, b) => a - b);
+  const groups = [];
+  for (const value of numbers) {
+    const last = groups[groups.length - 1];
+    if (last && value === last[1] + 1) last[1] = value;
+    else groups.push([value, value]);
+  }
+  return groups
+    .map(([start, end]) => {
+      const from = `AP-M${String(start).padStart(2, '0')}`;
+      const to = `AP-M${String(end).padStart(2, '0')}`;
+      return start === end ? from : `${from}–${to}`;
+    })
+    .join(', ');
+}
+
+const pillarLines = PILLARS.map((pillar) => {
+  const published = pillar.published.length;
+  const scheduled = pillar.scheduled.length;
+  const parts = [];
+  if (published > 0) parts.push(`${compressIds(pillar.published)} published (${published})`);
+  if (scheduled > 0) parts.push(`${compressIds(pillar.scheduled)} scheduled (${scheduled})`);
+  return `- [${pillar.id} · ${pillar.name}](${pillar.url}): ${parts.join('; ')}.`;
+});
+
+const specLines = SPECIFICATIONS.map(
+  (spec) => `- [${spec.id} — ${spec.title}](${spec.canonical_url})`,
+);
+
+const lines = [
+  '# Acta Probata',
+  '',
+  `> Open forensic documentation standards for dietary supplements: the OpenCOA v${OPENCOA_STANDARD.version} certificate-of-analysis specification and JSON schema, the AP-M forensic taxonomy (${PILLARS.length} pillars, ${totalIds} canonical identifiers, ${publishedCount} published specifications), a client-side COA PDF inspector, a label scanner, a multi-bottle stack auditor, a bibliography and citation integrity auditor, and a static JSON API. Initiated and funded by Maison XIX. Zero advertising, zero affiliate links, zero paid seals. Specifications and data are published under CC BY 4.0. Full single-document digest: ${SITE}/llms-full.txt`,
+  '',
+  '## Core documents',
+  '',
+  `- [Charter & Editorial Governance](${SITE}/charter/): mandate, funding disclosure, four methodological guardrails, evidence hierarchy, corrections policy and pre-publication protocol.`,
+  `- [OpenCOA v${OPENCOA_STANDARD.version} Specification & Validator](${OPENCOA_STANDARD.canonical_url}): schema fields, ${rulesCount} validation rules and a browser-side JSON validator. DOI ${OPENCOA_STANDARD.doi} (concept DOI ${OPENCOA_STANDARD.concept_doi}) · source repository ${OPENCOA_STANDARD.repository_url}`,
+  `- [OpenCOA v${OPENCOA_STANDARD.version} JSON Schema](${OPENCOA_STANDARD.schema_url}): JSON Schema Draft 2020-12, CC BY 4.0.`,
+  `- [OpenCOA v${OPENCOA_STANDARD.version} example document](${OPENCOA_STANDARD.example_url}): generic example, no commercial brand.`,
+  `- [Forensic Taxonomy — AP-M series](${SITE}/taxonomy/): ${PILLARS.length} structural pillars, ${totalIds} canonical identifiers (AP-M01 to ${lastId}), ${publishedCount} published specifications.`,
+  `- [AP-M taxonomy dataset](${SITE}/data/ap-taxonomy-v1.0.json): machine-readable index of the pillars and specifications, CC BY 4.0.`,
+  `- [Forensic Verification Tools](${SITE}/tools/): active tools, roadmap and machine-readable endpoints.`,
+  '',
+  '## Pillars',
+  '',
+  ...pillarLines,
+  '',
+  '## Tools',
+  '',
+  `- [Label & Stoichiometry Scanner](${SITE}/scan/): client-side label audit with five deterministic engines (proprietary blend bounds AP-M01, mineral stoichiometry AP-M03/AP-M08, hard-capsule fill volume AP-M02, extraction ratios AP-M07, EU novel food screening AP-M33/AP-M36), a manual stoichiometry calculator and self-hosted OCR served from the same origin.`,
+  `- [COA PDF Inspector](${SITE}/coa-check/): client-side inspection of a PDF certificate of analysis (SHA-256 fingerprint, metadata editing trace, ISO/IEC 17025 signals, assay vs by-input, LOQ sensitivity and left-censored encoding, batch traceability). Files are parsed in the browser and never uploaded. Supports \`?embed=1\` for embedding.`,
+  `- [Multi-Bottle Stack Auditor](${SITE}/audit/): cumulative micronutrient totals across up to 12 products against EU NRV, EFSA UL v11 (August 2025), France, Germany BfR 006/2024, Luxembourg (binding) and Switzerland VNem (binding), with duplicate detector, interaction screen and 90-day cost.`,
+  `- [Bibliography & Citation Integrity Auditor](${SITE}/evidence-check/): classifies citations into seven evidence tiers (meta-analysis, human RCT, human non-RCT, animal, in vitro, preprint, unclassified), extracts sample size, trial registry, preprint, retraction and funding signals, and states the portfolio proportions. Offline paste mode issues zero network requests; live mode queries public Europe PMC and CrossRef APIs from the browser. Supports \`?embed=1\`.`,
+  `- [OpenCOA v${OPENCOA_STANDARD.version} JSON Validator](${SITE}/standards/opencoa/#validator): validates an OpenCOA JSON certificate against ${rulesCount} deterministic rules.`,
+  '',
+  '## Machine-readable API',
+  '',
+  `- [API root manifest](${SITE}/api/v1/index.json)`,
+  `- [OpenAPI 3.1.0 description](${SITE}/api/v1/openapi.json)`,
+  `- [AP-M taxonomy JSON](${SITE}/api/v1/taxonomy.json)`,
+  `- [OpenCOA v${OPENCOA_STANDARD.version} metadata JSON](${SITE}/api/v1/standards/opencoa.json)`,
+  `- [Public Evidence Ledger schema (pre-launch, entries empty)](${SITE}/api/v1/registry.json)`,
+  `- [RFC 9727 api-catalog linkset](${SITE}/api/v1/api-catalog.json) (also at ${SITE}/.well-known/api-catalog.json)`,
+  `- [Croissant 1.0 dataset description](${SITE}/data/croissant.json)`,
+  `- [llms-full.txt](${SITE}/llms-full.txt): single-document Markdown digest (Charter, OpenCOA v${OPENCOA_STANDARD.version}, ${PILLARS.length} pillars, ${publishedCount} published specifications).`,
+  '',
+  '## Specifications',
+  '',
+  ...specLines,
+  '',
+  '## Contact',
+  '',
+  '- Corrections and issues: editorial@actaprobata.org',
+  '- Source repository: https://github.com/acta-probata/actaprobata-site',
+  `- OpenCOA standard repository: ${OPENCOA_STANDARD.repository_url}`,
+  `- OpenCOA DOI: ${OPENCOA_STANDARD.doi} (concept DOI ${OPENCOA_STANDARD.concept_doi})`,
+  `- License: ${OPENCOA_STANDARD.license}`,
+  '',
+];
+
+writeFileSync(join(ROOT, 'public', 'llms.txt'), lines.join('\n'), 'utf8');
+console.log(
+  `llms.txt: ${PILLARS.length} pillars, ${totalIds} identifiers, ${publishedCount} published, ${scheduledCount} scheduled, ${rulesCount} validation rules.`,
+);

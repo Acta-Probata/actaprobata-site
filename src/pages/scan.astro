@@ -69,7 +69,7 @@ const ENGINES = [
     href: '/specs/ap-m02/',
     title: 'Hard-capsule fill-volume physics',
     checks:
-      'Divides the counted powder mass by the serving count and compares mg per capsule with the size 00 hard-capsule capacity (950 mg WARN, 700 to 950 mg INFO).',
+      'Divides the counted powder mass by the serving count and compares mg per capsule with the size 00 hard-capsule capacity: 520 to 760 mg at 0.55 to 0.80 g/mL, 700 to 950 mg INFO (upper fill zone, dense mineral powders or size 000), above 950 mg WARN.',
   },
   {
     id: 'AP-M07, AP-M08, AP-M25',
@@ -264,6 +264,13 @@ const SSR_SALTS = MINERAL_SALTS.filter((salt) => salt.hydration === 'anhydrous')
         </tbody>
       </table>
     </div>
+
+    <p class="note">
+      Capsule fill physics (AP-M02): a size 00 capsule holds 0.95 mL. At 0.55 to 0.80 g/mL that is 520 to 760 mg of
+      botanical or standard powder; about 900 to 950 mg is reachable only with dense mineral salts at 0.95 to 1.0 g/mL,
+      before any flow excipient. The scanner therefore reports 700 to 950 mg per capsule as INFO and above 950 mg as
+      WARN.
+    </p>
 
     <h2>Mineral stoichiometry constants (AP-M08 parity)</h2>
     <div class="table-wrap">

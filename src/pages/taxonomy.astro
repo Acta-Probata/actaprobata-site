@@ -4,23 +4,24 @@ import { PILLARS, SPECIFICATIONS, buildTaxonomyMap } from '../data/api-source.mj
 
 const path = '/taxonomy/';
 const title = 'Forensic Taxonomy (AP-M Series) | Acta Probata';
-const description =
-  'The AP-M taxonomy: six structural pillars, 42 canonical identifiers (AP-M01 to AP-M42) and 32 published specifications for the forensic documentation audit of dietary supplements.';
+const map = buildTaxonomyMap();
+const publishedCount = SPECIFICATIONS.length;
+const totalIds = map.length;
+const lastId = `AP-M${String(totalIds).padStart(2, '0')}`;
+const description = `The AP-M taxonomy: ${PILLARS.length} structural pillars, ${totalIds} canonical identifiers (AP-M01 to ${lastId}) and ${publishedCount} published specifications for the forensic documentation audit of dietary supplements.`;
 
 const crumbs = [
   { name: 'Home', href: '/' },
   { name: 'Taxonomy', href: '/taxonomy/' },
 ];
 
-const map = buildTaxonomyMap();
 const scheduledCount = map.filter((entry) => entry.status === 'scheduled').length;
 
 const datasetNode = {
   '@type': 'Dataset',
   '@id': 'https://actaprobata.org/data/ap-taxonomy-v1.0.json#dataset',
   name: 'AP-M Forensic Taxonomy v1.0',
-  description:
-    'Machine-readable index of the AP-M specification series: six pillars, 42 canonical identifiers and the published specifications.',
+  description: `Machine-readable index of the AP-M specification series: ${PILLARS.length} pillars, ${totalIds} canonical identifiers and the ${publishedCount} published specifications.`,
   license: 'https://creativecommons.org/licenses/by/4.0/',
   creator: { '@id': 'https://actaprobata.org/#organization' },
   datePublished: '2026-12-27',
@@ -55,9 +56,7 @@ const webPageNode = {
   <p class="kicker">Taxonomy · v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
   <h1>Forensic Taxonomy (AP-M Series)</h1>
   <p class="lede">
-    The AP-M series is a taxonomy of measurable information asymmetries in dietary supplement documentation. Six
-    structural pillars hold 42 canonical identifiers, AP-M01 to AP-M42; {SPECIFICATIONS.length} of them are published
-    with a full page and the others are scheduled.
+    The AP-M series is a taxonomy of measurable information asymmetries in dietary supplement documentation. {PILLARS.length} structural pillars hold {totalIds} canonical identifiers, AP-M01 to {lastId}; {publishedCount} of them are published with a full page and {scheduledCount} are scheduled.
   </p>
   <p>
     Machine-readable copies: <a href="/api/v1/taxonomy.json">/api/v1/taxonomy.json</a> (pillars, published
@@ -132,9 +131,9 @@ const webPageNode = {
     </table>
   </div>
 
-  <h2>Canonical identifier map (AP-M01 to AP-M42)</h2>
+  <h2>Canonical identifier map (AP-M01 to {lastId})</h2>
   <p>
-    All 42 identifiers are fixed. {SPECIFICATIONS.length} are published and {scheduledCount} are scheduled: a
+    All {totalIds} identifiers are fixed. {publishedCount} are published and {scheduledCount} are scheduled: a
     scheduled identifier is reserved but carries no page until its text is complete.
   </p>
   <div class="table-wrap">

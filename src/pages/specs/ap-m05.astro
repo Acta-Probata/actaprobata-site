@@ -146,6 +146,12 @@ const articleNode = {
       <li>The method (ICP-MS, ICP-OES) and any speciation performed, for example inorganic arsenic.</li>
       <li>The serving size or daily dose printed on the same document or the label it refers to.</li>
       <li>The recomputation: LOQ × serving (g/day) compared with the limit L from the table above.</li>
+      <li>
+        The encoding of a censored result: a value below the LOQ is recorded as null with the qualifier
+        <code>&lt;LOQ</code>, never as numeric zero, because a below-limit result does not prove a zero concentration.
+        The OpenCOA v1.0 validator applies the recomputation on the document itself: with a serving mass in grams it
+        returns the maximum non-excluded exposure E = LOQ × S in µg/day and compares it with the benchmarks above.
+      </li>
     </ul>
   </section>
 

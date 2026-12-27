@@ -146,6 +146,7 @@ The schema is a single JSON object with ten required top-level members. Field pa
 | product.brand | string | Yes | Brand name as printed on the label. |
 | product.batch_number | string | Yes | Lot or batch number; the sample identification on the laboratory report must match it. |
 | product.serving_size_g | number | Yes | Serving size in grams; used for the exposure arithmetic of AP-M05. |
+| product.daily_serving_mass_g | number | No | Daily serving mass in grams when it differs from one serving; takes precedence over `serving_size_g` in the AP-M05 exposure arithmetic. |
 | product.manufacture_date | string, date | No | Manufacture date printed on the lot. |
 | product.expiry_date | string, date | No | Expiry date printed on the lot. |
 | laboratory.name | string | Yes | Name of the laboratory that issued the report. |
@@ -154,6 +155,8 @@ The schema is a single JSON object with ten required top-level members. Field pa
 | laboratory.iso_17025_certificate_number | string | Yes | Certificate number; the scope of the certificate must cover the methods declared in the report. |
 | laboratory.report_reference | string | Yes | Report reference printed on the certificate of analysis. |
 | laboratory.analysis_date | string, date | Yes | Date of the analysis; normally on or after the manufacture date. |
+| laboratory.accreditation_scope_url | string | No | Published URL of the accreditation scope on which the matrix and the method can be checked. |
+| laboratory.matrix_method_in_scope | boolean | No | True when the declared matrix and method are stated inside the scope of the certificate. |
 | assays[] | array of objects | Yes, minimum one entry | One entry per analyte, with the method, the claim, the measured value and its LOQ. |
 | assays[].analyte | string | Yes | Analyte name and chemical form when relevant. |
 | assays[].cas_number | string, CAS pattern | No | CAS registry number of the analyte. |
@@ -165,7 +168,8 @@ The schema is a single JSON object with ten required top-level members. Field pa
 | assays[].by_input_only | boolean | Yes | True when the value is derived from input documents instead of a measurement on the lot (AP-M04). |
 | assays[].status | enum: `PASS`, `WARN`, `FAIL` | Yes | Status of the laboratory comparison against the label claim. |
 | contaminants.lead | object | Yes | Lead entry; the same structure applies to cadmium, mercury and arsenic. |
-| contaminants.{metal}.value | number | Yes | Measured concentration, or zero when below the LOQ. |
+| contaminants.{metal}.value | number or null | Yes | Measured concentration; `null` when the result is left-censored (below the LOQ). |
+| contaminants.{metal}.qualifier | enum: `<LOQ`, `<=`, `=`, `>` | No | Relation of the reported value to the true concentration; `<LOQ` marks a left-censored result. |
 | contaminants.{metal}.unit | enum: `mg/kg`, `ppm` | Yes | Both units are numerically identical. |
 | contaminants.{metal}.loq | number | Yes | Limit of quantification of the metal method (see AP-M05 for the threshold). |
 | contaminants.{metal}.below_loq | boolean | Yes | True when the result is reported below the limit of quantification. |
@@ -183,20 +187,23 @@ The schema is a single JSON object with ten required top-level members. Field pa
 
 ## Validation rules
 
-Five deterministic rules are applied by the validator below; each returns one of three factual statuses.
+Eight deterministic rules are applied by the validator below; each returns one of three factual statuses.
 
 - **JSON syntax and required fields.** FAIL when `schema_version`, `product.batch_number` or `laboratory.iso_17025_certificate_number` is missing.
 - **Scope.** WARN when `scope` is not `finished_product`; `raw_material` means the assembled lot is not covered.
 - **Measured assay.** WARN when no `assays` entry has `by_input_only: false` with a method.
-- **Metal LOQ.** WARN when an LOQ is missing, or when `below_loq` is true with an LOQ at or above 0.5 mg/kg (ppm): that limit cannot demonstrate compliance on a high serving (AP-M05).
+- **Metal LOQ.** WARN when an LOQ is missing for one of the four metals. The generic heuristic (a `below_loq` entry at or above 0.5 mg/kg) applies only when the daily serving mass is absent.
+- **Left-censored encoding.** WARN when a result below the LOQ is written as numeric zero: it belongs as `null` with `qualifier: "<LOQ"`, because `< LOQ` does not prove zero concentration.
+- **Exposure at the LOQ.** With the serving mass in grams, the validator computes the maximum non-excluded exposure E = LOQ (mg/kg) x serving (g/day) in µg/day and compares it with the AP-M05 benchmarks: 0.5 µg/day for lead (Prop 65), 5 µg/day for lead and cadmium (USP <2232>), 15 µg/day for total mercury and inorganic arsenic. WARN when the ceiling exceeds the most protective benchmark.
+- **Accreditation scope.** WARN when `matrix_method_in_scope` is not true or `accreditation_scope_url` is absent: an ISO/IEC 17025 certificate number alone does not prove that the matrix and the method fall inside the accreditation scope of the laboratory.
 - **SHA-256 format.** FAIL when `source_integrity.pdf_sha256` is provided and is not 64 hexadecimal characters.
 
-A WARN or a FAIL describes the document, not a product outcome. Statuses are defined in the [Charter](https://actaprobata.org/charter/).
+A WARN or a FAIL describes the document, not a product outcome. Statuses are defined in the [Charter](https://actaprobata.org/charter/). The exposure arithmetic is the one defined by [AP-M05](https://actaprobata.org/specs/ap-m05/): the LOQ, multiplied by the daily serving, bounds the true concentration without assuming a zero result.
 
 ## Validator
 
 The validator runs entirely in this browser tab: the document is read locally, nothing is uploaded, and no request leaves the device.
-OpenCOA JSON document
+<label for="opencoa-json">OpenCOA JSON document</label>
 
 No validation run yet.
 
@@ -243,7 +250,7 @@ The scanner reads a supplement label, extracts the declared quantities, and appl
 100% client-side analysis — label text and photos are processed locally in your browser memory with self-hosted OCR assets and never uploaded.
 
 ## Scan a label
-Label text (editable)Label photo (PNG, JPG, WEBP)
+<label for="label-text">Label text (editable)</label><label for="photo-input">Label photo (PNG, JPG, WEBP)</label>
 
 Drag and drop an image here, or use the picker. The image stays in browser memory. The OCR engine and the English model are served from this same origin under `/ocr/` and are loaded only when an image is selected.
 
@@ -260,7 +267,7 @@ EngineSpecificationStatus
 ## Mineral Salt Stoichiometry Check
 
 Enter a declarative pair (compound weight, elemental weight) to compute the elemental share and compare it with the stoichiometric ceiling of the salt selected from the AP-M08 table.
-Mineral salt with hydration stateDeclared compound weight (mg)Declared elemental mineral weight (mg)
+<label for="salt-select">Mineral salt with hydration state</label><label for="compound-mg">Declared compound weight (mg)</label><label for="elemental-mg">Declared elemental mineral weight (mg)</label>
 
 Enter both weights.
 
@@ -272,9 +279,11 @@ Specification references: [AP-M03](https://actaprobata.org/specs/ap-m03/) (buffe
 | --- | --- | --- | --- |
 | [AP-M01](https://actaprobata.org/specs/ap-m01/) | Proprietary blend & minimum-bound arithmetic | Counts N ingredients in a named blend with a single total mass and computes the mathematical ceiling total / N for each ingredient. | PASS · INFO · WARN · MISSING |
 | [AP-M03, AP-M08](https://actaprobata.org/specs/ap-m03/) | Mineral stoichiometry & buffered chelate verification | Compares the elemental ratio of a declared salt with the theoretical ceiling of AP-M08 (14.10% magnesium bisglycinate, di-magnesium malate band, hydration ceilings). | PASS · INFO · WARN · MISSING |
-| [AP-M02](https://actaprobata.org/specs/ap-m02/) | Hard-capsule fill-volume physics | Divides the counted powder mass by the serving count and compares mg per capsule with the size 00 hard-capsule capacity (950 mg WARN, 700 to 950 mg INFO). | PASS · INFO · WARN · MISSING |
+| [AP-M02](https://actaprobata.org/specs/ap-m02/) | Hard-capsule fill-volume physics | Divides the counted powder mass by the serving count and compares mg per capsule with the size 00 hard-capsule capacity: 520 to 760 mg at 0.55 to 0.80 g/mL, 700 to 950 mg INFO (upper fill zone, dense mineral powders or size 000), above 950 mg WARN. | PASS · INFO · WARN · MISSING |
 | [AP-M07, AP-M08, AP-M25](https://actaprobata.org/specs/ap-m07/) · [AP-M25](https://actaprobata.org/specs/ap-m25/) | Extraction ratios, form disclosures & delivery claims | Flags untitrated extract ratios, notes synthetic forms and oxide salts as INFO, and notes dry liposomal claims without TEM/DLS characterisation. | PASS · INFO · WARN · MISSING |
 | [AP-M33, AP-M36](https://actaprobata.org/pillars/regulatory/) (Scheduled · see [Pillar P5](https://actaprobata.org/pillars/regulatory/)) | EU regulatory, novel food & Annex III screening | Compares declared amounts with EU Novel Food ceilings (NMN, NR, PQQ, ergothioneine, astaxanthin, citicoline, resveratrol, magnesium L-threonate, spermidine) and Annex III entries. | PASS · INFO · WARN · MISSING |
+
+Capsule fill physics (AP-M02): a size 00 capsule holds 0.95 mL. At 0.55 to 0.80 g/mL that is 520 to 760 mg of botanical or standard powder; about 900 to 950 mg is reachable only with dense mineral salts at 0.95 to 1.0 g/mL, before any flow excipient. The scanner therefore reports 700 to 950 mg per capsule as INFO and above 950 mg as WARN.
 
 ## Mineral stoichiometry constants (AP-M08 parity)
 
@@ -317,7 +326,7 @@ The auditor totals the micronutrients declared across up to twelve products, com
 100% client-side analysis — your supplement stack is evaluated locally in your browser memory and never transmitted to any server.
 
 ## Audit a stack
-Jurisdiction for the legal comparison
+<label for="jurisdiction-select">Jurisdiction for the legal comparison</label>
 
 No stack audited yet.
 
@@ -327,9 +336,21 @@ Silent Duplicate DetectorNutrientTotalProducts contributingCumulative Regulatory
 
 90-Day Cost & Pill-Burden Ledger
 
+## Jurisdiction status, primary source and population
+
+Each column of the matrix below carries a different legal status. The table states it per jurisdiction, with the primary source, its date and the population the values were set for.
+
+| Jurisdiction | Legal status | Primary source | Date | Population |
+| --- | --- | --- | --- | --- |
+| EU | Toxicological UL / Safe Level (all sources, non-statutory) | [EFSA UL Summary v11 (August 2025)](https://www.efsa.europa.eu/en/topics/topic/tolerable-upper-intake-levels) | August 2025 | Adults |
+| FR | Current administrative benchmark (DGCCRF/DGAL · Arrêté du 9 mai 2006 / Compl'Alim) | [Arrêté du 9 mai 2006 relatif aux nutriments pouvant être employés dans la fabrication des compléments alimentaires](https://legifrance.gouv.fr/loda/id/JORFTEXT000000637294/) | 9 May 2006, administrative practice current | Adults |
+| DE | Non-binding scientific recommendation | [BfR Opinion 006/2024 (updated maximum level proposals for vitamins and minerals)](https://doi.org/10.17590/20240222-140829-0) | 2024 | Adults |
+| LU | Binding statutory maximum | [Luxembourg regulation on food supplements, nutrient maximum levels](https://legilux.public.lu/) | August 2026 | Adults |
+| CH | Binding statutory maximum | [FSVO/OSAV VNem (SR 817.022.14)](https://www.fedlex.admin.ch/eli/cc/2017/155/de) | In force, as amended | Adults |
+
 ## Micronutrient reference table (12 nutrients)
 
-EU NRV from Regulation (EU) No 1169/2011. EFSA UL / Safe Level from the EFSA UL summary report v11 (August 2025). France: DGCCRF/DGAL recommendation. Germany: BfR 006/2024, non-binding recommendation. Luxembourg: August 2026, binding. Switzerland: VNem, binding.
+EU NRV from Regulation (EU) No 1169/2011. EFSA UL / Safe Level from the EFSA UL summary report v11 (August 2025), all sources, non-statutory. France: current administrative benchmark (DGCCRF/DGAL, Arrêté du 9 mai 2006 and Compl'Alim). Germany: BfR 006/2024, non-binding scientific recommendation. Luxembourg: binding statutory maximum, August 2026. Switzerland: binding statutory maximum, VNem (SR 817.022.14).
 
 | Nutrient | EU NRV (1169/2011) | EFSA UL / Safe Level (v11 Aug 2025) | France (DGCCRF/DGAL · rec.) | Germany (BfR 006/2024 · rec.) | Luxembourg (Aug 2026 · binding) | Switzerland (VNem · binding) |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -345,6 +366,19 @@ EU NRV from Regulation (EU) No 1169/2011. EFSA UL / Safe Level from the EFSA UL 
 | Magnesium (dissociable salts) | 375 mg | 250 mg | 360 mg | 250 mg | 562.5 mg | 375 mg |
 | Selenium | 55 µg | 255 µg | 150 µg | 40 µg | 82.5 µg | 165 µg |
 | Iron | 14 mg | 40 mg | 14 mg | 6 mg | 28 mg | 21 mg |
+
+## France: ANSES opinion of 31 July 2024 (saisine 2023-SA-0165)
+
+The French administrative benchmark in force is the Arrêté du 9 mai 2006. On 31 July 2024, ANSES published a consultative scientific opinion on the draft order revising that text (saisine 2023-SA-0165), recalculating upper levels as the upper limit of safety minus the 95th percentile of the dietary distribution (LSS − P95, INCA3), for adults. The opinion is published at[anses.fr — avis 2023-SA-0165](https://www.anses.fr/system/files/NUT2023SA0165.pdf).
+
+| Nutrient | Value recommended by the ANSES opinion (draft order) |
+| --- | --- |
+| Zinc | <= 9.7 mg/day |
+| Magnesium | <= 250 mg/day |
+| Selenium | <= 67 µg/day |
+| Vitamin B6 | revised downward |
+
+The ANSES opinion is a consultative scientific opinion on a draft order revising the Arrêté du 9 mai 2006; it is not a maximum level already in force. The matrix below keeps the administrative benchmark in force; the values recommended by the opinion appear here as a scientific reading of a draft, not as a ceiling applied by the tool, and the board of this site issues no individual intake recommendation.
 
 ## Deterministic interaction screen
 
@@ -383,7 +417,7 @@ The auditor classifies a citation list by study design, extracts the objective s
 Dual-mode auditor — Offline mode parses pasted citations/abstracts with zero network requests. Live Lookup mode queries public Europe PMC (EMBL-EBI) and CrossRef APIs directly from your browser when you click Fetch.
 
 ## Audit a bibliography
-DOIs, PMIDs or PubMed / doi.org URLs (up to 20)Pasted citations, titles and abstracts, or a JSON array of records
+<label for="ids-text">DOIs, PMIDs or PubMed / doi.org URLs (up to 20)</label><label for="citations-text">Pasted citations, titles and abstracts, or a JSON array of records</label>
 
 Synthetic demonstration bibliographies: no commercial brand and no real citation. Offline mode issues zero network requests.
 
@@ -849,6 +883,8 @@ For one capsule of internal volume V and a blend of tapped density ρ, the fill 
 | 3 | 0.30 | 0.17 g | 0.24 g |
 | 4 | 0.21 | 0.12 g | 0.17 g |
 
+The density scale is part of the number. For a size 00 capsule (0.95 mL) a tapped density of 0.55 to 0.80 g/mL gives 520 to 760 mg of botanical or standard powder; the 900 to 950 mg band requires 0.95 to 1.0 g/mL, which is reachable only with dense mineral salts before any flow excipient, or else a size 000 capsule (1.37 mL). The scanner therefore reads 700 to 950 mg per capsule as an upper fill zone and above 950 mg as a breach of the physical capacity of a size 00 capsule.
+
 A serving declared as two size 0 capsules can hold at most about 1.1 g of powder at the upper density. A serving that lists 3 g of gram-level ingredients in two size 0 capsules is therefore not fillable, and a 30-ingredient blend at 100 mg each totals 3,000 mg, which requires at least six size 0 capsules at 0.54 g per capsule.
 
 The dose ratio compares the declared daily dose with the dose D of a published human trial on the same ingredient: R = declared dose / D. R below 0.25 places the declared dose below one quarter of the studied dose; R between 0.25 and 0.75 places it in a partial range; R at or above 1 matches the studied dose or exceeds it.
@@ -1004,7 +1040,7 @@ When a certificate is published, the specification asks for the document class t
 
 - [ISO/IEC 17025:2017 — General requirements for the competence of testing and calibration laboratories](https://www.iso.org/standard/66912.html).
 - [21 CFR Part 111 — Current good manufacturing practice in manufacturing, packaging, labeling, or holding operations for dietary supplements](https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-111).
-- [USP  Elemental Contaminants in Dietary Supplements](https://doi.usp.org/USPNF/USPNF_M5291_02_01.html).
+- [USP <2232> Elemental Contaminants in Dietary Supplements](https://doi.usp.org/USPNF/USPNF_M5291_02_01.html).
 - [Commission Regulation (EU) 2023/915](https://eur-lex.europa.eu/eli/reg/2023/915/oj) — maximum levels for certain contaminants in food.
 
 Pillar: [P2 · Analytical & Supply-Chain Integrity](https://actaprobata.org/pillars/coa-analytics/) · Neighbouring specifications:[AP-M05](https://actaprobata.org/specs/ap-m05/), [AP-M11](https://actaprobata.org/specs/ap-m11/), [AP-M12](https://actaprobata.org/specs/ap-m12/) · Tool: [COA PDF Inspector](https://actaprobata.org/coa-check/).
@@ -1035,13 +1071,13 @@ The daily intake implied by a below-LOQ result is at most concentration × servi
 | --- | --- | --- | --- | --- | --- |
 | Maximum intake at LOQ 0.5 mg/kg (µg/day) | 0.5 | 1.5 | 3.0 | 6.0 | 15.0 |
 
-Three reference limits apply to lead and the other metals; they answer different questions. California Proposition 65 sets a maximum allowable dose level of 0.5 µg/day for lead. USP  sets permitted daily exposures of 5 µg/day for lead and cadmium, 15 µg/day for inorganic arsenic and total mercury, and 2 µg/day for methylmercury. Regulation (EU) 2023/915 sets concentration caps in food supplements, not daily intakes.
+Three reference limits apply to lead and the other metals; they answer different questions. California Proposition 65 sets a maximum allowable dose level of 0.5 µg/day for lead. USP <2232> sets permitted daily exposures of 5 µg/day for lead and cadmium, 15 µg/day for inorganic arsenic and total mercury, and 2 µg/day for methylmercury. Regulation (EU) 2023/915 sets concentration caps in food supplements, not daily intakes.
 
 | Benchmark | Element | Value | Unit and basis |
 | --- | --- | --- | --- |
 | California Prop 65 (OEHHA) | Lead | 0.5 | µg/day, maximum allowable dose level |
-| USP  | Lead / cadmium | 5 | µg/day, permitted daily exposure |
-| USP  | Inorganic arsenic / total mercury | 15 | µg/day, permitted daily exposure |
+| USP <2232> | Lead / cadmium | 5 | µg/day, permitted daily exposure |
+| USP <2232> | Inorganic arsenic / total mercury | 15 | µg/day, permitted daily exposure |
 | Regulation (EU) 2023/915 | Lead in food supplements | 3.0 | mg/kg, concentration cap |
 | Regulation (EU) 2023/915 | Mercury in food supplements | 0.10 | mg/kg, concentration cap |
 
@@ -1065,6 +1101,7 @@ Five fields on the certificate decide whether the LOQ question can be answered: 
 - The method (ICP-MS, ICP-OES) and any speciation performed, for example inorganic arsenic.
 - The serving size or daily dose printed on the same document or the label it refers to.
 - The recomputation: LOQ × serving (g/day) compared with the limit L from the table above.
+- The encoding of a censored result: a value below the LOQ is recorded as null with the qualifier`<LOQ`, never as numeric zero, because a below-limit result does not prove a zero concentration. The OpenCOA v1.0 validator applies the recomputation on the document itself: with a serving mass in grams it returns the maximum non-excluded exposure E = LOQ × S in µg/day and compares it with the benchmarks above.
 
 ## 04 · Legitimate Exceptions & Boundaries
 
@@ -1076,7 +1113,7 @@ Regulation (EU) 2023/915 sets no specific maximum level for arsenic in food supp
 
 - [Commission Regulation (EU) 2023/915](https://eur-lex.europa.eu/eli/reg/2023/915/oj) — maximum levels for lead, cadmium and mercury in food, including food supplements.
 - [OEHHA — California Proposition 65 list and safe harbor levels](https://oehha.ca.gov/proposition-65/proposition-65-list).
-- [USP  Elemental Contaminants in Dietary Supplements](https://doi.usp.org/USPNF/USPNF_M5291_02_01.html).
+- [USP <2232> Elemental Contaminants in Dietary Supplements](https://doi.usp.org/USPNF/USPNF_M5291_02_01.html).
 - A conversion aid for certificate values is maintained separately at[xix.maison/en/tools/coa-heavy-metals-calculator](https://xix.maison/en/tools/coa-heavy-metals-calculator)(EU thresholds, ppm to µg/day).
 
 Pillar: [P2 · Analytical & Supply-Chain Integrity](https://actaprobata.org/pillars/coa-analytics/) · Neighbouring specifications:[AP-M04](https://actaprobata.org/specs/ap-m04/), [AP-M13](https://actaprobata.org/specs/ap-m13/), [AP-M12](https://actaprobata.org/specs/ap-m12/) · Tools: [Multi-Bottle Stack Auditor](https://actaprobata.org/audit/), [COA PDF Inspector](https://actaprobata.org/coa-check/).
@@ -1466,7 +1503,7 @@ Where a manufacturer buys a blended premix and encapsulates it, two input certif
 
 - [21 CFR Part 111](https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-111) — current good manufacturing practice for dietary supplements.
 - [ISO/IEC 17025:2017](https://www.iso.org/standard/66912.html) — competence of testing and calibration laboratories.
-- [USP  Elemental Contaminants in Dietary Supplements](https://doi.usp.org/USPNF/USPNF_M5291_02_01.html).
+- [USP <2232> Elemental Contaminants in Dietary Supplements](https://doi.usp.org/USPNF/USPNF_M5291_02_01.html).
 - [Commission Regulation (EU) 2023/915](https://eur-lex.europa.eu/eli/reg/2023/915/oj) — maximum levels for certain contaminants in food.
 
 Pillar: [P2 · Analytical & Supply-Chain Integrity](https://actaprobata.org/pillars/coa-analytics/) · Neighbouring specifications: [AP-M04](https://actaprobata.org/specs/ap-m04/), [AP-M14](https://actaprobata.org/specs/ap-m14/),[AP-M15](https://actaprobata.org/specs/ap-m15/) · Tool: [COA PDF Inspector](https://actaprobata.org/coa-check/).
@@ -1488,6 +1525,8 @@ UV-Vis spectrophotometry measures every chromophore absorbing in the same band, 
 A UV-Vis reading applies the Beer-Lambert law to the total absorbance of a sample at a given wavelength. Every species in the cuvette that absorbs at that wavelength contributes additively, whether or not it is the declared compound. A chromatographic assay first separates the mixture on a column and then quantifies the resolved peak: only what elutes at the retention time of the standard counts.
 
 Spectrophotometric inflation is the difference between the two results when a non-separative reading is reported as the content of a single substance. The reading can exceed the true content because co-absorbing molecules are counted in the same number.
+
+UV-Vis is not intrinsically invalid: its reliability is a property of the validated method, not of the detector. On a pure substance with no co-absorbing interferent the Beer-Lambert reading is exact, and a pharmacopoeial monograph may use it as a genuine assay. The failure appears when selectivity has not been demonstrated for the matrix at hand: a botanical extract carries many chromophores, and a labile analyte such as beta-NMN degrades to nicotinamide, which absorbs in the same band as the parent molecule.
 
 ## 02 · Arithmetic or Regulatory Mechanism
 
@@ -1516,6 +1555,8 @@ Four fields of a certificate expose the method: the method name, the wavelength,
 UV-Vis remains a legitimate compendial control of identity when it is used as a secondary check next to a chromatographic assay. The specification for the disodium salt of pyrroloquinoline quinone under (EU) 2018/1122 includes an absorbance ratio A322/A259 of 0.56 ± 0.03, an identity parameter; it complements an HPLC assay and does not replace it.
 
 The finding concerns the substitution of a non-separative result for a quantitative assay of a single molecule. An identity ratio used as an identity ratio, and a chromatographic assay used as an assay, fall outside the mechanism.
+
+The boundary is therefore selectivity, established in a validation dossier: specificity against placebos, degradation products and matrix components, linearity against a reference standard, accuracy by spike recovery. Where that dossier exists for the declared matrix, a UV-Vis assay is a validated assay and reads like any other; where it is absent or borrowed from a pure substance, the same reading stays method-unverified.
 
 An assay that separates the analyte states its column, mobile phase, wavelength, retention time and system suitability acceptance criteria. When a certificate prints a single wavelength and no chromatographic condition, the reading is non-separative by construction; when it prints an assay by HPLC with a reference substance, the content claim rests on a separation.
 
@@ -1552,9 +1593,9 @@ Speciation is the measurement of a chemical form rather than a total element: in
 
 ## 02 · Arithmetic or Regulatory Mechanism
 
-USP  sets permitted daily exposures in micrograms per day. The total measurement is sufficient while it stays below the limit attached to the toxic form; speciation by HPLC-ICP-MS becomes necessary above it.
+USP <2232> sets permitted daily exposures in micrograms per day. The total measurement is sufficient while it stays below the limit attached to the toxic form; speciation by HPLC-ICP-MS becomes necessary above it.
 
-| Element | USP  permitted daily exposure | When speciation is required |
+| Element | USP <2232> permitted daily exposure | When speciation is required |
 | --- | --- | --- |
 | Inorganic arsenic | 15 µg/day | Total arsenic above 15 µg/day (marine and algal matrices rich in arsenobetaïne) |
 | Cadmium | 5 µg/day | Not applicable: the element is measured as such |
@@ -1594,7 +1635,7 @@ The three gaps share one remedy, which is a complete certificate: a method line,
 
 ## 05 · Primary References
 
-- [USP  Elemental Contaminants in Dietary Supplements](https://doi.usp.org/USPNF/USPNF_M5291_02_01.html).
+- [USP <2232> Elemental Contaminants in Dietary Supplements](https://doi.usp.org/USPNF/USPNF_M5291_02_01.html).
 - [Commission Regulation (EU) 2023/915](https://eur-lex.europa.eu/eli/reg/2023/915/oj).
 - [Commission Regulation (EU) 2026/2695](https://eur-lex.europa.eu/eli/reg/2026/2695/oj) — MOAH limits from 1 January 2027.
 - [Commission Regulation (EU) 2026/2696](https://eur-lex.europa.eu/eli/reg/2026/2696/oj) — analytical method for mineral oil hydrocarbons.
@@ -1648,11 +1689,15 @@ Five items can be checked from public labels: panel, excipients, manufacturer id
 - The owner of the formula trademark, when the brand claims exclusive research.
 - The trial basis: ingredient citations, or testing on the finished product.
 
+Label similarity and a price multiple are a documentary indicator, not a proof. They justify a request for the specification, the development file and the supply-chain traceability; they do not establish that no internal research took place, which only a document from the operator or the contract manufacturer can settle.
+
 ## 04 · Legitimate Exceptions & Boundaries
 
 Contract manufacturing is legitimate and standard. A contract manufacturer accredited to GMP or ISO that produces a proprietary formula on the buyer specification — with the active specifications, the quality control and the lot release controlled by the buyer — is a different object from the resale of a standard catalogue formula.
 
 The specification compares documentation, not manufacturing arrangements. A brand that discloses the shared supply and prices it as a commodity is outside the mechanism; a brand that presents a shared catalogue panel as proprietary research is inside it.
+
+An identical panel sold at three to eight times the price can also come from two brands buying the same catalogue formula while one of them funds its own stability work or its own trial on the finished lot. Until the dossier is requested and read, the price gap is a reason to ask, not a finding.
 
 The evidence basis can be checked in the same way: a catalogue formula is generally supported by ingredient citations, while a proprietary specification may add testing on the finished product. The presence or absence of such testing is a fact of the dossier, not an inference from the price.
 
@@ -1761,7 +1806,7 @@ DNA barcoding amplifies short sequences from plant tissue. Extraction with ethan
 | Method | What it detects | What it cannot detect | Reference |
 | --- | --- | --- | --- |
 | DNA barcoding | Species identity on raw, unpurified plant material | Plant part substitution, spent marc, degraded DNA in extracts | Applicable before extraction only |
-| HPTLC fingerprint | Whole chromatographic pattern, foreign species, added dyes, absent markers | Exact milligram content without a validated quantitation | Ph. Eur. 2.8.25; USP , ,  |
+| HPTLC fingerprint | Whole chromatographic pattern, foreign species, added dyes, absent markers | Exact milligram content without a validated quantitation | Ph. Eur. 2.8.25; USP <203>, <563>, <1064> |
 | HPLC marker profile | Quantified markers and the ratio between two or more of them | Unknown adulterants with no marker | Monograph assay |
 
 The ratio between two markers is the arithmetic that exposes a spent marc: a fresh extract carries both the primary and the secondary marker in a characteristic proportion, while a re-extracted marc keeps a depleted profile.
@@ -1792,8 +1837,8 @@ Where a label names the part (root, leaf, flower), the chromatographic pattern c
 ## 05 · Primary References
 
 - [European Pharmacopoeia (EDQM)](https://www.edqm.eu/en/european-pharmacopoeia) — general chapter 2.8.25, high-performance thin-layer chromatography of herbal products.
-- USP  — high-performance thin-layer chromatography.
-- USP  and USP  — identification of articles of botanical origin.
+- USP <203> — high-performance thin-layer chromatography.
+- USP <563> and USP <1064> — identification of articles of botanical origin.
 
 Pillar: [P2 · Analytical & Supply-Chain Integrity](https://actaprobata.org/pillars/coa-analytics/) · Neighbouring specifications: [AP-M07](https://actaprobata.org/specs/ap-m07/), [AP-M10](https://actaprobata.org/specs/ap-m10/),[AP-M13](https://actaprobata.org/specs/ap-m13/) · Tool: [COA PDF Inspector](https://actaprobata.org/coa-check/).
 
@@ -1950,6 +1995,8 @@ Peer-review status is a verifiable property of a journal, and a preprint is not 
 
 A predatory journal is a pay-to-publish venue that charges an article processing fee without providing the editorial screening, peer review and indexing of a recognised journal. Its titles are usually absent from selective indexes: MEDLINE (PubMed), Web of Science and the Directory of Open Access Journals (DOAJ). A preprint is a manuscript deposited on bioRxiv or medRxiv before peer review; it carries a DOI and a version history, and it is labelled as not peer-reviewed.
 
+A publication fee is not the criterion. Legitimate scientific journals in gold open access charge article processing charges (APC) and are indexed in MEDLINE/PubMed, Web of Science or DOAJ; they publish their editorial board, their peer-review policy and their review timelines, and the charge is stated on the article page. The distinguishing property of a predatory venue is the absence of a real peer review and of a standing editorial board, not the presence of an invoice.
+
 An onset claim is a statement about when an effect appears, such as "visible results in three to seven days". It is testable against the measurement window of the trial cited: the timepoint of the primary endpoint and the duration of the intervention. A claim and a cited study answer two different questions unless the endpoint was measured at the claimed time.
 
 ## 02 · Arithmetic or Regulatory Mechanism
@@ -1984,6 +2031,8 @@ The [Label & Stoichiometry Scanner](https://actaprobata.org/scan/) and the [Open
 A compound with documented acute pharmacodynamics in one to four hours — caffeine, L-theanine and some neuro-active extracts studied in acute protocols — supports an onset claim within the window that was actually measured. Slow-kinetics actives that require accumulation or cellular turnover over several weeks are in a different class, and their own trials state the window.
 
 A preprint remains citable when it is explicitly labelled not peer-reviewed, with its version and date. The specification compares the described status with the claimed status; it does not disqualify non-indexed venues by name.
+
+Equally, a gold open access journal that charges an APC, holds a standing editorial board, discloses its review process and is indexed in MEDLINE/PubMed or DOAJ is a legitimate venue: the fee is a business model, not a finding. A subscription journal without any charge can still fail the same test. The specification reads the indexing, the editorial board and the review history, never the invoice alone.
 
 The editorial history is public on the article page: received date, accepted date, published date. A gap of a few days between receipt and acceptance is incompatible with external review for a clinical study, and it is visible without an investigation.
 
@@ -2588,7 +2637,7 @@ Two label quantities have to be read together: the count and the time basis. The
 | 50 billion at manufacture | 3 log | 0.05 billion | Below any published clinical dose |
 | 10 billion guaranteed to expiry | Any | 10 billion | At the studied dose by construction |
 
-Three reference texts organise the claim. USP  Probiotic Tests defines the enumeration and identification procedures for probiotic articles. The FAO/WHO working group and the ISAPP consensus statements recommend that viability be guaranteed through the end of shelf life and that the strain be designated with genus, species and strain, because effects are strain-specific; a study on Lacticaseibacillus rhamnosus GG is evidence for strain GG, not for Lacticaseibacillus rhamnosus in general. ISO 19344 | IDF 232 defines enumeration by flow cytometry in active fluorescent units (AFU).
+Three reference texts organise the claim. USP <64> Probiotic Tests defines the enumeration and identification procedures for probiotic articles. The FAO/WHO working group and the ISAPP consensus statements recommend that viability be guaranteed through the end of shelf life and that the strain be designated with genus, species and strain, because effects are strain-specific; a study on Lacticaseibacillus rhamnosus GG is evidence for strain GG, not for Lacticaseibacillus rhamnosus in general. ISO 19344 | IDF 232 defines enumeration by flow cytometry in active fluorescent units (AFU).
 
 AFU and CFU are not interchangeable one-to-one. Flow cytometry counts cells with an intact membrane and metabolic activity, including viable but non-culturable cells that do not form colonies on a plate, so an AFU figure generally sits above the CFU figure from the same sample. A label that prints AFU where the clinical dose was expressed in CFU has changed the unit without saying so.
 
@@ -2600,7 +2649,7 @@ Four pieces of printed information settle the claim: the time basis of the count
 - A three-part taxonomic designation (genus, species, strain) for each organism, and the strain-specific reference cited.
 - The method: plate count in CFU, or flow cytometry in AFU under ISO 19344 | IDF 232.
 - The storage condition and the stability data behind the expiry count.
-- A reference standard cited on the specification sheet (USP , FAO/WHO, ISAPP).
+- A reference standard cited on the specification sheet (USP <64>, FAO/WHO, ISAPP).
 
 The [COA PDF Inspector](https://actaprobata.org/coa-check/) checks whether the certificate reports a count at release only; the [Bibliography & Citation Integrity Auditor](https://actaprobata.org/evidence-check/) classifies the study cited for a strain-specific effect, including whether it studied the strain designated on the label.
 
@@ -2614,7 +2663,7 @@ The boundary is the unit and the time basis. A product with 30 billion CFU at ma
 
 ## 05 · Primary References
 
-- [USP  Probiotic Tests](https://doi.usp.org/USPNF/USPNF_M11076_03_01.html) — enumeration and identification of probiotic articles.
+- [USP <64> Probiotic Tests](https://doi.usp.org/USPNF/USPNF_M11076_03_01.html) — enumeration and identification of probiotic articles.
 - [ISO 19344 | IDF 232](https://www.iso.org/standard/64658.html) — lactic acid bacteria by flow cytometry (AFU).
 - [ISAPP](https://isappscience.org/) — consensus statements on probiotics, strain specificity and AFU counting.
 - [FAO / WHO](https://www.fao.org/) — guidelines on probiotic evaluation in food.

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { PILLARS, SPECIFICATIONS, buildTaxonomyMap } from '../data/api-source.mjs';
 
 const path = '/tools/';
 const title = 'Forensic Verification Tools | Acta Probata';
@@ -10,6 +11,9 @@ const crumbs = [
   { name: 'Home', href: '/' },
   { name: 'Tools', href: '/tools/' },
 ];
+
+const totalIds = buildTaxonomyMap().length;
+const publishedCount = SPECIFICATIONS.length;
 
 const webPageNode = {
   '@type': 'WebPage',
@@ -128,15 +132,17 @@ const webPageNode = {
     </table>
   </div>
 
-  <h2>Six structural pillars</h2>
-  <p>Every published specification belongs to one of the six pillars of the AP-M taxonomy.</p>
+  <h2>{PILLARS.length} structural pillars</h2>
+  <p>Every published specification belongs to one of the {PILLARS.length} pillars of the AP-M taxonomy: {publishedCount} published identifiers across {totalIds} reserved.</p>
   <ul>
-    <li><a href="/pillars/dosing/">P1 · Dosing &amp; Stoichiometry</a> — 7 published specifications</li>
-    <li><a href="/pillars/coa-analytics/">P2 · Analytical &amp; Supply-Chain Integrity</a> — 9 published specifications</li>
-    <li><a href="/pillars/clinical-evidence/">P3 · Clinical Evidence &amp; Scientific Authority</a> — 8 published specifications</li>
-    <li><a href="/pillars/formulation-physics/">P4 · Formulation &amp; Packaging Physics</a> — 8 published specifications</li>
-    <li><a href="/pillars/regulatory/">P5 · Regulatory &amp; Cross-Border Safety</a> — 5 scheduled</li>
-    <li><a href="/pillars/commercial-patterns/">P6 · Commercial &amp; Authority Patterns</a> — 5 scheduled</li>
+    {
+      PILLARS.map((pillar) => (
+        <li>
+          <a href={pillar.route}>{pillar.id} · {pillar.name}</a> — {pillar.published.length} published
+          {pillar.scheduled.length > 0 ? `, ${pillar.scheduled.length} scheduled` : ''}
+        </li>
+      ))
+    }
   </ul>
 
   <h2>Machine-Readable API &amp; AI Integration</h2>

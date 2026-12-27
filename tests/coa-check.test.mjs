@@ -118,3 +118,33 @@ test('Markdown report contains SHA-256, statuses and the tool URL', async () => 
   assert.match(markdown, /https:\/\/actaprobata\.org\/coa-check\//);
   assert.match(markdown, /sample\.pdf/);
 });
+
+test('left-censored encoding: a metal reported as numeric zero with a below-limit qualifier is flagged', async () => {
+  const bytes = buildSyntheticPdf({
+    info: {
+      Title: 'Certificate of Analysis',
+      Creator: 'Generic PDF writer',
+      Producer: 'Generic PDF writer',
+      CreationDate: '2026-10-01T09:00:00Z',
+      ModDate: '2026-10-01T09:00:00Z',
+    },
+    lines: [
+      'Certificate of Analysis',
+      'Analysis date: 2026-10-02   Batch: EX-2026-0101',
+      'Accreditation: ISO/IEC 17025 certificate 9-8765 (UKAS)',
+      'Assay: Vitamin C by HPLC-UV, 100 mg/serving',
+      'ICP-MS — Lead: 0 mg/kg (below LOQ), Cadmium: 0 mg/kg (below LOQ), LOQ 0.01 mg/kg',
+      'Microbiology: TAMC 50 cfu/g, TYMC 10 cfu/g, E. coli absent, Salmonella absent, Eur. Ph. 2.6.12',
+    ],
+  });
+  const result = await analyze(bytes, new Date('2026-11-01T00:00:00Z'));
+  const censored = result.checks.find((check) => check.id === 'metals_censored');
+  assert.equal(censored.status, 'WARN');
+  assert.match(censored.detail, /does not prove zero concentration/);
+});
+
+test('left-censored encoding: a compliant < LOQ report passes the censored-encoding check', async () => {
+  const result = await analyze(compliantSyntheticPdf());
+  const censored = result.checks.find((check) => check.id === 'metals_censored');
+  assert.equal(censored.status, 'PASS');
+});

@@ -90,6 +90,21 @@ test('AP-M17: K-YBGL and McCleary & Draga present; AOAC 995.16 not presented as 
   assert.match(llms, /McCleary/);
 });
 
+test('llms-full.txt: every published specification keeps its five numbered sections (no tag-strip truncation)', () => {
+  const text = readText('public/llms-full.txt');
+  for (const heading of [
+    '## 01 · Technical Definition',
+    '## 02 · Arithmetic or Regulatory Mechanism',
+    '## 03 · Objective Verification Signals',
+    '## 04 · Legitimate Exceptions',
+    '## 05 · Primary References',
+  ]) {
+    const count = text.split(heading).length - 1;
+    assert.equal(count, SPECIFICATIONS.length, `${heading} appears ${count} times`);
+  }
+  assert.ok(text.includes('USP <2232>'), 'a literal comparison sign in the prose must survive the HTML to Markdown conversion');
+});
+
 test('six pillar pages exist with CollectionPage JSON-LD and published specification links', () => {
   const expected = {
     'pillars/dosing': ['ap-m01', 'ap-m02', 'ap-m03', 'ap-m07', 'ap-m08', 'ap-m09', 'ap-m10'],

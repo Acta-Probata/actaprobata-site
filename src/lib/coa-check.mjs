@@ -341,6 +341,40 @@ export function analyzeCoa(input) {
     }
   }
 
+  // 5b · Left-censored metal results encoded as numeric zero (v1.0.1)
+  if (noText) {
+    pushCheck(checks, skipped('metals_censored', 'Metals', 'Left-censored metal encoding (< LOQ)'));
+  } else {
+    const zeroEncoded = [];
+    for (const match of compact.matchAll(/0(?:[.,]0+)?\s*(?:ppm|mg\s*\/\s*kg)/gi)) {
+      const before = compact.slice(Math.max(0, match.index - 3), match.index);
+      if (/[<\d.,]/.test(before.slice(-1))) continue;
+      zeroEncoded.push(match[0].trim());
+    }
+    const belowLimit = /<\s*\d|below (?:the )?(?:limit|loq)|not detected|\bND\b|<\s*LOQ/i.test(compact);
+    if (zeroEncoded.length > 0 && belowLimit) {
+      pushCheck(checks, {
+        id: 'metals_censored',
+        family: 'Metals',
+        label: 'Left-censored metal encoding (< LOQ)',
+        status: 'WARN',
+        detail:
+          `A metal result is reported as numeric zero (${zeroEncoded.join(', ')}) while the document also carries a below-limit qualifier. ` +
+          "A left-censored result (< LOQ) should be encoded as null with qualifier '<LOQ' rather than numeric zero, because '< LOQ' does not prove zero concentration.",
+        ref: { label: 'AP-M05', href: '/specs/ap-m05/' },
+      });
+    } else {
+      pushCheck(checks, {
+        id: 'metals_censored',
+        family: 'Metals',
+        label: 'Left-censored metal encoding (< LOQ)',
+        status: 'PASS',
+        detail: 'No metal result is encoded as numeric zero alongside a below-limit qualifier.',
+        ref: { label: 'AP-M05', href: '/specs/ap-m05/' },
+      });
+    }
+  }
+
   // 6 · Batch traceability, report age and microbiology
   if (noText) {
     pushCheck(checks, skipped('batch', 'Traceability', 'Batch / lot traceability'));

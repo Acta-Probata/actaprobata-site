@@ -42,7 +42,25 @@
       "id": "loq",
       "label": "LOQ declared for the four metals",
       "status_on_failure": "WARN",
-      "description": "LOQ values are required for lead, cadmium, mercury and arsenic; a below_loq entry at or above 0.5 mg/kg is flagged."
+      "description": "LOQ values are required for lead, cadmium, mercury and arsenic. The generic heuristic (below_loq at or above 0.5 mg/kg) applies only when the daily serving mass is absent."
+    },
+    {
+      "id": "censored",
+      "label": "Left-censored results encoded as null with a qualifier",
+      "status_on_failure": "WARN",
+      "description": "A result below the limit of quantification is encoded as value null with qualifier '<LOQ' and below_loq true; encoding it as numeric zero is flagged because '< LOQ' does not prove zero concentration."
+    },
+    {
+      "id": "exposure",
+      "label": "Daily exposure at the LOQ against the AP-M05 benchmarks",
+      "status_on_failure": "WARN",
+      "description": "With a daily serving mass in grams, the maximum non-excluded exposure E = LOQ (mg/kg) x serving (g/day) is computed in µg/day and compared with the AP-M05 benchmarks: 0.5 µg/day Prop 65 lead MADL, 5 µg/day USP <2232> lead and cadmium, 15 µg/day inorganic arsenic."
+    },
+    {
+      "id": "accreditation",
+      "label": "Accreditation scope covers the matrix and the method",
+      "status_on_failure": "WARN",
+      "description": "An ISO/IEC 17025 certificate number alone does not prove that the declared matrix and method fall inside the laboratory's accreditation scope; matrix_method_in_scope and accreditation_scope_url are the declared fields."
     },
     {
       "id": "sha256",

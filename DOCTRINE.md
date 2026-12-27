@@ -90,6 +90,8 @@ Regulatory Mechanism`, `03 · Objective Verification Signals`, `04 · Legitimate
   `scripts/gen-api.mjs` (hooks `prebuild` et `pretest`).
 - `/llms-full.txt` : `scripts/gen-llms-full.mjs` (concatène Charter, OpenCOA, 6 piliers, `/scan`, `/audit`, `/evidence-check` et les 32 fiches publiées).
 - Croissant 1.0 : `sha256` et `contentSize` calculés sur les fichiers réellement générés.
+- `public/llms.txt` est généré par `scripts/gen-llms-txt.mjs` (hooks `prebuild` et `pretest`) depuis
+  `api-source.mjs` : aucun compteur n'est tapé à la main.
 - `api-catalog` = Linkset RFC 9264 / RFC 9727 (`service-desc` OpenAPI 3.1, `service-doc`, `service-meta`) ;
   pas de fausse Agent Card A2A tant qu'aucun serveur A2A n'existe.
 - `.github/workflows/deploy.yml` archive `dist` avec `tar --dereference --hard-dereference` pour inclure
@@ -128,6 +130,12 @@ aucun lien vers les pages produit de `xix.maison`.
   - Lot 1B-1 — livré : clôture du pilier P3 (`AP-M18`–`AP-M24`) et `/audit`.
   - Lot 1B-2 — livré : clôture du pilier P4 (`AP-M25`–`AP-M32`) et `/evidence-check` (auditeur de bibliographie,
     mode hors-ligne et API publiques Europe PMC / CrossRef, `connect-src` étendu à cette seule page).
+  - Lot 1B-2 · patch 1.0.1 — livré : durcissement scientifique (AP-M02 ↔ `/scan`, AP-M05 ↔ validateur
+    OpenCOA, AP-M12, AP-M14, AP-M19), modèle `< LOQ` et exposition `E = LOQ × S` dans OpenCOA
+    (`null` + `qualifier: "<LOQ"`, `daily_serving_mass_g`, `matrix_method_in_scope`,
+    `accreditation_scope_url`), métadonnées juridiques et avis ANSES 2023-SA-0165 dans `/audit`,
+    compteurs 100 % dynamiques (dont `scripts/gen-llms-txt.mjs`). Parité `/root/opencoa` poussée sans
+    tag ni Release (la release signée `v1.1.0` attend Ed25519 et `.well-known/opencoa.json`).
   - Reste à venir : Lots 1B-3 et suivants (piliers P5–P6).
   - Études primaires anonymisées + DOI Zenodo.
 - **Sprint 3** : registre d'audits, en commençant par des marques européennes transparentes ;

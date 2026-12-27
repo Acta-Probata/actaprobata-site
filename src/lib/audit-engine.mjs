@@ -8,12 +8,78 @@
 export const STATUS_ORDER = { PASS: 0, INFO: 1, WARN: 2, CRITICAL: 3 };
 
 export const JURISDICTIONS = [
-  { code: 'eu', label: 'EU / EFSA', binding: true, usesEfsa: true },
-  { code: 'fr', label: 'France (DGCCRF/DGAL · recommendation)', binding: false },
-  { code: 'de', label: 'Germany (BfR 006/2024 · recommendation)', binding: false },
-  { code: 'lu', label: 'Luxembourg (Aug 2026 · binding)', binding: true },
-  { code: 'ch', label: 'Switzerland (VNem · binding)', binding: true },
+  {
+    code: 'eu',
+    label: 'EU / EFSA',
+    binding: true,
+    usesEfsa: true,
+    legal_status: 'Toxicological UL / Safe Level (all sources, non-statutory)',
+    source: 'EFSA UL Summary v11 (August 2025)',
+    source_url: 'https://www.efsa.europa.eu/en/topics/topic/tolerable-upper-intake-levels',
+    date: 'August 2025',
+    population: 'Adults',
+  },
+  {
+    code: 'fr',
+    label: 'France (DGCCRF/DGAL · recommendation)',
+    binding: false,
+    legal_status:
+      "Current administrative benchmark (DGCCRF/DGAL · Arrêté du 9 mai 2006 / Compl'Alim)",
+    source: "Arrêté du 9 mai 2006 relatif aux nutriments pouvant être employés dans la fabrication des compléments alimentaires",
+    source_url: 'https://legifrance.gouv.fr/loda/id/JORFTEXT000000637294/',
+    date: '9 May 2006, administrative practice current',
+    population: 'Adults',
+  },
+  {
+    code: 'de',
+    label: 'Germany (BfR 006/2024 · recommendation)',
+    binding: false,
+    legal_status: 'Non-binding scientific recommendation',
+    source: 'BfR Opinion 006/2024 (updated maximum level proposals for vitamins and minerals)',
+    source_url: 'https://doi.org/10.17590/20240222-140829-0',
+    date: '2024',
+    population: 'Adults',
+  },
+  {
+    code: 'lu',
+    label: 'Luxembourg (Aug 2026 · binding)',
+    binding: true,
+    legal_status: 'Binding statutory maximum',
+    source: 'Luxembourg regulation on food supplements, nutrient maximum levels',
+    source_url: 'https://legilux.public.lu/',
+    date: 'August 2026',
+    population: 'Adults',
+  },
+  {
+    code: 'ch',
+    label: 'Switzerland (VNem · binding)',
+    binding: true,
+    legal_status: 'Binding statutory maximum',
+    source: 'FSVO/OSAV VNem (SR 817.022.14)',
+    source_url: 'https://www.fedlex.admin.ch/eli/cc/2017/155/de',
+    date: 'In force, as amended',
+    population: 'Adults',
+  },
 ];
+
+/**
+ * France: consultative scientific opinion on the draft revision of the nutrient order.
+ * The ANSES opinion of 31 July 2024 (saisine 2023-SA-0165) is not a ceiling in force.
+ */
+export const ANSES_NOTE = {
+  reference: 'ANSES opinion of 31 July 2024, saisine 2023-SA-0165',
+  url: 'https://www.anses.fr/system/files/NUT2023SA0165.pdf',
+  population: 'Adults',
+  method: 'Upper level recalculated as LSS - P95 (INCA3) on the French dietary distribution',
+  values: [
+    { nutrient: 'Zinc', value: '<= 9.7 mg/day' },
+    { nutrient: 'Magnesium', value: '<= 250 mg/day' },
+    { nutrient: 'Selenium', value: '<= 67 µg/day' },
+    { nutrient: 'Vitamin B6', value: 'revised downward' },
+  ],
+  caveat:
+    "The ANSES opinion is a consultative scientific opinion on a draft order revising the Arrêté du 9 mai 2006; it is not a maximum level already in force.",
+};
 
 export const REFERENCE_LINKS = {
   efsa: 'https://www.efsa.europa.eu/en/topics/topic/tolerable-upper-intake-levels',

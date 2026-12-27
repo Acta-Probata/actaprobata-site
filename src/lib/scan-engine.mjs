@@ -560,19 +560,19 @@ function engineFill(lines, meta) {
         findings.push({
           status: 'WARN',
           spec: 'AP-M02',
-          text: `Declared powder mass is ${totalActiveMassMg.toFixed(1)} mg for ${servingCount} capsule(s) = ${perCapsule.toFixed(1)} mg/capsule, above 950 mg/capsule — exceeds typical physical fill capacity of a size 00 two-piece hard capsule before flow excipients; verify whether dry-herb equivalents were summed or whether serving size/form differs.`,
+          text: `Declared powder mass is ${totalActiveMassMg.toFixed(1)} mg for ${servingCount} capsule(s) = ${perCapsule.toFixed(1)} mg/capsule — exceeds the physical capacity of a size 00 hard capsule even at high powder density (~1.0 g/mL). A size 00 capsule (0.95 mL) holds 520 to 760 mg of standard or botanical powder (0.55 to 0.80 g/mL) and about 900 to 950 mg only for dense mineral salts; verify whether dry-herb equivalents were summed or whether the serving size or form differs.`,
         });
       } else if (perCapsule >= 700) {
         findings.push({
           status: 'INFO',
           spec: 'AP-M02',
-          text: `Declared powder mass is ${totalActiveMassMg.toFixed(1)} mg for ${servingCount} capsule(s) = ${perCapsule.toFixed(1)} mg/capsule (700 to 950 mg range) — high fill density requiring size 00/000 capsules or compact dense powders.`,
+          text: `Declared powder mass is ${totalActiveMassMg.toFixed(1)} mg for ${servingCount} capsule(s) = ${perCapsule.toFixed(1)} mg/capsule — upper fill zone for a standard size 00 capsule (0.95 mL); feasible only with high-density mineral powders or size 000 capsules.`,
         });
       } else {
         findings.push({
           status: 'PASS',
           spec: 'AP-M02',
-          text: `Declared powder mass is ${totalActiveMassMg.toFixed(1)} mg for ${servingCount} capsule(s) = ${perCapsule.toFixed(1)} mg/capsule, within typical two-piece capsule fill capacity.`,
+          text: `Declared powder mass is ${totalActiveMassMg.toFixed(1)} mg for ${servingCount} capsule(s) = ${perCapsule.toFixed(1)} mg/capsule, within the standard two-piece capsule fill capacity (520 to 760 mg for a size 00 capsule at 0.55 to 0.80 g/mL).`,
         });
       }
     }

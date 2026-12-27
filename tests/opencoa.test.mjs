@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync, writeFileSync, rmSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
 import { validateOpenCoa, validateOpenCoaText, toMarkdownReport } from '../src/lib/opencoa-validate.mjs';
 
 const readJson = (relative) => JSON.parse(readFileSync(new URL(relative, import.meta.url), 'utf8'));
@@ -44,10 +45,14 @@ test('example document: generic identifiers and every OpenCOA field populated', 
   }
 });
 
-test('validator: compliant example returns PASS on all five rules', () => {
+test('validator: compliant example returns PASS on all eight rules', () => {
   const result = validateOpenCoa(example);
   assert.equal(result.overall, 'PASS');
-  assert.equal(result.checks.length, 5);
+  assert.equal(result.checks.length, 8);
+  assert.deepEqual(
+    result.checks.map((check) => check.id),
+    ['required', 'scope', 'assay', 'loq', 'censored', 'exposure', 'accreditation', 'sha256'],
+  );
   for (const check of result.checks) assert.equal(check.status, 'PASS');
 });
 
@@ -75,13 +80,105 @@ test('validator: every assay declared by_input_only returns WARN', () => {
   assert.equal(result.checks.find((check) => check.id === 'assay').status, 'WARN');
 });
 
-test('validator: below_loq at or above 0.5 mg/kg returns WARN', () => {
+test('validator: exposure E = LOQ x serving above the AP-M05 benchmark returns WARN', () => {
   const doc = clone(example);
-  doc.contaminants.lead.loq = 0.5;
-  doc.contaminants.lead.below_loq = true;
+  doc.product.serving_size_g = 12;
+  doc.contaminants.lead = { value: null, qualifier: '<LOQ', unit: 'mg/kg', loq: 0.5, below_loq: true, method: 'ICP-MS' };
   const result = validateOpenCoa(doc);
   assert.equal(result.overall, 'WARN');
-  assert.equal(result.checks.find((check) => check.id === 'loq').status, 'WARN');
+  const exposure = result.checks.find((check) => check.id === 'exposure');
+  assert.equal(exposure.status, 'WARN');
+  assert.match(exposure.detail, /lead: 6 µg\/day \(LOQ 0.5 mg\/kg x 12 g\/day\)/);
+  assert.match(exposure.detail, /0\.5 µg\/day California Proposition 65 MADL/);
+});
+
+test('validator: E = LOQ x serving below the benchmark passes and states the arithmetic', () => {
+  const doc = clone(example);
+  doc.product.serving_size_g = 1;
+  doc.contaminants.lead = { value: null, qualifier: '<LOQ', unit: 'mg/kg', loq: 0.5, below_loq: true, method: 'ICP-MS' };
+  const result = validateOpenCoa(doc);
+  const exposure = result.checks.find((check) => check.id === 'exposure');
+  assert.equal(exposure.status, 'PASS');
+  assert.match(exposure.detail, /lead: 0\.5 µg\/day \(LOQ 0\.5 mg\/kg x 1 g\/day\)/);
+});
+
+test('validator: daily_serving_mass_g takes precedence over serving_size_g', () => {
+  const doc = clone(example);
+  doc.product.serving_size_g = 2;
+  doc.product.daily_serving_mass_g = 30;
+  doc.contaminants.cadmium = { value: null, qualifier: '<LOQ', unit: 'mg/kg', loq: 0.2, below_loq: true, method: 'ICP-MS' };
+  const result = validateOpenCoa(doc);
+  const exposure = result.checks.find((check) => check.id === 'exposure');
+  assert.equal(exposure.status, 'WARN');
+  assert.match(exposure.detail, /cadmium: 6 µg\/day \(LOQ 0\.2 mg\/kg x 30 g\/day\)/);
+});
+
+test('validator: a left-censored result encoded as numeric zero returns the explicit WARN', () => {
+  const doc = clone(example);
+  doc.contaminants.cadmium.value = 0;
+  doc.contaminants.cadmium.below_loq = true;
+  doc.contaminants.cadmium.qualifier = '<LOQ';
+  const result = validateOpenCoa(doc);
+  assert.equal(result.overall, 'WARN');
+  const censored = result.checks.find((check) => check.id === 'censored');
+  assert.equal(censored.status, 'WARN');
+  assert.match(censored.detail, /should be encoded as null with qualifier '<LOQ' rather than numeric zero/);
+  assert.match(censored.detail, /does not prove zero concentration/);
+});
+
+test('validator: null value with qualifier <LOQ is accepted without a warning', () => {
+  const doc = clone(example);
+  doc.contaminants.mercury = { value: null, qualifier: '<LOQ', unit: 'mg/kg', loq: 0.005, below_loq: true, method: 'ICP-MS' };
+  const result = validateOpenCoa(doc);
+  assert.equal(result.checks.find((check) => check.id === 'censored').status, 'PASS');
+  assert.equal(result.overall, 'PASS');
+});
+
+test('validator: without a serving mass the generic LOQ >= 0.5 mg/kg heuristic applies with its limit stated', () => {
+  const doc = clone(example);
+  delete doc.product.serving_size_g;
+  doc.contaminants.cadmium = { value: 0, qualifier: '<LOQ', unit: 'mg/kg', loq: 0.5, below_loq: true, method: 'ICP-MS' };
+  const result = validateOpenCoa(doc);
+  const loq = result.checks.find((check) => check.id === 'loq');
+  assert.equal(loq.status, 'WARN');
+  assert.match(loq.detail, /Daily serving mass absent/);
+  assert.match(loq.detail, /cadmium: below_loq true with loq 0\.5 mg\/kg/);
+  assert.match(result.checks.find((check) => check.id === 'exposure').detail, /cannot be computed/);
+});
+
+test('validator: an ISO/IEC 17025 number alone without a declared scope returns WARN on accreditation', () => {
+  const doc = clone(example);
+  delete doc.laboratory.matrix_method_in_scope;
+  delete doc.laboratory.accreditation_scope_url;
+  const result = validateOpenCoa(doc);
+  const accreditation = result.checks.find((check) => check.id === 'accreditation');
+  assert.equal(accreditation.status, 'WARN');
+  assert.match(accreditation.detail, /does not prove that this matrix and this method fall inside/);
+});
+
+test('validator: schema exposes the optional scope and censored-value members', () => {
+  assert.ok(schema.properties.product.properties.daily_serving_mass_g);
+  assert.ok(schema.properties.laboratory.properties.accreditation_scope_url);
+  assert.ok(schema.properties.laboratory.properties.matrix_method_in_scope);
+  assert.deepEqual(schema.$defs.metal.properties.value.type, ['number', 'null']);
+  assert.ok(schema.$defs.metal.properties.qualifier.enum.includes('<LOQ'));
+});
+
+test('validator: parity with the standalone /root/opencoa CLI when the repository is present', () => {
+  const cli = '/root/opencoa/bin/opencoa-validate.mjs';
+  if (!existsSync(cli)) return;
+  const docs = [example, (() => { const d = clone(example); d.product.serving_size_g = 12; d.contaminants.lead = { value: null, qualifier: '<LOQ', unit: 'mg/kg', loq: 0.5, below_loq: true, method: 'ICP-MS' }; return d; })()];
+  for (const doc of docs) {
+    const file = `/tmp/opencoa-parity-${Math.random().toString(16).slice(2)}.json`;
+    writeFileSync(file, JSON.stringify(doc));
+    const out = spawnSync(process.execPath, [cli, file, '--json'], { encoding: 'utf8' }).stdout;
+    rmSync(file);
+    const cliReport = JSON.parse(out);
+    const siteReport = validateOpenCoa(doc);
+    assert.equal(cliReport.overall, siteReport.overall);
+    assert.equal(cliReport.checks[0].id, 'syntax');
+    assert.deepEqual(cliReport.checks.slice(1), siteReport.checks);
+  }
 });
 
 test('validator: malformed SHA-256 returns FAIL', () => {

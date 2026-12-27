@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { NUTRIENTS, JURISDICTIONS, REFERENCE_LINKS } from '../lib/audit-engine.mjs';
+import { NUTRIENTS, JURISDICTIONS, REFERENCE_LINKS, ANSES_NOTE } from '../lib/audit-engine.mjs';
 
 const path = '/audit/';
 const title = 'Multi-Bottle Stack Auditor — Cumulative Intake & Cost Audit | Acta Probata';
@@ -156,11 +156,44 @@ const INTERACTIONS = [
   </section>
 
   <section id="reference">
+    <h2>Jurisdiction status, primary source and population</h2>
+    <p>
+      Each column of the matrix below carries a different legal status. The table states it per jurisdiction, with the
+      primary source, its date and the population the values were set for.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Jurisdiction</th>
+            <th>Legal status</th>
+            <th>Primary source</th>
+            <th>Date</th>
+            <th>Population</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            JURISDICTIONS.map((jurisdiction) => (
+              <tr>
+                <td class="mono">{jurisdiction.code.toUpperCase()}</td>
+                <td>{jurisdiction.legal_status}</td>
+                <td><a href={jurisdiction.source_url}>{jurisdiction.source}</a></td>
+                <td class="mono">{jurisdiction.date}</td>
+                <td class="mono">{jurisdiction.population}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
     <h2>Micronutrient reference table (12 nutrients)</h2>
     <p>
       EU NRV from Regulation (EU) No 1169/2011. EFSA UL / Safe Level from the EFSA UL summary report v11 (August
-      2025). France: DGCCRF/DGAL recommendation. Germany: BfR 006/2024, non-binding recommendation. Luxembourg: August
-      2026, binding. Switzerland: VNem, binding.
+      2025), all sources, non-statutory. France: current administrative benchmark (DGCCRF/DGAL, Arrêté du 9 mai 2006
+      and Compl'Alim). Germany: BfR 006/2024, non-binding scientific recommendation. Luxembourg: binding statutory
+      maximum, August 2026. Switzerland: binding statutory maximum, VNem (SR 817.022.14).
     </p>
     <div class="table-wrap">
       <table>
@@ -192,6 +225,40 @@ const INTERACTIONS = [
         </tbody>
       </table>
     </div>
+
+    <h2>France: ANSES opinion of 31 July 2024 (saisine 2023-SA-0165)</h2>
+    <p>
+      The French administrative benchmark in force is the Arrêté du 9 mai 2006. On 31 July 2024, ANSES published a
+      consultative scientific opinion on the draft order revising that text (saisine 2023-SA-0165), recalculating
+      upper levels as the upper limit of safety minus the 95th percentile of the dietary distribution (LSS − P95,
+      INCA3), for adults. The opinion is published at
+      <a href={ANSES_NOTE.url}>anses.fr — avis 2023-SA-0165</a>.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Nutrient</th>
+            <th>Value recommended by the ANSES opinion (draft order)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            ANSES_NOTE.values.map((row) => (
+              <tr>
+                <td>{row.nutrient}</td>
+                <td class="mono">{row.value}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="note">
+      {ANSES_NOTE.caveat} The matrix below keeps the administrative benchmark in force; the values recommended by the
+      opinion appear here as a scientific reading of a draft, not as a ceiling applied by the tool, and the board
+      of this site issues no individual intake recommendation.
+    </p>
 
     <h2>Deterministic interaction screen</h2>
     <div class="table-wrap">

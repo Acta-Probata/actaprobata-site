@@ -162,6 +162,12 @@ const datasetNode = {
           <td>Serving size in grams; used for the exposure arithmetic of AP-M05.</td>
         </tr>
         <tr>
+          <td class="mono">product.daily_serving_mass_g</td>
+          <td>number</td>
+          <td>No</td>
+          <td>Daily serving mass in grams when it differs from one serving; takes precedence over <code>serving_size_g</code> in the AP-M05 exposure arithmetic.</td>
+        </tr>
+        <tr>
           <td class="mono">product.manufacture_date</td>
           <td>string, date</td>
           <td>No</td>
@@ -208,6 +214,18 @@ const datasetNode = {
           <td>string, date</td>
           <td>Yes</td>
           <td>Date of the analysis; normally on or after the manufacture date.</td>
+        </tr>
+        <tr>
+          <td class="mono">laboratory.accreditation_scope_url</td>
+          <td>string</td>
+          <td>No</td>
+          <td>Published URL of the accreditation scope on which the matrix and the method can be checked.</td>
+        </tr>
+        <tr>
+          <td class="mono">laboratory.matrix_method_in_scope</td>
+          <td>boolean</td>
+          <td>No</td>
+          <td>True when the declared matrix and method are stated inside the scope of the certificate.</td>
         </tr>
         <tr>
           <td class="mono">assays[]</td>
@@ -277,9 +295,15 @@ const datasetNode = {
         </tr>
         <tr>
           <td class="mono">contaminants.&#123;metal&#125;.value</td>
-          <td>number</td>
+          <td>number or null</td>
           <td>Yes</td>
-          <td>Measured concentration, or zero when below the LOQ.</td>
+          <td>Measured concentration; <code>null</code> when the result is left-censored (below the LOQ).</td>
+        </tr>
+        <tr>
+          <td class="mono">contaminants.&#123;metal&#125;.qualifier</td>
+          <td>enum: <code>&lt;LOQ</code>, <code>&lt;=</code>, <code>=</code>, <code>&gt;</code></td>
+          <td>No</td>
+          <td>Relation of the reported value to the true concentration; <code>&lt;LOQ</code> marks a left-censored result.</td>
         </tr>
         <tr>
           <td class="mono">contaminants.&#123;metal&#125;.unit</td>
@@ -370,16 +394,21 @@ const datasetNode = {
   </div>
 
   <h2>Validation rules</h2>
-  <p>Five deterministic rules are applied by the validator below; each returns one of three factual statuses.</p>
+  <p>Eight deterministic rules are applied by the validator below; each returns one of three factual statuses.</p>
   <ol>
     <li><strong>JSON syntax and required fields.</strong> FAIL when <code>schema_version</code>, <code>product.batch_number</code> or <code>laboratory.iso_17025_certificate_number</code> is missing.</li>
     <li><strong>Scope.</strong> WARN when <code>scope</code> is not <code>finished_product</code>; <code>raw_material</code> means the assembled lot is not covered.</li>
     <li><strong>Measured assay.</strong> WARN when no <code>assays</code> entry has <code>by_input_only: false</code> with a method.</li>
-    <li><strong>Metal LOQ.</strong> WARN when an LOQ is missing, or when <code>below_loq</code> is true with an LOQ at or above 0.5 mg/kg (ppm): that limit cannot demonstrate compliance on a high serving (AP-M05).</li>
+    <li><strong>Metal LOQ.</strong> WARN when an LOQ is missing for one of the four metals. The generic heuristic (a <code>below_loq</code> entry at or above 0.5 mg/kg) applies only when the daily serving mass is absent.</li>
+    <li><strong>Left-censored encoding.</strong> WARN when a result below the LOQ is written as numeric zero: it belongs as <code>null</code> with <code>qualifier: "&lt;LOQ"</code>, because <code>&lt; LOQ</code> does not prove zero concentration.</li>
+    <li><strong>Exposure at the LOQ.</strong> With the serving mass in grams, the validator computes the maximum non-excluded exposure E = LOQ (mg/kg) x serving (g/day) in µg/day and compares it with the AP-M05 benchmarks: 0.5 µg/day for lead (Prop 65), 5 µg/day for lead and cadmium (USP &lt;2232&gt;), 15 µg/day for total mercury and inorganic arsenic. WARN when the ceiling exceeds the most protective benchmark.</li>
+    <li><strong>Accreditation scope.</strong> WARN when <code>matrix_method_in_scope</code> is not true or <code>accreditation_scope_url</code> is absent: an ISO/IEC 17025 certificate number alone does not prove that the matrix and the method fall inside the accreditation scope of the laboratory.</li>
     <li><strong>SHA-256 format.</strong> FAIL when <code>source_integrity.pdf_sha256</code> is provided and is not 64 hexadecimal characters.</li>
   </ol>
   <p class="note">
     A WARN or a FAIL describes the document, not a product outcome. Statuses are defined in the <a href="/charter/">Charter</a>.
+    The exposure arithmetic is the one defined by <a href="/specs/ap-m05/">AP-M05</a>: the LOQ, multiplied by the daily
+    serving, bounds the true concentration without assuming a zero result.
   </p>
 
   <section id="validator">
