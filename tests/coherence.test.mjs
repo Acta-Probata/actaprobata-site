@@ -11,6 +11,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { validateOpenCoaText } from '../src/lib/opencoa-validate.mjs';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -262,4 +263,26 @@ test('coherence: the correction log carries v1.1.3 and the desk review statement
   const text = log.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
   assert.ok(text.includes('external adversarial desk review'));
   assert.ok(text.includes('being constituted'), 'the review committee status must be stated');
+});
+
+test('coherence: the OpenCOA validation-rules list has exactly the number of rules the validator executes and the API documents', () => {
+  const html = readFileSync(join(DIST, 'standards/opencoa/index.html'), 'utf8');
+  const heading = html.indexOf('Validation rules');
+  assert.ok(heading > 0, 'the Validation rules section is missing');
+  const listStart = html.indexOf('<ol>', heading);
+  const listEnd = html.indexOf('</ol>', listStart);
+  assert.ok(listStart > 0 && listEnd > listStart, 'the Validation rules list is missing');
+  const listHtml = html.slice(listStart, listEnd);
+  const items = listHtml.split('<li>').slice(1);
+  const itemCount = items.length;
+  const ids = items.map((chunk) => (/<code>([a-z0-9]+)<\/code>/.exec(chunk) ?? [])[1]);
+  const example = readJson('public/schemas/opencoa-v1.0.example.json');
+  const executed = validateOpenCoaText(JSON.stringify(example)).checks.map((check) => check.id);
+  const api = readJson('public/api/v1/standards/opencoa.json');
+  assert.equal(itemCount, 9, 'the page must list nine rules');
+  assert.equal(executed.length, 9, 'the validator must execute nine rules');
+  assert.equal(api.validation_rule_count, 9);
+  assert.equal(api.validation_rules.length, 9);
+  assert.deepEqual(ids, executed, 'the page list must name the rules in the order the validator runs them');
+  assert.deepEqual(api.validation_rules.map((rule) => rule.id), executed);
 });

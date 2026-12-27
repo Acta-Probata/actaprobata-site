@@ -1259,9 +1259,9 @@ export const OPENCOA_STANDARD = {
     },
     {
       id: 'required',
-      label: 'Required fields present',
+      label: 'Required fields present and ISO dates parseable',
       status_on_failure: 'FAIL',
-      description: 'schema_version, product.batch_number and laboratory.iso_17025_certificate_number are mandatory.',
+      description: 'schema_version, product.batch_number and laboratory.iso_17025_certificate_number are mandatory; a declared date (issued_at, product.manufacture_date, product.expiry_date, laboratory.analysis_date) must be a valid ISO 8601 calendar date.',
     },
     {
       id: 'scope',

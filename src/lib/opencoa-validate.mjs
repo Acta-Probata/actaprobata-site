@@ -30,6 +30,28 @@ function isPlainObject(value) {
   return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
 
+/** True only for a real calendar date in ISO 8601 form (YYYY-MM-DD), optionally with time and zone. */
+export function isIsoDate(value, { withTime = false } = {}) {
+  if (typeof value !== 'string') return false;
+  const pattern = withTime
+    ? /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(:(\d{2})(\.\d+)?)?(Z|[+-]\d{2}:\d{2})?$/
+    : /^(\d{4})-(\d{2})-(\d{2})$/;
+  const match = pattern.exec(value.trim());
+  if (!match) return false;
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const date = new Date(Date.UTC(year, month - 1, day));
+  if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) return false;
+  if (withTime) {
+    const hours = Number(match[4]);
+    const minutes = Number(match[5]);
+    const seconds = match[7] === undefined ? 0 : Number(match[7]);
+    if (hours > 23 || minutes > 59 || seconds > 60) return false;
+  }
+  return true;
+}
+
 function summarize(checks) {
   let overall = 'PASS';
   for (const check of checks) {
@@ -110,13 +132,29 @@ export function validateOpenCoa(data) {
   ) {
     missing.push('laboratory.iso_17025_certificate_number');
   }
+  const dateIssues = [];
+  const dateFields = [
+    ['issued_at', data.issued_at, true],
+    ['product.manufacture_date', product.manufacture_date, false],
+    ['product.expiry_date', product.expiry_date, false],
+    ['laboratory.analysis_date', laboratory.analysis_date, false],
+  ];
+  for (const [field, value, withTime] of dateFields) {
+    if (value === undefined || value === null || value === '') continue;
+    if (!isIsoDate(value, { withTime })) {
+      dateIssues.push(`${field} = ${JSON.stringify(value)} is not a valid ISO 8601 ${withTime ? 'date-time' : 'date'} (or names an impossible calendar day).`);
+    }
+  }
+  const requiredProblems = [];
+  if (missing.length > 0) requiredProblems.push(`Missing required field(s): ${missing.join(', ')}.`);
+  if (dateIssues.length > 0) requiredProblems.push(dateIssues.join(' '));
   push(
     'required',
-    'Required fields present',
-    missing.length > 0 ? 'FAIL' : 'PASS',
-    missing.length > 0
-      ? `Missing required field(s): ${missing.join(', ')}.`
-      : 'schema_version, product.batch_number and laboratory.iso_17025_certificate_number are present.',
+    'Required fields present and ISO dates parseable',
+    requiredProblems.length > 0 ? 'FAIL' : 'PASS',
+    requiredProblems.length > 0
+      ? requiredProblems.join(' ')
+      : 'schema_version, product.batch_number and laboratory.iso_17025_certificate_number are present; the declared dates are valid ISO 8601 calendar dates.',
   );
 
   // 2. Scope.
@@ -175,8 +213,10 @@ export function validateOpenCoa(data) {
       loqIssues.push(`${metal}: not declared`);
       continue;
     }
-    if (typeof entry.loq !== 'number' || !(entry.loq > 0)) {
+    if (typeof entry.loq !== 'number' || !Number.isFinite(entry.loq) || entry.loq === 0) {
       loqIssues.push(`${metal}: loq missing`);
+    } else if (entry.loq < 0) {
+      loqIssues.push(`${metal}: loq ${entry.loq} is negative and cannot bound a result`);
     }
   }
   if (servingMassG === null) {
@@ -222,6 +262,15 @@ export function validateOpenCoa(data) {
     if (!below && (entry.value === null || entry.value === undefined)) {
       censoredIssues.push(`${metal}: value is null while below_loq is not true; a null value is a censored result.`);
     }
+    if (typeof entry.value === 'number' && !Number.isFinite(entry.value)) {
+      censoredIssues.push(`${metal}: value ${entry.value} is not a finite number.`);
+    } else if (typeof entry.value === 'number' && entry.value < 0) {
+      censoredIssues.push(`${metal}: value ${entry.value} is negative; a concentration cannot be below zero.`);
+    }
+    if (below && typeof entry.value === 'number' && entry.value > 0 && entry.qualifier !== '<LOQ') {
+      // a positive numeric value alongside below_loq true is contradictory
+      censoredIssues.push(`${metal}: below_loq is true while a positive value (${entry.value}) is printed; declare either a censored null or a quantified result.`);
+    }
   }
   push(
     'censored',
@@ -233,12 +282,18 @@ export function validateOpenCoa(data) {
   );
 
   // 6. Maximum non-excluded daily exposure E = LOQ x serving against the AP-M05 benchmarks.
+  const rawServingValues = [product.daily_serving_mass_g, product.serving_size_g].filter(
+    (value) => value !== undefined && value !== null,
+  );
+  const invalidServing = rawServingValues.find((value) => typeof value !== 'number' || !Number.isFinite(value) || value <= 0);
   if (servingMassG === null) {
     push(
       'exposure',
       'Daily exposure at the LOQ against the AP-M05 benchmarks',
       'WARN',
-      'Daily serving mass absent: E = LOQ x serving cannot be computed; the generic LOQ >= 0.5 mg/kg heuristic is applied instead (see the loq rule).',
+      invalidServing !== undefined
+        ? `Declared daily serving mass ${JSON.stringify(invalidServing)} is not a positive number and is rejected; E = LOQ x serving is not computed and the generic LOQ >= 0.5 mg/kg heuristic is applied instead (see the loq rule).`
+        : 'Daily serving mass absent: E = LOQ x serving cannot be computed; the generic LOQ >= 0.5 mg/kg heuristic is applied instead (see the loq rule).',
     );
   } else {
     const parts = [];

@@ -7,7 +7,11 @@
  * Statuses: PASS, INFO, WARN. Screening model only: it never replaces real-time ICH Q1A(R2) testing.
  */
 
-export const STATUS_ORDER = { PASS: 0, INFO: 1, WARN: 2 };
+export const STATUS_ORDER = { INVALID: 0, PASS: 1, INFO: 2, WARN: 3 };
+export const ABSOLUTE_ZERO_C = -273.15;
+
+const validationError = (code, message) => ({ code, message });
+const invalidResult = (errors, extra = {}) => ({ status: 'INVALID', validationErrors: errors, ...extra });
 
 export const GAS_CONSTANT = 8.3144626;
 export const DEFAULT_EA_KJ = 83.14;
@@ -87,8 +91,18 @@ function saturationPressure(temperatureC) {
  * (38 °C / 90% RH). Membrane permeation is driven by the partial pressure difference.
  */
 export function humidityScalingFactor({ temperatureC = 25, rhPercent = 60 } = {}) {
+  const errors = [];
+  const temperature = Number(temperatureC);
+  const humidity = Number(rhPercent);
+  if (!Number.isFinite(temperature) || temperature <= ABSOLUTE_ZERO_C) {
+    errors.push(validationError('INVALID_TEMPERATURE', `temperatureC = ${temperatureC} is at or below absolute zero and cannot be scaled.`));
+  }
+  if (!Number.isFinite(humidity) || humidity < 0 || humidity > 100) {
+    errors.push(validationError('INVALID_RH', `rhPercent = ${rhPercent} is outside the physical range 0 to 100.`));
+  }
+  if (errors.length > 0) return invalidResult(errors);
   const reference = saturationPressure(REFERENCE_CONDITION.temperatureC) * (REFERENCE_CONDITION.rhPercent / 100);
-  const condition = saturationPressure(temperatureC) * (Number(rhPercent) / 100);
+  const condition = saturationPressure(temperature) * (humidity / 100);
   return round(condition / reference, 4);
 }
 
@@ -101,12 +115,31 @@ export function screenPackaging(input = {}) {
   const desiccant = DESICCANT_BY_ID[input.desiccantId ?? 'sieve-4a'] ?? DESICCANTS[0];
   const condition = ICH_CONDITIONS.find((item) => item.id === input.conditionId) ?? ICH_CONDITIONS[0];
 
-  const wvtr = Number.isFinite(Number(input.wvtr)) ? Number(input.wvtr) : material?.wvtr ?? 0.01;
-  const areaM2 = Number.isFinite(Number(input.areaM2)) ? Number(input.areaM2) : material?.areaM2 ?? 0.025;
-  const months = Number.isFinite(Number(input.months)) ? Number(input.months) : 24;
-  const desiccantMassG = Number.isFinite(Number(input.desiccantMassG)) ? Number(input.desiccantMassG) : 2;
+  const pick = (value, fallback) => (value === undefined || value === null || value === '' ? fallback : Number(value));
+  const wvtr = pick(input.wvtr, material?.wvtr ?? 0.01);
+  const areaM2 = pick(input.areaM2, material?.areaM2 ?? 0.025);
+  const months = pick(input.months, 24);
+  const desiccantMassG = pick(input.desiccantMassG, 2);
 
+  const errors = [];
+  if (!Number.isFinite(wvtr) || wvtr < 0) {
+    errors.push(validationError('INVALID_WVTR', `wvtr = ${input.wvtr} must be a finite value of 0 or more (g/m2/day).`));
+  }
+  if (!Number.isFinite(areaM2) || areaM2 <= 0) {
+    errors.push(validationError('INVALID_AREA', `areaM2 = ${input.areaM2} must be strictly greater than 0.`));
+  }
+  if (!Number.isFinite(months) || months <= 0) {
+    errors.push(validationError('INVALID_MONTHS', `months = ${input.months} must be strictly greater than 0.`));
+  }
+  if (!Number.isFinite(desiccantMassG) || desiccantMassG < 0) {
+    errors.push(validationError('INVALID_DESICCANT_MASS', `desiccantMassG = ${input.desiccantMassG} cannot be negative.`));
+  }
   const scalingFactor = condition.scalingFactor ?? humidityScalingFactor(condition);
+  if (scalingFactor && typeof scalingFactor === 'object') {
+    errors.push(...(scalingFactor.validationErrors ?? []));
+  }
+  if (errors.length > 0) return invalidResult(errors, { materialId: material?.id ?? 'custom' });
+
   const dailyMg = wvtr * areaM2 * 1000 * scalingFactor;
   const shelfDays = months * DAYS_PER_MONTH;
   const totalIngressMg = dailyMg * shelfDays;
@@ -159,24 +192,62 @@ export function screenPackaging(input = {}) {
  * AF = exp[ (Ea / R) x (1 / T_ref - 1 / T_exp) ], temperatures in kelvin.
  */
 export function arrheniusFactor({ eaKJ = DEFAULT_EA_KJ, temperatureRefC = 25, temperatureExpC = 40 } = {}) {
-  const ea = Number(eaKJ) * 1000;
-  const tRefK = Number(temperatureRefC) + 273.15;
-  const tExpK = Number(temperatureExpC) + 273.15;
+  const errors = [];
+  const eaValue = Number(eaKJ);
+  const refC = Number(temperatureRefC);
+  const expC = Number(temperatureExpC);
+  if (!Number.isFinite(eaValue) || eaValue <= 0) {
+    errors.push(validationError('INVALID_EA', `eaKJ = ${eaKJ} must be a finite activation energy above 0 kJ/mol.`));
+  }
+  if (!Number.isFinite(refC) || refC <= ABSOLUTE_ZERO_C) {
+    errors.push(validationError('INVALID_TEMPERATURE', `temperatureRefC = ${temperatureRefC} is at or below absolute zero (${ABSOLUTE_ZERO_C} °C).`));
+  }
+  if (!Number.isFinite(expC) || expC <= ABSOLUTE_ZERO_C) {
+    errors.push(validationError('INVALID_TEMPERATURE', `temperatureExpC = ${temperatureExpC} is at or below absolute zero (${ABSOLUTE_ZERO_C} °C).`));
+  }
+  if (errors.length > 0) return invalidResult(errors, { factor: null, q10: null });
+
+  const ea = eaValue * 1000;
+  const tRefK = refC - ABSOLUTE_ZERO_C;
+  const tExpK = expC - ABSOLUTE_ZERO_C;
   const exponent = (ea / GAS_CONSTANT) * (1 / tRefK - 1 / tExpK);
   const factor = Math.exp(exponent);
   const q10 = Math.exp((ea / GAS_CONSTANT) * (1 / tRefK - 1 / (tRefK + 10)));
+  if (!Number.isFinite(factor) || !Number.isFinite(q10)) {
+    return invalidResult([validationError('INVALID_RESULT', 'The Arrhenius factor is not a finite number for these inputs.')], { factor: null, q10: null });
+  }
   return { factor: round(factor, 3), q10: round(q10, 2) };
 }
 
 export function screenThermal(input = {}) {
-  const eaKJ = Number.isFinite(Number(input.eaKJ)) ? Number(input.eaKJ) : DEFAULT_EA_KJ;
-  const temperatureRefC = Number.isFinite(Number(input.temperatureRefC)) ? Number(input.temperatureRefC) : 25;
-  const temperatureExpC = Number.isFinite(Number(input.temperatureExpC)) ? Number(input.temperatureExpC) : 40;
-  const exposureDays = Number.isFinite(Number(input.exposureDays)) ? Number(input.exposureDays) : 60;
+  // A key that is absent takes the default; a key that is present must be a finite number.
+  const pick = (value, fallback) => (value === undefined || value === null || value === '' ? fallback : Number(value));
+  const eaKJ = pick(input.eaKJ, DEFAULT_EA_KJ);
+  const temperatureRefC = pick(input.temperatureRefC, 25);
+  const temperatureExpC = pick(input.temperatureExpC, 40);
+  const exposureDays = pick(input.exposureDays, 60);
   const zeroOverage = Boolean(input.zeroOverage);
 
-  const { factor, q10 } = arrheniusFactor({ eaKJ, temperatureRefC, temperatureExpC });
+  const errors = [];
+  if (!Number.isFinite(eaKJ) || eaKJ <= 0) errors.push(validationError('INVALID_EA', `eaKJ = ${input.eaKJ} must be a finite activation energy above 0 kJ/mol.`));
+  if (!Number.isFinite(temperatureRefC) || temperatureRefC <= ABSOLUTE_ZERO_C) {
+    errors.push(validationError('INVALID_TEMPERATURE', `temperatureRefC = ${input.temperatureRefC} is at or below absolute zero.`));
+  }
+  if (!Number.isFinite(temperatureExpC) || temperatureExpC <= ABSOLUTE_ZERO_C) {
+    errors.push(validationError('INVALID_TEMPERATURE', `temperatureExpC = ${input.temperatureExpC} is at or below absolute zero.`));
+  }
+  if (!Number.isFinite(exposureDays) || exposureDays < 0) {
+    errors.push(validationError('INVALID_EXPOSURE_DAYS', `exposureDays = ${input.exposureDays} cannot be negative.`));
+  }
+  if (errors.length > 0) return invalidResult(errors, { eaKJ, temperatureRefC, temperatureExpC, exposureDays, factor: null, q10: null });
+
+  const arrhenius = arrheniusFactor({ eaKJ, temperatureRefC, temperatureExpC });
+  if (arrhenius.status === 'INVALID') return invalidResult(arrhenius.validationErrors, { eaKJ, temperatureRefC, temperatureExpC, exposureDays, factor: null, q10: null });
+  const { factor, q10 } = arrhenius;
   const equivalentDays = exposureDays * factor;
+  if (!Number.isFinite(equivalentDays)) {
+    return invalidResult([validationError('INVALID_RESULT', 'Equivalent days are not a finite number for these inputs.')], { eaKJ, temperatureRefC, temperatureExpC, exposureDays, factor, q10: null });
+  }
 
   let status = 'PASS';
   let reading = '';
@@ -254,7 +325,13 @@ export const DEMO_PRESETS = [
 
 export function toStabilityMarkdown(report) {
   const lines = ['# Acta Probata — stability screening report', ''];
-  if (report.packaging) {
+  if (report.packaging && report.packaging.status === 'INVALID') {
+    lines.push('## Moisture ingress and desiccant saturation (AP-M28, AP-M31)');
+    lines.push('');
+    lines.push('- Status: INVALID — input rejected, no figure computed.');
+    for (const error of report.packaging.validationErrors ?? []) lines.push(`  - ${error.code}: ${error.message}`);
+    lines.push('');
+  } else if (report.packaging) {
     const p = report.packaging;
     lines.push('## Moisture ingress and desiccant saturation (AP-M28, AP-M31)');
     lines.push('');
@@ -266,7 +343,13 @@ export function toStabilityMarkdown(report) {
     lines.push(`- Status: ${p.status} — ${p.reading}`);
     lines.push('');
   }
-  if (report.thermal) {
+  if (report.thermal && report.thermal.status === 'INVALID') {
+    lines.push('## Arrhenius thermal acceleration (AP-M31, AP-M32)');
+    lines.push('');
+    lines.push('- Status: INVALID — input rejected, no figure computed.');
+    for (const error of report.thermal.validationErrors ?? []) lines.push(`  - ${error.code}: ${error.message}`);
+    lines.push('');
+  } else if (report.thermal) {
     const t = report.thermal;
     lines.push('## Arrhenius thermal acceleration (AP-M31, AP-M32)');
     lines.push('');

@@ -26,6 +26,21 @@ const webPageNode = {
 
 const ENTRIES = [
   {
+    version: 'v1.1.4',
+    date: '2026-12-27',
+    scope: 'White-box hardening: strict input validation in the four browsers engines, OpenCOA bounds and rule count aligned',
+    review:
+      'Corrections raised by the same external adversarial desk review (white-box pass). No named independent scientific review committee has reviewed this entry; the committee (named reviewers, ORCID identifiers) is being constituted.',
+    changes: [
+      'Scanner: a decimal comma is never read as a thousands separator (1,5 mg stays 1.5 mg, 0,500 mg stays 0.5 mg, 1,500 mg is 1500 mg); a standardised extract computes the marker dose (Green tea extract 1000 mg at 20% EGCG = 200 mg, no longer compared as 1000 mg of EGCG), and an extract declared without percentage or marker dose raises an explicit INFO instead of being read as pure EGCG.',
+      'Stack audit: a missing or unknown unit is rejected (MISSING_UNIT, UNKNOWN_UNIT) and never read as mg by default; negative or non-finite doses are rejected (NEGATIVE_DOSE, INVALID_DOSE); an explicit dose of 0 with a valid unit is accepted and stays distinct from a missing value; a malformed payload returns status INVALID with structured validationErrors instead of throwing.',
+      'Stability screening: physically impossible inputs are rejected as INVALID with explicit codes (months, WVTR, area, desiccant mass, relative humidity outside 0-100, temperature at or below absolute zero, activation energy at or below zero, negative exposure days, non-finite values); no PASS, Infinity or NaN is produced, and the errors are listed in the interface and the Markdown export.',
+      'Evidence check: a reported sample size of n = 0 is displayed in the Markdown report and raises a WARN; the UK and US spellings of randomised are both recognised, and a randomised trial without an explicit human population or placebo arm carries an INFO asking for the complete protocol.',
+      'OpenCOA validator: the nine executed rules are listed one to nine on the standards page, in the API and on this log; bounds added for a negative LOQ, a non-positive serving mass, a negative concentration, impossible dates such as 2026-02-30, a non-object payload, and a value of 0 declared with a <LOQ qualifier; the same bounds are applied to the standalone validator so both stay in parity.',
+    ],
+    sources: ['AP-M01, AP-M02, AP-M03, AP-M05, AP-M35', 'OpenCOA v1.0.1 validator', 'ISO 8601 date format'],
+  },
+  {
     version: 'v1.1.3',
     date: '2026-12-27',
     scope: 'Closure of five review findings (P0, P1, P2)',
@@ -137,10 +152,10 @@ const ENTRIES = [
   <section id="log">
     <h2>Chronological log</h2>
     <p>
-      Six entries at this date: the initial publication, the patch that followed an external adversarial desk review,
-      the closure of the taxonomy with six pillars and 42 specifications, the reliability patch that followed the live
-      control, the France patch that separated the three French texts, and the closure of five further review
-      findings.
+      Seven entries at this date: the initial publication, the patch that followed an external adversarial desk
+      review, the closure of the taxonomy with six pillars and 42 specifications, the reliability patch that followed
+      the live control, the France patch that separated the three French texts, the closure of five further review
+      findings, and the white-box hardening of the four engines.
     </p>
     <div class="table-wrap">
       <table>

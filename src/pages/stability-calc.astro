@@ -349,7 +349,13 @@ Q10 (local) = exp[ (Ea / R) x (1 / T_ref - 1 / (T_ref + 10 K)) ]</code></pre>
   const readingEl = el('calc-reading');
 
   const badgeClass = (status) =>
-    status === 'PASS' ? 'badge badge-pass' : status === 'WARN' ? 'badge badge-warn' : 'badge badge-neutral';
+    status === 'PASS'
+      ? 'badge badge-pass'
+      : status === 'WARN'
+        ? 'badge badge-warn'
+        : status === 'INVALID'
+          ? 'badge badge-fail'
+          : 'badge badge-neutral';
 
   let report = { packaging: null, thermal: null };
 
@@ -384,7 +390,11 @@ Q10 (local) = exp[ (Ea / R) x (1 / T_ref - 1 / (T_ref + 10 K)) ]</code></pre>
     summaryEl.textContent = `Screening: ${parts.join(' · ') || 'none'}`;
 
     const readings = [];
-    if (report.packaging) {
+    if (report.packaging && report.packaging.status === 'INVALID') {
+      const p = report.packaging;
+      for (const error of p.validationErrors ?? []) addRow('Moisture', `Input rejected (${error.code})`, error.message, 'INVALID');
+      readings.push('Moisture: input rejected, no figure computed.');
+    } else if (report.packaging) {
       const p = report.packaging;
       addRow('Moisture', 'Daily ingress (mg/day)', String(p.dailyMg), p.status);
       addRow('Moisture', `Cumulative over ${p.months} months (mg)`, String(p.totalIngressMg), p.status);
@@ -398,7 +408,11 @@ Q10 (local) = exp[ (Ea / R) x (1 / T_ref - 1 / (T_ref + 10 K)) ]</code></pre>
       addRow('Moisture', 'Scaling factor applied', String(p.scalingFactor), p.status);
       readings.push(`Moisture: ${p.reading}`);
     }
-    if (report.thermal) {
+    if (report.thermal && report.thermal.status === 'INVALID') {
+      const t = report.thermal;
+      for (const error of t.validationErrors ?? []) addRow('Thermal', `Input rejected (${error.code})`, error.message, 'INVALID');
+      readings.push('Thermal: input rejected, no figure computed.');
+    } else if (report.thermal) {
       const t = report.thermal;
       addRow('Thermal', `Acceleration factor ${t.temperatureRefC} °C to ${t.temperatureExpC} °C`, `${t.factor}x`, t.status);
       addRow('Thermal', 'Local Q10', String(t.q10), t.status);

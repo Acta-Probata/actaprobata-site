@@ -342,10 +342,26 @@ export function calcStoichiometry(saltId, compoundMg, elementalMg) {
 // Text parsing helpers
 // ---------------------------------------------------------------------------
 
-const MASS_RE = /(\d[\d,]*(?:\.\d+)?)\s*(mg|mcg|µg|μg|ug|\bg\b|iu)\b/gi;
+// Quantity token: a run of digits with optional separators, always ending on a digit.
+const NUM = String.raw`(?:\d[\d.,]*\d|\d)`;
+const MASS_RE = new RegExp(`(${NUM})\\s*(mg|mcg|µg|μg|ug|\\bg\\b|iu)\\b`, 'gi');
 
-function toNumber(value) {
-  return Number.parseFloat(value.replace(/,/g, ''));
+/**
+ * Parse a printed quantity without ever turning a European decimal comma (1,5 mg; 0,500 mg)
+ * into a US thousands grouping (15 mg; 500 mg), nor the reverse.
+ *   - leading "0," or "0."            -> decimal (0,500 -> 0.500)
+ *   - exact US grouping 1,000 / 1,500 -> thousands (1500)
+ *   - full European 1.000,5           -> decimal (1000.5)
+ *   - comma with 1 or 2 digits (1,5; 37,5; 12,50) -> decimal (1.5; 37.5; 12.5)
+ */
+export function toNumber(value) {
+  const text = String(value ?? '').trim();
+  if (!text) return Number.NaN;
+  if (/^0[.,]\d+$/.test(text)) return Number.parseFloat(text.replace(',', '.'));
+  if (/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(text)) return Number.parseFloat(text.replace(/,/g, ''));
+  if (/^\d{1,3}(\.\d{3})+,\d+$/.test(text)) return Number.parseFloat(text.replace(/\./g, '').replace(',', '.'));
+  if (/^\d+,\d{1,2}$/.test(text)) return Number.parseFloat(text.replace(',', '.'));
+  return Number.parseFloat(text.replace(/,/g, '.'));
 }
 
 function toMg(value, unit) {
@@ -744,6 +760,7 @@ const NOVEL_RULES = [
     match: /ergothioneine/i,
     kind: 'novel',
     limitMg: 30,
+    marker: 'ergothioneine',
     info: 'L-ergothioneine within the 30 mg/day ceiling for adults (20 mg/day for children above 3 years) under (EU) 2017/1281 and (EU) 2018/462; synthetic specification only.',
     over: 'L-ergothioneine above 30 mg/day for adults (20 mg/day for children above 3 years) under (EU) 2017/1281 and (EU) 2018/462; synthetic specification only.',
     extraWarn: /fermented|mushroom[- ]derived/i,
@@ -755,6 +772,7 @@ const NOVEL_RULES = [
     match: /astaxanthin/i,
     kind: 'novel',
     limitMg: 8,
+    marker: 'astaxanthin',
     info: 'Astaxanthin (Haematococcus pluvialis) within the 8 mg/day ceiling for people above 14 years under (EU) 2023/1581 and (EU) 2024/1026; the anti-cumulation warning statement is mandatory.',
     over: 'Astaxanthin above the 8 mg/day ceiling for people above 14 years under (EU) 2023/1581 and (EU) 2024/1026; the anti-cumulation warning statement is mandatory.',
   },
@@ -771,6 +789,7 @@ const NOVEL_RULES = [
     match: /resveratrol/i,
     kind: 'novel',
     limitMg: 150,
+    marker: 'resveratrol',
     info: 'Trans-resveratrol within the 150 mg/day ceiling for adults (purity >= 98%; medical supervision statement for people taking medicines).',
     over: 'Trans-resveratrol above the 150 mg/day ceiling for adults (purity >= 98%; medical supervision statement for people taking medicines).',
   },
@@ -788,6 +807,7 @@ const NOVEL_RULES = [
     match: /spermidine/i,
     kind: 'novel',
     limitMg: 6,
+    marker: 'spermidine',
     info: 'Spermidine (wheat germ extract) within the 6 mg/day spermidine-equivalent ceiling.',
     over: 'Spermidine (wheat germ extract) above the 6 mg/day spermidine-equivalent ceiling.',
   },
@@ -829,9 +849,11 @@ const NOVEL_RULES = [
     kind: 'annex3',
     limitMg: 800,
     atOrAboveWarn: true,
+    marker: 'egcg',
+    unverifiedExtractText:
+      'Extract mass declared without % EGCG disclosure — cannot verify daily EGCG against the 800 mg/day (EU) 2022/2340 limit.',
     info: 'Restricted under (EU) 2022/2340 (Annex III Part B): daily EGCG must remain below 800 mg/day with mandatory fasting, pregnancy, and age warnings.',
     over: 'Green tea EGCG at or above 800 mg/day: restricted under (EU) 2022/2340 (Annex III Part B) — daily EGCG must remain below 800 mg/day with mandatory fasting, pregnancy, and age warnings.',
-    amountPattern: /egcg[^0-9]{0,24}(\d[\d,]*(?:\.\d+)?)\s*(mg|mcg|µg|μg|ug|g)\b/i,
   },
   {
     id: 'berberine',
@@ -856,15 +878,57 @@ const NOVEL_RULES = [
   },
 ];
 
-function lineAmountMg(line, rule) {
+function markerAdjacentMg(line, marker) {
+  if (!marker) return null;
+  const forward = new RegExp(`(?:${marker})[^0-9]{0,24}(${NUM})\\s*(mg|mcg|µg|μg|ug|g)\\b`, 'i');
+  const matchForward = line.match(forward);
+  if (matchForward) return toMg(matchForward[1], matchForward[2]);
+  const backward = new RegExp(`(${NUM})\\s*(mg|mcg|µg|μg|ug|g)\\b\\s*(?:of\\s+)?(?:pure\\s+)?(?:${marker})`, 'i');
+  const matchBackward = line.match(backward);
+  if (matchBackward) return toMg(matchBackward[1], matchBackward[2]);
+  return null;
+}
+
+function percentNear(line, marker) {
+  if (!marker) return null;
+  const pattern = /(\d{1,3}(?:[.,]\d+)?)\s*%/g;
+  const candidates = [];
+  const markerRe = new RegExp(marker, 'i');
+  for (const match of line.matchAll(pattern)) {
+    const percent = toNumber(match[1]);
+    if (!Number.isFinite(percent) || percent <= 0 || percent > 100) continue;
+    const tail = line.slice(match.index + match[0].length, match.index + match[0].length + 40);
+    const head = line.slice(Math.max(0, match.index - 40), match.index);
+    candidates.push({ percent, near: markerRe.test(tail) || markerRe.test(head) });
+  }
+  if (candidates.length === 0) return null;
+  const attached = candidates.find((candidate) => candidate.near);
+  if (attached) return attached.percent;
+  return candidates.length === 1 ? candidates[0].percent : null;
+}
+
+/**
+ * Amount compared with a limit. Returns { mg, basis }:
+ *   marker            explicit marker dose printed on the line (e.g. "EGCG 900 mg")
+ *   percent           extract mass x standardisation percentage (1000 mg at 20% -> 200 mg)
+ *   extract           raw extract mass, when the rule accepts the printed substance amount
+ *   extract_unverified extract mass with no percentage and no marker dose: the rule cannot be checked
+ *   none              no quantity printed
+ */
+function lineAmount(line, rule) {
   if (rule.amountPattern) {
     const match = line.match(rule.amountPattern);
-    if (match) return toMg(match[1], match[2]);
+    if (match) return { mg: toMg(match[1], match[2]), basis: 'marker' };
   }
-  const tokens = extractTokens(line);
-  if (tokens.length === 0) return null;
-  const mass = tokens.find((token) => token.mg !== null);
-  return mass ? mass.mg : null;
+  const explicit = markerAdjacentMg(line, rule.marker);
+  if (explicit !== null) return { mg: explicit, basis: 'marker' };
+  const tokens = extractTokens(line).filter((token) => token.mg !== null);
+  if (tokens.length === 0) return { mg: null, basis: 'none' };
+  const extract = tokens[0].mg;
+  const percent = percentNear(line, rule.marker);
+  if (percent !== null) return { mg: extract * (percent / 100), basis: 'percent', extractMg: extract, percent };
+  if (rule.unverifiedExtractText) return { mg: null, basis: 'extract_unverified' };
+  return { mg: extract, basis: 'extract' };
 }
 
 function engineRegulatory(lines) {
@@ -876,7 +940,8 @@ function engineRegulatory(lines) {
       if (!rule.match.test(line)) continue;
       if (rule.exclude && rule.exclude.test(line)) continue;
 
-      const amount = lineAmountMg(line, rule);
+      const amountResult = lineAmount(line, rule);
+      const amount = amountResult.mg;
       let pushed = false;
 
       if (rule.kind === 'novel') novelFoodDetected = true;
@@ -890,7 +955,13 @@ function engineRegulatory(lines) {
         pushed = true;
       }
       if (rule.limitMg !== undefined) {
-        if (amount === null) {
+        if (amountResult.basis === 'extract_unverified') {
+          findings.push({
+            status: 'INFO',
+            spec: rule.kind === 'novel' ? 'AP-M33' : 'AP-M36',
+            text: rule.unverifiedExtractText,
+          });
+        } else if (amount === null) {
           findings.push({
             status: 'INFO',
             spec: rule.kind === 'novel' ? 'AP-M33' : 'AP-M36',
@@ -898,10 +969,14 @@ function engineRegulatory(lines) {
           });
         } else {
           const over = rule.atOrAboveWarn ? amount >= rule.limitMg : amount > rule.limitMg;
+          const basisNote =
+            amountResult.basis === 'percent'
+              ? ` Computed marker dose: ${Number(amount.toFixed(2))} mg/day (${amountResult.extractMg} mg extract at ${amountResult.percent}% standardisation).`
+              : '';
           findings.push({
             status: over ? 'WARN' : 'INFO',
             spec: rule.kind === 'novel' ? 'AP-M33' : 'AP-M36',
-            text: over ? rule.over : rule.info,
+            text: (over ? rule.over : rule.info) + basisNote,
           });
           if (rule.extraWarn && rule.extraWarn.test(line)) {
             findings.push({ status: 'WARN', spec: 'AP-M33', text: rule.extraWarnText });

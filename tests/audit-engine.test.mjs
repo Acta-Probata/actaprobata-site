@@ -34,9 +34,17 @@ test('conversion: 200 mcg of a mg nutrient equals 0.2 mg and mg -> µg multiplie
 });
 
 test('conversion: invalid inputs and unsupported IU analytes return null', () => {
-  assert.equal(toCanonical(nutrient('zinc'), 0, 'mg'), null);
+  assert.equal(toCanonical(nutrient('zinc'), -1, 'mg'), null);
+  assert.equal(toCanonical(nutrient('zinc'), Number.NaN, 'mg'), null);
+  assert.equal(toCanonical(nutrient('zinc'), 10, ''), null);
   assert.equal(toCanonical(nutrient('vitamin-c'), 100, 'IU'), null);
   assert.equal(toCanonical(nutrient('zinc'), 10, 'gummy'), null);
+});
+
+test('conversion: an explicit dose of 0 with a valid unit returns 0, not null', () => {
+  assert.equal(toCanonical(nutrient('zinc'), 0, 'mg'), 0);
+  assert.equal(toCanonical(nutrient('vitamin-d'), 0, 'IU'), 0);
+  assert.equal(toCanonical(nutrient('vitamin-c'), 0, 'mcg'), 0);
 });
 
 test('nutrient lookup maps ingredient names to the twelve reference nutrients', () => {

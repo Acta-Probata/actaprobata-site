@@ -113,6 +113,7 @@ const INTERACTIONS = [
     <div id="audit-report" hidden>
       <h3>Report</h3>
       <p id="audit-summary" class="mono small"></p>
+      <p id="audit-validation" class="note" role="alert" hidden></p>
 
       <h4>Silent Duplicate Detector</h4>
       <div class="table-wrap">
@@ -425,6 +426,10 @@ const INTERACTIONS = [
   function makeUnitSelect(value) {
     const select = document.createElement('select');
     select.id = nextId('u');
+    const placeholder = document.createElement('option');
+    placeholder.value = '';
+    placeholder.textContent = 'Unit';
+    select.append(placeholder);
     for (const unit of UNIT_OPTIONS) {
       const option = document.createElement('option');
       option.value = unit;
@@ -535,10 +540,11 @@ const INTERACTIONS = [
       const ingredients = [];
       for (const row of card.querySelectorAll('[data-role="ingredient"]')) {
         const fields = row.querySelectorAll('input');
-        const unit = row.querySelector('select')?.value ?? 'mg';
+        const unit = row.querySelector('select')?.value ?? '';
         const ingredientName = fields[0]?.value?.trim() ?? '';
-        const dose = Number(fields[1]?.value) || 0;
-        if (ingredientName && dose > 0) ingredients.push({ name: ingredientName, dose, unit });
+        const doseText = fields[1]?.value?.trim() ?? '';
+        const dose = doseText === '' ? Number.NaN : Number(doseText);
+        if (ingredientName && doseText !== '') ingredients.push({ name: ingredientName, dose, unit });
       }
       if (name || ingredients.length > 0) products.push({ name: name || 'Product', monthlyPrice, capsulesPerDay, ingredients });
     }
@@ -550,7 +556,18 @@ const INTERACTIONS = [
 
   function render(result, stack) {
     reportEl.hidden = false;
-    document.getElementById('audit-summary').textContent = `Jurisdiction: ${result.jurisdiction.label} · products: ${stack.products.length} · capsules or servings per day: ${result.ledger.capsulesPerDay} · rows: ${result.summary.PASS} PASS / ${result.summary.INFO} INFO / ${result.summary.WARN} WARN / ${result.summary.CRITICAL} CRITICAL`;
+    const summaryText = `Jurisdiction: ${result.jurisdiction.label} · products: ${stack.products.length} · capsules or servings per day: ${result.ledger.capsulesPerDay} · rows: ${result.summary.PASS} PASS / ${result.summary.INFO} INFO / ${result.summary.WARN} WARN / ${result.summary.CRITICAL} CRITICAL`;
+    document.getElementById('audit-summary').textContent = result.status === 'INVALID' ? `Status: INVALID input · ${summaryText}` : summaryText;
+
+    const validationEl = document.getElementById('audit-validation');
+    const errors = result.validationErrors ?? [];
+    if (errors.length > 0) {
+      validationEl.hidden = false;
+      validationEl.textContent = `Input rejected (${errors.length}): ${errors.map((error) => `${error.code} — ${error.message}`).join(' · ')}`;
+    } else {
+      validationEl.hidden = true;
+      validationEl.textContent = '';
+    }
 
     const duplicatesBody = document.getElementById('audit-duplicates-body');
     duplicatesBody.replaceChildren();

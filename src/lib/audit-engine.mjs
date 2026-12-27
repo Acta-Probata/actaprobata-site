@@ -250,23 +250,43 @@ export function findNutrient(name) {
   return null;
 }
 
-/** Convert an amount to the canonical unit of the nutrient. Returns null when not convertible. */
-export function toCanonical(nutrient, amount, unit) {
-  const value = Number(amount);
-  const rawUnit = String(unit ?? '').trim().toLowerCase().replace(/\s*re$/, '');
-  const normalizedUnit = UNIT_ALIASES[rawUnit] ?? rawUnit;
-  if (!Number.isFinite(value) || value <= 0) return null;
+export const KNOWN_UNITS = ['mg', 'µg', 'g', 'IU'];
 
+/** Normalise a printed unit. Returns { unit } or { error: 'MISSING_UNIT' | 'UNKNOWN_UNIT' }. */
+export function normalizeUnit(unit) {
+  const raw = String(unit ?? '').trim().toLowerCase().replace(/\s*re$/, '');
+  if (!raw) return { error: 'MISSING_UNIT' };
+  const normalized = UNIT_ALIASES[raw] ?? raw;
+  if (!KNOWN_UNITS.includes(normalized)) return { error: 'UNKNOWN_UNIT' };
+  return { unit: normalized };
+}
+
+function conversionFactor(nutrient, normalizedUnit) {
+  const isMicro = nutrient.unit === 'µg' || nutrient.unit === 'µg RE';
   if (normalizedUnit === 'IU') {
-    if (nutrient.id === 'vitamin-d') return value / 40;
-    if (nutrient.id === 'vitamin-a') return value * 0.3;
+    if (nutrient.id === 'vitamin-d') return 1 / 40;
+    if (nutrient.id === 'vitamin-a') return 0.3;
     return null;
   }
-  if (normalizedUnit === 'g') return value * 1000 * (nutrient.unit === 'µg' || nutrient.unit === 'µg RE' ? 1000 : 1);
-  const isMicro = nutrient.unit === 'µg' || nutrient.unit === 'µg RE';
-  if (normalizedUnit === 'mg') return isMicro ? value * 1000 : value;
-  if (normalizedUnit === 'µg') return isMicro ? value : value / 1000;
+  if (normalizedUnit === 'g') return 1000 * (isMicro ? 1000 : 1);
+  if (normalizedUnit === 'mg') return isMicro ? 1000 : 1;
+  if (normalizedUnit === 'µg') return isMicro ? 1 : 1 / 1000;
   return null;
+}
+
+/**
+ * Convert an amount to the canonical unit of the nutrient. Returns null when the unit is missing,
+ * unknown or not convertible for this nutrient. An explicit dose of 0 with a valid convertible unit
+ * returns 0: an absent or invalid dose is rejected upstream, never folded into 0.
+ */
+export function toCanonical(nutrient, amount, unit) {
+  const { unit: normalizedUnit, error } = normalizeUnit(unit);
+  if (error) return null;
+  const factor = conversionFactor(nutrient, normalizedUnit);
+  if (factor === null) return null;
+  const value = Number(amount);
+  if (!Number.isFinite(value) || value < 0) return null;
+  return value * factor;
 }
 
 function formatAmount(value, unit) {
@@ -312,19 +332,91 @@ function classifyRow(nutrient, total, jurisdiction) {
 /**
  * Audit a stack: { products: [{ name, monthlyPrice, capsulesPerDay, ingredients: [{ name, dose, unit }] }], jurisdiction }
  */
+function invalidResult(validationErrors, jurisdiction) {
+  return {
+    status: 'INVALID',
+    validationErrors,
+    jurisdiction: jurisdiction ?? JURISDICTIONS[0],
+    rows: [],
+    duplicates: [],
+    interactions: [],
+    ledger: { capsulesPerDay: 0, monthlyCost: 0, cost90: 0, annualCost: 0 },
+    summary: { PASS: 0, INFO: 0, WARN: 0, CRITICAL: 0 },
+  };
+}
+
 export function auditStack(stack) {
   const jurisdictionCode = stack?.jurisdiction ?? 'eu';
   const jurisdiction = JURISDICTIONS.find((entry) => entry.code === jurisdictionCode) ?? JURISDICTIONS[0];
-  const products = (stack?.products ?? []).map((product) => ({
-    name: String(product.name ?? 'Product'),
-    monthlyPrice: Number(product.monthlyPrice) || 0,
-    capsulesPerDay: Number(product.capsulesPerDay) || 0,
-    ingredients: (product.ingredients ?? []).map((ingredient) => ({
-      name: String(ingredient.name ?? ''),
-      dose: Number(ingredient.dose) || 0,
-      unit: String(ingredient.unit ?? 'mg'),
-    })),
-  }));
+  const validationErrors = [];
+
+  if (stack === null || typeof stack !== 'object' || Array.isArray(stack)) {
+    return invalidResult(
+      [{ code: 'INVALID_PAYLOAD', message: 'The stack must be an object with a products array.' }],
+      jurisdiction,
+    );
+  }
+  if (!Array.isArray(stack.products)) {
+    return invalidResult(
+      [{ code: 'INVALID_PAYLOAD', message: '"products" must be an array of products; nothing can be summed.' }],
+      jurisdiction,
+    );
+  }
+
+  const products = [];
+  stack.products.forEach((rawProduct, productIndex) => {
+    const product = rawProduct && typeof rawProduct === 'object' && !Array.isArray(rawProduct) ? rawProduct : {};
+    const name = String(product.name ?? `Product ${productIndex + 1}`);
+    if (!Array.isArray(product.ingredients)) {
+      validationErrors.push({
+        code: 'INVALID_PAYLOAD',
+        message: `Product "${name}" has no ingredients array; it is ignored.`,
+        product: name,
+      });
+      return;
+    }
+    const ingredients = [];
+    product.ingredients.forEach((rawIngredient, ingredientIndex) => {
+      const ingredient = rawIngredient && typeof rawIngredient === 'object' ? rawIngredient : {};
+      const ingredientName = String(ingredient.name ?? `Ingredient ${ingredientIndex + 1}`);
+      const label = { product: name, ingredient: ingredientName };
+      const rawDose = ingredient.dose;
+      const dose = rawDose === null || rawDose === undefined || rawDose === '' ? Number.NaN : Number(rawDose);
+      const unitCheck = normalizeUnit(ingredient.unit);
+      let rejected = false;
+      if (!Number.isFinite(dose)) {
+        validationErrors.push({ code: 'INVALID_DOSE', message: `"${ingredientName}": dose is missing or not a finite number; excluded from totals.`, ...label });
+        rejected = true;
+      } else if (dose < 0) {
+        validationErrors.push({ code: 'NEGATIVE_DOSE', message: `"${ingredientName}": negative dose (${dose}) rejected; excluded from totals.`, ...label });
+        rejected = true;
+      }
+      if (unitCheck.error === 'MISSING_UNIT') {
+        validationErrors.push({ code: 'MISSING_UNIT', message: `"${ingredientName}": no unit printed; the dose is never read as mg by default; excluded from totals.`, ...label });
+        rejected = true;
+      } else if (unitCheck.error === 'UNKNOWN_UNIT') {
+        validationErrors.push({ code: 'UNKNOWN_UNIT', message: `"${ingredientName}": unit "${String(ingredient.unit ?? '')}" is not one of mg, µg, g or IU; excluded from totals.`, ...label });
+        rejected = true;
+      }
+      if (rejected) return;
+      const nutrient = findNutrient(ingredientName);
+      if (nutrient && ingredient.dose !== undefined && toCanonical(nutrient, dose, unitCheck.unit) === null) {
+        validationErrors.push({
+          code: 'UNCONVERTIBLE_UNIT',
+          message: `"${ingredientName}": ${unitCheck.unit} cannot be converted for ${nutrient.name}; excluded from totals.`,
+          ...label,
+        });
+        return;
+      }
+      ingredients.push({ name: ingredientName, dose, unit: unitCheck.unit, valid: true });
+    });
+    products.push({
+      name,
+      monthlyPrice: Number(product.monthlyPrice) || 0,
+      capsulesPerDay: Number(product.capsulesPerDay) || 0,
+      ingredients,
+    });
+  });
 
   const totals = new Map();
   const presence = {};
@@ -449,7 +541,16 @@ export function auditStack(stack) {
     else if (interaction.status === 'INFO') summary.INFO += 1;
   }
 
-  return { jurisdiction, rows, duplicates, interactions, ledger, summary };
+  return {
+    status: validationErrors.length ? 'INVALID' : 'OK',
+    validationErrors,
+    jurisdiction,
+    rows,
+    duplicates,
+    interactions,
+    ledger,
+    summary,
+  };
 }
 
 function convertSimpleMg(dose, unit) {
@@ -471,6 +572,10 @@ export function toAuditMarkdown(result) {
   lines.push(`- Capsules or servings per day: ${result.ledger.capsulesPerDay}`);
   lines.push(`- Monthly cost: ${result.ledger.monthlyCost.toFixed(2)} EUR · 90 days: ${result.ledger.cost90.toFixed(2)} EUR · year: ${result.ledger.annualCost.toFixed(2)} EUR`);
   lines.push(`- Row findings: ${result.summary.PASS} PASS · ${result.summary.INFO} INFO · ${result.summary.WARN} WARN · ${result.summary.CRITICAL} CRITICAL`);
+  if (result.validationErrors?.length) {
+    lines.push(`- Status: INVALID input — ${result.validationErrors.length} rejected entr${result.validationErrors.length === 1 ? 'y' : 'ies'} (not summed):`);
+    for (const error of result.validationErrors) lines.push(`  - ${error.code}: ${error.message}`);
+  }
   lines.push('');
   lines.push('| Nutrient | Total | % EU NRV | vs EFSA UL | vs jurisdiction | Status |');
   lines.push('| --- | --- | --- | --- | --- | --- |');

@@ -314,7 +314,8 @@ const PATTERNS = {
   inVitro:
     /\b(in vitro|cell lines?|hela|caco-2|hepg2|cell culture|molecular docking|in silico|organoids?|ipsc)\b/i,
   meta: /\b(meta-?analys[ie]s|meta analysis|systematic review|pooled analysis)\b/i,
-  rct: /\b(randomi[sz]ed controlled trial|randomi[sz]ed,? double-?blind|double-?blind|placebo-?controlled|placebo controlled|randomi[sz]ed placebo|randomi[sz]ed,? placebo|randomi[sz]ed,? double blind|randomi[sz]ed,? parallel-group)\b/i,
+  rct: /\b(randomi[sz]ed (?:clinical )?trial|randomi[sz]ed controlled trial|randomi[sz]ed,? double-?blind|double-?blind|placebo-?controlled|placebo controlled|randomi[sz]ed placebo|randomi[sz]ed,? placebo|randomi[sz]ed,? double blind|randomi[sz]ed,? parallel-group)\b/i,
+  placeboDesign: /\b(placebo(?:[- ]controlled)?|double-?blind|single-?blind|sham[- ]controlled)\b/i,
   humanNonRct:
     /\b(open-?label|pilot (?:study|trial)|cohort|observational|cross-?sectional|survey|single-?arm|case series|non-?randomi[sz]ed|uncontrolled|consumer perception|before-?after)\b/i,
   humanPopulation: /\b(participants|subjects|adults|volunteers|patients|women|men|elderly|children|adolescents)\b/i,
@@ -404,7 +405,13 @@ export function auditEntry(input) {
   const sampleSize = extractSampleSize(`${entry.title} ${entry.abstract}`);
   if (sampleSize !== null) {
     signals.sampleSize = sampleSize;
-    if (sampleSize < 30) {
+    if (sampleSize === 0) {
+      flags.push({
+        code: 'AP-M18',
+        status: 'WARN',
+        message: 'Reported sample size n = 0 — verify parsing or source data.',
+      });
+    } else if (sampleSize < 30) {
       flags.push({
         code: 'AP-M18',
         status: 'INFO',
@@ -451,6 +458,15 @@ export function auditEntry(input) {
       code: 'AP-M18',
       status: 'INFO',
       message: 'Human non-randomised design; no randomised comparator arm.',
+    });
+  }
+
+  if (tier === 'HUMAN_RCT' && !PATTERNS.humanPopulation.test(text) && !PATTERNS.placeboDesign.test(text)) {
+    flags.push({
+      code: 'AP-M09',
+      status: 'INFO',
+      message:
+        'Randomised design worded without an explicit human population or placebo arm in the screened record — verify the complete protocol (double-blind, placebo arm, human population) before treating it as controlled efficacy evidence.',
     });
   }
 
@@ -598,7 +614,7 @@ export function toMarkdownReport(audit) {
   lines.push('| --- | --- | --- | --- | --- |');
   for (const row of audit.entries) {
     const signals = [];
-    if (row.signals.sampleSize) signals.push(`n=${row.signals.sampleSize}`);
+    if (row.signals.sampleSize !== null && row.signals.sampleSize !== undefined) signals.push(`n=${row.signals.sampleSize}`);
     if (row.signals.trialRegistries?.length) signals.push(row.signals.trialRegistries.join(', '));
     if (row.signals.retracted) signals.push('retracted');
     if (row.signals.preprint) signals.push('preprint');
