@@ -6,6 +6,18 @@ const title = 'OpenCOA v1.0 Specification & JSON Validator | Acta Probata';
 const description =
   'OpenCOA v1.0 is an open JSON schema for a certificate of analysis covering a dietary supplement lot: fields, validation rules and a browser-side validator.';
 
+
+const bibtex = `@software{actaprobata_opencoa_2026,
+  author       = {{Acta Probata}},
+  title        = {OpenCOA: Open JSON Schema and Verification Standard for Dietary Supplement Certificates of Analysis},
+  version      = {1.0.0},
+  date         = {2026-12-27},
+  doi          = {10.5281/zenodo.25690121},
+  url          = {https://actaprobata.org/standards/opencoa},
+  license      = {CC-BY-4.0},
+  publisher    = {Zenodo}
+}`;
+
 const crumbs = [
   { name: 'Home', href: '/' },
   { name: 'OpenCOA', href: '/standards/opencoa/' },
@@ -23,6 +35,7 @@ const articleNode = {
   publisher: { '@id': 'https://actaprobata.org/#organization' },
   mainEntityOfPage: 'https://actaprobata.org/standards/opencoa/',
   license: 'https://creativecommons.org/licenses/by/4.0/',
+  identifier: 'https://doi.org/10.5281/zenodo.25690121',
 };
 
 const datasetNode = {
@@ -34,6 +47,12 @@ const datasetNode = {
   license: 'https://creativecommons.org/licenses/by/4.0/',
   creator: { '@id': 'https://actaprobata.org/#organization' },
   datePublished: '2026-12-27',
+  identifier: 'https://doi.org/10.5281/zenodo.25690121',
+  sameAs: [
+    'https://doi.org/10.5281/zenodo.25690120',
+    'https://zenodo.org/records/25690121',
+    'https://github.com/Acta-Probata/opencoa',
+  ],
   distribution: [
     {
       '@type': 'DataDownload',
@@ -393,6 +412,43 @@ const datasetNode = {
         <tbody id="validator-results"></tbody>
       </table>
     </div>
+  </section>
+
+  <section id="cite">
+    <h2>How to Cite</h2>
+    <p>
+      OpenCOA v1.0.0 is archived on Zenodo with a version DOI and a concept DOI that represents all versions. Cite
+      the version DOI for this release; use the concept DOI when a citation must remain valid across future versions.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Identifier</th>
+            <th>Value</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Version DOI (v1.0.0)</td>
+            <td class="mono"><a href="https://doi.org/10.5281/zenodo.25690121">10.5281/zenodo.25690121</a></td>
+          </tr>
+          <tr>
+            <td>Concept DOI (all versions)</td>
+            <td class="mono"><a href="https://doi.org/10.5281/zenodo.25690120">10.5281/zenodo.25690120</a></td>
+          </tr>
+          <tr>
+            <td>Zenodo archive</td>
+            <td class="mono"><a href="https://zenodo.org/records/25690121">zenodo.org/records/25690121</a></td>
+          </tr>
+          <tr>
+            <td>Source repository</td>
+            <td class="mono"><a href="https://github.com/Acta-Probata/opencoa">github.com/Acta-Probata/opencoa</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <pre><code>{bibtex}</code></pre>
   </section>
 </BaseLayout>
 

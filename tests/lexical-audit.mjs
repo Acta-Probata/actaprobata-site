@@ -76,6 +76,7 @@ function stripCodeBlocks(text) {
   return text
     .replace(/<!doctype[^>]*>/gi, '')
     .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
     .replace(/<script[\s\S]*?<\/script>/gi, '')
     .replace(/<style[\s\S]*?<\/style>/gi, '')
     .replace(/<pre[\s\S]*?<\/pre>/gi, '')

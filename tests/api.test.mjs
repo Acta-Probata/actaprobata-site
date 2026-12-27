@@ -94,6 +94,19 @@ test('api registry: pre-launch schema with the documented entry fields and empty
   }
 });
 
+test('api exposes the OpenCOA Zenodo DOI and repository on the standard and on the index', () => {
+  const standard = readApi('standards/opencoa.json');
+  assert.equal(standard.doi, '10.5281/zenodo.25690121');
+  assert.equal(standard.concept_doi, '10.5281/zenodo.25690120');
+  assert.equal(standard.zenodo_url, 'https://zenodo.org/records/25690121');
+  assert.equal(standard.repository_url, 'https://github.com/Acta-Probata/opencoa');
+  const index = readApi('index.json');
+  assert.equal(index.doi, '10.5281/zenodo.25690121');
+  assert.equal(index.concept_doi, '10.5281/zenodo.25690120');
+  assert.equal(index.zenodo_url, 'https://zenodo.org/records/25690121');
+  assert.equal(index.repository_url, 'https://github.com/Acta-Probata/opencoa');
+});
+
 test('api openapi: valid OpenAPI 3.1.0 covering every static endpoint', () => {
   const openapi = readApi('openapi.json');
   assert.equal(openapi.openapi, '3.1.0');

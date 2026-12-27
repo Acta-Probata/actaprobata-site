@@ -67,6 +67,10 @@ writeFile('index.json', {
   license: LICENSE_URL,
   charter_url: `${SITE}/charter/`,
   openapi_url: `${SITE}/api/v1/openapi.json`,
+  doi: OPENCOA_STANDARD.doi,
+  concept_doi: OPENCOA_STANDARD.concept_doi,
+  zenodo_url: OPENCOA_STANDARD.zenodo_url,
+  repository_url: OPENCOA_STANDARD.repository_url,
   updated_at: UPDATED_AT,
   endpoints,
 });
@@ -193,6 +197,10 @@ const openapi = {
           license: { type: 'string', format: 'uri' },
           charter_url: { type: 'string', format: 'uri' },
           openapi_url: { type: 'string', format: 'uri' },
+          doi: { type: 'string' },
+          concept_doi: { type: 'string' },
+          zenodo_url: { type: 'string', format: 'uri' },
+          repository_url: { type: 'string', format: 'uri' },
           updated_at: { type: 'string', format: 'date' },
           endpoints: {
             type: 'array',
@@ -268,6 +276,10 @@ const openapi = {
           example_url: { type: 'string', format: 'uri' },
           schema_dialect: { type: 'string', format: 'uri' },
           license: { type: 'string', format: 'uri' },
+          doi: { type: 'string' },
+          concept_doi: { type: 'string' },
+          zenodo_url: { type: 'string', format: 'uri' },
+          repository_url: { type: 'string', format: 'uri' },
           validation_rules: {
             type: 'array',
             items: {

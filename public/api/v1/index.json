@@ -5,6 +5,10 @@
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "charter_url": "https://actaprobata.org/charter/",
   "openapi_url": "https://actaprobata.org/api/v1/openapi.json",
+  "doi": "10.5281/zenodo.25690121",
+  "concept_doi": "10.5281/zenodo.25690120",
+  "zenodo_url": "https://zenodo.org/records/25690121",
+  "repository_url": "https://github.com/Acta-Probata/opencoa",
   "updated_at": "2026-12-27",
   "endpoints": [
     {

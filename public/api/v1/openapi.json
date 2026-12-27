@@ -165,6 +165,20 @@
             "type": "string",
             "format": "uri"
           },
+          "doi": {
+            "type": "string"
+          },
+          "concept_doi": {
+            "type": "string"
+          },
+          "zenodo_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "repository_url": {
+            "type": "string",
+            "format": "uri"
+          },
           "updated_at": {
             "type": "string",
             "format": "date"
@@ -330,6 +344,20 @@
             "format": "uri"
           },
           "license": {
+            "type": "string",
+            "format": "uri"
+          },
+          "doi": {
+            "type": "string"
+          },
+          "concept_doi": {
+            "type": "string"
+          },
+          "zenodo_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "repository_url": {
             "type": "string",
             "format": "uri"
           },

@@ -222,6 +222,10 @@ export const OPENCOA_STANDARD = {
   example_url: 'https://actaprobata.org/schemas/opencoa-v1.0.example.json',
   schema_dialect: 'https://json-schema.org/draft/2020-12/schema',
   license: LICENSE_URL,
+  doi: '10.5281/zenodo.25690121',
+  concept_doi: '10.5281/zenodo.25690120',
+  zenodo_url: 'https://zenodo.org/records/25690121',
+  repository_url: 'https://github.com/Acta-Probata/opencoa',
   validation_rules: [
     {
       id: 'syntax',
