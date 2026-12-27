@@ -191,8 +191,10 @@ const INTERACTIONS = [
     <h2>Micronutrient reference table (12 nutrients)</h2>
     <p>
       EU NRV from Regulation (EU) No 1169/2011. EFSA UL / Safe Level from the EFSA UL summary report v11 (August
-      2025), all sources, non-statutory. France: current administrative benchmark (DGCCRF/DGAL, Arrêté du 9 mai 2006
-      and Compl'Alim). Germany: BfR 006/2024, non-binding scientific recommendation. Luxembourg: binding statutory
+      2025), all sources, non-statutory. France: three separate texts, detailed below — the DGCCRF sanitary
+      recommendations (CA_Internet_RS_Nutriments.pdf) carry the operational figures in this column, the Arrêté du
+      9 mai 2006 is the legacy order and was partially annulled in 2011, and the ANSES opinion 2023-SA-0165 is
+      consultative. Germany: BfR 006/2024, non-binding scientific recommendation. Luxembourg: binding statutory
       maximum, August 2026. Switzerland: binding statutory maximum, VNem (SR 817.022.14).
     </p>
     <div class="table-wrap">
@@ -202,7 +204,7 @@ const INTERACTIONS = [
             <th>Nutrient</th>
             <th>EU NRV (1169/2011)</th>
             <th>EFSA UL / Safe Level (v11 Aug 2025)</th>
-            <th>France (DGCCRF/DGAL · rec.)</th>
+            <th>France (DGCCRF rec.)</th>
             <th>Germany (BfR 006/2024 · rec.)</th>
             <th>Luxembourg (Aug 2026 · binding)</th>
             <th>Switzerland (VNem · binding)</th>
@@ -215,7 +217,7 @@ const INTERACTIONS = [
                 <td>{nutrient.name}</td>
                 <td class="mono">{fmt(nutrient.nrv, nutrient.unit)}</td>
                 <td class="mono">{fmtUl(nutrient)}</td>
-                <td class="mono">{fmt(nutrient.limits.fr, nutrient.unit)}</td>
+                <td class="mono">{nutrient.fr_label ?? fmt(nutrient.limits.fr, nutrient.unit)}</td>
                 <td class="mono">{fmt(nutrient.limits.de, nutrient.unit)}</td>
                 <td class="mono">{fmt(nutrient.limits.lu, nutrient.unit)}</td>
                 <td class="mono">{fmt(nutrient.limits.ch, nutrient.unit)}</td>
@@ -226,13 +228,60 @@ const INTERACTIONS = [
       </table>
     </div>
 
+    <h2>France: three texts, three legal statuses</h2>
+    <p>
+      A single column labelled "France" would mix three instruments of different force. They are listed separately:
+      the Arrêté du 9 mai 2006 is the historical regulation, still in force for part of its annex but partially
+      annulled by the Conseil d'État for the vitamins it did not justify; the DGCCRF sanitary recommendations are
+      the operational benchmark used in practice and the figures printed above; the ANSES opinion 2023-SA-0165 is a
+      scientific evaluation of a draft replacement order, which has been on hold since 2025 pending European
+      harmonisation.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Text</th>
+            <th>Legal status</th>
+            <th>Effect on the table</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="https://legifrance.gouv.fr/loda/id/JORFTEXT000000637294/">Arrêté du 9 mai 2006</a> (Annex III)</td>
+            <td>Regulation, partially annulled</td>
+            <td>
+              Conseil d'État decision n° 295235 of 27 April 2011 annulled the ceilings for vitamins K, B1, B2, B5, B8
+              and B12; the other values of the 2006 order differ from the DGCCRF figures (for example vitamin C
+              180 mg against 1 000 mg, magnesium 300 mg against 360 mg, selenium 50 µg against 150 µg)
+            </td>
+          </tr>
+          <tr>
+            <td>DGCCRF sanitary recommendations (CA_Internet_RS_Nutriments.pdf)</td>
+            <td>Sanitary recommendations, not a ministerial order</td>
+            <td>
+              Operational benchmark used for the notification of a new product; the figures of the France column come
+              from this document, including quantum satis for the Group A vitamins
+            </td>
+          </tr>
+          <tr>
+            <td>ANSES opinion 2023-SA-0165 (31 July 2024)</td>
+            <td>Consultative scientific opinion</td>
+            <td>
+              Evaluation of a draft revising order, levels computed as LSS − P95 (INCA3); draft order on hold in 2025,
+              not in force
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
     <h2>France: ANSES opinion of 31 July 2024 (saisine 2023-SA-0165)</h2>
     <p>
-      The French administrative benchmark in force is the Arrêté du 9 mai 2006. On 31 July 2024, ANSES published a
-      consultative scientific opinion on the draft order revising that text (saisine 2023-SA-0165), recalculating
-      upper levels as the upper limit of safety minus the 95th percentile of the dietary distribution (LSS − P95,
-      INCA3), for adults. The opinion is published at
-      <a href={ANSES_NOTE.url}>anses.fr — avis 2023-SA-0165</a>.
+      On 31 July 2024, ANSES published a consultative scientific opinion on the draft order revising the Arrêté du
+      9 mai 2006 (saisine 2023-SA-0165), recalculating upper levels as the upper limit of safety minus the 95th
+      percentile of the dietary distribution (LSS − P95, INCA3), for adults. The draft order is on hold in 2025. The
+      opinion is published at <a href={ANSES_NOTE.url}>anses.fr — avis 2023-SA-0165</a>.
     </p>
     <div class="table-wrap">
       <table>

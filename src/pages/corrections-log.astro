@@ -26,6 +26,18 @@ const webPageNode = {
 
 const ENTRIES = [
   {
+    version: 'v1.1.2',
+    date: '2026-12-27',
+    scope: 'France: three texts separated, vitamin K corrected',
+    changes: [
+      'France column of /audit: vitamin K now reads quantum satis (Group A of the DGCCRF sanitary recommendations) with the mandatory advice against use by people on anticoagulant therapy; the 25 µg ceiling of the Arrêté du 9 mai 2006 was annulled by the Conseil d\'État, decision n° 295235 of 27 April 2011.',
+      'The France column is attributed to the DGCCRF sanitary recommendations (CA_Internet_RS_Nutriments.pdf) instead of the Arrêté du 9 mai 2006; a new table lists the three French texts and their legal status (partially annulled order, recommendations, consultative ANSES opinion on hold since 2025).',
+      'Vitamin B6: the 12.5 mg figure of the DGCCRF document is marked as superseded by the EFSA upper level of 12 mg, revised in 2023; it was computed as 50% of the former safety limit of 25 mg.',
+      'No other French value changed: 1 000 mg vitamin C, 50 µg vitamin D, 500 µg folate, 1 000 µg RE vitamin A, 360 mg magnesium, 150 µg selenium, 14 mg iron and 15 mg zinc are the exact figures of the DGCCRF document; the reference for the Arrêté du 9 mai 2006 figures (180 mg, 300 mg, 50 µg) is now stated separately.',
+    ],
+    sources: ["Conseil d'État decision n° 295235 of 27 April 2011", 'DGCCRF sanitary recommendations CA_Internet_RS_Nutriments.pdf', 'ANSES opinion 2023-SA-0165', 'EFSA upper intake levels v11 (August 2025)'],
+  },
+  {
     version: 'v1.1.1',
     date: '2026-12-27',
     scope: 'Reliability patch: live control, coherence test, wording',
@@ -108,9 +120,9 @@ const ENTRIES = [
   <section id="log">
     <h2>Chronological log</h2>
     <p>
-      Four entries at this date: the initial publication, the patch that followed an external technical review, the
-      closure of the taxonomy with six pillars and 42 specifications, and the reliability patch that followed the
-      live control.
+      Five entries at this date: the initial publication, the patch that followed an external technical review, the
+      closure of the taxonomy with six pillars and 42 specifications, the reliability patch that followed the live
+      control, and the France patch that separated the three French texts.
     </p>
     <div class="table-wrap">
       <table>

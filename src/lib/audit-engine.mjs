@@ -21,13 +21,13 @@ export const JURISDICTIONS = [
   },
   {
     code: 'fr',
-    label: 'France (DGCCRF/DGAL · recommendation)',
+    label: 'France (DGCCRF sanitary recommendations · three texts)',
     binding: false,
     legal_status:
-      "Current administrative benchmark (DGCCRF/DGAL · Arrêté du 9 mai 2006 / Compl'Alim)",
-    source: "Arrêté du 9 mai 2006 relatif aux nutriments pouvant être employés dans la fabrication des compléments alimentaires",
+      "Three layers: legacy Arrêté du 9 mai 2006 (partially annulled by the Conseil d'État, decision n° 295235 of 27 April 2011, for vitamins K, B1, B2, B5, B8 and B12) · DGCCRF sanitary recommendations (CA_Internet_RS_Nutriments.pdf), the operational benchmark · ANSES opinion 2023-SA-0165, consultative, draft order on hold in 2025",
+    source: 'DGCCRF sanitary recommendations (CA_Internet_RS_Nutriments.pdf); Arrêté du 9 mai 2006 (legacy, partially annulled)',
     source_url: 'https://legifrance.gouv.fr/loda/id/JORFTEXT000000637294/',
-    date: '9 May 2006, administrative practice current',
+    date: 'Arrêté 9 May 2006 · recommendations in force · ANSES opinion 31 July 2024',
     population: 'Adults',
   },
   {
@@ -116,8 +116,10 @@ export const NUTRIENTS = [
     unit: 'µg',
     nrv: 75,
     efsaUl: null,
-    limits: { fr: 25, de: 25, lu: 112.5, ch: 225 },
-    notes: 'France: legacy 2006 value with VKA warning. Germany: BfR 25 µg K2 / 80 µg K1. No EFSA UL established.',
+    limits: { fr: null, de: 25, lu: 112.5, ch: 225 },
+    fr_label: 'Quantum satis (Group A)',
+    notes:
+      "France: vitamin K is Group A (low risk) in the DGCCRF sanitary recommendations, quantum satis, with the mandatory statement advising against use by people on anticoagulant therapy; the 25 µg ceiling of the Arrêté du 9 mai 2006 was annulled by the Conseil d'État (n° 295235, 27 April 2011). Germany: BfR 25 µg K2 / 80 µg K1. No EFSA UL established.",
   },
   {
     id: 'vitamin-b5',
@@ -135,7 +137,8 @@ export const NUTRIENTS = [
     nrv: 1.4,
     efsaUl: 12,
     limits: { fr: 12.5, de: 0.9, lu: 4.2, ch: 15 },
-    notes: 'EFSA UL revised in 2023 to 12 mg. France keeps the pre-2023 value 12.5 mg. BfR 0.9 mg.',
+    notes:
+      'EFSA UL revised in 2023 to 12 mg. France: the DGCCRF recommendation prints 12.5 mg, computed as 50% of the former safety limit of 25 mg; the figure is superseded by the EFSA upper level of 12 mg. BfR 0.9 mg.',
   },
   {
     id: 'folate',

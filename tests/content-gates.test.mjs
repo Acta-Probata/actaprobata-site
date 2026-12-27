@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { PILLARS, SPECIFICATIONS, OPENCOA_STANDARD, buildTaxonomyMap } from '../src/data/api-source.mjs';
-import { JURISDICTIONS, ANSES_NOTE } from '../src/lib/audit-engine.mjs';
+import { JURISDICTIONS, NUTRIENTS, ANSES_NOTE } from '../src/lib/audit-engine.mjs';
 import { analyzeLabel, capsuleCapacityWindow, toScanMarkdownReport } from '../src/lib/scan-engine.mjs';
 
 const ROOT = new URL('..', import.meta.url);
@@ -208,4 +208,37 @@ test('closure 42/42: five tools live and a correction log reachable from the foo
   assert.ok(log.includes('2023-SA-0165'));
   assert.ok(log.includes('42 canonical identifiers'));
   assert.ok(read('GOVERNANCE.md').includes('48 business hours'));
+});
+
+test('France: three texts separated, vitamin K quantum satis, B6 superseded note', () => {
+  const fr = JURISDICTIONS.find((entry) => entry.code === 'fr');
+  assert.match(fr.source, /DGCCRF sanitary recommendations \(CA_Internet_RS_Nutriments\.pdf\)/);
+  assert.match(fr.legal_status, /Conseil d'État, decision n° 295235 of 27 April 2011/);
+  assert.match(fr.legal_status, /vitamins K, B1, B2, B5, B8 and B12/);
+  assert.match(fr.legal_status, /ANSES opinion 2023-SA-0165/);
+
+  const vitaminK = NUTRIENTS.find((entry) => entry.id === 'vitamin-k');
+  assert.equal(vitaminK.limits.fr, null, 'vitamin K has no French ceiling: the 2006 value was annulled');
+  assert.equal(vitaminK.fr_label, 'Quantum satis (Group A)');
+  assert.match(vitaminK.notes, /n° 295235, 27 April 2011/);
+  assert.match(vitaminK.notes, /anticoagulant/);
+
+  const vitaminB6 = NUTRIENTS.find((entry) => entry.id === 'vitamin-b6');
+  assert.equal(vitaminB6.limits.fr, 12.5);
+  assert.match(vitaminB6.notes, /superseded by the EFSA upper level of 12 mg/);
+
+  // the DGCCRF figures are unchanged
+  const figures = Object.fromEntries(NUTRIENTS.map((entry) => [entry.id, entry.limits.fr]));
+  assert.equal(figures['vitamin-c'], 1000);
+  assert.equal(figures['vitamin-d'], 50);
+  assert.equal(figures['folate'], 500);
+  assert.equal(figures['magnesium'], 360);
+  assert.equal(figures['selenium'], 150);
+  assert.equal(figures['zinc'], 15);
+  assert.equal(figures['iron'], 14);
+
+  const page = read('src/pages/audit.astro');
+  assert.ok(page.includes('CA_Internet_RS_Nutriments.pdf'));
+  assert.ok(page.includes('France: three texts, three legal statuses'));
+  assert.ok(page.includes("Conseil d'État decision n° 295235 of 27 April 2011"));
 });
