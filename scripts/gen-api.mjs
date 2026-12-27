@@ -120,6 +120,37 @@ writeFile('taxonomy.json', {
   map: buildTaxonomyMap(),
 });
 
+// Single-source dataset served at /data/ap-taxonomy-v1.0.json (same 17 published specifications
+// and 42-identifier map as /api/v1/taxonomy.json; regenerated at every build, never hand-edited).
+writeFile('../../data/ap-taxonomy-v1.0.json', {
+  schema: 'ap-taxonomy',
+  version: '1.0.0',
+  published: '2026-12-27',
+  updated_at: UPDATED_AT,
+  license: LICENSE_URL,
+  publisher: { name: 'Acta Probata', url: `${SITE}/` },
+  count: SPECIFICATIONS.length,
+  identifiers_total: buildTaxonomyMap().length,
+  pillars: PILLARS.map((pillar) => ({
+    id: pillar.id,
+    name: pillar.name,
+    url: pillar.url,
+    route: pillar.route,
+    published: pillar.published,
+    scheduled: pillar.scheduled,
+  })),
+  specifications: SPECIFICATIONS.map((spec) => ({
+    id: spec.id,
+    pillar: spec.pillar,
+    title: spec.title,
+    summary: spec.summary,
+    route: spec.canonical_url.replace(SITE, ''),
+    status: spec.status,
+    version: spec.version,
+  })),
+  map: buildTaxonomyMap(),
+});
+
 writeFile('standards/opencoa.json', {
   api_version: API_VERSION,
   updated_at: UPDATED_AT,

@@ -2,18 +2,112 @@
   "schema": "ap-taxonomy",
   "version": "1.0.0",
   "published": "2026-12-27",
+  "updated_at": "2026-12-27",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "publisher": {
     "name": "Acta Probata",
-    "url": "https://actaprobata.org"
+    "url": "https://actaprobata.org/"
   },
+  "count": 17,
+  "identifiers_total": 42,
   "pillars": [
-    { "id": "P1", "name": "Dosing & Stoichiometry" },
-    { "id": "P2", "name": "Analytical & COA Integrity" },
-    { "id": "P3", "name": "Clinical Citation Integrity" },
-    { "id": "P4", "name": "Formulation & Packaging Physics" },
-    { "id": "P5", "name": "Regulatory & Cross-Border Claims" },
-    { "id": "P6", "name": "Commercial & Subscription Patterns" }
+    {
+      "id": "P1",
+      "name": "Dosing & Stoichiometry",
+      "url": "https://actaprobata.org/pillars/dosing/",
+      "route": "/pillars/dosing/",
+      "published": [
+        "AP-M01",
+        "AP-M02",
+        "AP-M03",
+        "AP-M07",
+        "AP-M08",
+        "AP-M09",
+        "AP-M10"
+      ],
+      "scheduled": []
+    },
+    {
+      "id": "P2",
+      "name": "Analytical & Supply-Chain Integrity",
+      "url": "https://actaprobata.org/pillars/coa-analytics/",
+      "route": "/pillars/coa-analytics/",
+      "published": [
+        "AP-M04",
+        "AP-M05",
+        "AP-M11",
+        "AP-M12",
+        "AP-M13",
+        "AP-M14",
+        "AP-M15",
+        "AP-M16",
+        "AP-M17"
+      ],
+      "scheduled": []
+    },
+    {
+      "id": "P3",
+      "name": "Clinical Evidence & Scientific Authority",
+      "url": "https://actaprobata.org/pillars/clinical-evidence/",
+      "route": "/pillars/clinical-evidence/",
+      "published": [
+        "AP-M06"
+      ],
+      "scheduled": [
+        "AP-M18",
+        "AP-M19",
+        "AP-M20",
+        "AP-M21",
+        "AP-M22",
+        "AP-M23",
+        "AP-M24"
+      ]
+    },
+    {
+      "id": "P4",
+      "name": "Formulation & Packaging Physics",
+      "url": "https://actaprobata.org/pillars/formulation-physics/",
+      "route": "/pillars/formulation-physics/",
+      "published": [],
+      "scheduled": [
+        "AP-M25",
+        "AP-M26",
+        "AP-M27",
+        "AP-M28",
+        "AP-M29",
+        "AP-M30",
+        "AP-M31",
+        "AP-M32"
+      ]
+    },
+    {
+      "id": "P5",
+      "name": "Regulatory & Cross-Border Safety",
+      "url": "https://actaprobata.org/pillars/regulatory/",
+      "route": "/pillars/regulatory/",
+      "published": [],
+      "scheduled": [
+        "AP-M33",
+        "AP-M34",
+        "AP-M35",
+        "AP-M36",
+        "AP-M37"
+      ]
+    },
+    {
+      "id": "P6",
+      "name": "Commercial & Authority Patterns",
+      "url": "https://actaprobata.org/pillars/commercial-patterns/",
+      "route": "/pillars/commercial-patterns/",
+      "published": [],
+      "scheduled": [
+        "AP-M38",
+        "AP-M39",
+        "AP-M40",
+        "AP-M41",
+        "AP-M42"
+      ]
+    }
   ],
   "specifications": [
     {
@@ -29,7 +123,7 @@
       "id": "AP-M02",
       "pillar": "P1",
       "title": "Sub-Clinical Dosing & Capsule Fill-Volume Physics",
-      "summary": "Capsule volume times tapped density sets the maximum powder mass per capsule, and the declared dose is compared with the dose used in published human trials.",
+      "summary": "Capsule volume times tapped density sets the maximum powder mass per capsule; the declared dose is compared with the dose used in published human trials.",
       "route": "/specs/ap-m02/",
       "status": "published",
       "version": "1.0.0"
@@ -65,10 +159,405 @@
       "id": "AP-M06",
       "pillar": "P3",
       "title": "Citation Laundering (Preclinical Inflation & Borrowed Ingredient Claims)",
-      "summary": "A citation is classified by design, dose and chemical form, and a dose ratio below one shows a borrowed claim that the finished product does not test.",
+      "summary": "A citation is classified by design, dose and chemical form; a dose ratio below one shows a borrowed claim that the finished product does not test.",
       "route": "/specs/ap-m06/",
       "status": "published",
       "version": "1.0.0"
+    },
+    {
+      "id": "AP-M07",
+      "pillar": "P1",
+      "title": "Unstandardized Extraction Ratios (\"10:1 / 20:1\") & Carrier Excipient Dilution",
+      "summary": "A plant extract ratio records a starting-material to extract mass ratio, not the content of any marker compound; quantitation requires a standardised titre by a chromatographic method and a declared extraction solvent.",
+      "route": "/specs/ap-m07/",
+      "status": "published",
+      "version": "1.0.0"
+    },
+    {
+      "id": "AP-M08",
+      "pillar": "P1",
+      "title": "Compound Salt Weight vs. Elemental Labeling & Stereoisomer Dilution",
+      "summary": "The elemental share of a mineral salt follows from its formula, molar mass and hydration state; a declared elemental amount above the theoretical share of the named compound cannot come from that compound alone.",
+      "route": "/specs/ap-m08/",
+      "status": "published",
+      "version": "1.0.0"
+    },
+    {
+      "id": "AP-M09",
+      "pillar": "P1",
+      "title": "Borrowed Ingredient Science (Generic Substitutions Citing Patented Trials)",
+      "summary": "Citing the clinical trials of a characterised, patented extract while formulating with an uncharacterised generic, or at 20 to 50 percent of the studied dose, borrows evidence for an ingredient that is not in the bottle.",
+      "route": "/specs/ap-m09/",
+      "status": "published",
+      "version": "1.0.0"
+    },
+    {
+      "id": "AP-M10",
+      "pillar": "P1",
+      "title": "The \"100% Natural / Organic\" Purity Fallacy",
+      "summary": "Botanical origin does not establish chemical purity: plants bioaccumulate metals, extraction leaves solvent residues, and the EU organic label is governed by exact agricultural-ingredient rules.",
+      "route": "/specs/ap-m10/",
+      "status": "published",
+      "version": "1.0.0"
+    },
+    {
+      "id": "AP-M11",
+      "pillar": "P2",
+      "title": "Raw-Material Supplier COAs Presented as Finished-Batch Testing",
+      "summary": "A raw-material supplier certificate covers an input lot; it does not establish blend homogeneity, per-capsule potency, cross-contamination control or stability of the finished batch.",
+      "route": "/specs/ap-m11/",
+      "status": "published",
+      "version": "1.0.0"
+    },
+    {
+      "id": "AP-M12",
+      "pillar": "P2",
+      "title": "UV-Vis Spectrophotometry Inflation vs. HPLC/UPLC Assay",
+      "summary": "A non-separative UV-Vis reading sums every chromophore absorbing in the same band; only a chromatographic separation establishes the content of a single molecule and its degradation products.",
+      "route": "/specs/ap-m12/",
+      "status": "published",
+      "version": "1.0.0"
+    },
+    {
+      "id": "AP-M13",
+      "pillar": "P2",
+      "title": "Missing Contaminant Speciation, MOAH Omissions & Expired Certificates (>18 Months)",
+      "summary": "A total metal result, a missing mineral oil result and a certificate older than eighteen months each leave the compliance statement unprovable, whatever the reported number says.",
+      "route": "/specs/ap-m13/",
+      "status": "published",
+      "version": "1.0.0"
+    },
+    {
+      "id": "AP-M14",
+      "pillar": "P2",
+      "title": "White-Label Contract Catalogs Marketed as Proprietary R&D",
+      "summary": "An identical catalogue formula sold under several brands at the same milligram amounts and a price multiple of three to eight is a supply arrangement, not a research programme.",
+      "route": "/specs/ap-m14/",
+      "status": "published",
+      "version": "1.0.0"
+    },
+    {
+      "id": "AP-M15",
+      "pillar": "P2",
+      "title": "Dry-Labbing, Undisclosed PDF Redactions & Unaccredited Lab Claims",
+      "summary": "A laboratory report is verifiable only when the certificate number and its scope can be checked with the accrediting body and the published PDF shows no undisclosed modification.",
+      "route": "/specs/ap-m15/",
+      "status": "published",
+      "version": "1.0.0"
+    },
+    {
+      "id": "AP-M16",
+      "pillar": "P2",
+      "title": "Botanical Adulteration (Wrong Plant Part, Spent Marc & DNA Barcoding vs. HPTLC)",
+      "summary": "Substitution of plant part, re-extracted spent marc and added dyes are detected by chromatographic fingerprints; DNA barcoding fails on purified extracts because the genome is shared by leaf, root and spent marc.",
+      "route": "/specs/ap-m16/",
+      "status": "published",
+      "version": "1.0.0"
+    },
+    {
+      "id": "AP-M17",
+      "pillar": "P2",
+      "title": "Protein Amino Spiking, \"Mycelium on Grain\" Starch Dilution & Hidden Adulterants",
+      "summary": "Kjeldahl and Dumas nitrogen methods count non-protein nitrogen from added amino acids or creatine, and fungal beta-glucan assays distinguish myceliated grain from starch only when the enzymatic method is specified.",
+      "route": "/specs/ap-m17/",
+      "status": "published",
+      "version": "1.0.0"
+    }
+  ],
+  "map": [
+    {
+      "id": "AP-M01",
+      "pillar": "P1",
+      "status": "published",
+      "title": "Opaque Proprietary Blends & Minimum-Bound Concentration",
+      "url": "https://actaprobata.org/specs/ap-m01/"
+    },
+    {
+      "id": "AP-M02",
+      "pillar": "P1",
+      "status": "published",
+      "title": "Sub-Clinical Dosing & Capsule Fill-Volume Physics",
+      "url": "https://actaprobata.org/specs/ap-m02/"
+    },
+    {
+      "id": "AP-M03",
+      "pillar": "P1",
+      "status": "published",
+      "title": "Buffered & Oxide-Spiked Chelated Minerals (Stoichiometric Inflation)",
+      "url": "https://actaprobata.org/specs/ap-m03/"
+    },
+    {
+      "id": "AP-M04",
+      "pillar": "P2",
+      "status": "published",
+      "title": "Assay Omission & Unverified By-Input Certificates of Analysis",
+      "url": "https://actaprobata.org/specs/ap-m04/"
+    },
+    {
+      "id": "AP-M05",
+      "pillar": "P2",
+      "status": "published",
+      "title": "Insensitive Contaminant LOQ Thresholds (Unprovable Heavy-Metal Compliance)",
+      "url": "https://actaprobata.org/specs/ap-m05/"
+    },
+    {
+      "id": "AP-M06",
+      "pillar": "P3",
+      "status": "published",
+      "title": "Citation Laundering (Preclinical Inflation & Borrowed Ingredient Claims)",
+      "url": "https://actaprobata.org/specs/ap-m06/"
+    },
+    {
+      "id": "AP-M07",
+      "pillar": "P1",
+      "status": "published",
+      "title": "Unstandardized Extraction Ratios (\"10:1 / 20:1\") & Carrier Excipient Dilution",
+      "url": "https://actaprobata.org/specs/ap-m07/"
+    },
+    {
+      "id": "AP-M08",
+      "pillar": "P1",
+      "status": "published",
+      "title": "Compound Salt Weight vs. Elemental Labeling & Stereoisomer Dilution",
+      "url": "https://actaprobata.org/specs/ap-m08/"
+    },
+    {
+      "id": "AP-M09",
+      "pillar": "P1",
+      "status": "published",
+      "title": "Borrowed Ingredient Science (Generic Substitutions Citing Patented Trials)",
+      "url": "https://actaprobata.org/specs/ap-m09/"
+    },
+    {
+      "id": "AP-M10",
+      "pillar": "P1",
+      "status": "published",
+      "title": "The \"100% Natural / Organic\" Purity Fallacy",
+      "url": "https://actaprobata.org/specs/ap-m10/"
+    },
+    {
+      "id": "AP-M11",
+      "pillar": "P2",
+      "status": "published",
+      "title": "Raw-Material Supplier COAs Presented as Finished-Batch Testing",
+      "url": "https://actaprobata.org/specs/ap-m11/"
+    },
+    {
+      "id": "AP-M12",
+      "pillar": "P2",
+      "status": "published",
+      "title": "UV-Vis Spectrophotometry Inflation vs. HPLC/UPLC Assay",
+      "url": "https://actaprobata.org/specs/ap-m12/"
+    },
+    {
+      "id": "AP-M13",
+      "pillar": "P2",
+      "status": "published",
+      "title": "Missing Contaminant Speciation, MOAH Omissions & Expired Certificates (>18 Months)",
+      "url": "https://actaprobata.org/specs/ap-m13/"
+    },
+    {
+      "id": "AP-M14",
+      "pillar": "P2",
+      "status": "published",
+      "title": "White-Label Contract Catalogs Marketed as Proprietary R&D",
+      "url": "https://actaprobata.org/specs/ap-m14/"
+    },
+    {
+      "id": "AP-M15",
+      "pillar": "P2",
+      "status": "published",
+      "title": "Dry-Labbing, Undisclosed PDF Redactions & Unaccredited Lab Claims",
+      "url": "https://actaprobata.org/specs/ap-m15/"
+    },
+    {
+      "id": "AP-M16",
+      "pillar": "P2",
+      "status": "published",
+      "title": "Botanical Adulteration (Wrong Plant Part, Spent Marc & DNA Barcoding vs. HPTLC)",
+      "url": "https://actaprobata.org/specs/ap-m16/"
+    },
+    {
+      "id": "AP-M17",
+      "pillar": "P2",
+      "status": "published",
+      "title": "Protein Amino Spiking, \"Mycelium on Grain\" Starch Dilution & Hidden Adulterants",
+      "url": "https://actaprobata.org/specs/ap-m17/"
+    },
+    {
+      "id": "AP-M18",
+      "pillar": "P3",
+      "status": "scheduled",
+      "title": null,
+      "url": null
+    },
+    {
+      "id": "AP-M19",
+      "pillar": "P3",
+      "status": "scheduled",
+      "title": null,
+      "url": null
+    },
+    {
+      "id": "AP-M20",
+      "pillar": "P3",
+      "status": "scheduled",
+      "title": null,
+      "url": null
+    },
+    {
+      "id": "AP-M21",
+      "pillar": "P3",
+      "status": "scheduled",
+      "title": null,
+      "url": null
+    },
+    {
+      "id": "AP-M22",
+      "pillar": "P3",
+      "status": "scheduled",
+      "title": null,
+      "url": null
+    },
+    {
+      "id": "AP-M23",
+      "pillar": "P3",
+      "status": "scheduled",
+      "title": null,
+      "url": null
+    },
+    {
+      "id": "AP-M24",
+      "pillar": "P3",
+      "status": "scheduled",
+      "title": null,
+      "url": null
+    },
+    {
+      "id": "AP-M25",
+      "pillar": "P4",
+      "status": "scheduled",
+      "title": null,
+      "url": null
+    },
+    {
+      "id": "AP-M26",
+      "pillar": "P4",
+      "status": "scheduled",
+      "title": null,
+      "url": null
+    },
+    {
+      "id": "AP-M27",
+      "pillar": "P4",
+      "status": "scheduled",
+      "title": null,
+      "url": null
+    },
+    {
+      "id": "AP-M28",
+      "pillar": "P4",
+      "status": "scheduled",
+      "title": null,
+      "url": null
+    },
+    {
+      "id": "AP-M29",
+      "pillar": "P4",
+      "status": "scheduled",
+      "title": null,
+      "url": null
+    },
+    {
+      "id": "AP-M30",
+      "pillar": "P4",
+      "status": "scheduled",
+      "title": null,
+      "url": null
+    },
+    {
+      "id": "AP-M31",
+      "pillar": "P4",
+      "status": "scheduled",
+      "title": null,
+      "url": null
+    },
+    {
+      "id": "AP-M32",
+      "pillar": "P4",
+      "status": "scheduled",
+      "title": null,
+      "url": null
+    },
+    {
+      "id": "AP-M33",
+      "pillar": "P5",
+      "status": "scheduled",
+      "title": null,
+      "url": null
+    },
+    {
+      "id": "AP-M34",
+      "pillar": "P5",
+      "status": "scheduled",
+      "title": null,
+      "url": null
+    },
+    {
+      "id": "AP-M35",
+      "pillar": "P5",
+      "status": "scheduled",
+      "title": null,
+      "url": null
+    },
+    {
+      "id": "AP-M36",
+      "pillar": "P5",
+      "status": "scheduled",
+      "title": null,
+      "url": null
+    },
+    {
+      "id": "AP-M37",
+      "pillar": "P5",
+      "status": "scheduled",
+      "title": null,
+      "url": null
+    },
+    {
+      "id": "AP-M38",
+      "pillar": "P6",
+      "status": "scheduled",
+      "title": null,
+      "url": null
+    },
+    {
+      "id": "AP-M39",
+      "pillar": "P6",
+      "status": "scheduled",
+      "title": null,
+      "url": null
+    },
+    {
+      "id": "AP-M40",
+      "pillar": "P6",
+      "status": "scheduled",
+      "title": null,
+      "url": null
+    },
+    {
+      "id": "AP-M41",
+      "pillar": "P6",
+      "status": "scheduled",
+      "title": null,
+      "url": null
+    },
+    {
+      "id": "AP-M42",
+      "pillar": "P6",
+      "status": "scheduled",
+      "title": null,
+      "url": null
     }
   ]
 }

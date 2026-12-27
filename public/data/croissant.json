@@ -42,8 +42,8 @@
       "description": "AP-M taxonomy index: six pillars and the published specifications.",
       "contentUrl": "https://actaprobata.org/data/ap-taxonomy-v1.0.json",
       "encodingFormat": "application/json",
-      "sha256": "df7714cae7dfaee878b59fe5ccf3fc2da85a5de4fb59b9d5c94bf1349d00f57e",
-      "contentSize": "3040"
+      "sha256": "cd07c1033866b59a89b22e2f51e2568cb165a4f54f60f98c8f68541c3541af44",
+      "contentSize": "16829"
     },
     {
       "@type": "cr:FileObject",

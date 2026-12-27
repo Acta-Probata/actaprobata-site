@@ -72,18 +72,22 @@ const ENGINES = [
       'Divides the counted powder mass by the serving count and compares mg per capsule with the size 00 hard-capsule capacity (950 mg WARN, 700 to 950 mg INFO).',
   },
   {
-    id: 'AP-M07, AP-M25',
+    id: 'AP-M07, AP-M08, AP-M25',
     href: '/specs/ap-m07/',
     title: 'Extraction ratios, form disclosures & delivery claims',
     checks:
       'Flags untitrated extract ratios, notes synthetic forms and oxide salts as INFO, and notes dry liposomal claims without TEM/DLS characterisation.',
+    scheduledNote: 'P4',
+    pillarHref: '/pillars/formulation-physics/',
   },
   {
     id: 'AP-M33, AP-M36',
-    href: '/specs/ap-m33/',
+    href: '/pillars/regulatory/',
     title: 'EU regulatory, novel food & Annex III screening',
     checks:
       'Compares declared amounts with EU Novel Food ceilings (NMN, NR, PQQ, ergothioneine, astaxanthin, citicoline, resveratrol, magnesium L-threonate, spermidine) and Annex III entries.',
+    scheduledNote: 'P5',
+    pillarHref: '/pillars/regulatory/',
   },
 ];
 
@@ -237,6 +241,14 @@ const SSR_SALTS = MINERAL_SALTS.filter((salt) => salt.hydration === 'anhydrous')
               <tr>
                 <td class="mono">
                   <a href={engine.href}>{engine.id}</a>
+                  {engine.scheduledNote && (
+                    <>
+                      {' '}
+                      <span>
+                        (Scheduled · see <a href={engine.pillarHref}>Pillar {engine.scheduledNote}</a>)
+                      </span>
+                    </>
+                  )}
                 </td>
                 <td>{engine.title}</td>
                 <td>{engine.checks}</td>
@@ -296,7 +308,7 @@ const SSR_SALTS = MINERAL_SALTS.filter((salt) => salt.hydration === 'anhydrous')
 </BaseLayout>
 
 <script>
-  import { analyzeLabel, toScanMarkdownReport, calcStoichiometry } from '../lib/scan-engine.mjs';
+  import { analyzeLabel, toScanMarkdownReport, calcStoichiometry, SCHEDULED_PILLARS } from '../lib/scan-engine.mjs';
 
   const params = new URLSearchParams(window.location.search);
   if (params.get('embed') === '1') {
@@ -332,9 +344,6 @@ const SSR_SALTS = MINERAL_SALTS.filter((salt) => salt.hydration === 'anhydrous')
     'AP-M03': '/specs/ap-m03/',
     'AP-M07': '/specs/ap-m07/',
     'AP-M08': '/specs/ap-m08/',
-    'AP-M25': '/specs/ap-m25/',
-    'AP-M33': '/specs/ap-m33/',
-    'AP-M36': '/specs/ap-m36/',
   };
 
   const EXAMPLES = {
@@ -383,20 +392,33 @@ Ashwagandha root extract (Withania somnifera) 300 mg`,
     return span;
   }
 
+  function appendSpec(target, token) {
+    const scheduled = SCHEDULED_PILLARS[token];
+    if (scheduled) {
+      target.append(document.createTextNode(`${token} (`));
+      const link = document.createElement('a');
+      link.href = scheduled.href;
+      link.textContent = `Scheduled · see Pillar ${scheduled.pillar}`;
+      target.append(link, document.createTextNode(')'));
+      return;
+    }
+    const href = SPEC_HREF[token];
+    if (href) {
+      const link = document.createElement('a');
+      link.href = href;
+      link.textContent = token;
+      target.append(link);
+    } else {
+      target.append(document.createTextNode(token));
+    }
+  }
+
   function specCell(spec) {
     const td = document.createElement('td');
-    const parts = String(spec).split('/').map((part) => part.trim());
+    const parts = String(spec).split('/').map((part) => part.trim()).filter(Boolean);
     parts.forEach((part, index) => {
-      const href = SPEC_HREF[part];
       if (index > 0) td.append(document.createTextNode(' · '));
-      if (href) {
-        const a = document.createElement('a');
-        a.href = href;
-        a.textContent = part;
-        td.append(a);
-      } else {
-        td.append(document.createTextNode(part));
-      }
+      appendSpec(td, part);
     });
     return td;
   }
@@ -422,15 +444,14 @@ Ashwagandha root extract (Withania somnifera) 300 mg`,
       const li = document.createElement('li');
       li.append(badge(finding.status), document.createTextNode(' '));
       if (finding.spec) {
-        const href = SPEC_HREF[finding.spec.split('/')[0].trim()];
-        if (href) {
-          const a = document.createElement('a');
-          a.href = href;
-          a.textContent = finding.spec;
-          li.append(a);
-        } else {
-          li.append(document.createTextNode(finding.spec));
-        }
+        String(finding.spec)
+          .split('/')
+          .map((part) => part.trim())
+          .filter(Boolean)
+          .forEach((part, index) => {
+            if (index > 0) li.append(document.createTextNode(' · '));
+            appendSpec(li, part);
+          });
         li.append(document.createTextNode(' — '));
       }
       li.append(document.createTextNode(finding.text));

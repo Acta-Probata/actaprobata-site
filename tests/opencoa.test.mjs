@@ -106,16 +106,23 @@ test('validator: Markdown report lists one row per rule', () => {
   assert.equal(report.split('\n').filter((line) => line.startsWith('| ')).length, 2 + result.checks.length);
 });
 
-test('taxonomy dataset: six published specifications from AP-M01 to AP-M06', () => {
+test('taxonomy dataset: 17 published specifications from AP-M01 to AP-M17 with the 42-identifier map', () => {
   assert.equal(taxonomy.schema, 'ap-taxonomy');
   assert.equal(taxonomy.version, '1.0.0');
-  assert.equal(taxonomy.specifications.length, 6);
+  assert.equal(taxonomy.specifications.length, 17);
   const ids = taxonomy.specifications.map((entry) => entry.id);
-  assert.deepEqual(ids, ['AP-M01', 'AP-M02', 'AP-M03', 'AP-M04', 'AP-M05', 'AP-M06']);
+  assert.deepEqual(
+    ids,
+    Array.from({ length: 17 }, (_, index) => `AP-M${String(index + 1).padStart(2, '0')}`),
+  );
   for (const entry of taxonomy.specifications) {
     assert.equal(entry.status, 'published');
     assert.ok(entry.summary.length > 20);
     assert.ok(entry.route.startsWith('/specs/'));
   }
   assert.equal(taxonomy.pillars.length, 6);
+  assert.equal(taxonomy.count, 17);
+  assert.equal(taxonomy.identifiers_total, 42);
+  assert.equal(taxonomy.map.length, 42);
+  assert.equal(taxonomy.map.filter((entry) => entry.status === 'scheduled').length, 25);
 });

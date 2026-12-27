@@ -17,9 +17,13 @@ export const SPEC_LINKS = {
   'AP-M03': '/specs/ap-m03/',
   'AP-M07': '/specs/ap-m07/',
   'AP-M08': '/specs/ap-m08/',
-  'AP-M25': '/specs/ap-m25/',
-  'AP-M33': '/specs/ap-m33/',
-  'AP-M36': '/specs/ap-m36/',
+};
+
+/** Scheduled identifiers referenced by the scan engines: link to the parent pillar page, never to a spec URL. */
+export const SCHEDULED_PILLARS = {
+  'AP-M25': { pillar: 'P4', href: '/pillars/formulation-physics/' },
+  'AP-M33': { pillar: 'P5', href: '/pillars/regulatory/' },
+  'AP-M36': { pillar: 'P5', href: '/pillars/regulatory/' },
 };
 
 /** Mineral salts, exact parity with AP-M08. */
