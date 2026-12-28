@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.1.0",
+  "schema_version": "1.2.0",
   "generated_at": "2026-12-27T23:04:37Z",
   "last_successful_sync_utc": "2026-12-27T23:04:37Z",
   "window": {
@@ -8,7 +8,7 @@
   },
   "layers": {
     "official_record": "Verbatim facts and direct URL published by the authority (openFDA or RappelConso). Firm and brand names are replaced by [withheld]; nothing is added.",
-    "automated_classification": "Automated heuristic mapping — not an official authority classification. category and candidate_ap_codes are produced by a published keyword rule (method automated_heuristic_v1) and may be corrected: any reader may open a correction and it is recorded in editorial_review.",
+    "automated_classification": "Automated heuristic mapping — not an official authority classification. category and candidate_ap_codes are produced by a published keyword rule (method automated_heuristic_v2: a microbiological recall never maps to AP-M05 and carries no AP code unless the motif also states a documentary or analytical anomaly, in which case it maps to AP-M11) and may be corrected: any reader may open a correction and it is recorded in editorial_review.",
     "editorial_review": "Human review state of the entry. reviewed=false means no human has reviewed the automated classification yet; the official_record is never modified by a review."
   },
   "redaction": "Firm and brand names present in the official record are replaced by [withheld]; the official reference number and the official URL are kept so the record stays verifiable.",
@@ -58,9 +58,9 @@
       "RappelConso": 20
     },
     "by_ap_code": {
-      "AP-M17": 32,
-      "AP-M05": 12,
+      "AP-M17": 22,
       "AP-M33": 12,
+      "AP-M05": 2,
       "AP-M36": 1
     }
   },
@@ -83,7 +83,7 @@
         "candidate_ap_codes": [
           "AP-M17"
         ],
-        "method": "automated_heuristic_v1",
+        "method": "automated_heuristic_v2",
         "editable_via_correction": true
       },
       "editorial_review": {
@@ -110,7 +110,7 @@
         "candidate_ap_codes": [
           "AP-M17"
         ],
-        "method": "automated_heuristic_v1",
+        "method": "automated_heuristic_v2",
         "editable_via_correction": true
       },
       "editorial_review": {
@@ -135,7 +135,7 @@
       "automated_classification": {
         "category": "other",
         "candidate_ap_codes": [],
-        "method": "automated_heuristic_v1",
+        "method": "automated_heuristic_v2",
         "editable_via_correction": true
       },
       "editorial_review": {
@@ -162,7 +162,7 @@
         "candidate_ap_codes": [
           "AP-M17"
         ],
-        "method": "automated_heuristic_v1",
+        "method": "automated_heuristic_v2",
         "editable_via_correction": true
       },
       "editorial_review": {
@@ -186,11 +186,8 @@
       },
       "automated_classification": {
         "category": "microbiological",
-        "candidate_ap_codes": [
-          "AP-M05",
-          "AP-M17"
-        ],
-        "method": "automated_heuristic_v1",
+        "candidate_ap_codes": [],
+        "method": "automated_heuristic_v2",
         "editable_via_correction": true
       },
       "editorial_review": {
@@ -217,7 +214,7 @@
         "candidate_ap_codes": [
           "AP-M17"
         ],
-        "method": "automated_heuristic_v1",
+        "method": "automated_heuristic_v2",
         "editable_via_correction": true
       },
       "editorial_review": {
@@ -242,7 +239,7 @@
       "automated_classification": {
         "category": "other",
         "candidate_ap_codes": [],
-        "method": "automated_heuristic_v1",
+        "method": "automated_heuristic_v2",
         "editable_via_correction": true
       },
       "editorial_review": {
@@ -269,7 +266,7 @@
         "candidate_ap_codes": [
           "AP-M17"
         ],
-        "method": "automated_heuristic_v1",
+        "method": "automated_heuristic_v2",
         "editable_via_correction": true
       },
       "editorial_review": {
@@ -297,7 +294,7 @@
           "AP-M17",
           "AP-M33"
         ],
-        "method": "automated_heuristic_v1",
+        "method": "automated_heuristic_v2",
         "editable_via_correction": true
       },
       "editorial_review": {
@@ -325,7 +322,7 @@
           "AP-M17",
           "AP-M33"
         ],
-        "method": "automated_heuristic_v1",
+        "method": "automated_heuristic_v2",
         "editable_via_correction": true
       },
       "editorial_review": {
@@ -353,7 +350,7 @@
           "AP-M17",
           "AP-M33"
         ],
-        "method": "automated_heuristic_v1",
+        "method": "automated_heuristic_v2",
         "editable_via_correction": true
       },
       "editorial_review": {
@@ -381,7 +378,7 @@
           "AP-M17",
           "AP-M33"
         ],
-        "method": "automated_heuristic_v1",
+        "method": "automated_heuristic_v2",
         "editable_via_correction": true
       },
       "editorial_review": {
@@ -409,7 +406,7 @@
           "AP-M33",
           "AP-M36"
         ],
-        "method": "automated_heuristic_v1",
+        "method": "automated_heuristic_v2",
         "editable_via_correction": true
       },
       "editorial_review": {
@@ -434,7 +431,7 @@
       "automated_classification": {
         "category": "other",
         "candidate_ap_codes": [],
-        "method": "automated_heuristic_v1",
+        "method": "automated_heuristic_v2",
         "editable_via_correction": true
       },
       "editorial_review": {
@@ -462,7 +459,7 @@
           "AP-M17",
           "AP-M33"
         ],
-        "method": "automated_heuristic_v1",
+        "method": "automated_heuristic_v2",
         "editable_via_correction": true
       },
       "editorial_review": {
@@ -490,7 +487,7 @@
           "AP-M17",
           "AP-M33"
         ],
-        "method": "automated_heuristic_v1",
+        "method": "automated_heuristic_v2",
         "editable_via_correction": true
       },
       "editorial_review": {
@@ -518,7 +515,7 @@
           "AP-M17",
           "AP-M33"
         ],
-        "method": "automated_heuristic_v1",
+        "method": "automated_heuristic_v2",
         "editable_via_correction": true
       },
       "editorial_review": {
@@ -546,7 +543,7 @@
           "AP-M17",
           "AP-M33"
         ],
-        "method": "automated_heuristic_v1",
+        "method": "automated_heuristic_v2",
         "editable_via_correction": true
       },
       "editorial_review": {
@@ -570,11 +567,8 @@
       },
       "automated_classification": {
         "category": "microbiological",
-        "candidate_ap_codes": [
-          "AP-M05",
-          "AP-M17"
-        ],
-        "method": "automated_heuristic_v1",
+        "candidate_ap_codes": [],
+        "method": "automated_heuristic_v2",
         "editable_via_correction": true
       },
       "editorial_review": {
@@ -599,7 +593,7 @@
       "automated_classification": {
         "category": "other",
         "candidate_ap_codes": [],
-        "method": "automated_heuristic_v1",
+        "method": "automated_heuristic_v2",
         "editable_via_correction": true
       },
       "editorial_review": {
@@ -623,11 +617,8 @@
       },
       "automated_classification": {
         "category": "microbiological",
-        "candidate_ap_codes": [
-          "AP-M05",
-          "AP-M17"
-        ],
-        "method": "automated_heuristic_v1",
+        "candidate_ap_codes": [],
+        "method": "automated_heuristic_v2",
         "editable_via_correction": true
       },
       "editorial_review": {
@@ -655,7 +646,7 @@
           "AP-M17",
           "AP-M33"
         ],
-        "method": "automated_heuristic_v1",
+        "method": "automated_heuristic_v2",
         "editable_via_correction": true
       },
       "editorial_review": {
@@ -682,7 +673,7 @@
         "candidate_ap_codes": [
           "AP-M17"
         ],
-        "method": "automated_heuristic_v1",
+        "method": "automated_heuristic_v2",
         "editable_via_correction": true
       },
       "editorial_review": {
@@ -709,7 +700,7 @@
         "candidate_ap_codes": [
           "AP-M17"
         ],
-        "method": "automated_heuristic_v1",
+        "method": "automated_heuristic_v2",
         "editable_via_correction": true
       },
       "editorial_review": {
@@ -733,11 +724,8 @@
       },
       "automated_classification": {
         "category": "microbiological",
-        "candidate_ap_codes": [
-          "AP-M05",
-          "AP-M17"
-        ],
-        "method": "automated_heuristic_v1",
+        "candidate_ap_codes": [],
+        "method": "automated_heuristic_v2",
         "editable_via_correction": true
       },
       "editorial_review": {
@@ -762,7 +750,7 @@
       "automated_classification": {
         "category": "other",
         "candidate_ap_codes": [],
-        "method": "automated_heuristic_v1",
+        "method": "automated_heuristic_v2",
         "editable_via_correction": true
       },
       "editorial_review": {
@@ -789,7 +777,7 @@
         "candidate_ap_codes": [
           "AP-M17"
         ],
-        "method": "automated_heuristic_v1",
+        "method": "automated_heuristic_v2",
         "editable_via_correction": true
       },
       "editorial_review": {
@@ -814,7 +802,7 @@
       "automated_classification": {
         "category": "other",
         "candidate_ap_codes": [],
-        "method": "automated_heuristic_v1",
+        "method": "automated_heuristic_v2",
         "editable_via_correction": true
       },
       "editorial_review": {
@@ -838,11 +826,8 @@
       },
       "automated_classification": {
         "category": "microbiological",
-        "candidate_ap_codes": [
-          "AP-M05",
-          "AP-M17"
-        ],
-        "method": "automated_heuristic_v1",
+        "candidate_ap_codes": [],
+        "method": "automated_heuristic_v2",
         "editable_via_correction": true
       },
       "editorial_review": {
@@ -869,7 +854,7 @@
         "candidate_ap_codes": [
           "AP-M17"
         ],
-        "method": "automated_heuristic_v1",
+        "method": "automated_heuristic_v2",
         "editable_via_correction": true
       },
       "editorial_review": {
@@ -894,7 +879,7 @@
       "automated_classification": {
         "category": "other",
         "candidate_ap_codes": [],
-        "method": "automated_heuristic_v1",
+        "method": "automated_heuristic_v2",
         "editable_via_correction": true
       },
       "editorial_review": {
@@ -921,7 +906,7 @@
         "candidate_ap_codes": [
           "AP-M17"
         ],
-        "method": "automated_heuristic_v1",
+        "method": "automated_heuristic_v2",
         "editable_via_correction": true
       },
       "editorial_review": {
@@ -946,7 +931,7 @@
       "automated_classification": {
         "category": "other",
         "candidate_ap_codes": [],
-        "method": "automated_heuristic_v1",
+        "method": "automated_heuristic_v2",
         "editable_via_correction": true
       },
       "editorial_review": {
@@ -970,11 +955,8 @@
       },
       "automated_classification": {
         "category": "microbiological",
-        "candidate_ap_codes": [
-          "AP-M05",
-          "AP-M17"
-        ],
-        "method": "automated_heuristic_v1",
+        "candidate_ap_codes": [],
+        "method": "automated_heuristic_v2",
         "editable_via_correction": true
       },
       "editorial_review": {
@@ -998,11 +980,8 @@
       },
       "automated_classification": {
         "category": "microbiological",
-        "candidate_ap_codes": [
-          "AP-M05",
-          "AP-M17"
-        ],
-        "method": "automated_heuristic_v1",
+        "candidate_ap_codes": [],
+        "method": "automated_heuristic_v2",
         "editable_via_correction": true
       },
       "editorial_review": {
@@ -1027,7 +1006,7 @@
       "automated_classification": {
         "category": "other",
         "candidate_ap_codes": [],
-        "method": "automated_heuristic_v1",
+        "method": "automated_heuristic_v2",
         "editable_via_correction": true
       },
       "editorial_review": {
@@ -1052,7 +1031,7 @@
       "automated_classification": {
         "category": "other",
         "candidate_ap_codes": [],
-        "method": "automated_heuristic_v1",
+        "method": "automated_heuristic_v2",
         "editable_via_correction": true
       },
       "editorial_review": {
@@ -1076,11 +1055,8 @@
       },
       "automated_classification": {
         "category": "microbiological",
-        "candidate_ap_codes": [
-          "AP-M05",
-          "AP-M17"
-        ],
-        "method": "automated_heuristic_v1",
+        "candidate_ap_codes": [],
+        "method": "automated_heuristic_v2",
         "editable_via_correction": true
       },
       "editorial_review": {
@@ -1108,7 +1084,7 @@
           "AP-M17",
           "AP-M33"
         ],
-        "method": "automated_heuristic_v1",
+        "method": "automated_heuristic_v2",
         "editable_via_correction": true
       },
       "editorial_review": {
@@ -1135,7 +1111,7 @@
         "candidate_ap_codes": [
           "AP-M05"
         ],
-        "method": "automated_heuristic_v1",
+        "method": "automated_heuristic_v2",
         "editable_via_correction": true
       },
       "editorial_review": {
@@ -1160,7 +1136,7 @@
       "automated_classification": {
         "category": "other",
         "candidate_ap_codes": [],
-        "method": "automated_heuristic_v1",
+        "method": "automated_heuristic_v2",
         "editable_via_correction": true
       },
       "editorial_review": {
@@ -1185,7 +1161,7 @@
       "automated_classification": {
         "category": "other",
         "candidate_ap_codes": [],
-        "method": "automated_heuristic_v1",
+        "method": "automated_heuristic_v2",
         "editable_via_correction": true
       },
       "editorial_review": {
@@ -1212,7 +1188,7 @@
         "candidate_ap_codes": [
           "AP-M05"
         ],
-        "method": "automated_heuristic_v1",
+        "method": "automated_heuristic_v2",
         "editable_via_correction": true
       },
       "editorial_review": {
@@ -1237,7 +1213,7 @@
       "automated_classification": {
         "category": "other",
         "candidate_ap_codes": [],
-        "method": "automated_heuristic_v1",
+        "method": "automated_heuristic_v2",
         "editable_via_correction": true
       },
       "editorial_review": {
@@ -1262,7 +1238,7 @@
       "automated_classification": {
         "category": "other",
         "candidate_ap_codes": [],
-        "method": "automated_heuristic_v1",
+        "method": "automated_heuristic_v2",
         "editable_via_correction": true
       },
       "editorial_review": {
@@ -1286,11 +1262,8 @@
       },
       "automated_classification": {
         "category": "microbiological",
-        "candidate_ap_codes": [
-          "AP-M05",
-          "AP-M17"
-        ],
-        "method": "automated_heuristic_v1",
+        "candidate_ap_codes": [],
+        "method": "automated_heuristic_v2",
         "editable_via_correction": true
       },
       "editorial_review": {
@@ -1315,7 +1288,7 @@
       "automated_classification": {
         "category": "other",
         "candidate_ap_codes": [],
-        "method": "automated_heuristic_v1",
+        "method": "automated_heuristic_v2",
         "editable_via_correction": true
       },
       "editorial_review": {
@@ -1342,7 +1315,7 @@
         "candidate_ap_codes": [
           "AP-M17"
         ],
-        "method": "automated_heuristic_v1",
+        "method": "automated_heuristic_v2",
         "editable_via_correction": true
       },
       "editorial_review": {
@@ -1366,11 +1339,8 @@
       },
       "automated_classification": {
         "category": "microbiological",
-        "candidate_ap_codes": [
-          "AP-M05",
-          "AP-M17"
-        ],
-        "method": "automated_heuristic_v1",
+        "candidate_ap_codes": [],
+        "method": "automated_heuristic_v2",
         "editable_via_correction": true
       },
       "editorial_review": {
@@ -1398,7 +1368,7 @@
           "AP-M17",
           "AP-M33"
         ],
-        "method": "automated_heuristic_v1",
+        "method": "automated_heuristic_v2",
         "editable_via_correction": true
       },
       "editorial_review": {
@@ -1407,5 +1377,6 @@
         "note": null
       }
     }
-  ]
+  ],
+  "reclassified_at": "2026-12-28T00:19:16Z"
 }

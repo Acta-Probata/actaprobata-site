@@ -23,6 +23,8 @@ const isoDate = (value) => {
   const compact = /^(\d{4})(\d{2})(\d{2})$/.exec(text);
   return compact ? `${compact[1]}-${compact[2]}-${compact[3]}` : null;
 };
+const HEURISTIC_METHOD = 'automated_heuristic_v2';
+const SIGNALS_SCHEMA_VERSION = '1.2.0';
 const sixMonthsAgo = new Date(today.getTime() - 420 * 24 * 3600 * 1000).toISOString().slice(0, 10);
 
 // ---------------------------------------------------------------------------
@@ -37,7 +39,10 @@ const CATEGORY_RULES = [
   },
   {
     category: 'microbiological',
-    ap_codes: ['AP-M05', 'AP-M17'],
+    // A microbiological recall is a sanitary finding, not a documentary anomaly: it never maps to AP-M05
+    // (LOQ of heavy metals). It maps to AP-M11 (finished-product analytical control) only when the official
+    // motif also states a documentary or analytical anomaly, and to [] (unmapped_safety_recall) otherwise.
+    ap_codes: [],
     pattern: /(salmonella|listeria|clostridium|botul|escherichia|e\. ?coli|coliform|moisissure|levure|mou?ld|staphylococc|bacillus cereus|microbio|bactér|bacter|shigella|cronobacter)/i,
   },
   {
@@ -57,10 +62,17 @@ const CATEGORY_RULES = [
   },
 ];
 
+const DOCUMENTARY_SIGNAL = /(analys|analy|testing|\blab\b|laborator|contr[oô]le|non déclaré|non declare|not declared|etiquet|étiquet|label|document|tra[çc]ab|ingredient|ingrédient|\bcoa\b|certificat)/i;
+
 export function categorize(motif) {
   const text = String(motif ?? '');
   for (const rule of CATEGORY_RULES) {
-    if (rule.pattern.test(text)) return { category: rule.category, ap_codes: rule.ap_codes };
+    if (rule.pattern.test(text)) {
+      if (rule.category === 'microbiological') {
+        return { category: rule.category, ap_codes: DOCUMENTARY_SIGNAL.test(text) ? ['AP-M11'] : [] };
+      }
+      return { category: rule.category, ap_codes: rule.ap_codes };
+    }
   }
   return { category: 'other', ap_codes: [] };
 }
@@ -134,7 +146,7 @@ async function fromOpenFda() {
         automated_classification: {
           category,
           candidate_ap_codes: ap_codes,
-          method: 'automated_heuristic_v1',
+          method: HEURISTIC_METHOD,
           editable_via_correction: true,
         },
         editorial_review: { reviewed: false, reviewed_at: null, note: null },
@@ -178,7 +190,7 @@ async function fromRappelConso() {
         automated_classification: {
           category,
           candidate_ap_codes: ap_codes,
-          method: 'automated_heuristic_v1',
+          method: HEURISTIC_METHOD,
           editable_via_correction: true,
         },
         editorial_review: { reviewed: false, reviewed_at: null, note: null },
@@ -233,6 +245,53 @@ const nextId = (() => {
     return id;
   };
 })();
+
+if (process.argv.includes('--reclassify')) {
+  const parsed = JSON.parse(readFileSync(TARGET, 'utf8'));
+  const signals = Array.isArray(parsed.signals) ? parsed.signals : [];
+  const reclassified = signals.map((entry) => {
+    const { category, ap_codes } = categorize(entry.official_record?.official_motif ?? '');
+    return {
+      ...entry,
+      automated_classification: {
+        ...entry.automated_classification,
+        category,
+        candidate_ap_codes: ap_codes,
+        method: HEURISTIC_METHOD,
+      },
+    };
+  });
+  const tally = (getter) => {
+    const out = {};
+    for (const entry of reclassified) {
+      const raw = getter(entry);
+      const values = Array.isArray(raw) ? raw : [raw];
+      for (const value of values) out[value] = (out[value] ?? 0) + 1;
+    }
+    return Object.fromEntries(Object.entries(out).sort((a, b) => b[1] - a[1]));
+  };
+  const updated = {
+    ...parsed,
+    schema_version: SIGNALS_SCHEMA_VERSION,
+    reclassified_at: new Date().toISOString().replace(/\.\d+Z$/, 'Z'),
+    layers: {
+      ...parsed.layers,
+      automated_classification:
+        'Automated heuristic mapping — not an official authority classification. category and candidate_ap_codes are produced by a published keyword rule (method automated_heuristic_v2: a microbiological recall never maps to AP-M05 and carries no AP code unless the motif also states a documentary or analytical anomaly, in which case it maps to AP-M11) and may be corrected: any reader may open a correction and it is recorded in editorial_review.',
+    },
+    counts: {
+      total: reclassified.length,
+      by_jurisdiction: tally((entry) => entry.official_record.jurisdiction),
+      by_category: tally((entry) => entry.automated_classification.category),
+      by_source: tally((entry) => entry.official_record.source),
+      by_ap_code: tally((entry) => entry.automated_classification.candidate_ap_codes),
+    },
+    signals: reclassified,
+  };
+  writeFileSync(TARGET, `${JSON.stringify(updated, null, 2)}\n`);
+  console.log(`reclassified ${reclassified.length} signals; by_category ${JSON.stringify(updated.counts.by_category)}; by_ap_code ${JSON.stringify(updated.counts.by_ap_code)}; ids kept: ${reclassified.every((entry) => /^AP-SIG-\d{4}-\d+$/.test(entry.id ?? ''))}`);
+  process.exit(0);
+}
 
 const results = [await fromOpenFda(), await fromRappelConso(), await probeRasff()];
 const sourcesStatus = results.map((entry) => ({
@@ -304,13 +363,13 @@ const previousStamp = (() => {
 })();
 
 const payload = {
-  schema_version: '1.1.0',
+  schema_version: SIGNALS_SCHEMA_VERSION,
   generated_at: stamp,
   last_successful_sync_utc: available ? stamp : previousStamp,
   window: { limit: WINDOW, since: sixMonthsAgo },
   layers: {
     official_record: 'Verbatim facts and direct URL published by the authority (openFDA or RappelConso). Firm and brand names are replaced by [withheld]; nothing is added.',
-    automated_classification: 'Automated heuristic mapping — not an official authority classification. category and candidate_ap_codes are produced by a published keyword rule (method automated_heuristic_v1) and may be corrected: any reader may open a correction and it is recorded in editorial_review.',
+    automated_classification: 'Automated heuristic mapping — not an official authority classification. category and candidate_ap_codes are produced by a published keyword rule (method automated_heuristic_v2: a microbiological recall never maps to AP-M05 and carries no AP code unless the motif also states a documentary or analytical anomaly, in which case it maps to AP-M11) and may be corrected: any reader may open a correction and it is recorded in editorial_review.',
     editorial_review: 'Human review state of the entry. reviewed=false means no human has reviewed the automated classification yet; the official_record is never modified by a review.',
   },
   redaction: 'Firm and brand names present in the official record are replaced by [withheld]; the official reference number and the official URL are kept so the record stays verifiable.',

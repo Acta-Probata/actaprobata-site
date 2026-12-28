@@ -14,7 +14,7 @@ import {
 const path = '/';
 const title = 'Acta Probata — Open Forensic Standards for Dietary Supplements';
 const description =
-  'Acta Probata publishes open technical specifications for auditing dietary supplement documentation: the OpenCOA v1.0 certificate-of-analysis schema and the AP-M forensic taxonomy.';
+  'Acta Probata publishes open technical specifications for auditing dietary supplement documentation: the OpenCOA v{OPENCOA_SCHEMA_VERSION} certificate-of-analysis schema and the AP-M forensic taxonomy.';
 
 const publishedCount = SPECIFICATIONS.length;
 const totalIds = buildTaxonomyMap().length;
@@ -87,7 +87,7 @@ const webPageNode = {
           <td><span class="badge badge-pass">Published · v{TAXONOMY_VERSION}</span></td>
         </tr>
         <tr>
-          <td>Client-Side Verification Tools — five standalone forensic tools plus one embedded OpenCOA v1.0 schema validator (six interactive client-side utilities in total)</td>
+          <td>Client-Side Verification Tools — five standalone forensic tools plus one embedded OpenCOA v{OPENCOA_SCHEMA_VERSION} schema validator (six interactive client-side utilities in total)</td>
           <td><a href="/tools/">/tools</a></td>
           <td>HTML · <a href="/coa-check/">/coa-check</a> · <a href="/scan/">/scan</a> · <a href="/audit/">/audit</a> · <a href="/evidence-check/">/evidence-check</a> · <a href="/stability-calc/">/stability-calc</a> · CC BY 4.0</td>
           <td><span class="badge badge-pass">Live · v{PLATFORM_VERSION}</span></td>
@@ -96,7 +96,7 @@ const webPageNode = {
           <td>Benchmark &amp; Empirical Results — <a href="/benchmark/">/benchmark</a> <span class="small">(RLVR tasks, Persuasion Flip Rate, NIH DSLD census)</span></td>
           <td><a href="/benchmark/">/benchmark</a> · <a href="/api/v1/benchmark.json">benchmark.json</a></td>
           <td>HTML · JSON · CC BY 4.0</td>
-          <td><span class="badge badge-pass">Published · v1.0</span></td>
+          <td><span class="badge badge-pass">Published · benchmark v1.0</span></td>
         </tr>
         <tr>
           <td>Regulatory Signals — <a href="/signals/">/signals</a> <span class="small">(official government recall notices, three separate layers)</span></td>
@@ -119,6 +119,13 @@ const webPageNode = {
       </tbody>
     </table>
   </div>
+
+  <p class="small">
+    Machine-readable digests of this page and of the whole site:
+    <a href="/llms.txt">/llms.txt</a> (LLMs index, generated from the same version source) ·
+    <a href="/llms-full.txt">/llms-full.txt</a> (single-document digest) ·
+    <a href="/api/v1/index.json">/api/v1/index.json</a> (API manifest)
+  </p>
 
   <h2>Zenodo archives (DOIs)</h2>
   <p class="small">Three archives are deposited on Zenodo and cited by their DOI. The site itself is versioned separately (platform v{PLATFORM_VERSION}).</p>

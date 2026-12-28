@@ -62,8 +62,8 @@
       "description": "Rolling window of the last 50 government recall notices on dietary supplements (openFDA Food Enforcement and DGCCRF RappelConso), normalised as immutable AP-SIG records with the official motif quoted verbatim.",
       "contentUrl": "https://actaprobata.org/api/v1/signals.json",
       "encodingFormat": "application/json",
-      "sha256": "62bc179b29f5ab16839f5eefcf78ae4132c9e6cf28b112668c1b55256d3e0b3b",
-      "contentSize": "47744"
+      "sha256": "e1cb30632291fdb729cb92ee7b854b4f00b6d24a58f31981665d0241638a943c",
+      "contentSize": "47476"
     },
     {
       "@type": "cr:FileObject",

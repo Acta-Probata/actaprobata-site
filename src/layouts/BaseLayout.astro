@@ -1,4 +1,11 @@
 ---
+import {
+  PLATFORM_VERSION,
+  TAXONOMY_VERSION,
+  OPENCOA_SCHEMA_VERSION,
+  OPENCOA_VALIDATOR_ERRATA,
+} from '../data/api-source.mjs';
+
 import '../styles/global.css';
 
 interface Crumb {
@@ -82,6 +89,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {feed ? <link rel="alternate" type="application/atom+xml" title="Acta Probata Signals" href={feed} /> : null}
+    <link rel="alternate" type="text/markdown" title="LLMs Index" href="/llms.txt" />
     <script type="application/ld+json" set:html={jsonLd}></script>
   </head>
   <body>
@@ -123,6 +131,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
 
     <footer class="site-footer">
       <div class="inner">
+        <p class="versions">Platform v{PLATFORM_VERSION} · Taxonomy v{TAXONOMY_VERSION} · OpenCOA v{OPENCOA_SCHEMA_VERSION} (validator errata {OPENCOA_VALIDATOR_ERRATA})</p>
         <p>License: CC BY 4.0 (specifications, taxonomy, JSON schemas)</p>
         <p>
           Contact &amp; corrections: <a href="mailto:editorial@actaprobata.org">editorial@actaprobata.org</a>
@@ -143,6 +152,10 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
         <p>
           Benchmark: <a href="/benchmark/">Empirical evaluation</a> · <a href="/api/v1/benchmark.json">benchmark.json</a><br />
           Regulatory signals: <a href="/signals/">/signals</a> · <a href="/signals/feed.xml">Atom feed</a> · Brand registry: <a href="/registry/">/registry</a>
+        </p>
+        <p>
+          Machine-readable: <a href="/llms.txt">/llms.txt</a> (LLMs index) · <a href="/llms-full.txt">/llms-full.txt</a> (full digest) ·
+          <a href="/data/croissant.json">croissant.json</a>
         </p>
         <p>
           Governance: <a href="/corrections-log/">Public Correction Log</a> ·

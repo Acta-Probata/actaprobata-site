@@ -1,4 +1,6 @@
 ---
+import { PLATFORM_VERSION, OPENCOA_SCHEMA_VERSION } from '../data/api-source.mjs';
+
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const path = '/charter/';
@@ -25,7 +27,7 @@ const webPageNode = {
 ---
 
 <BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={[webPageNode]}>
-  <p class="kicker">Governance · v1.0 · <time datetime="2026-12-27">Published 2026-12-27</time></p>
+  <p class="kicker">Governance · Platform v{PLATFORM_VERSION} · <time datetime="2026-12-27">Published 2026-12-27</time></p>
   <h1>Charter &amp; Editorial Governance</h1>
   <p class="lede">
     This charter fixes the mandate, the funding disclosure, the four methodological guardrails, the evidence hierarchy
@@ -185,12 +187,56 @@ const webPageNode = {
         </tbody>
       </table>
     </div>
+
+    <h3 id="epistemic">Epistemic hierarchy: position of Acta Probata (Level 3)</h3>
+    <p>
+      Four levels rank the authority of a source. Acta Probata stands at Level 3: it verifies documentary consistency and
+      analytical transparency, and it never issues a legal authorisation (Level 1) nor a clinical efficacy verdict (Level 2).
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Level</th>
+            <th>Source class</th>
+            <th>Examples</th>
+            <th>Scope</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Level 1</td>
+            <td>Statutory &amp; Regulatory Authorities</td>
+            <td>EFSA, ANSES, European Commission, FDA</td>
+            <td>Legal authorization and safety ceilings</td>
+          </tr>
+          <tr>
+            <td>Level 2</td>
+            <td>Peer-Reviewed Clinical Literature</td>
+            <td>PubMed, randomised controlled trials, systematic reviews</td>
+            <td>Clinical efficacy evidence</td>
+          </tr>
+          <tr>
+            <td>Level 3</td>
+            <td>Acta Probata (OpenCOA, AP-M01 to AP-M42, deterministic tools)</td>
+            <td>OpenCOA v{OPENCOA_SCHEMA_VERSION}, taxonomy AP-M01 to AP-M42, eight deterministic MCP tools</td>
+            <td>Documentary verification, arithmetic consistency, and analytical transparency</td>
+          </tr>
+          <tr>
+            <td>Level 4</td>
+            <td>Manufacturer &amp; Laboratory Documents</td>
+            <td>Labels, certificates of analysis, technical sheets</td>
+            <td>Product-specific claims subject to verification</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 
   <section id="tools">
     <h2>06 · Verification tools: local processing &amp; network scope</h2>
     <p>
-      Five standalone forensic tools and one embedded OpenCOA v1.0 schema validator are published: six interactive
+      Five standalone forensic tools and one embedded OpenCOA v{OPENCOA_SCHEMA_VERSION} schema validator are published: six interactive
       client-side utilities in total. User files, label photos, and stacks are processed locally in browser memory and
       are never uploaded to Acta Probata or any third party. Five of the six utilities operate under strict
       <code>connect-src 'self'</code> (fetching only same-origin static assets such as self-hosted <code>/ocr/</code>
