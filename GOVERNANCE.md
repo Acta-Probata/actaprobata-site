@@ -31,7 +31,27 @@ identity of the sender; a brand that reports an error in a page is treated like 
   `/corrections-log`. Silent edits are not made: the previous wording remains readable in the
   repository history.
 
-## 3. Disclosure of interests
+## 3. Origin, governance and declared conflict of interest
+
+- **Origin and funding.** Acta Probata is an initiative developed and financed by Maison XIX and carried by the
+  same founding direction. The two projects share one interest: documentary and analytical verifiability. No
+  advertising, affiliate link, paid seal or consultancy revenue exists on the site.
+- **Declared economic interest.** Maison XIX has a commercial interest in higher verification standards in the
+  sector. The conflict is declared rather than denied.
+- **Verifiable today:** open specifications under CC BY 4.0, public source code, deterministic and reproducible
+  methods, the public log at `/corrections-log/`. **Still being constituted:** a named external scientific review
+  board and third-party audits.
+- **Strict equality of treatment.** Maison XIX is assessed on the same binary criteria as any other brand, appears
+  at its alphabetical rank, and carries the mention `[Funder · Self-Audit]` only once its formula and the
+  certificate of analysis of batch 001 are public.
+- **Unfavourable findings are published.** At launch these include the absence of a clinical trial on the finished
+  product, the absence of gram-scale minerals or omega-3, and a high price position. Nothing prevents a third-party
+  brand from publishing stronger documentary evidence.
+- **No funder veto.** No funder holds a right of silent modification over constants, verdicts or methods. Any
+  normative change is traced on GitHub and in `/corrections-log/`; a factual error reported by a third party is
+  verified and corrected within 48 business hours.
+
+## 4. Disclosure of interests
 
 - Maison XIX is declared publicly as the initiator and funder of Acta Probata (`funder` in the
   Charter, the site footer and the `Organization` node of the JSON-LD). No other funding is

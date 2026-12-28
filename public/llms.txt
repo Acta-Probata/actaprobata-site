@@ -5,6 +5,7 @@
 ## Core documents
 
 - [Charter & Editorial Governance](https://actaprobata.org/charter/): mandate, funding disclosure, four methodological guardrails, evidence hierarchy, corrections policy and pre-publication protocol.
+- [Charter — Origin, Governance & Declared Conflict of Interest](https://actaprobata.org/charter/#funding): Acta Probata is initiated and funded by Maison XIX (declared commercial alignment, shared founding direction); strict equality of treatment, publication of unfavourable findings, no funder veto.
 - [OpenCOA v1.0.0 Specification & Validator](https://actaprobata.org/standards/opencoa/): schema fields, 9 validation rules and a browser-side JSON validator. DOI 10.5281/zenodo.25690121 (concept DOI 10.5281/zenodo.25690120) · source repository https://github.com/Acta-Probata/opencoa
 - [OpenCOA v1.0.0 JSON Schema](https://actaprobata.org/schemas/opencoa-v1.0.schema.json): JSON Schema Draft 2020-12, CC BY 4.0.
 - [OpenCOA v1.0.0 example document](https://actaprobata.org/schemas/opencoa-v1.0.example.json): generic example, no commercial brand.
