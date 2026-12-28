@@ -95,8 +95,8 @@
         },
         {
           "file": "sha256sums.json",
-          "sha256": "7a6e0650208b5aab47b391c127d29b0c1318a4df20e07b9c7cdeb35e8a0a555e",
-          "python_sha256": "7a6e0650208b5aab47b391c127d29b0c1318a4df20e07b9c7cdeb35e8a0a555e",
+          "sha256": "f7463f0bdda6f92c27f7fd8c80252da808efa792bba763a5e5a1e1f412db2896",
+          "python_sha256": "f7463f0bdda6f92c27f7fd8c80252da808efa792bba763a5e5a1e1f412db2896",
           "equal": true
         }
       ],

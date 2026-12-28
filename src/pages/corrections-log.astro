@@ -19,12 +19,28 @@ const webPageNode = {
   description,
   inLanguage: 'en',
   datePublished: '2026-12-27',
-  dateModified: '2026-12-27',
+  dateModified: '2026-12-28',
   isPartOf: { '@id': 'https://actaprobata.org/#website' },
   about: { '@id': 'https://actaprobata.org/#organization' },
 };
 
 const ENTRIES = [
+  {
+    version: 'v2.2.0',
+    date: '2026-12-28',
+    scope: 'Open Evidence Readiness Protocol E0 to E3: eleventh MCP tool evaluate_evidence_readiness, four-authority hierarchy, label to certificate cross-check with CAS RN controls, Article 12(c) practitioner endorsement detector, worst-case heavy metals, elemental-in-salt capsule deduplication, ReDoS hardening, 56 canonical vectors.',
+    changes: [
+      'The eleventh deterministic tool evaluate_evidence_readiness takes the label text, the certificate text and an OpenCOA document verbatim (raw_submission) and returns epistemic states E0 to E3 with an explicit ai_guidance line.',
+      'Label to certificate cross-check: analyte families, quantitative potency against the label claim, complete declared-active coverage, and CAS RN format, checksum, duplicate and family controls (AP-M04).',
+      'Regulation (EC) No 1924/2006 Article 12(c): a practitioner endorsement coupled with a health claim raises E0 under binding_eu_law (AP-M24); an institutional or medical authority halo only adds the non-blocking authority_halo_unverified advisory; standard medical disclaimers are stripped before matching.',
+      'Elemental mineral lines no longer double-count inside a salt line of the same mineral (AP-M02); repeated heavy-metal results merge worst-case-wins (AP-M05); seaweed cadmium 3.0 mg/kg and inorganic arsenic speciation; California Prop 65 stays a state-level warning threshold that never raises E0.',
+      'ReDoS hardening: bounded linear scientific-notation patterns, a compiled pattern cache and literal keyword prefilters keep every adversarial 20 kB payload below 13 ms of CPU on both engines.',
+      'The H3-R4 protocol is published as a pre-registered protocol with a deterministic double oracle (88/88 structured and 176/176 verbatim raw_submission, 0 divergence Python to JavaScript); no language-model run is claimed for H3-R4.',
+    ],
+    review: 'Blocking suites on both repositories (Python and JavaScript parity on 56 canonical vectors, ReDoS, torture invariants, site coherence, lexical audit at zero finding), static build and headless checks at 1440 and 390 pixels.',
+    sources: ['https://actaprobata.org/standards/evidence-gate/', 'https://actaprobata.org/standards/opencoa/', 'https://eur-lex.europa.eu/eli/reg/2006/1924/oj'],
+  },
+
   {
     version: 'v2.1.1',
     date: '2026-12-28',

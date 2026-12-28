@@ -29,7 +29,7 @@ test('api index manifest: version, license, openapi link and endpoint list', () 
   assert.equal(index.openapi_url, 'https://actaprobata.org/api/v1/openapi.json');
   assert.equal(index.updated_at, '2026-12-28');
   // version labels are dissociated: platform, taxonomy and the OpenCOA schema are three different things
-  assert.equal(index.platform_version, '2.1.1');
+  assert.equal(index.platform_version, '2.2.0');
   assert.equal(index.taxonomy_version, '1.0.0');
   assert.equal(index.opencoa_schema_version, '1.0.0');
   assert.equal(index.validator_errata, '1.0.1');

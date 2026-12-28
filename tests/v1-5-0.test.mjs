@@ -189,7 +189,7 @@ test('v1.5.0: correction log entry and platform version', () => {
   assert.ok(log.includes('v1.5.0'));
   assert.ok(log.includes('Failure-Mode Ledger'));
   const index = readJson('public/api/v1/index.json');
-  assert.equal(index.platform_version, '2.1.1');
+  assert.equal(index.platform_version, '2.2.0');
   const home = read('dist/index.html');
-  assert.ok(home.includes('Platform v2.1.1'));
+  assert.ok(home.includes('Platform v2.2.0'));
 });

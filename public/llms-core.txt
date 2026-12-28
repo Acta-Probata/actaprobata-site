@@ -1,5 +1,5 @@
 ACTA PROBATA — CORE AUDIT RULES AND THRESHOLDS
-Platform v2.1.1. Canonical tables: 68 mineral salts, 31 upper limits, 37 novel-food entries, 2067 rejected health claims.
+Platform v2.2.0. Canonical tables: 68 mineral salts, 31 upper limits, 37 novel-food entries, 2067 rejected health claims.
 
 MASTER TABLES (HTML, no client JavaScript)
 - Forensic Reference Tables: Salts, ULs & COA | Acta Probata -> https://actaprobata.org/tables/
