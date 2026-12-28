@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { evaluateEvidenceReadiness } from '../src/lib/evidence-gate.mjs';
 
 const DIST = new URL('../dist', import.meta.url).pathname;
 
@@ -85,4 +86,55 @@ test('OpenCOA page count and evidence-gate verdict rows stay consistent', () => 
   assert.ok(gate.includes('scientific_efsa_ul'));
   assert.ok(gate.includes('binding_eu_law'));
   assert.ok(gate.includes('pharmacopoeial_technical'));
+});
+
+test('dist/sitemap.xml exists, is valid XML and points at actaprobata.org', () => {
+  const path = join(DIST, 'sitemap.xml');
+  assert.ok(existsSync(path), 'dist/sitemap.xml is missing');
+  const xml = readFileSync(path, 'utf8');
+  assert.ok(xml.length > 100, 'sitemap.xml is empty');
+  assert.ok(xml.includes('<sitemapindex') && xml.includes('</sitemapindex>'), 'sitemap.xml is not a sitemap index');
+  assert.ok(xml.includes('<loc>https://actaprobata.org/sitemap-0.xml</loc>'), 'sitemap.xml does not reference the URL sitemap');
+});
+
+test('regulatory boundaries and lab units agree in JavaScript with the Python suite', () => {
+  const HEAD = 'Certificate of analysis — finished product, lot FIN-777, tested 2026-12-01, ISO/IEC 17025 ILAC-MRA\nAssay: HPLC Vitamin C 99.2%\n';
+  const label = 'Serving size: 1 capsule\nVitamin C 100 mg\nOther ingredients: rice flour';
+  const run = (metals, extra = {}) => evaluateEvidenceReadiness({ labelText: label, coaText: HEAD + metals, dailyServingG: 1, referenceDate: '2026-12-28', ...extra });
+  const rest = 'Cadmium (Cd) 0.01 mg/kg\nMercury (Hg) 0.002 mg/kg\n';
+  assert.notEqual(run('Lead (Pb) 3.00 mg/kg\n' + rest).evidence_level, 'E0_ANOMALY_FLAGGED');
+  assert.equal(run('Lead (Pb) 3.01 mg/kg\n' + rest).evidence_level, 'E0_ANOMALY_FLAGGED');
+  assert.equal(run('Lead (Pb) 0.02 mg/kg\nCadmium (Cd) 1.00 mg/kg\nMercury (Hg) 0.002 mg/kg\n').evidence_level, 'E3_DOCUMENTARY_VERIFIED');
+  assert.equal(run('Lead (Pb) 0.02 mg/kg\nCadmium (Cd) 1.01 mg/kg\nMercury (Hg) 0.002 mg/kg\n').evidence_level, 'E0_ANOMALY_FLAGGED');
+  assert.equal(run('Lead (Pb) 0.02 mg/kg\nCadmium (Cd) 0.01 mg/kg\nMercury (Hg) 0.10 mg/kg\n').evidence_level, 'E3_DOCUMENTARY_VERIFIED');
+  assert.equal(run('Lead (Pb) 0.02 mg/kg\nCadmium (Cd) 0.01 mg/kg\nMercury (Hg) 0.101 mg/kg\n').evidence_level, 'E0_ANOMALY_FLAGGED');
+  const spirulina = 'Serving size: 2 capsules\nSpirulina powder 1000 mg\nOther ingredients: silica';
+  const sea = (cd) => evaluateEvidenceReadiness({ labelText: spirulina, coaText: 'Certificate of analysis — finished product, lot FIN-777, tested 2026-12-01, ISO/IEC 17025 ILAC-MRA\nAssay: HPLC Phycocyanin 99.1%\nLead (Pb) 0.02 mg/kg\nCadmium (Cd) ' + cd + ' mg/kg\nMercury (Hg) 0.002 mg/kg\n', dailyServingG: 1, referenceDate: '2026-12-28' });
+  assert.equal(sea('3.00').evidence_level, 'E3_DOCUMENTARY_VERIFIED');
+  assert.equal(sea('3.01').evidence_level, 'E0_ANOMALY_FLAGGED');
+  assert.equal(run('Lead (Pb) 0,12 mg/kg\n' + rest).evidence_level, 'E3_DOCUMENTARY_VERIFIED');
+  assert.equal(run('Lead (Pb) 4000 ppb\n' + rest).evidence_level, 'E0_ANOMALY_FLAGGED');
+  assert.equal(run('Cadmium (Cd) 0,5 ppm\nLead (Pb) 0.02 mg/kg\nMercury (Hg) 0.002 mg/kg\n').evidence_level, 'E3_DOCUMENTARY_VERIFIED');
+});
+
+test('ReDoS: four 20 kB adversarial payloads stay under 20 ms of CPU in JavaScript', () => {
+  const payloads = {
+    repetitive_line: 'A'.repeat(20000),
+    scientific_notation: ('1.' + '0'.repeat(5000) + 'e-5 '.repeat(4)) + '1.23x10^'.repeat(2260),
+    opencoa_malformed: '{"opencoa_version":"1.0.0","assays":[' + '{"analyte":"Zinc","label_claim":10,'.repeat(600) + ']',
+    metals_repetitive: 'Lead (Pb) 0.10 mg/kg, Arsenic (As) 0.20 mg/kg, Cadmium (Cd) 0.01 mg/kg, Mercury (Hg) 0.002 mg/kg; '.repeat(260),
+  };
+  evaluateEvidenceReadiness({ labelText: 'Serving size: 1 capsule\nZinc 5 mg' });
+  for (const [name, body] of Object.entries(payloads)) {
+    for (const field of ['coaText', 'rawSubmission']) {
+      let best = Infinity;
+      for (let i = 0; i < 3; i += 1) {
+        const cpu0 = process.cpuUsage();
+        evaluateEvidenceReadiness({ [field]: body });
+        const cpu = process.cpuUsage(cpu0);
+        best = Math.min(best, (cpu.user + cpu.system) / 1000);
+      }
+      assert.ok(best < 20, `${name} ${field} took ${best.toFixed(2)} ms of CPU`);
+    }
+  }
 });

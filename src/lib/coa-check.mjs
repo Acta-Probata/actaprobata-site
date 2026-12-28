@@ -133,8 +133,8 @@ const COA_SMALL_RE = /nmn|nicotinamide|riboside|vitamin|\bb\s*12\b|\bb\s*6\b|fol
 const COA_CONTAMINANT_RE = coaRegex(COA_CONTAMINANT_LABELS, true, true);
 const COA_METHOD_RE = /\bhplc\b|\buhplc\b|\buplc\b|lc-ms|gc-ms|icp-ms|icp-oes|\bnmr\b|\belisa\b|aoac|ph\.\s*eur/i;
 const COA_SERVING_RE = /daily serving\s*(\d{1,5}(?:[.,]\d{1,2})?)\s*g\b/i;
-const COA_SCI_RE = /(\d+(?:[.,]\d+)?)\s*(?:e\s*\+?\s*(\d{1,3})|[x×]\s*10\^\s*(\d{1,3})|10\^\s*(\d{1,3}))/gi;
-const COA_SPEC_RE = /specification\s*<\s*(\d+(?:[.,]\d+)?)\s*(?:e\s*\+?\s*(\d{1,3})|10\^\s*(\d{1,3}))?/i;
+const COA_SCI_RE = /(?<!\d)(\d{1,4}(?:[.,]\d{1,6})?)\s*(?:[eE]\s*([+-]?\d{1,2})|[x×*]\s*10\s*\^?\s*([+-]?\d{1,2})|10\s*\^\s*([+-]?\d{1,2}))/gi;
+const COA_SPEC_RE = /specification\s*<\s*(\d{1,4}(?:[.,]\d{1,6})?)\s*(?:e\s*([+-]?\d{1,3})|10\s*\^\s*([+-]?\d{1,3}))?/i;
 
 const coaNum = (value) => Number(String(value).replace(',', '.'));
 const coaUnitFactor = (unit) => COA_UNIT_MG_KG[String(unit).replace(/\s+/g, '').toLowerCase()] ?? 1;

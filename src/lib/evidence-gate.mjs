@@ -85,15 +85,22 @@ const sortedUnique = (values) => [...new Set(values)].sort();
 
 function evidenceSignals(text, coa) {
   const body = text || '';
+  const low = body.toLowerCase();
   const rules = ((coa && coa.checks) || []).map((item) => [String(item.rule), String(item.status)]);
   const verdicts = (coa && coa.heavyMetalVerdicts) || {};
+  const iso = (low.includes('17025') || low.includes('ilac')) && ISO_RE.test(body);
+  const lot = (low.includes('lot') || low.includes('batch') || low.includes('charge') || low.includes('los')) && LOT_RE.test(body);
+  const date = low.includes('-') && low.includes('20') && DATE_RE.test(body);
+  const sep = (low.includes('hplc') || low.includes('uplc') || low.includes('chromatograph') || low.includes('lc') || low.includes('gc')) && SEPARATIVE_RE.test(body);
+  const nonSep = (low.includes('uv') || low.includes('spectrophotometr')) && NON_SEPARATIVE_RE.test(body);
+  const byInputText = ((low.includes('input') && low.includes('by')) || low.includes('intrant')) && BY_INPUT_RE.test(body);
   return {
-    iso17025: ISO_RE.test(body),
-    lot: LOT_RE.test(body),
-    date: DATE_RE.test(body),
-    separative: SEPARATIVE_RE.test(body),
-    nonSeparative: NON_SEPARATIVE_RE.test(body),
-    byInput: BY_INPUT_RE.test(body) || rules.some(([rule]) => rule.startsWith('by_input')),
+    iso17025: iso,
+    lot: lot,
+    date: date,
+    separative: sep,
+    nonSeparative: nonSep,
+    byInput: byInputText || rules.some(([rule]) => rule.startsWith('by_input')),
     metals: Object.keys(verdicts),
     rules: rules.map(([rule]) => rule),
   };
@@ -153,6 +160,10 @@ function extractOpencoaObject(text) {
 
 function splitLabelAndCoa(raw) {
   const text = String(raw || '');
+  const low = text.toLowerCase();
+  if (!['coa', 'certificate of analysis', 'certificat', 'analysenzertifikat', 'laboratory report'].some((key) => low.includes(key))) {
+    return [text.trim(), null];
+  }
   const match = COA_HEAD_RE.exec(text);
   if (!match || match.index === undefined) return [text.trim(), null];
   if (match.index === 0) return ['', text.trim()];
@@ -361,6 +372,7 @@ export function evaluateEvidenceReadiness({
     } catch (error) {
       opencoaDoc = null;
     }
+    if (opencoaDoc && (typeof opencoaDoc !== 'object' || Array.isArray(opencoaDoc))) opencoaDoc = null;
     if (opencoaDoc && typeof opencoaDoc === 'object' && !Array.isArray(opencoaDoc)) {
       try {
         opencoa = validateOpenCoa(opencoaDoc);
