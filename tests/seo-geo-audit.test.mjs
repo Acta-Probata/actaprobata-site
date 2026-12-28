@@ -45,6 +45,19 @@ test('every page has a unique title of 68 characters or fewer', () => {
   }
 });
 
+const DANGLING = /(?:\s|^)(?:is|are|was|were|be|been|from|of|with|and|or|for|the|a|an|to|in|by|on|at|vs\.?|via|that|which|as|per|into|than)[.,]?$/i;
+
+test('no title or description ends on a truncated function word or auxiliary verb', () => {
+  for (const page of pages) {
+    const head = page.title.split(/\s*[|(]\s*/)[0].replace(/[.,]\s*$/, '');
+    assert.ok(!DANGLING.test(head), `${page.path} title ends on a dangling word: "${page.title}"`);
+    assert.ok(/[.?!]$/.test(page.description), `${page.path} description lacks a final full stop`);
+    const body = page.description.replace(/[.,]\s*$/, '');
+    assert.ok(!DANGLING.test(body), `${page.path} description ends on a dangling word: "${page.description}"`);
+    assert.ok(!/[\s,;:&/\-–—(]$/.test(body), `${page.path} description ends on punctuation: "${page.description}"`);
+  }
+});
+
 test('every page has a unique meta description between 100 and 165 characters', () => {
   const seen = new Map();
   for (const page of pages) {
