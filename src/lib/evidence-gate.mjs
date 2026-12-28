@@ -2,11 +2,12 @@
 // acta_probata_mcp.tools.evaluate_evidence_readiness through composition of the existing engines.
 import { analyzeLabel } from './scan-engine.mjs';
 import { coaVerdicts } from './coa-check.mjs';
+import { casChecksumValid, opencoaCasChecks } from './opencoa-validate.mjs';
 import { validateOpenCoa } from './opencoa-validate.mjs';
 import { CORE_RULES, CORE_LIMITS } from '../data/core/core-tables.mjs';
 
 export const EVIDENCE_EPISTEMIC_LIMIT =
-  'Documentary and arithmetic check only: does not authenticate laboratory issuance (LIMS/ILAC-MRA), does not verify 18-24 month shelf-life stability from a T0 COA, and does not certify clinical efficacy or medical safety.';
+  'Documentary and arithmetic check only: does not authenticate laboratory issuance (LIMS/ILAC-MRA), does not verify 18-24 month shelf-life stability from a T0 COA, and does not certify clinical efficacy or medical safety. Single-product assessment for a healthy adult only: does not cover cumulative intake from diet and other supplements, paediatric or pregnancy thresholds, or laboratory measurement uncertainty near a limit.';
 
 const ISO_RE = /17025|ilac/i;
 const LOT_RE = /\b(?:lot|batch|charge|los)\b[^\n]{0,12}?[A-Z0-9]{2,}/i;
@@ -243,6 +244,31 @@ function sanitizeCoaText(coaText, hasValidOpencoa) {
   return coaText;
 }
 
+
+const CAS_FORMAT_RE = /^(\d{2,7})-(\d{2})-(\d)$/;
+const SEAWEED_RE = /\b(?:seaweed|kelp|wakame|nori|dulse|fucus|bladderwrack|spirulina|chlorella|algue[s]?|algen|seetang|bivalve|mussel|oyster|mollusc)\b/i;
+const NOTE_RULES = new Set(['eu_2023_915_seaweed_cadmium_3mg_kg_applied', 'no_general_eu_ml_for_arsenic_in_supplements']);
+const ANALYTICAL_METHOD_RE = /\bhplc\b|\buhplc\b|\buplc\b|lc-ms|gc-ms|icp-ms|icp-oes|\bnmr\b|\belisa\b|aoac/i;
+const ASSAY_WORD_RE = /assay|potency|dosage|gehalt|pureza|purity|content|titre|titolo/i;
+
+function opencoaCasControls(document) {
+  if (!document || typeof document !== 'object') return [];
+  const known = CORE_RULES.known_cas_to_family ?? {};
+  const codes = new Set(opencoaCasChecks(document));
+  for (const block of ['assays', 'tests', 'results']) {
+    for (const item of (document[block] || [])) {
+      if (!item || typeof item !== 'object' || !item.cas_number) continue;
+      const families = analyteFamilies(String(item.analyte ?? item.name ?? ''));
+      if (families.size === 1) {
+        const family = [...families][0];
+        const cas = String(item.cas_number).trim();
+        if (known[cas] && known[cas] !== family) codes.add('opencoa_cas_analyte_mismatch');
+      }
+    }
+  }
+  return [...codes].sort();
+}
+
 export function evaluateEvidenceReadiness({
   rawSubmission = null,
   labelText = null,
@@ -324,7 +350,7 @@ export function evaluateEvidenceReadiness({
     serving = Number(((label.mgPerCapsule * label.servingCount) / 1000).toFixed(3));
   }
 
-  let coa = cleanCoa ? coaVerdicts(cleanCoa, serving, reference) : null;
+  let coa = cleanCoa ? coaVerdicts(cleanCoa, serving, reference, cleanLabel) : null;
   let opencoa = null;
   let opencoaDoc = null;
   let opencoaUnparseable = false;
@@ -348,7 +374,7 @@ export function evaluateEvidenceReadiness({
     const sanitized = sanitizeCoaText(cleanCoa, opencoa !== null);
     if (sanitized !== cleanCoa) {
       coaSource = sanitized;
-      coa = sanitized ? coaVerdicts(sanitized, serving, reference) : null;
+      coa = sanitized ? coaVerdicts(sanitized, serving, reference, cleanLabel) : null;
     }
   }
 
@@ -409,6 +435,12 @@ export function evaluateEvidenceReadiness({
       }
     }
     for (const [rule, status] of rules) {
+      if (status === 'INFO' && NOTE_RULES.has(rule) && !notes.includes(rule)) notes.push(rule);
+      if (rule === 'speciation_required_inorganic_arsenic') {
+        e1.push('speciation_required_inorganic_arsenic');
+        specs.add('AP-M05');
+        missing.add('inorganic_arsenic_speciation_hplc_icp_ms');
+      }
       if (E0_RULES[rule]) {
         e0.push(`coa_rule:${rule}`);
         specs.add(E0_RULES[rule]);
@@ -504,6 +536,11 @@ export function evaluateEvidenceReadiness({
       e2.push('opencoa_incomplete');
       missing.add('valid_opencoa_document');
     }
+    for (const code of opencoaCasControls(opencoaDoc)) {
+      e0.push('opencoa_cas_control');
+      specs.add('AP-M04');
+      if (!notes.includes(code)) notes.push(code);
+    }
   }
 
   if (label !== null) {
@@ -544,6 +581,25 @@ export function evaluateEvidenceReadiness({
     }
   }
 
+  if (opencoaDoc && typeof opencoaDoc === 'object') {
+    for (const assay of (opencoaDoc.assays || [])) {
+      if (assay && typeof assay === 'object' && typeof assay.measured_value === 'number' && !String(assay.method || '').trim()) {
+        e2.push('missing_analytical_method');
+        missing.add('analytical_method');
+        break;
+      }
+    }
+  }
+  if (coa !== null && typeof coaSource === 'string') {
+    for (const line of coaSource.split('\n')) {
+      if (/(?<!\d)\d{1,5}(?:[.,]\d+)?\s*%/.test(line) && ASSAY_WORD_RE.test(line) && !ANALYTICAL_METHOD_RE.test(line)) {
+        e2.push('missing_analytical_method');
+        missing.add('analytical_method');
+        break;
+      }
+    }
+  }
+
   let certFamilies = new Set();
   if (label !== null && (coaSource || opencoaDoc !== null)) {
     certFamilies = certificateAnalyteFamilies(coaSource, opencoaDoc);
@@ -561,6 +617,41 @@ export function evaluateEvidenceReadiness({
       e2.push('declared_actives_partial_assay');
       missing.add('complete_declared_actives_potency_assay');
       notes.push(`uncovered_declared_actives:${uncovered.join(',')}`);
+    }
+  }
+
+  const tiers = new Set();
+  if (notes.includes('efsa_ul_exceedance_advisory')) tiers.add('scientific_efsa_ul');
+  if (label !== null) {
+    const calcLabel = label.calculations || {};
+    if ((calcLabel.stoichiometry || []).some((item) => String(item.status) === 'WARN')) tiers.add('pharmacopoeial_technical');
+    if ((calcLabel.capsuleFill || {}).status === 'WARN' || (calcLabel.capsule_fill || {}).status === 'WARN') tiers.add('pharmacopoeial_technical');
+    for (const flag of (calcLabel.euRegulatoryFlags || calcLabel.eu_regulatory_flags || [])) {
+      if (['CRITICAL', 'PROBABLE'].includes(String(flag.status))) tiers.add('binding_eu_law');
+    }
+  }
+  if (coa !== null) {
+    for (const [metal, verdict] of Object.entries(coa.heavyMetalVerdicts || {})) {
+      if (verdict === 'EXCEEDS_THRESHOLD' && metal === 'arsenic') tiers.add('pharmacopoeial_technical');
+      else if (verdict === 'UNVERIFIABLE_LOQ_TOO_HIGH') tiers.add('pharmacopoeial_technical');
+    }
+    for (const [rule, status] of (coa.checks || []).map((item) => [String(item.rule), String(item.status)])) {
+      if (status === 'CRITICAL' && rule.startsWith('moah')) tiers.add('binding_eu_law');
+      if (rule === 'eu_2023_915_metal_ml_exceeded') tiers.add('binding_eu_law');
+      if (rule === 'prop65_madl_exceeded') tiers.add('state_or_private_threshold');
+      if (['usp_2232_exceeded', 'microbiology_above_ph_eur_5_1_4', 'by_input_on_contaminant', 'speciation_required_inorganic_arsenic'].includes(rule)) {
+        tiers.add('pharmacopoeial_technical');
+      }
+      if (rule === 'eu_2023_915_seaweed_cadmium_3mg_kg_applied') tiers.add('binding_eu_law');
+    }
+  }
+  if (opencoa !== null) {
+    for (const item of (opencoa.checks || [])) {
+      if (!['FAIL', 'CRITICAL'].includes(String(item.status))) continue;
+      const id = String(item.id);
+      if (OPENCOA_NON_SUBSTANTIVE.has(id)) continue;
+      if (id.startsWith('opencoa_cas') || id.includes('by_input') || id.includes('loq') || id.includes('method')) tiers.add('pharmacopoeial_technical');
+      else tiers.add('binding_eu_law');
     }
   }
 
@@ -589,6 +680,7 @@ export function evaluateEvidenceReadiness({
     epistemic_limits: EVIDENCE_EPISTEMIC_LIMIT,
     summary: {
       certificate_basis: certificateBasis,
+      authority_tiers_triggered: [...tiers].sort(),
       label_status: label ? label.verdictClass : 'not_provided',
       coa_status: coa ? coa.verdictClass : 'not_provided',
       opencoa_status: opencoa ? String(opencoa.overall) : opencoaUnparseable ? 'unparseable' : 'not_provided',

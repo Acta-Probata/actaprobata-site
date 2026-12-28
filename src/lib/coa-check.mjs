@@ -148,7 +148,7 @@ const coaSci = (match) => {
  * Certificate-of-analysis verdicts shared with the Python parser (AP-M04, AP-M05, AP-M12, AP-M13, AP-M17).
  * Three strict heavy-metal verdicts: COMPLIANCE_VERIFIABLE, UNVERIFIABLE_LOQ_TOO_HIGH, EXCEEDS_THRESHOLD.
  */
-export function coaVerdicts(rawText, dailyServingG = null, referenceDate = null) {
+export function coaVerdicts(rawText, dailyServingG = null, referenceDate = null, productContext = null) {
   const reference = referenceDate ? String(referenceDate) : new Date().toISOString().slice(0, 10);
   const text = String(rawText ?? '');
   const checks = [];
@@ -158,6 +158,9 @@ export function coaVerdicts(rawText, dailyServingG = null, referenceDate = null)
     return { status: 'INVALID', verdictClass: 'INSUFFICIENT_DATA', heavyMetalVerdicts, loqVerifiable: true, checks, dailyServingG: null };
   }
   const lines = text.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+  const seaweedContext = /\b(?:seaweed|kelp|wakame|nori|dulse|fucus|bladderwrack|spirulina|chlorella|algue[s]?|algen|seetang|bivalve|mussel|oyster|mollusc)\b/i.test(String(productContext ?? '') + '\n' + text);
+  const inorganicArsenic = /inorganic\s+arsenic|\biAs\b|arsenic\s+inorganique|anorganische[s]?\s+arsen/i.test(text);
+  let arsenicLowNote = false;
   const lowText = text.toLowerCase();
   let proven = false;
   let insufficient = false;
@@ -275,14 +278,28 @@ export function coaVerdicts(rawText, dailyServingG = null, referenceDate = null)
           heavyMetalVerdicts[metal] = 'COMPLIANCE_VERIFIABLE';
         }
       } else if (concentration !== null) {
-        const limit = COA_EU_CAPS[metal] ?? COA_EU_LIMITS[metal];
+        const limit = metal === 'arsenic' ? undefined
+          : ((metal === 'cadmium' && seaweedContext) ? 3.0 : (COA_EU_CAPS[metal] ?? COA_EU_LIMITS[metal]));
         if (limit !== undefined && concentration > limit) {
           heavyMetalVerdicts[metal] = 'EXCEEDS_THRESHOLD';
           proven = true;
+          checks.push({ rule: 'eu_2023_915_metal_ml_exceeded', status: 'CRITICAL' });
         } else {
           heavyMetalVerdicts[metal] = 'COMPLIANCE_VERIFIABLE';
+          if (metal === 'cadmium' && seaweedContext && concentration > 1.0) {
+            checks.push({ rule: 'eu_2023_915_seaweed_cadmium_3mg_kg_applied', status: 'INFO' });
+          }
         }
-        if (serving) {
+        if (metal === 'arsenic' && !inorganicArsenic) {
+          const uspLimit = COA_USP.arsenic ?? COA_USP_PDE.arsenic;
+          if (serving && uspLimit !== undefined && concentration * serving > uspLimit) {
+            insufficient = true;
+            checks.push({ rule: 'speciation_required_inorganic_arsenic', status: 'INSUFFICIENT_DATA' });
+          } else if (!arsenicLowNote) {
+            arsenicLowNote = true;
+            checks.push({ rule: 'no_general_eu_ml_for_arsenic_in_supplements', status: 'INFO' });
+          }
+        } else if (serving) {
           const exposure = concentration * serving;
           const madlValue = madl[metal] !== undefined ? madl[metal] : COA_PROP65[metal];
           if (madlValue !== undefined && exposure > madlValue) {
@@ -294,6 +311,7 @@ export function coaVerdicts(rawText, dailyServingG = null, referenceDate = null)
           if (usp !== undefined && exposure > usp) {
             heavyMetalVerdicts[metal] = 'EXCEEDS_THRESHOLD';
             proven = true;
+            checks.push({ rule: 'usp_2232_exceeded', status: 'CRITICAL' });
           }
         }
       }
@@ -302,9 +320,9 @@ export function coaVerdicts(rawText, dailyServingG = null, referenceDate = null)
     }
   }
 
-  if ('arsenic' in heavyMetalVerdicts && COA_SPECIATION_ABSENT_RE.test(lowText)) {
+  if (heavyMetalVerdicts.arsenic === 'EXCEEDS_THRESHOLD' && !inorganicArsenic) {
     insufficient = true;
-    checks.push({ rule: 'arsenic_speciation_missing', status: 'INSUFFICIENT_DATA' });
+    checks.push({ rule: 'speciation_required_inorganic_arsenic', status: 'INSUFFICIENT_DATA' });
   }
   if (!/17025|ilac/i.test(text)) checks.push({ rule: 'iso_17025_scope_not_stated', status: 'INFO' });
 

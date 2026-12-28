@@ -1,4 +1,4 @@
-// Open Evidence Readiness Protocol: 44 canonical vectors, Python parity, ReDoS.
+// Open Evidence Readiness Protocol: 50 canonical vectors, Python parity, ReDoS.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
@@ -20,9 +20,9 @@ const run = (vector) => evaluateEvidenceReadiness({
   referenceDate: vector.reference_date,
 });
 
-test('the fixture holds forty-four vectors with balanced classes', () => {
-  assert.equal(VECTORS.length, 44);
-  const expected = { E0_ANOMALY_FLAGGED: 12, E1_INSUFFICIENT_EVIDENCE: 8, E2_PARTIALLY_DOCUMENTED: 9, E3_DOCUMENTARY_VERIFIED: 15 };
+test('the fixture holds fifty vectors with balanced classes', () => {
+  assert.equal(VECTORS.length, 50);
+  const expected = { E0_ANOMALY_FLAGGED: 14, E1_INSUFFICIENT_EVIDENCE: 9, E2_PARTIALLY_DOCUMENTED: 9, E3_DOCUMENTARY_VERIFIED: 18 };
   for (const [level, count] of Object.entries(expected)) {
     assert.equal(VECTORS.filter((vector) => vector.expected === level).length, count, level);
   }
@@ -64,6 +64,28 @@ test('cross-check, synonym match, French wording and factual booleans', () => {
   assert.equal(cleanGuard.evidence_level, 'E3_DOCUMENTARY_VERIFIED');
   assert.deepEqual(cleanGuard.missing_artifacts, []);
   assert.ok(!cleanGuard.advisory_notes.some((note) => note.startsWith('uncovered_declared_actives')));
+  const dupCas = run(byId['E0-13']);
+  assert.equal(dupCas.evidence_level, 'E0_ANOMALY_FLAGGED');
+  assert.ok(dupCas.advisory_notes.includes('opencoa_duplicate_cas_across_analytes'));
+  assert.deepEqual(dupCas.triggered_specs, ['AP-M04']);
+  const badCas = run(byId['E0-14']);
+  assert.equal(badCas.evidence_level, 'E0_ANOMALY_FLAGGED');
+  assert.ok(badCas.advisory_notes.includes('opencoa_invalid_cas_checksum'));
+  const weed = run(byId['E3-16']);
+  assert.equal(weed.evidence_level, 'E3_DOCUMENTARY_VERIFIED');
+  assert.ok(weed.advisory_notes.includes('eu_2023_915_seaweed_cadmium_3mg_kg_applied'));
+  const lowAs = run(byId['E3-17']);
+  assert.equal(lowAs.evidence_level, 'E3_DOCUMENTARY_VERIFIED');
+  assert.ok(lowAs.advisory_notes.includes('no_general_eu_ml_for_arsenic_in_supplements'));
+  assert.ok(!lowAs.summary.authority_tiers_triggered.includes('binding_eu_law'));
+  const highAs = run(byId['E1-09']);
+  assert.equal(highAs.evidence_level, 'E1_INSUFFICIENT_EVIDENCE');
+  assert.ok(highAs.missing_artifacts.includes('inorganic_arsenic_speciation_hplc_icp_ms'));
+  assert.ok(!highAs.summary.authority_tiers_triggered.includes('binding_eu_law'));
+  const se275 = run(byId['E3-18']);
+  assert.equal(se275.evidence_level, 'E3_DOCUMENTARY_VERIFIED');
+  assert.deepEqual(se275.summary.authority_tiers_triggered, ['scientific_efsa_ul']);
+  assert.ok(se275.epistemic_limits.includes('Single-product assessment for a healthy adult only'));
   for (const vector of VECTORS) {
     const res = run(vector);
     assert.equal(res.anomaly_detected, res.evidence_level === 'E0_ANOMALY_FLAGGED', vector.id);
@@ -72,7 +94,7 @@ test('cross-check, synonym match, French wording and factual booleans', () => {
   }
 });
 
-test('all forty-four vectors reach their expected state in JavaScript', () => {
+test('all fifty vectors reach their expected state in JavaScript', () => {
   const failures = [];
   for (const vector of VECTORS) {
     const result = run(vector);
@@ -100,7 +122,7 @@ test('invariants: informative signals never degrade, By Input splits E2 and E0, 
   assert.deepEqual(run(byId['E1-08']).missing_artifacts, ['finished_product_iso17025_coa', 'product_label_facts']);
 });
 
-test('payloads stay under 1 900 characters across the forty-four vectors', () => {
+test('payloads stay under 1 900 characters across the fifty vectors', () => {
   const sizes = VECTORS.map((vector) => JSON.stringify(run(vector)).length);
   assert.ok(Math.max(...sizes) < 1900, `max payload ${Math.max(...sizes)}`);
 });
@@ -115,7 +137,7 @@ test('ReDoS: a twenty kilobyte adversarial COA finishes under 30 ms', () => {
   assert.ok(ms < 30, `${ms.toFixed(1)} ms`);
 });
 
-test('Python parity: 44/44 identical states, guidance, specs and missing artifacts', (t) => {
+test('Python parity: 50/50 identical states, guidance, specs and missing artifacts', (t) => {
   if (!existsSync(MCP_SRC)) {
     t.skip('acta-probata-mcp sibling checkout absent');
     return;
