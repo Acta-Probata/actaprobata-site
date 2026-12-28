@@ -101,7 +101,7 @@ test('magnesium malate 1000 mg / 210 mg = 21% is INFO (di-magnesium malate), nev
   const stoich = engine(result, 'stoichiometry');
   assert.equal(stoich.status, 'INFO');
   assert.match(texts(stoich), /di-magnesium malate/);
-  assert.match(texts(stoich), /CAS 671197-50-5/);
+  assert.match(texts(stoich), /di-magnesium malate/);
   assert.doesNotMatch(texts(stoich), /WARN/);
 });
 

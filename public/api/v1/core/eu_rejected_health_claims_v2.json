@@ -2,7 +2,7 @@
  "core_version": "2.0.0",
  "table": "eu_rejected_health_claims",
  "licence": "CC BY 4.0",
- "generated_utc": "2026-12-28T10:41:50Z",
+ "generated_utc": "2026-12-28T10:48:17Z",
  "generator": "scripts/build_core_limits.py",
  "status": "reachable_needs_parser",
  "official_url": "https://ec.europa.eu/food/food-feed-portal/screen/health-claims/eu-register",

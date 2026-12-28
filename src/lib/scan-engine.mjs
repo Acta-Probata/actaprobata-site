@@ -109,7 +109,7 @@ export const MINERAL_SALTS = [
     infoMax: 23.00,
     note: 'Anhydrous; trihydrate (210.42 g/mol): 11.55%.',
     infoNote:
-      'Consistent with EFSA-evaluated di-magnesium malate (CAS 671197-50-5, >=20% Mg, mean ~22.05%) rather than 1:1 monomagnesium malate (max 15.54%); confirm exact salt grade',
+      'Consistent with EFSA-evaluated di-magnesium malate (>=20% Mg, mean ~22.05%) rather than 1:1 monomagnesium malate (max 15.54%); confirm exact salt grade',
     warnNote:
       'Exceeds both 1:1 monomagnesium malate stoichiometry (max 15.54%) and di-magnesium malate stoichiometry (mean ~22.05%).',
     spec: 'AP-M03',

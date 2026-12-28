@@ -505,7 +505,7 @@ test('coherence: no page uses the approval tier vocabulary or a global quality n
 
 test('coherence: home page and API index carry the three versions, the three Zenodo DOIs and the registry status', () => {
   const html = readFileSync(join(DIST, 'index.html'), 'utf8');
-  assert.ok(html.includes('Platform v1.5.0'));
+  assert.ok(html.includes('Platform v2.0.0'));
   assert.ok(html.includes('Taxonomy v1.0.0'));
   assert.ok(html.includes('OpenCOA schema v1.0.0'));
   assert.ok(html.includes('validator errata 1.0.1'));
@@ -519,7 +519,7 @@ test('coherence: home page and API index carry the three versions, the three Zen
   assert.ok(html.includes('0 brand entries published yet'));
   const llms = readFileSync(join(ROOT, 'public', 'llms.txt'), 'utf8');
   for (const doi of ['10.5281/zenodo.25690121', '10.5281/zenodo.25699826', '10.5281/zenodo.25699908']) assert.ok(llms.includes(doi));
-  assert.ok(llms.includes('Platform v1.5.0'));
+  assert.ok(llms.includes('Platform v2.0.0'));
   const tools = readFileSync(join(DIST, 'tools/index.html'), 'utf8');
   assert.ok(tools.includes('/benchmark/') && tools.includes('/signals/') && tools.includes('/registry/'));
   assert.ok(tools.includes('0 brand entries published yet'));
@@ -642,7 +642,7 @@ test('coherence: no microbiological signal carries AP-M05 (source snapshot and b
 });
 
 test('coherence: one version line on every page, llms.txt link in the head and in the footer, epistemic hierarchy on /charter', () => {
-  const expected = 'Platform v1.5.0 · Taxonomy v1.0.0 · OpenCOA v1.0.0 (validator errata 1.0.1)';
+  const expected = 'Platform v2.0.0 · Taxonomy v1.0.0 · OpenCOA v1.0.0 (validator errata 1.0.1)';
   for (const page of ['index.html', 'charter/index.html', 'signals/index.html', 'benchmark/index.html', 'tools/index.html']) {
     const html = readFileSync(join(DIST, page), 'utf8');
     assert.ok(html.includes(expected), `${page}: the version line is missing from the layout`);
@@ -704,4 +704,24 @@ test('coherence: v1.4.1 records the MetaArXiv preprint, the benchmark Zenodo v1.
   const benchmarkDist = croissant.distribution.find((entry) => entry.name === 'benchmark.json');
   const fileBuffer = readFileSync(join(ROOT, 'public', 'api', 'v1', 'benchmark.json'));
   assert.equal(benchmarkDist.sha256, createHash('sha256').update(fileBuffer).digest('hex'));
+});
+
+
+test('coherence: one published version across home, registry, api index, llms.txt and llms-full.txt', () => {
+  const index = JSON.parse(readFileSync(join(ROOT, 'public/api/v1/index.json'), 'utf8'));
+  const version = index.platform_version;
+  assert.match(version, /^\d+\.\d+\.\d+$/);
+  const surfaces = {
+    home: readFileSync(join(DIST, 'index.html'), 'utf8'),
+    registry: readFileSync(join(DIST, 'registry/index.html'), 'utf8'),
+    llms: readFileSync(join(ROOT, 'public/llms.txt'), 'utf8'),
+    llmsFull: readFileSync(join(ROOT, 'public/llms-full.txt'), 'utf8'),
+  };
+  for (const [name, text] of Object.entries(surfaces)) {
+    assert.ok(text.includes(`Platform v${version}`), `${name} must carry Platform v${version}`);
+  }
+  assert.equal(index.core_version, JSON.parse(readFileSync(join(ROOT, 'src/data/core/sha256sums.json'), 'utf8')).core_version);
+  for (const name of ['home', 'registry']) {
+    assert.ok(!/Platform v1\.[0-5]\.\d/.test(surfaces[name]), `${name} carries a stale version label`);
+  }
 });

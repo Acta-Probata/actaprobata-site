@@ -1,6 +1,6 @@
 {
  "schema_version": "2.0.0",
- "generated_utc": "2026-12-28T10:39:57Z",
+ "generated_utc": "2026-12-28T10:48:36Z",
  "generator": "scripts/audit-references.mjs",
  "user_agent": "ActaProbataReferenceAudit/2.0 (+https://actaprobata.org/methodology/)",
  "scope": {
@@ -55,11 +55,11 @@
   "urls_ok": 68,
   "pubmed_checked": 0,
   "pubmed_ok": 0,
-  "cas_checked": 1,
+  "cas_checked": 0,
   "cas_ok": 0,
   "dois_checked": 2,
   "dois_ok": 2,
-  "blocked_or_broken": 16,
+  "blocked_or_broken": 14,
   "retractions": 0
  },
  "ok": {
@@ -94,13 +94,6 @@
    },
    {
     "kind": "url",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/",
-    "status": 200,
-    "final_url": null,
-    "error": null
-   },
-   {
-    "kind": "url",
     "url": "https://pubchem.ncbi.nlm.nih.gov/",
     "status": 200,
     "final_url": null,
@@ -122,6 +115,13 @@
    },
    {
     "kind": "url",
+    "url": "https://eur-lex.europa.eu/eli/reg/2023/915/oj",
+    "status": 202,
+    "final_url": null,
+    "error": null
+   },
+   {
+    "kind": "url",
     "url": "https://doi.usp.org/USPNF/USPNF_M5291_02_01.html",
     "status": 200,
     "final_url": null,
@@ -136,9 +136,9 @@
    },
    {
     "kind": "url",
-    "url": "https://eur-lex.europa.eu/eli/reg/2023/915/oj",
-    "status": 202,
-    "final_url": null,
+    "url": "https://www.equator-network.org/reporting-guidelines/consort/",
+    "status": 200,
+    "final_url": "https://equator-network.org/reporting-guidelines/consort/",
     "error": null
    },
    {
@@ -150,14 +150,14 @@
    },
    {
     "kind": "url",
-    "url": "https://www.equator-network.org/reporting-guidelines/consort/",
-    "status": 200,
-    "final_url": "https://equator-network.org/reporting-guidelines/consort/",
+    "url": "https://eur-lex.europa.eu/eli/reg/2018/848/oj",
+    "status": 202,
+    "final_url": null,
     "error": null
    },
    {
     "kind": "url",
-    "url": "https://eur-lex.europa.eu/eli/reg/2018/848/oj",
+    "url": "https://eur-lex.europa.eu/eli/reg_impl/2021/1165/oj",
     "status": 202,
     "final_url": null,
     "error": null
@@ -166,13 +166,6 @@
     "kind": "url",
     "url": "https://www.ema.europa.eu/en/human-regulatory-overview/herbal-medicinal-products",
     "status": 200,
-    "final_url": null,
-    "error": null
-   },
-   {
-    "kind": "url",
-    "url": "https://eur-lex.europa.eu/eli/reg_impl/2021/1165/oj",
-    "status": 202,
     "final_url": null,
     "error": null
    },
@@ -213,6 +206,13 @@
    },
    {
     "kind": "url",
+    "url": "https://www.ich.org/page/quality-guidelines",
+    "status": 200,
+    "final_url": "https://ich.org/guidelines-products/",
+    "error": null
+   },
+   {
+    "kind": "url",
     "url": "https://european-accreditation.org/",
     "status": 200,
     "final_url": null,
@@ -234,13 +234,6 @@
    },
    {
     "kind": "url",
-    "url": "https://www.ich.org/page/quality-guidelines",
-    "status": 200,
-    "final_url": "https://ich.org/guidelines-products/",
-    "error": null
-   },
-   {
-    "kind": "url",
     "url": "https://clinicaltrials.gov/",
     "status": 200,
     "final_url": null,
@@ -255,7 +248,7 @@
    },
    {
     "kind": "url",
-    "url": "https://mjl.clarivate.com/",
+    "url": "https://www.efsa.europa.eu/en/topics/topic/health-claims",
     "status": 200,
     "final_url": null,
     "error": null
@@ -263,6 +256,13 @@
    {
     "kind": "url",
     "url": "https://ilac.org/",
+    "status": 200,
+    "final_url": null,
+    "error": null
+   },
+   {
+    "kind": "url",
+    "url": "https://mjl.clarivate.com/",
     "status": 200,
     "final_url": null,
     "error": null
@@ -283,14 +283,14 @@
    },
    {
     "kind": "url",
-    "url": "https://www.biorxiv.org/",
+    "url": "https://www.fda.gov/",
     "status": 200,
     "final_url": null,
     "error": null
    },
    {
     "kind": "url",
-    "url": "https://www.fda.gov/",
+    "url": "https://www.biorxiv.org/",
     "status": 200,
     "final_url": null,
     "error": null
@@ -304,6 +304,13 @@
    },
    {
     "kind": "url",
+    "url": "https://ods.od.nih.gov/factsheets/list-all/",
+    "status": 200,
+    "final_url": null,
+    "error": null
+   },
+   {
+    "kind": "url",
     "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-255",
     "status": 200,
     "final_url": "https://unblock.federalregister.gov/",
@@ -312,13 +319,6 @@
    {
     "kind": "url",
     "url": "https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking",
-    "status": 200,
-    "final_url": null,
-    "error": null
-   },
-   {
-    "kind": "url",
-    "url": "https://ods.od.nih.gov/factsheets/list-all/",
     "status": 200,
     "final_url": null,
     "error": null
@@ -353,14 +353,14 @@
    },
    {
     "kind": "url",
-    "url": "https://www.aocs.org/",
+    "url": "https://goedomega3.com/storage/app/media/technical%20reports/Technical%20Guidance%20Documents/TGD%202026%2007%2016.pdf",
     "status": 200,
     "final_url": null,
     "error": null
    },
    {
     "kind": "url",
-    "url": "https://goedomega3.com/storage/app/media/technical%20reports/Technical%20Guidance%20Documents/TGD%202026%2007%2016.pdf",
+    "url": "https://goedomega3.com/goed-monograph",
     "status": 200,
     "final_url": null,
     "error": null
@@ -374,15 +374,8 @@
    },
    {
     "kind": "url",
-    "url": "https://goedomega3.com/goed-monograph",
+    "url": "https://www.aocs.org/",
     "status": 200,
-    "final_url": null,
-    "error": null
-   },
-   {
-    "kind": "url",
-    "url": "https://eur-lex.europa.eu/eli/reg_impl/2017/2470/oj",
-    "status": 202,
     "final_url": null,
     "error": null
    },
@@ -390,6 +383,20 @@
     "kind": "url",
     "url": "https://ich.org/guidelines/q1b/",
     "status": 200,
+    "final_url": null,
+    "error": null
+   },
+   {
+    "kind": "url",
+    "url": "https://eur-lex.europa.eu/eli/reg/2015/2283/oj",
+    "status": 202,
+    "final_url": null,
+    "error": null
+   },
+   {
+    "kind": "url",
+    "url": "https://eur-lex.europa.eu/eli/reg_impl/2017/2470/oj",
+    "status": 202,
     "final_url": null,
     "error": null
    },
@@ -423,7 +430,7 @@
    },
    {
     "kind": "url",
-    "url": "https://eur-lex.europa.eu/eli/reg/2015/2283/oj",
+    "url": "https://eur-lex.europa.eu/eli/reg/2022/2340/oj",
     "status": 202,
     "final_url": null,
     "error": null
@@ -437,21 +444,7 @@
    },
    {
     "kind": "url",
-    "url": "https://eur-lex.europa.eu/eli/reg/2022/2340/oj",
-    "status": 202,
-    "final_url": null,
-    "error": null
-   },
-   {
-    "kind": "url",
     "url": "https://eur-lex.europa.eu/eli/dir/2001/83/oj",
-    "status": 202,
-    "final_url": null,
-    "error": null
-   },
-   {
-    "kind": "url",
-    "url": "https://eur-lex.europa.eu/eli/reg_impl/2018/775/oj",
     "status": 202,
     "final_url": null,
     "error": null
@@ -460,6 +453,13 @@
     "kind": "url",
     "url": "https://www.anses.fr/en",
     "status": 200,
+    "final_url": null,
+    "error": null
+   },
+   {
+    "kind": "url",
+    "url": "https://eur-lex.europa.eu/eli/reg_impl/2018/775/oj",
+    "status": 202,
     "final_url": null,
     "error": null
    },
@@ -479,15 +479,15 @@
    },
    {
     "kind": "url",
-    "url": "https://eur-lex.europa.eu/eli/dir/2005/29/oj",
-    "status": 202,
+    "url": "https://patentscope.wipo.int/",
+    "status": 200,
     "final_url": null,
     "error": null
    },
    {
     "kind": "url",
-    "url": "https://patentscope.wipo.int/",
-    "status": 200,
+    "url": "https://eur-lex.europa.eu/eli/dir/2005/29/oj",
+    "status": 202,
     "final_url": null,
     "error": null
    },
@@ -569,13 +569,6 @@
  "blocked_by_waf_manual_check": [
   {
    "kind": "url",
-   "id": "https://www.efsa.europa.eu/en/topics/topic/tolerable-upper-intake-levels",
-   "url": "https://www.efsa.europa.eu/en/topics/topic/tolerable-upper-intake-levels",
-   "status": 404,
-   "error": null
-  },
-  {
-   "kind": "url",
    "id": "https://www.iso.org/standard/66912.html",
    "url": "https://www.iso.org/standard/66912.html",
    "status": 403,
@@ -618,16 +611,16 @@
   },
   {
    "kind": "url",
-   "id": "https://www.medrxiv.org/",
-   "url": "https://www.medrxiv.org/",
-   "status": 403,
+   "id": "https://www.efsa.europa.eu/en/topics/topic/dietary-reference-values",
+   "url": "https://www.efsa.europa.eu/en/topics/topic/dietary-reference-values",
+   "status": 429,
    "error": null
   },
   {
    "kind": "url",
-   "id": "https://www.efsa.europa.eu/en/topics/topic/health-claims",
-   "url": "https://www.efsa.europa.eu/en/topics/topic/health-claims",
-   "status": 429,
+   "id": "https://www.medrxiv.org/",
+   "url": "https://www.medrxiv.org/",
+   "status": 403,
    "error": null
   },
   {
@@ -671,13 +664,6 @@
    "url": "https://legifrance.gouv.fr/codes/article_lc/LEGIARTI000046190107",
    "status": 403,
    "error": null
-  },
-  {
-   "kind": "cas",
-   "id": "671197-50-5",
-   "url": null,
-   "status": 404,
-   "error": null
   }
  ],
  "by_spec": [
@@ -705,10 +691,10 @@
     "https://actaprobata.org/specs/ap-m02/",
     "https://creativecommons.org/licenses/by/4.0/",
     "https://actaprobata.org/pillars/dosing/#collection",
-    "https://www.efsa.europa.eu/en/topics/topic/tolerable-upper-intake-levels",
+    "https://www.efsa.europa.eu/en/topics/topic/dietary-reference-values",
     "https://eur-lex.europa.eu/eli/reg/2011/1169/oj",
     "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-C/section-101.36",
-    "https://pubmed.ncbi.nlm.nih.gov/"
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
    ],
    "pubmed": [],
    "cas": [],
@@ -775,7 +761,7 @@
     "https://actaprobata.org/pillars/clinical-evidence/#collection",
     "https://eur-lex.europa.eu/eli/reg/1924/2006/oj",
     "https://www.equator-network.org/reporting-guidelines/consort/",
-    "https://pubmed.ncbi.nlm.nih.gov/"
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
    ],
    "pubmed": [],
    "cas": [],
@@ -812,9 +798,7 @@
     "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-C/section-101.36"
    ],
    "pubmed": [],
-   "cas": [
-    "671197-50-5"
-   ],
+   "cas": [],
    "dois": []
   },
   {
@@ -827,7 +811,7 @@
     "https://actaprobata.org/pillars/dosing/#collection",
     "https://eur-lex.europa.eu/eli/reg/1924/2006/oj",
     "https://www.equator-network.org/reporting-guidelines/consort/",
-    "https://pubmed.ncbi.nlm.nih.gov/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
     "https://www.efsa.europa.eu/en/topics/topic/health-claims"
    ],
    "pubmed": [],
@@ -996,7 +980,7 @@
     "https://actaprobata.org/specs/ap-m19/",
     "https://creativecommons.org/licenses/by/4.0/",
     "https://actaprobata.org/pillars/clinical-evidence/#collection",
-    "https://pubmed.ncbi.nlm.nih.gov/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
     "https://doaj.org/",
     "https://mjl.clarivate.com/",
     "https://publicationethics.org/",
@@ -1017,7 +1001,7 @@
     "https://actaprobata.org/pillars/clinical-evidence/#collection",
     "https://www.anses.fr/",
     "https://www.ema.europa.eu/en/human-regulatory-overview/research-development/scientific-guidelines",
-    "https://pubmed.ncbi.nlm.nih.gov/"
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
    ],
    "pubmed": [],
    "cas": [],
@@ -1032,8 +1016,8 @@
     "https://creativecommons.org/licenses/by/4.0/",
     "https://actaprobata.org/pillars/clinical-evidence/#collection",
     "https://ods.od.nih.gov/factsheets/list-all/",
-    "https://pubmed.ncbi.nlm.nih.gov/",
-    "https://www.efsa.europa.eu/en/topics/topic/tolerable-upper-intake-levels"
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+    "https://www.efsa.europa.eu/en/topics/topic/dietary-reference-values"
    ],
    "pubmed": [],
    "cas": [],
@@ -1050,7 +1034,7 @@
     "https://eur-lex.europa.eu/eli/reg/1924/2006/oj",
     "https://www.ema.europa.eu/en/human-regulatory-overview/research-development/scientific-guidelines",
     "https://www.fda.gov/",
-    "https://pubmed.ncbi.nlm.nih.gov/"
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
    ],
    "pubmed": [],
    "cas": [],
@@ -1066,7 +1050,7 @@
     "https://actaprobata.org/pillars/clinical-evidence/#collection",
     "https://cpicpgx.org/",
     "https://www.knmp.nl/",
-    "https://pubmed.ncbi.nlm.nih.gov/",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
     "https://www.fda.gov/"
    ],
    "pubmed": [],
@@ -1084,7 +1068,7 @@
     "https://eur-lex.europa.eu/eli/reg/1924/2006/oj",
     "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-255",
     "https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking",
-    "https://pubmed.ncbi.nlm.nih.gov/"
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
    ],
    "pubmed": [],
    "cas": [],
@@ -1101,7 +1085,7 @@
     "https://www.fda.gov/media/70837/download",
     "https://www.iso.org/standard/65410.html",
     "https://www.edqm.eu/en/european-pharmacopoeia",
-    "https://pubmed.ncbi.nlm.nih.gov/"
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
    ],
    "pubmed": [],
    "cas": [],
@@ -1117,7 +1101,7 @@
     "https://actaprobata.org/pillars/formulation-physics/#collection",
     "https://www.ema.europa.eu/en/human-regulatory-overview/research-development/scientific-guidelines",
     "https://www.edqm.eu/en/european-pharmacopoeia",
-    "https://pubmed.ncbi.nlm.nih.gov/"
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
    ],
    "pubmed": [],
    "cas": [],
@@ -1133,7 +1117,7 @@
     "https://actaprobata.org/pillars/formulation-physics/#collection",
     "https://doi.org/10.1038/s41596-019-0128-8",
     "https://www.edqm.eu/en/european-pharmacopoeia",
-    "https://pubmed.ncbi.nlm.nih.gov/"
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
    ],
    "pubmed": [],
    "cas": [],
@@ -1267,7 +1251,7 @@
     "https://actaprobata.org/pillars/regulatory/#collection",
     "https://eur-lex.europa.eu/eli/dir/2002/46/oj",
     "https://eur-lex.europa.eu/eli/reg/2011/1169/oj",
-    "https://www.efsa.europa.eu/en/topics/topic/tolerable-upper-intake-levels",
+    "https://www.efsa.europa.eu/en/topics/topic/dietary-reference-values",
     "https://xix.maison/en/tools/eu-vitamin-mineral-limit-checker"
    ],
    "pubmed": [],

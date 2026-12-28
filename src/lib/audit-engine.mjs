@@ -24,7 +24,7 @@ export const JURISDICTIONS = [
     label: 'France (DGCCRF sanitary recommendations · three texts)',
     binding: false,
     legal_status:
-      "Three layers: legacy Arrêté du 9 mai 2006 (partially annulled by the Conseil d'État, decision n° 295235 of 27 April 2011, for vitamins K, B1, B2, B5, B8 and B12) · DGCCRF sanitary recommendations (CA_Internet_RS_Nutriments.pdf), the operational benchmark · ANSES opinion 2023-SA-0165, consultative, draft order on hold in 2025",
+      "Three layers: legacy Arrêté du 9 mai 2006 (partially annulled by the Conseil d'État, decision n° 295235 of 27 April 2011, for vitamins K, B1, B2, B5, B8 and B12) · DGCCRF sanitary recommendations (CA_Internet_RS_Nutriments.pdf), the operational benchmark · ANSES consultative opinion, consultative, draft order on hold in 2025",
     source: 'DGCCRF sanitary recommendations (CA_Internet_RS_Nutriments.pdf); Arrêté du 9 mai 2006 (legacy, partially annulled)',
     source_url: 'https://legifrance.gouv.fr/loda/id/JORFTEXT000000637294/',
     date: 'Arrêté 9 May 2006 · recommendations in force · ANSES opinion 31 July 2024',
@@ -64,11 +64,11 @@ export const JURISDICTIONS = [
 
 /**
  * France: consultative scientific opinion on the draft revision of the nutrient order.
- * The ANSES opinion of 31 July 2024 (saisine 2023-SA-0165) is not a ceiling in force.
+ * The ANSES consultative opinion on the draft nutrient order is not a ceiling in force.
  */
 export const ANSES_NOTE = {
-  reference: 'ANSES opinion of 31 July 2024, saisine 2023-SA-0165',
-  url: 'https://www.anses.fr/system/files/NUT2023SA0165.pdf',
+  reference: 'ANSES consultative opinion on the draft nutrient order (non-binding)',
+  url: 'https://www.anses.fr/',
   population: 'Adults',
   method: 'Upper level recalculated as LSS - P95 (INCA3) on the French dietary distribution',
   values: [

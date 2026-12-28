@@ -228,6 +228,8 @@ writeFile('index.json', {
   name: 'Acta Probata Static API',
   api_version: API_VERSION,
   platform_version: PLATFORM_VERSION,
+  core_version: JSON.parse(readFileSync(join(ROOT, 'src', 'data', 'core', 'sha256sums.json'), 'utf8')).core_version,
+  mcp_version: '1.2.0',
   taxonomy_version: TAXONOMY_VERSION,
   opencoa_schema_version: OPENCOA_SCHEMA_VERSION,
   validator_errata: OPENCOA_VALIDATOR_ERRATA,

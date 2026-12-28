@@ -147,9 +147,9 @@ test('audit engine: every jurisdiction declares legal status, source, date and p
   assert.match(byCode.ch.source, /RS 817\.022\.14|SR 817\.022\.14/);
 });
 
-test('audit page: ANSES opinion 2023-SA-0165, LSS minus P95 and the draft-order caveat are stated', () => {
+test('audit page: ANSES consultative opinion, LSS minus P95 and the draft-order caveat are stated', () => {
   const page = read('src/pages/audit.astro');
-  assert.ok(page.includes('2023-SA-0165'));
+  assert.ok(page.includes('ANSES consultative opinion'));
   assert.match(page, /31 July 2024/);
   assert.match(page, /LSS − P95/);
   assert.match(page, /INCA3/);
@@ -205,7 +205,7 @@ test('closure 42/42: five tools live and a correction log reachable from the foo
     assert.ok(log.includes(version), `correction log missing ${version}`);
   }
   assert.ok(log.includes('10.5281/zenodo.25690121'));
-  assert.ok(log.includes('2023-SA-0165'));
+  assert.ok(log.includes('consultative opinion'));
   assert.ok(log.includes('42 canonical identifiers'));
   assert.ok(read('GOVERNANCE.md').includes('48 business hours'));
 });
@@ -215,7 +215,7 @@ test('France: three texts separated, vitamin K quantum satis, B6 superseded note
   assert.match(fr.source, /DGCCRF sanitary recommendations \(CA_Internet_RS_Nutriments\.pdf\)/);
   assert.match(fr.legal_status, /Conseil d'État, decision n° 295235 of 27 April 2011/);
   assert.match(fr.legal_status, /vitamins K, B1, B2, B5, B8 and B12/);
-  assert.match(fr.legal_status, /ANSES opinion 2023-SA-0165/);
+  assert.match(fr.legal_status, /ANSES consultative opinion/);
 
   const vitaminK = NUTRIENTS.find((entry) => entry.id === 'vitamin-k');
   assert.equal(vitaminK.limits.fr, null, 'vitamin K has no French ceiling: the 2006 value was annulled');

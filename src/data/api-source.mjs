@@ -16,7 +16,9 @@ import {
 
 export const LICENSE_URL = 'https://creativecommons.org/licenses/by/4.0/';
 export const SITE = 'https://actaprobata.org';
-export const PLATFORM_VERSION = '1.5.0';
+export const PLATFORM_VERSION = '2.0.0';
+export const CORE_VERSION = '2.0.0';
+export const MCP_VERSION = '1.2.0';
 export const TAXONOMY_VERSION = '1.0.0';
 export const OPENCOA_SCHEMA_VERSION = '1.0.0';
 export const OPENCOA_VALIDATOR_ERRATA = '1.0.1';

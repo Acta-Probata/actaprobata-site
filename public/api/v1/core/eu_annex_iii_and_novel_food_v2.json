@@ -2,7 +2,7 @@
  "core_version": "2.0.0",
  "table": "eu_annex_iii_and_novel_food",
  "licence": "CC BY 4.0",
- "generated_utc": "2026-12-28T10:41:50Z",
+ "generated_utc": "2026-12-28T10:48:17Z",
  "generator": "scripts/build_core_limits.py",
  "provenance": "acta-probata-mcp constants v1.2.0 NOVEL_FOODS and the Annex III entries cited by AP-M36",
  "coverage_note": "Novel Food entries are the nine substances already wired into check_eu_regulatory_status. Annex III lists the Part B restrictions cited by AP-M36; the full Annex III (Parts A, B, C) and the complete Union list of 2017/2470 remain to be ingested from EUR-Lex before v2.0.0 is published.",

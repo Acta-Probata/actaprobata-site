@@ -1,7 +1,9 @@
 {
   "name": "Acta Probata Static API",
   "api_version": "1.0.0",
-  "platform_version": "1.5.0",
+  "platform_version": "2.0.0",
+  "core_version": "2.0.0",
+  "mcp_version": "1.2.0",
   "taxonomy_version": "1.0.0",
   "opencoa_schema_version": "1.0.0",
   "validator_errata": "1.0.1",

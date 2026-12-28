@@ -2,7 +2,7 @@
  "core_version": "2.0.0",
  "table": "efsa_ul_and_national_limits",
  "licence": "CC BY 4.0",
- "generated_utc": "2026-12-28T10:41:50Z",
+ "generated_utc": "2026-12-28T10:48:17Z",
  "generator": "scripts/build_core_limits.py",
  "provenance": "acta-probata-mcp constants v1.2.0 (EFSA_UL, US_NAM_UL, NATIONAL_LIMITS), parity-tested against the site",
  "coverage_note": "The table carries the eleven nutrients currently used by the engine (vitamin A preformed, beta-carotene, D, C, B6, B12, folate, magnesium, zinc, selenium, iron). The full EFSA UL v11 report covers further nutrients (E, K, B1, B2, B3 nicotinic acid versus nicotinamide, B5, biotin, choline, calcium, copper, manganese, iodine, chromium, molybdenum, boron, potassium, sodium, fluoride, phosphorus) and is the next ingestion step; absent values are null with status no_ul_established and are never approximated.",
@@ -20,7 +20,7 @@
    "binding": false
   },
   "fr": {
-   "label": "France DGCCRF sanitary recommendations CA_Internet_RS_Nutriments.pdf (non-binding; the Arrêté du 9 mai 2006 is partially annulled by Conseil d'État n° 295235 of 27 April 2011; ANSES saisine 2023-SA-0165 is consultative)",
+   "label": "France DGCCRF sanitary recommendations CA_Internet_RS_Nutriments.pdf (non-binding; the Arrêté du 9 mai 2006 is partially annulled by Conseil d'État n° 295235 of 27 April 2011; the ANSES consultative work on the draft nutrient order is not a ceiling in force)",
    "binding": false
   }
  },
