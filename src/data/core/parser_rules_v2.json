@@ -1,214 +1,387 @@
 {
-  "schema_version": "2.0.0",
-  "name": "parser_rules_v2",
-  "language_scope": [
-    "en",
-    "fr",
-    "de"
+ "schema_version": "2.0.0",
+ "name": "parser_rules_v2",
+ "language_scope": [
+  "en",
+  "fr",
+  "de"
+ ],
+ "dosage_forms": {
+  "hard_capsule": {
+   "en": [
+    "capsule",
+    "veggie cap",
+    "veg cap",
+    "vcap",
+    "gelcap",
+    "hpmc",
+    "hypromellose"
+   ],
+   "fr": [
+    "gélule",
+    "gelule"
+   ],
+   "de": [
+    "Kapsel",
+    "Kapseln"
+   ]
+  },
+  "tablet": {
+   "en": [
+    "tablet",
+    "caplet"
+   ],
+   "fr": [
+    "comprimé",
+    "comprime"
+   ],
+   "de": [
+    "Tablette",
+    "Tabletten"
+   ]
+  },
+  "softgel": {
+   "en": [
+    "softgel",
+    "soft gel",
+    "liquid cap"
+   ],
+   "fr": [
+    "capsule molle"
+   ],
+   "de": [
+    "Weichkapsel"
+   ]
+  },
+  "gummy": {
+   "en": [
+    "gummy",
+    "gummies"
+   ],
+   "fr": [
+    "gomme"
+   ],
+   "de": [
+    "Fruchtgummi"
+   ]
+  },
+  "powder_scoop": {
+   "en": [
+    "scoop",
+    "powder"
+   ],
+   "fr": [
+    "poudre",
+    "cuillère doseuse"
+   ],
+   "de": [
+    "Messlöffel",
+    "Pulver"
+   ]
+  },
+  "liquid_drop": {
+   "en": [
+    "drop",
+    "ml",
+    "liquid",
+    "teaspoon"
+   ],
+   "fr": [
+    "goutte"
+   ],
+   "de": [
+    "Tropfen"
+   ]
+  },
+  "sachet": {
+   "en": [
+    "sachet",
+    "stick"
+   ],
+   "fr": [
+    "sachet"
+   ],
+   "de": [
+    "Beutel"
+   ]
+  }
+ },
+ "serving_headers": {
+  "en": [
+   "Serving Size",
+   "% DV",
+   "% NRV"
   ],
-  "dosage_forms": {
-    "hard_capsule": {
-      "en": [
-        "capsule",
-        "veggie cap",
-        "veg cap",
-        "vcap",
-        "gelcap",
-        "hpmc",
-        "hypromellose"
-      ],
-      "fr": [
-        "gélule",
-        "gelule"
-      ],
-      "de": [
-        "Kapsel",
-        "Kapseln"
-      ]
-    },
-    "tablet": {
-      "en": [
-        "tablet",
-        "caplet"
-      ],
-      "fr": [
-        "comprimé",
-        "comprime"
-      ],
-      "de": [
-        "Tablette",
-        "Tabletten"
-      ]
-    },
-    "softgel": {
-      "en": [
-        "softgel",
-        "soft gel",
-        "liquid cap"
-      ],
-      "fr": [
-        "capsule molle"
-      ],
-      "de": [
-        "Weichkapsel"
-      ]
-    },
-    "gummy": {
-      "en": [
-        "gummy",
-        "gummies"
-      ],
-      "fr": [
-        "gomme"
-      ],
-      "de": [
-        "Fruchtgummi"
-      ]
-    },
-    "powder_scoop": {
-      "en": [
-        "scoop",
-        "powder"
-      ],
-      "fr": [
-        "poudre",
-        "cuillère doseuse"
-      ],
-      "de": [
-        "Messlöffel",
-        "Pulver"
-      ]
-    },
-    "liquid_drop": {
-      "en": [
-        "drop",
-        "ml",
-        "liquid",
-        "teaspoon"
-      ],
-      "fr": [
-        "goutte"
-      ],
-      "de": [
-        "Tropfen"
-      ]
-    },
-    "sachet": {
-      "en": [
-        "sachet",
-        "stick"
-      ],
-      "fr": [
-        "sachet"
-      ],
-      "de": [
-        "Beutel"
-      ]
-    }
-  },
-  "serving_headers": {
-    "en": [
-      "Serving Size",
-      "% DV",
-      "% NRV"
-    ],
-    "fr": [
-      "Portion journalière",
-      "Pour N gélule(s)",
-      "Par gélule",
-      "% AR"
-    ],
-    "de": [
-      "Verzehrempfehlung",
-      "Tagesdosis",
-      "Pro Kapsel",
-      "Pro Tagesdosis (N Kapseln)",
-      "% NRV"
-    ]
-  },
-  "sub_declaration_cues": [
-    "equiv. to",
-    "equivalent to",
-    "équivalent à",
-    "équivalent plante sèche",
-    "entspricht",
-    "DEV",
-    "of which",
-    "yielding",
-    "providing",
-    "dont",
-    "davon",
-    "élémentaire",
-    "elementares"
+  "fr": [
+   "Portion journalière",
+   "Pour N gélule(s)",
+   "Par gélule",
+   "% AR"
   ],
-  "units": {
-    "mass": [
-      "g",
-      "mg",
-      "µg",
-      "μg",
-      "ug",
-      "mcg"
-    ],
-    "iu": [
-      "iu"
-    ]
+  "de": [
+   "Verzehrempfehlung",
+   "Tagesdosis",
+   "Pro Kapsel",
+   "Pro Tagesdosis (N Kapseln)",
+   "% NRV"
+  ]
+ },
+ "sub_declaration_cues": [
+  "equiv. to",
+  "equivalent to",
+  "équivalent à",
+  "équivalent plante sèche",
+  "entspricht",
+  "DEV",
+  "of which",
+  "yielding",
+  "providing",
+  "dont",
+  "davon",
+  "élémentaire",
+  "elementares"
+ ],
+ "units": {
+  "mass": [
+   "g",
+   "mg",
+   "µg",
+   "μg",
+   "ug",
+   "mcg"
+  ],
+  "iu": [
+   "iu"
+  ]
+ },
+ "conversions": {
+  "vitamin_d3_iu_to_ug": {
+   "factor": 0.025,
+   "form_required": [
+    "cholecalciferol",
+    "d3"
+   ]
   },
-  "conversions": {
-    "vitamin_d3_iu_to_ug": {
-      "factor": 0.025,
-      "form_required": [
-        "cholecalciferol",
-        "d3"
-      ]
-    },
-    "vitamin_a_iu_to_ug_retinol": {
-      "factor": 0.3,
-      "form_required": [
-        "retinol",
-        "retinyl"
-      ],
-      "forbidden_forms": [
-        "beta-carotene",
-        "bêta-carotène"
-      ],
-      "absent_form_status": "source_form_ambiguous",
-      "ul_retinol_ug": 3000
-    },
-    "vitamin_e_iu_to_mg": {
-      "d-alpha": 0.67,
-      "dl-alpha": 0.45,
-      "form_required": [
-        "d-alpha",
-        "dl-alpha"
-      ]
-    }
+  "vitamin_a_iu_to_ug_retinol": {
+   "factor": 0.3,
+   "form_required": [
+    "retinol",
+    "retinyl"
+   ],
+   "forbidden_forms": [
+    "beta-carotene",
+    "bêta-carotène"
+   ],
+   "absent_form_status": "source_form_ambiguous",
+   "ul_retinol_ug": 3000
   },
-  "coa_markers": {
-    "mass_equivalents": {
-      "mg/kg": "ppm",
-      "ppm": "µg/g",
-      "µg/kg": "ppb",
-      "ng/g": "ppb"
-    },
-    "censored": [
-      "<",
-      "ND",
-      "BRL",
-      "<RL",
-      "<LOQ"
-    ],
-    "microbiology": {
-      "units": [
-        "CFU/g",
-        "UFC/g",
-        "KBE/g"
-      ],
-      "scientific": [
-        "1.0E+03",
-        "10^3"
-      ]
-    }
+  "vitamin_e_iu_to_mg": {
+   "d-alpha": 0.67,
+   "dl-alpha": 0.45,
+   "form_required": [
+    "d-alpha",
+    "dl-alpha"
+   ]
+  }
+ },
+ "coa_markers": {
+  "mass_equivalents": {
+   "mg/kg": "ppm",
+   "ppm": "µg/g",
+   "µg/kg": "ppb",
+   "ng/g": "ppb"
   },
-  "source": "Acta Probata core, shared by the Python and JavaScript parsers"
+  "censored": [
+   "<",
+   "ND",
+   "BRL",
+   "<RL",
+   "<LOQ",
+   "<DL",
+   "not detected",
+   "below reporting limit",
+   "below the reporting limit"
+  ],
+  "microbiology": {
+   "units": [
+    "CFU/g",
+    "UFC/g",
+    "KBE/g"
+   ],
+   "scientific": [
+    "1.0E+03",
+    "10^3"
+   ]
+  },
+  "metals": {
+   "lead": [
+    "lead",
+    "pb",
+    "plomb",
+    "blei"
+   ],
+   "cadmium": [
+    "cadmium",
+    "cd",
+    "kadmium"
+   ],
+   "mercury": [
+    "mercury",
+    "hg",
+    "mercure",
+    "quecksilber"
+   ],
+   "arsenic": [
+    "arsenic",
+    "as",
+    "arsen"
+   ]
+  },
+  "moah_labels": [
+   "moah",
+   "mineral oil aromatic hydrocarbons",
+   "hydrocarbures aromatiques d'huiles minérales",
+   "aromatische mineralölkohlenwasserstoffe",
+   "aromatic hydrocarbons c10-c50",
+   "c10-c50 aromatic"
+  ],
+  "raw_material_labels": [
+   "raw material",
+   "bulk ingredient",
+   "bulk powder",
+   "api certificate",
+   "active ingredient certificate",
+   "matière première",
+   "ingredient brut",
+   "ingrédient brut",
+   "vrac",
+   "rohstoff",
+   "ausgangsstoff",
+   "schüttgut"
+  ],
+  "prop65_madl_ug_per_day": {
+   "lead": 0.5,
+   "cadmium": 4.1,
+   "arsenic": 10.0,
+   "mercury": 0.3
+  },
+  "usp_2232_pde_ug_per_day": {
+   "lead": 5.0,
+   "cadmium": 5.0,
+   "arsenic": 15.0,
+   "mercury": 15.0
+  },
+  "eu_2023_915_mg_per_kg": {
+   "lead": 3.0,
+   "cadmium": 1.0,
+   "mercury": 0.1
+  },
+  "moah_max_mg_per_kg": {
+   "2027-01-01": 10.0,
+   "2030-01-01": 5.0
+  },
+  "ph_eur_5_1_4_cfu_per_g": {
+   "total_aerobic": 10000,
+   "yeast_mould": 100
+  },
+  "loq_verifiable_mg_per_kg": 0.1,
+  "speciation_absent": [
+   "not speciated",
+   "speciation not performed",
+   "speciation missing",
+   "total arsenic only"
+  ],
+  "by_input_blend_min_percentages": 2
+ },
+ "source": "Acta Probata core, shared by the Python and JavaScript parsers",
+ "serving": {
+  "forms": [
+   "lozenge",
+   "lozenges",
+   "pastille",
+   "pastilles",
+   "chew",
+   "chews",
+   "soft chew",
+   "soft chews",
+   "wafer",
+   "wafers",
+   "caplet",
+   "caplets",
+   "gelcap",
+   "gelcaps",
+   "liquid gel",
+   "liquid gels",
+   "pearl",
+   "pearls",
+   "pill",
+   "pills",
+   "packet",
+   "packets",
+   "stick",
+   "sticks",
+   "stick pack",
+   "stick packs",
+   "dropper",
+   "droppers",
+   "dropperful",
+   "dropperfuls",
+   "tsp",
+   "teaspoon",
+   "teaspoons",
+   "tbsp",
+   "tablespoon",
+   "tablespoons",
+   "fl oz",
+   "ml",
+   "ampoule",
+   "ampoules",
+   "vial",
+   "vials",
+   "spray",
+   "sprays",
+   "pump",
+   "pumps",
+   "strip",
+   "strips",
+   "bar",
+   "bars",
+   "tea bag",
+   "tea bags",
+   "comprimé à croquer",
+   "comprimés à croquer",
+   "gomme",
+   "gommes",
+   "flacon",
+   "cuillère à café",
+   "cuillère à soupe",
+   "goutte",
+   "gouttes",
+   "sachet",
+   "sachets",
+   "lutschtablette",
+   "lutschtabletten",
+   "kautablette",
+   "kautabletten",
+   "trinkampulle",
+   "trinkampullen",
+   "tropfen",
+   "teelöffel",
+   "esslöffel",
+   "messlöffel"
+  ],
+  "mass_units": [
+   "mg",
+   "g",
+   "grams",
+   "gram"
+  ],
+  "note": "A serving printed as a mass (Serving Size: 500 mg) denotes one serving of powder, never a count of 500."
+ },
+ "ambiguous_alias_policy": {
+  "malate_ceiling_percent": 23.0,
+  "hydration_spread_max": 0.12,
+  "hydration_ceiling": "lowest_grade_not_applied",
+  "note": "A generic salt name keeps the anhydrous ceiling of its resolved grade: the frozen v1.0 bench answers (mineral_ratio) score 30.62% for zinc bisglycinate, so the hydration-ceiling variant is documented here but not enforced. Magnesium malate is accepted up to 23% (di-magnesium grade), never a breach."
+ }
 }

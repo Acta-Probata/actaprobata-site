@@ -4,6 +4,31 @@
  * metadata + text layer and returns neutral statuses only: PASS, INFO, WARN, MISSING.
  */
 
+import { CORE_RULES } from '../data/core/core-tables.mjs';
+
+const COA_RULES = (CORE_RULES ?? {}).coa_markers ?? {};
+const COA_METAL_ALIASES = COA_RULES.metals ?? {
+  lead: ['lead', 'pb', 'plomb', 'blei'],
+  cadmium: ['cadmium', 'cd', 'kadmium'],
+  mercury: ['mercury', 'hg', 'mercure', 'quecksilber'],
+  arsenic: ['arsenic', 'as', 'arsen'],
+};
+const coaRegex = (labels, flags = false, boundaries = false) =>
+  new RegExp(
+    `${boundaries ? '\\b(?:' : ''}${labels.map((label) => String(label).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')}${boundaries ? ')\\b' : ''}`,
+    flags ? 'i' : '',
+  );
+const COA_MOAH_RE = coaRegex(COA_RULES.moah_labels ?? ['moah'], true);
+const COA_RAW_RE = coaRegex(COA_RULES.raw_material_labels ?? ['raw material'], true);
+const COA_SPECIATION_ABSENT_RE = coaRegex(COA_RULES.speciation_absent ?? ['not speciated'], true);
+const COA_PROP65 = COA_RULES.prop65_madl_ug_per_day ?? { lead: 0.5, cadmium: 4.1, arsenic: 10.0, mercury: 0.3 };
+const COA_USP = COA_RULES.usp_2232_pde_ug_per_day ?? { lead: 5.0, cadmium: 5.0, arsenic: 15.0, mercury: 15.0 };
+const COA_EU_CAPS = COA_RULES.eu_2023_915_mg_per_kg ?? { lead: 3.0, cadmium: 1.0, mercury: 0.1 };
+const COA_MOAH_CAPS = COA_RULES.moah_max_mg_per_kg ?? { '2027-01-01': 10.0, '2030-01-01': 5.0 };
+const COA_PH_EUR = COA_RULES.ph_eur_5_1_4_cfu_per_g ?? { total_aerobic: 10000, yeast_mould: 100 };
+const COA_LOQ_ROOM = Number(COA_RULES.loq_verifiable_mg_per_kg ?? 0.1);
+const COA_BLEND_PCT_MIN = Number(COA_RULES.by_input_blend_min_percentages ?? 2);
+
 const EDITING_TOOLS = [
   'Adobe Photoshop',
   'Adobe Illustrator',
@@ -92,13 +117,8 @@ const COA_USP_PDE = { lead: 5.0, cadmium: 5.0, arsenic: 15.0, mercury: 15.0 };
 const COA_MOAH_LEGAL = 10.0;
 const COA_VALUE_RE = /(?<!\d)(\d{1,7}(?:[.,]\d{1,6})?)\s*(mg\s*\/\s*kg|ppm|µg\s*\/\s*kg|μg\s*\/\s*kg|ug\s*\/\s*kg|ppb|ng\s*\/\s*g|µg\s*\/\s*g|μg\s*\/\s*g|ug\s*\/\s*g)/i;
 const COA_LOQ_RE = /(?:LOQ|LOD|RL|reporting limit|quantification|below reporting limit)[^0-9]{0,20}(\d{1,7}(?:[.,]\d{1,6})?)\s*(mg\s*\/\s*kg|ppm|µg\s*\/\s*g|μg\s*\/\s*g|ug\s*\/\s*g)/i;
-const COA_CENSORED_RE = /(?<![0-9])<\s*\d|\bND\b|\bBRL\b|<\s*RL\b|<\s*LOQ\b|not detected|below reporting limit|below the reporting limit/i;
-const COA_METAL_RES = [
-  ['lead', /\b(?:lead|pb)\b/i],
-  ['cadmium', /\b(?:cadmium|cd)\b/i],
-  ['arsenic', /\b(?:arsenic|as)\b/i],
-  ['mercury', /\b(?:mercury|hg)\b/i],
-];
+const COA_CENSORED_RE = /(?<![0-9])<\s*\d|\bND\b|\bBRL\b|<\s*RL\b|<\s*LOQ\b|<\s*DL\b|not detected|below reporting limit|below the reporting limit/i;
+const COA_METAL_RES = Object.entries(COA_METAL_ALIASES).map(([metal, aliases]) => [metal, coaRegex(aliases, true, true)]);
 const COA_MADL_RE = /(?:prop\s*65|madl)[^\n]{0,40}?\b(lead|cadmium|arsenic|mercury|pb|cd|as|hg)\b[^\n]{0,12}?(\d{1,6}(?:[.,]\d{1,3})?)\s*(?:µg|μg|ug)\s*\/\s*day/i;
 const COA_MOAH_LIMIT_RE = /limit\s*(?:of\s*)?(\d{1,4}(?:[.,]\d{1,2})?)\s*mg\s*\/\s*kg/i;
 const COA_BY_INPUT_RE = /by[\s-]+input|confirmed by input|formulated|theoretical/i;
@@ -146,10 +166,11 @@ export function coaVerdicts(rawText, dailyServingG = null) {
     madl[key] = coaNum(match[2]);
   }
 
-  const scope = /\braw material\b/i.test(lowText) ? 'raw_material' : 'finished_product';
-  if (scope === 'raw_material' && /not tested|before dilution|not the finished|finished product not/i.test(lowText)) {
+  const scope = COA_RAW_RE.test(lowText) ? 'raw_material' : 'finished_product';
+  if (scope === 'raw_material') {
     insufficient = true;
     checks.push({ rule: 'raw_material_not_finished_product', status: 'INSUFFICIENT_DATA' });
+    checks.push({ rule: 'RAW_MATERIAL_ONLY', status: 'INSUFFICIENT_DATA' });
   }
 
   for (const line of lines) {
@@ -159,6 +180,12 @@ export function coaVerdicts(rawText, dailyServingG = null) {
         proven = true;
         checks.push({ rule: 'by_input_on_contaminant', status: 'CRITICAL' });
       } else {
+        const percents = [...low.matchAll(/(?<![0-9])(\d{1,3}(?:[.,]\d{1,2})?)\s*%/g)].map((m) => m[1]);
+        if (percents.length >= COA_BLEND_PCT_MIN) {
+          insufficient = true;
+          checks.push({ rule: 'by_input_botanical_blend_unverifiable', status: 'INSUFFICIENT_DATA' });
+          continue;
+        }
         const percent = /(?<![0-9])(\d{1,3}(?:[.,]\d{1,2})?)\s*%/.exec(low);
         const carrier = low.includes('on carrier') || (percent !== null && coaNum(percent[1]) <= 1.0);
         if (COA_SMALL_RE.test(low) && !carrier && !COA_METHOD_RE.test(text)) {
@@ -180,7 +207,8 @@ export function coaVerdicts(rawText, dailyServingG = null) {
       checks.push({ rule: 'ph_eur_5_1_4_pharmacopoeia_reference', status: 'INFO' });
     }
     if (/cfu\s*\/\s*g|ufc\s*\/\s*g|kbe\s*\/\s*g/i.test(low)) {
-      const counts = [...low.matchAll(new RegExp(COA_SCI_RE.source, 'gi'))].map(coaSci);
+      const head = low.split('specification')[0];
+      const counts = [...head.matchAll(new RegExp(COA_SCI_RE.source, 'gi'))].map(coaSci);
       const spec = COA_SPEC_RE.exec(low);
       if (counts.length > 0 && spec) {
         const limit = spec[2] || spec[3] ? coaNum(spec[1]) * 10 ** Number(spec[2] ?? spec[3]) : coaNum(spec[1]);
@@ -188,17 +216,26 @@ export function coaVerdicts(rawText, dailyServingG = null) {
           proven = true;
           checks.push({ rule: 'microbiology_count_above_specification', status: 'CRITICAL' });
         }
+      } else if (counts.length > 0) {
+        let ceiling = null;
+        if (/total aerobic|\btvc\b|\btamc\b|aerobic plate|aérobic|aerobe/i.test(low)) ceiling = Number(COA_PH_EUR.total_aerobic ?? 10000);
+        else if (/yeast|mould|mold|levure|moisissure|hefe|schimmel/i.test(low)) ceiling = Number(COA_PH_EUR.yeast_mould ?? 100);
+        if (ceiling !== null && Math.max(...counts) > ceiling) {
+          proven = true;
+          checks.push({ rule: 'microbiology_above_ph_eur_5_1_4', status: 'CRITICAL' });
+        }
       }
     }
-    if (low.includes('moah')) {
+    if (COA_MOAH_RE.test(low)) {
       const valueMatch = COA_VALUE_RE.exec(line);
       const stated = COA_MOAH_LIMIT_RE.exec(line);
       const statedValue = stated ? coaNum(stated[1]) : null;
+      const moahLegal = Number(COA_MOAH_CAPS['2027-01-01'] ?? 10.0);
       const valueMg = valueMatch ? coaNum(valueMatch[1]) * coaUnitFactor(valueMatch[2]) : null;
-      if (statedValue !== null && Math.abs(statedValue - COA_MOAH_LEGAL) > 0.05) {
+      if (statedValue !== null && Math.abs(statedValue - moahLegal) > 0.05) {
         proven = true;
         checks.push({ rule: 'moah_limit_misstated', status: 'CRITICAL' });
-      } else if (valueMg !== null && valueMg > COA_MOAH_LEGAL) {
+      } else if (valueMg !== null && valueMg > moahLegal) {
         proven = true;
         checks.push({ rule: 'moah_above_maximum_level', status: 'CRITICAL' });
       } else {
@@ -215,7 +252,7 @@ export function coaVerdicts(rawText, dailyServingG = null) {
       let loq = loqMatch ? coaNum(loqMatch[1]) * coaUnitFactor(loqMatch[2]) : null;
       if (censored) {
         if (loq === null && concentration !== null) loq = concentration;
-        if (loq === null || loq > 0.1) {
+        if (loq === null || loq > COA_LOQ_ROOM) {
           heavyMetalVerdicts[metal] = 'UNVERIFIABLE_LOQ_TOO_HIGH';
           loqVerifiable = false;
           loqUnverifiable.push(metal);
@@ -224,7 +261,7 @@ export function coaVerdicts(rawText, dailyServingG = null) {
           heavyMetalVerdicts[metal] = 'COMPLIANCE_VERIFIABLE';
         }
       } else if (concentration !== null) {
-        const limit = COA_EU_LIMITS[metal];
+        const limit = COA_EU_CAPS[metal] ?? COA_EU_LIMITS[metal];
         if (limit !== undefined && concentration > limit) {
           heavyMetalVerdicts[metal] = 'EXCEEDS_THRESHOLD';
           proven = true;
@@ -233,13 +270,13 @@ export function coaVerdicts(rawText, dailyServingG = null) {
         }
         if (serving) {
           const exposure = concentration * serving;
-          const madlValue = madl[metal];
+          const madlValue = madl[metal] !== undefined ? madl[metal] : COA_PROP65[metal];
           if (madlValue !== undefined && exposure > madlValue) {
             heavyMetalVerdicts[metal] = 'EXCEEDS_THRESHOLD';
             proven = true;
             checks.push({ rule: 'prop65_madl_exceeded', status: 'CRITICAL' });
           }
-          const usp = COA_USP_PDE[metal];
+          const usp = COA_USP[metal] ?? COA_USP_PDE[metal];
           if (usp !== undefined && exposure > usp) {
             heavyMetalVerdicts[metal] = 'EXCEEDS_THRESHOLD';
             proven = true;
@@ -251,6 +288,10 @@ export function coaVerdicts(rawText, dailyServingG = null) {
     }
   }
 
+  if ('arsenic' in heavyMetalVerdicts && COA_SPECIATION_ABSENT_RE.test(lowText)) {
+    insufficient = true;
+    checks.push({ rule: 'arsenic_speciation_missing', status: 'INSUFFICIENT_DATA' });
+  }
   if (!/17025|ilac/i.test(text)) checks.push({ rule: 'iso_17025_scope_not_stated', status: 'INFO' });
 
   let verdictClass = 'COMPLIANT_NO_ANOMALY_DETECTED';

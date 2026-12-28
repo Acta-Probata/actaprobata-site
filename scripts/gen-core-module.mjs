@@ -12,6 +12,7 @@ const read = (name) => JSON.parse(readFileSync(join(CORE, name), 'utf8'));
 const salts = read('mineral_salts_v2.json');
 const limits = read('efsa_ul_and_national_limits_v2.json');
 const annex = read('eu_annex_iii_and_novel_food_v2.json');
+const parserRules = read('parser_rules_v2.json');
 
 const out = {
   core_version: salts.core_version,
@@ -43,6 +44,7 @@ writeFileSync(
     `export const CORE_SALTS = ${JSON.stringify(out.salts)};\n` +
     `export const CORE_LIMITS = ${JSON.stringify(out.limits)};\n` +
     `export const CORE_NOVEL = ${JSON.stringify(out.novel)};\n` +
-    `export const CORE_MONACOLIN_AMENDMENT = ${JSON.stringify(out.monacolin_amendment)};\n`,
+    `export const CORE_MONACOLIN_AMENDMENT = ${JSON.stringify(out.monacolin_amendment)};\n` +
+    `export const CORE_RULES = ${JSON.stringify(parserRules)};\n`,
 );
 console.log(`core module: ${out.salts.length} salts, ${out.limits.length} limits, ${out.novel.length} novel entries`);

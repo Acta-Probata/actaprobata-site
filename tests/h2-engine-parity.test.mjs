@@ -149,6 +149,20 @@ test('COA rules: MOAH 10.0 mg/kg, by-input three levels, censored LOQ', () => {
   assert.equal(unverifiable.verdictClass, 'INSUFFICIENT_DATA');
 });
 
+test('COA and serving generalisation classes: full MOAH name, Rohstoff, Mercure, lozenge', () => {
+  assert.equal(coaVerdicts('Certificate of analysis\nMineral oil aromatic hydrocarbons C10-C50: 15,0 mg/kg').verdictClass, 'PROVEN_ARITHMETIC_ANOMALY');
+  assert.equal(coaVerdicts('Certificate of analysis\nMOSH C10-C50 30 mg/kg').verdictClass, 'COMPLIANT_NO_ANOMALY_DETECTED');
+  assert.equal(coaVerdicts('Certificate of analysis\nMercure (Hg) 0,50 mg/kg').heavyMetalVerdicts.mercury, 'EXCEEDS_THRESHOLD');
+  assert.equal(coaVerdicts('Analysenzertifikat — Rohstoff, Charge 1\nBlei (Pb) 0,03 mg/kg').verdictClass, 'INSUFFICIENT_DATA');
+  assert.equal(coaVerdicts('Certificat d\'analyse — matière première, lot 1\nPlomb (Pb) 0,03 mg/kg').verdictClass, 'INSUFFICIENT_DATA');
+  assert.equal(coaVerdicts('Certificate of analysis\nCadmium (Cd) < 0,5 mg/kg, daily serving 2 g').heavyMetalVerdicts.cadmium, 'UNVERIFIABLE_LOQ_TOO_HIGH');
+  for (const text of ['Serving size: 1 lozenge\nZinc 5 mg', 'Serving size: 1 stick pack\nZinc 5 mg', 'Serving size: 500 mg\nMulberry extract 500 mg']) {
+    const r = analyzeLabel(text);
+    const engines = Object.fromEntries(r.engines.map((e) => [e.id, e.status]));
+    assert.ok(!('syntax' in engines), text);
+  }
+});
+
 test('Coenzym Q10 100 mg keeps its 100 mg and the existing UI fields are untouched', () => {
   const label = analyzeLabel('Pro Kapsel: Coenzym Q10 100 mg\nServing size: 1 capsule');
   assert.equal(label.meta.totalActiveMassMg, 100);

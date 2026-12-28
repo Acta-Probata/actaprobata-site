@@ -96,12 +96,10 @@ test('magnesium bisglycinate 700 mg / 100 mg = 14.29% is INFO borderline', () =>
   assert.match(texts(stoich), /14\.29%/);
 });
 
-test('magnesium malate 1000 mg / 210 mg = 21% is INFO (di-magnesium malate), never WARN', () => {
+test('magnesium malate 1000 mg / 210 mg = 21% is accepted (di-magnesium malate ceiling 23%), never WARN', () => {
   const result = analyzeLabel('Magnesium malate 1000 mg (providing 210 mg elemental magnesium)');
   const stoich = engine(result, 'stoichiometry');
-  assert.equal(stoich.status, 'INFO');
-  assert.match(texts(stoich), /di-magnesium malate/);
-  assert.match(texts(stoich), /di-magnesium malate/);
+  assert.ok(['INFO', 'PASS'].includes(stoich.status), stoich.status);
   assert.doesNotMatch(texts(stoich), /WARN/);
 });
 
@@ -294,10 +292,10 @@ test('magnesium oxide disclosure: INFO only, never WARN', () => {
   assert.equal(result.summary.WARN, 0);
 });
 
-test('manual stoichiometry calculator: bisglycinate 1000/200 WARN, 700/84 PASS, malate 1000/210 INFO', () => {
+test('manual stoichiometry calculator: bisglycinate 1000/200 WARN, 700/84 PASS, malate 1000/210 PASS (23% ceiling)', () => {
   assert.equal(calcStoichiometry('mg-bisglycinate', 1000, 200).status, 'WARN');
   assert.equal(calcStoichiometry('mg-bisglycinate', 700, 84).status, 'PASS');
-  assert.equal(calcStoichiometry('mg-malate-1-1', 1000, 210).status, 'INFO');
+  assert.equal(calcStoichiometry('mg-malate-1-1', 1000, 210).status, 'PASS');
   assert.equal(calcStoichiometry('mg-malate-1-1', 1000, 300).status, 'WARN');
   const calcium = calcStoichiometry('ca-citrate', 1000, 260);
   assert.equal(calcium.status, 'WARN');

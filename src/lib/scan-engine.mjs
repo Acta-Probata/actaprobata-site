@@ -6,7 +6,7 @@
  * Statuses: PASS, INFO, WARN, MISSING.
  */
 
-import { CORE_SALTS, CORE_NOVEL, CORE_MONACOLIN_AMENDMENT } from '../data/core/core-tables.mjs';
+import { CORE_SALTS, CORE_NOVEL, CORE_MONACOLIN_AMENDMENT, CORE_RULES } from '../data/core/core-tables.mjs';
 
 export const STATUS_ORDER = { PASS: 0, NOT_APPLICABLE: 1, INFO: 2, MISSING: 3, WARN: 4 };
 
@@ -107,7 +107,7 @@ export const MINERAL_SALTS = [
     element: 'Magnesium',
     percent: 15.54,
     hydration: 'anhydrous',
-    passMax: 15.54,
+    passMax: 23.00,
     infoMax: 23.00,
     note: 'Anhydrous; trihydrate (210.42 g/mol): 11.55%.',
     infoNote:
@@ -132,6 +132,20 @@ export const MINERAL_SALTS = [
     spec: 'AP-M08',
   },
   {
+    id: 'fe-bisglycinate',
+    name: 'Ferrous bisglycinate (anhydrous)',
+    formula: 'C4H8FeN2O4',
+    mw: 203.96,
+    element: 'Iron',
+    percent: 27.38,
+    hydration: 'anhydrous',
+    passMax: 27.38,
+    infoMax: 31.49,
+    note: 'Theoretical maximum; commercial grades typically 20 to 27%.',
+    warnNote: 'Exceeds the 27.38% anhydrous ceiling of ferrous bisglycinate.',
+    spec: 'AP-M08',
+  },
+  {
     id: 'zn-bisglycinate',
     name: 'Zinc bisglycinate (anhydrous)',
     formula: 'C4H8N2O4Zn',
@@ -139,8 +153,9 @@ export const MINERAL_SALTS = [
     element: 'Zinc',
     percent: 30.62,
     hydration: 'anhydrous',
-    passMax: 30.62,
-    infoMax: 31.00,
+    passMax: 28.24,
+    infoMax: 28.24,
+    hydrationCeiling: 28.24,
     note: 'Anhydrous; monohydrate (231.51 g/mol): 28.24%. Commercial grades 20 to 28%.',
     infoNote: 'Borderline above the 30.62% anhydrous ceiling — verify rounding and hydration state.',
     warnNote: 'Exceeds the 30.62% anhydrous ceiling (28.24% monohydrate) of zinc bisglycinate.',
@@ -273,6 +288,7 @@ const SALT_PATTERNS = [
   [/trimagnesium\s+dicitrate|magnesium\s+citrate/, 'mg-citrate-3-2'],
   [/monomagnesium\s+malate|magnesium\s+malate|di-?magnesium\s+malate/, 'mg-malate-1-1'],
   [/zinc\s+(bisglycinate|glycinate)/, 'zn-bisglycinate'],
+  [/(?:iron|ferrous)\s+(bisglycinate|glycinate)/, 'fe-bisglycinate'],
   [/zinc\s+gluconate/, 'zn-gluconate'],
   [/zinc\s+picolinate/, 'zn-picolinate'],
   [/zinc\s+oxide/, 'zn-oxide'],
@@ -288,6 +304,7 @@ const SALT_ALIASES = [
   [/malate\s+de\s+magn[e\u00e9]sium|magnesiummalat/gi, 'magnesium malate'],
   [/glycinate?\s+de\s+zinc|zinkbisglycinat|zincbisglycinat/gi, 'zinc glycinate'],
   [/picolinate\s+de\s+zinc|zinkpicolinat|zincpicolinat/gi, 'zinc picolinate'],
+  [/bisglycinate?\s+de\s+fer|ferbisglycinat|eisenbisglycinat|ferrous\s+bisglycinate/gi, 'iron bisglycinate'],
   [/gluconate\s+de\s+zinc|zinkgluconat|zincgluconat/gi, 'zinc gluconate'],
   [/oxyde\s+de\s+zinc|zinkoxid|zincoxid/gi, 'zinc oxide'],
   [/citrate\s+de\s+zinc|zinkcitrat/gi, 'zinc citrate'],
@@ -448,11 +465,18 @@ const SALT_AFTER_RE = new RegExp(`^\\s*(?:of\\s+)?${SALT_WORDS}`);
 const SALT_BEFORE_RE = new RegExp(`(?:bisglycinate|glycinate|citrate|dicitrate|malate|oxide|gluconate|picolinate|carbonate)\\s*$`);
 
 const SERVING_PREFIX = '(?:hpmc\\s+|veggie\\s+|veg\\s+|vegetarian\\s+|plant\\s+|gelatin\\s+|hypromellose\\s+|soft\\s+)?';
-const SERVING_FORMS = 'capsules?|softgels?|tablets?|caplets?|gumm(?:yies|ies|y)|scoops?|grams?|veg(?:gie)?\\s*caps?|vcaps?|g[\\u00e9e]lules?|kapseln?|tabletten?|weichkapseln?|fruchtgummis?|gommes?|comprim[\\u00e9e]s?';
-const SERVING_FORMS_UNIT = 'capsules?|softgels?|tablets?|caplets?|gumm(?:yies|ies|y)|scoops?|veg(?:gie)?\\s*caps?|vcaps?|g[\\u00e9e]lules?|kapseln?|tabletten?|weichkapseln?|fruchtgummis?|gommes?|comprim[\\u00e9e]s?';
+const escapeRegExp = (value) => String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const SERVING_RULE_FORMS = (((CORE_RULES ?? {}).serving ?? {}).forms ?? []).map((form) => escapeRegExp(String(form).trim().toLowerCase())).filter(Boolean);
+const SERVING_EXTRA_FORMS = ['capsules?', 'softgels?', 'tablets?', 'caplets?', 'gumm(?:yies|ies|y)', 'scoops?', 'grams?', 'veg(?:gie)?\\s*caps?', 'vcaps?', 'g[\\u00e9e]lules?', 'kapseln?', 'tabletten?', 'weichkapseln?', 'fruchtgummis?', 'gommes?', 'comprim[\\u00e9e]s?'];
+const SERVING_FORMS = [...new Set([...SERVING_RULE_FORMS, ...SERVING_EXTRA_FORMS])].sort((a, b) => b.length - a.length).join('|');
+const SERVING_FORMS_UNIT = SERVING_FORMS;
+const SERVING_MASS = (((CORE_RULES ?? {}).serving ?? {}).mass_units ?? ['mg', 'g', 'grams', 'gram']).map(escapeRegExp).join('|');
+const SERVING_MASS_RE = new RegExp(`(?:serving\\s*size|portion\\s*journali[e\\u00e8]re|verzehrempfehlung)\\s*:?\\s*\\d{1,5}(?:[.,]\\d{1,3})?\\s*(?:${SERVING_MASS})(?![\\p{L}\\p{N}_])`, 'iu');
+const SERVING_RULES_RE = new RegExp(`\\b(1|2|3|4)\\s*(?:${SERVING_FORMS})\\b`, 'iu');
 
 function countServing(text) {
   const lower = text.toLowerCase();
+  if (SERVING_MASS_RE.test(lower)) return { count: 1, unit: 'scoop' };
   const patterns = [
     new RegExp(`serving\\s*size[^0-9]{0,20}(\\d{1,4})\\s{0,3}(?:\\([^)]*\\)\\s*)?${SERVING_PREFIX}(${SERVING_FORMS})`, 'i'),
     new RegExp(`(\\d{1,4})\\s{0,3}${SERVING_PREFIX}(${SERVING_FORMS_UNIT})\\b`, 'i'),
@@ -476,6 +500,8 @@ function countServing(text) {
       return { count: Number(match[1]), unit: match[2].replace(/s$/, '') };
     }
   }
+  const ruled = lower.match(SERVING_RULES_RE);
+  if (ruled) return { count: Number(ruled[1]), unit: ruled[2].replace(/s$/, '') };
   return { count: null, unit: null };
 }
 
@@ -775,7 +801,7 @@ function engineFill(lines, meta, fillOptions) {
   const findings = [];
   const { format, servingCount, totalActiveMassMg } = meta;
 
-  if (meta.ocrCorrupted || meta.servingRange) {
+  if (meta.ocrCorrupted || meta.servingRange || meta.noActiveMass) {
     return {
       id: 'fill', spec: 'AP-M02', title: 'Hard-Capsule Fill-Volume Physics', status: 'NOT_APPLICABLE',
       findings: [{
@@ -783,7 +809,9 @@ function engineFill(lines, meta, fillOptions) {
         spec: 'AP-M02',
         text: meta.ocrCorrupted
           ? 'OCR digit corruption detected: the declared mass cannot be trusted, so the fill-volume window is not scored.'
-          : 'The serving size is printed as a range: the serving count is ambiguous, so the fill-volume window is not scored.',
+          : meta.noActiveMass
+            ? 'No quantified active mass in the label text: the fill-volume window is not scored.'
+            : 'The serving size is printed as a range: the serving count is ambiguous, so the fill-volume window is not scored.',
       }],
     };
   }
@@ -1204,7 +1232,7 @@ export function analyzeLabel(rawText, options = {}) {
   };
   const rawLines = text
     .split(/\r?\n/)
-    .map((line) => line.replace(/(?<![A-Za-z\d])(\d{1,3})[\u00a0 ](\d{3})(?!\d)/g, '$1$2').replace(/\s+/g, ' ').trim())
+    .map((line) => line.replace(/(?<![A-Za-z\d\-])(\d{1,3})[\u00a0 ](\d{3})(?!\d)/g, '$1$2').replace(/\s+/g, ' ').trim())
     .filter((line) => line.length > 0);
 
   // Continuation lines that start with a parenthesis (common in OCR output and wrapped labels)
@@ -1241,12 +1269,14 @@ export function analyzeLabel(rawText, options = {}) {
   let totalActiveMassMg = 0;
   let ingredientCount = 0;
   let columnCounts = null;
+  let hasActiveMass = false;
 
   for (let i = 0; i < lines.length; i += 1) {
     const line = lines[i];
     if (/^serving|^supplements? facts|^other ingredients|^amount per|^% ?(daily|dv)/i.test(line)) continue;
 
     const rawTokens = extractTokens(line).filter((token) => token.mg !== null);
+    if (rawTokens.length > 0) hasActiveMass = true;
     if (rawTokens.length === 0) {
       const header = columnCountsOf(line);
       if (header) columnCounts = header;
@@ -1292,6 +1322,7 @@ export function analyzeLabel(rawText, options = {}) {
     servingCount,
     ocrCorrupted,
     servingRange,
+    noActiveMass: !hasActiveMass,
     totalActiveMassMg,
     mgPerCapsule: format === 'capsule' && servingCount ? totalActiveMassMg / servingCount : null,
     fillAssumptions: capsuleCapacityWindow(fillOptions),
@@ -1307,7 +1338,7 @@ export function analyzeLabel(rawText, options = {}) {
   ];
   if (euFlags.length > 0) meta.euRegulatoryFlags = euFlags;
 
-  if (ocrCorrupted || servingRange) {
+  if ((ocrCorrupted || servingRange || !hasActiveMass) && text.trim().length > 0) {
     meta.ocrCorrupted = ocrCorrupted;
     engines.push({
       id: 'syntax',
@@ -1320,7 +1351,9 @@ export function analyzeLabel(rawText, options = {}) {
           spec: 'AP-M01',
           text: ocrCorrupted
             ? 'OCR_DIGIT_CORRUPTION: a numeric token carries a letter (O, l or I) or an unreadable unit; the declared mass cannot be trusted and no arithmetic conclusion is drawn.'
-            : 'AMBIGUOUS_SERVING_RANGE: the serving size is printed as a range; the serving count is ambiguous and no arithmetic conclusion is drawn.',
+            : !hasActiveMass
+              ? 'NO_QUANTIFIED_MASS: no active mass unit is printed in the label text; no arithmetic conclusion is drawn.'
+              : 'AMBIGUOUS_SERVING_RANGE: the serving size is printed as a range; the serving count is ambiguous and no arithmetic conclusion is drawn.',
         },
       ],
       citations: [],
@@ -1400,12 +1433,27 @@ export function toScanMarkdownReport(result, labelText = '') {
 // Canonical core wiring (v2.0.0). Percentages and molar masses come from
 // src/data/core/mineral_salts_v2.json (via core-tables.mjs); the Novel Food tri-state and the
 // Annex III amendment come from src/data/core/eu_annex_iii_and_novel_food_v2.json.
+const ALIAS_POLICY = (CORE_RULES ?? {}).ambiguous_alias_policy ?? {};
+const MALATE_CEILING = Number(ALIAS_POLICY.malate_ceiling_percent ?? 23.0);
+const HYDRATION_SPREAD_MAX = Number(ALIAS_POLICY.hydration_spread_max ?? 0.12);
+const FAMILY_BY_ALIAS = new Map();
+for (const entry of CORE_SALTS) {
+  for (const alias of entry.ambiguous ?? []) {
+    if (!FAMILY_BY_ALIAS.has(alias)) FAMILY_BY_ALIAS.set(alias, []);
+    FAMILY_BY_ALIAS.get(alias).push(entry);
+  }
+}
 for (const salt of MINERAL_SALTS) {
   const core = CORE_SALTS.find((entry) => entry.formula === salt.formula && entry.hydration === salt.hydration);
   if (core && core.percent != null) {
     salt.percent = core.percent;
     salt.passMax = core.percent;
     salt.mw = core.mw;
+    if (/malate/i.test(salt.id)) {
+      // di-magnesium malate is accepted up to the shared ceiling (never a breach)
+      salt.passMax = MALATE_CEILING;
+      salt.infoMax = MALATE_CEILING;
+    }
   }
 }
 
