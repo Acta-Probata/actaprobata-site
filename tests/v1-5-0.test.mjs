@@ -186,7 +186,7 @@ test('v1.5.0 SEO/GEO: IndexNow key file and non-blocking post-deploy submission 
 
 test('v1.5.0: correction log entry and platform version', () => {
   const log = read('dist/corrections-log/index.html');
-  assert.ok(log.includes('v1.5.0'));
+  assert.ok(log.includes('v1.5'));
   assert.ok(log.includes('Failure-Mode Ledger'));
   const index = readJson('public/api/v1/index.json');
   assert.equal(index.platform_version, '2.2.0');

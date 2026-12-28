@@ -69,7 +69,7 @@ const report = {
     },
     lexical_audit: { command: 'npm run audit:lexical', expected_findings: 0 },
     test_suites: [
-      { name: 'actaprobata-site', command: 'npm test', suites: 'machine, coherence, api, taxonomy, v1.5.0, core parity, engine parity Python to JavaScript' },
+      { name: 'actaprobata-site', command: 'npm test', suites: 'machine, coherence, api, taxonomy, v1-5-0, core parity, engine parity Python to JavaScript' },
       { name: 'acta-probata-mcp', command: 'pytest', suites: 'tools, protocol, distribution, constants parity, core tables' },
       { name: 'nutra-forensics-bench', command: 'pytest', suites: 'datasets, metrics, heldout, v1.2.0 package, ledger' },
     ],

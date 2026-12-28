@@ -110,7 +110,7 @@
       {
         "name": "actaprobata-site",
         "command": "npm test",
-        "suites": "machine, coherence, api, taxonomy, v1.5.0, core parity, engine parity Python to JavaScript"
+        "suites": "machine, coherence, api, taxonomy, v1-5-0, core parity, engine parity Python to JavaScript"
       },
       {
         "name": "acta-probata-mcp",
