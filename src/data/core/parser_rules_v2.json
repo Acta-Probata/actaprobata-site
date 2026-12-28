@@ -291,7 +291,65 @@
    "speciation missing",
    "total arsenic only"
   ],
-  "by_input_blend_min_percentages": 2
+  "by_input_blend_min_percentages": 2,
+  "contaminant_labels": [
+   "lead",
+   "plomb",
+   "blei",
+   "cadmium",
+   "kadmium",
+   "arsenic",
+   "arsen",
+   "mercury",
+   "mercure",
+   "quecksilber",
+   "heavy metals",
+   "heavy metal",
+   "métaux lourds",
+   "metaux lourds",
+   "schwermetalle",
+   "metal",
+   "metals",
+   "contaminant",
+   "contaminants",
+   "moah",
+   "mosh",
+   "pah",
+   "pesticide",
+   "pesticides",
+   "dioxin"
+  ],
+  "microbiology_labels": {
+   "total_aerobic": [
+    "total aerobic count",
+    "total aerobic microbial",
+    "total aerobic",
+    "total plate count",
+    "tvc",
+    "tamc",
+    "aerobic plate",
+    "aérobic",
+    "aerobe",
+    "flore aérobie totale",
+    "flore mésophile aérobie totale",
+    "dénombrement aérobie total",
+    "flore totale",
+    "gesamtkeimzahl"
+   ],
+   "yeast_mould": [
+    "yeast and mould",
+    "yeast and mold",
+    "yeast",
+    "mould",
+    "mold",
+    "levures et moisissures",
+    "levure",
+    "moisissure",
+    "hefen und schimmel",
+    "hefe",
+    "schimmel"
+   ]
+  }
  },
  "source": "Acta Probata core, shared by the Python and JavaScript parsers",
  "serving": {
@@ -424,5 +482,228 @@
   "hydration_spread_max": 0.12,
   "hydration_ceiling": "lowest_grade_not_applied",
   "note": "A generic salt name keeps the anhydrous ceiling of its resolved grade: the frozen v1.0 bench answers (mineral_ratio) score 30.62% for zinc bisglycinate, so the hydration-ceiling variant is documented here but not enforced. Magnesium malate is accepted up to 23% (di-magnesium grade), never a breach."
+ },
+ "analyte_label_aliases": {
+  "coq10": [
+   "coenzyme q10",
+   "coenzyme q-10",
+   "coq10",
+   "ubiquinone",
+   "ubiquinol",
+   "coenzym q10",
+   "coenzym q-10"
+  ],
+  "beta_nmn": [
+   "beta-nmn",
+   "β-nmn",
+   "nmn",
+   "nicotinamide mononucleotide",
+   "nicotinamide mononucléotide"
+  ],
+  "nr_cl": [
+   "nicotinamide riboside",
+   "nicotinamide riboside chloride"
+  ],
+  "magnesium": [
+   "magnesium",
+   "magnésium",
+   "bisglycinate",
+   "magnesium citrate",
+   "magnesium malate",
+   "magnesium taurate",
+   "magnesium l-threonate",
+   "magnesiumbisglycinat",
+   "magnesiumcitrat"
+  ],
+  "zinc": [
+   "zinc",
+   "zink",
+   "zinc citrate",
+   "zinc bisglycinate",
+   "zinkbisglycinat"
+  ],
+  "iron": [
+   "iron",
+   "fer",
+   "eisen",
+   "iron bisglycinate",
+   "eisenbisglycinat",
+   "fer bisglycinate"
+  ],
+  "selenium": [
+   "selenium",
+   "sélénium",
+   "selen",
+   "selenomethionine"
+  ],
+  "calcium": [
+   "calcium",
+   "calzium",
+   "calcium citrate"
+  ],
+  "vitamin_d3": [
+   "vitamin d3",
+   "vitamin d",
+   "cholecalciferol",
+   "cholécalciférol",
+   "vitamine d3",
+   "vitamine d",
+   "colecalciferol"
+  ],
+  "vitamin_c": [
+   "vitamin c",
+   "ascorbic acid",
+   "acide ascorbique",
+   "camu camu",
+   "acerola",
+   "acérola",
+   "l-ascorbic acid"
+  ],
+  "vitamin_b6": [
+   "vitamin b6",
+   "pyridoxine",
+   "pyridoxal",
+   "p5p",
+   "vitamine b6",
+   "pyridoxin",
+   "pyridoxine hcl"
+  ],
+  "vitamin_b12": [
+   "vitamin b12",
+   "cobalamin",
+   "methylcobalamin",
+   "cyanocobalamin",
+   "vitamine b12",
+   "cobalamine"
+  ],
+  "folate": [
+   "folate",
+   "folic acid",
+   "5-mthf",
+   "methylfolate",
+   "vitamine b9",
+   "acide folique",
+   "folsäure"
+  ],
+  "vitamin_k2": [
+   "vitamin k2",
+   "menaquinone",
+   "mk-7",
+   "mk7",
+   "vitamine k2",
+   "menaquinone-7"
+  ],
+  "omega_3": [
+   "omega-3",
+   "omega 3",
+   "epa",
+   "dha",
+   "fish oil",
+   "huile de poisson",
+   "algae oil",
+   "huile d'algue",
+   "epa and dha"
+  ],
+  "green_tea": [
+   "green tea",
+   "egcg",
+   "catechins",
+   "camellia sinensis",
+   "thé vert",
+   "grüner tee",
+   "green tea extract"
+  ],
+  "curcumin": [
+   "curcumin",
+   "curcuminoids",
+   "turmeric",
+   "curcuma",
+   "curcuma longa",
+   "curcuminoide"
+  ],
+  "ashwagandha": [
+   "ashwagandha",
+   "withanolides",
+   "withania somnifera",
+   "withanolide"
+  ],
+  "astaxanthin": [
+   "astaxanthin",
+   "astaxanthine",
+   "haematococcus"
+  ],
+  "resveratrol": [
+   "resveratrol",
+   "trans-resveratrol"
+  ],
+  "pqq": [
+   "pqq",
+   "pyrroloquinoline quinone",
+   "pyrroloquinoline"
+  ],
+  "ergothioneine": [
+   "ergothioneine",
+   "l-ergothioneine"
+  ],
+  "spirulina": [
+   "spirulina",
+   "phycocyanin",
+   "spiruline",
+   "spirulina platensis"
+  ],
+  "valerian": [
+   "valerian",
+   "valerenic acid",
+   "valériane",
+   "baldrian"
+  ],
+  "tart_cherry": [
+   "tart cherry",
+   "anthocyanins",
+   "griotte",
+   "montmorency",
+   "tart cherry extract"
+  ],
+  "berberine": [
+   "berberine",
+   "berbérine",
+   "berberine hcl"
+  ],
+  "creatine": [
+   "creatine",
+   "créatine",
+   "creatine monohydrate"
+  ],
+  "glycine": [
+   "glycine"
+  ],
+  "l_theanine": [
+   "l-theanine",
+   "theanine",
+   "théanine",
+   "l-theanin",
+   "theanin"
+  ],
+  "melatonin": [
+   "melatonin",
+   "mélatonine",
+   "melatonine"
+  ],
+  "caffeine": [
+   "caffeine",
+   "caféine",
+   "cafeine"
+  ],
+  "mushroom_beta_glucan": [
+   "beta-glucan",
+   "beta glucans",
+   "β-glucan",
+   "reishi",
+   "lion's mane",
+   "cordyceps",
+   "chaga",
+   "hericium",
+   "ganoderma"
+  ]
  }
 }

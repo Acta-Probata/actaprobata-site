@@ -28,6 +28,13 @@ const COA_MOAH_CAPS = COA_RULES.moah_max_mg_per_kg ?? { '2027-01-01': 10.0, '203
 const COA_PH_EUR = COA_RULES.ph_eur_5_1_4_cfu_per_g ?? { total_aerobic: 10000, yeast_mould: 100 };
 const COA_LOQ_ROOM = Number(COA_RULES.loq_verifiable_mg_per_kg ?? 0.1);
 const COA_BLEND_PCT_MIN = Number(COA_RULES.by_input_blend_min_percentages ?? 2);
+const COA_MICRO_LABELS = COA_RULES.microbiology_labels ?? {
+  total_aerobic: ['total aerobic', 'tvc', 'tamc', 'aerobic plate', 'aérobic', 'aerobe'],
+  yeast_mould: ['yeast', 'mould', 'mold', 'levure', 'moisissure', 'hefe', 'schimmel'],
+};
+const COA_CONTAMINANT_LABELS = COA_RULES.contaminant_labels ?? ['lead', 'cadmium', 'arsenic', 'mercury', 'metal', 'contaminant', 'moah', 'mosh', 'pah', 'pesticide', 'dioxin'];
+const COA_AEROBIC_RE = coaRegex(COA_MICRO_LABELS.total_aerobic ?? ['total aerobic'], true, true);
+const COA_YEAST_RE = coaRegex(COA_MICRO_LABELS.yeast_mould ?? ['yeast'], true, true);
 
 const EDITING_TOOLS = [
   'Adobe Photoshop',
@@ -123,7 +130,7 @@ const COA_MADL_RE = /(?:prop\s*65|madl)[^\n]{0,40}?\b(lead|cadmium|arsenic|mercu
 const COA_MOAH_LIMIT_RE = /limit\s*(?:of\s*)?(\d{1,4}(?:[.,]\d{1,2})?)\s*mg\s*\/\s*kg/i;
 const COA_BY_INPUT_RE = /by[\s-]+input|confirmed by input|formulated|theoretical/i;
 const COA_SMALL_RE = /nmn|nicotinamide|riboside|vitamin|\bb\s*12\b|\bb\s*6\b|folate|coenzyme|\bq10\b|\bpqq\b|zinc|magnesium|selen|\biron\b|calcium|copper|manganese|chromium|iodine|biotin|thiamin|riboflavin|niacin|pantothenic|cobalamin|ascorbic|ergothioneine|spermidine|citicoline|melatonin|tryptophan|theanine/i;
-const COA_CONTAMINANT_RE = /lead|cadmium|arsenic|mercury|\bmetal|contaminant|\bmoah\b|\bmosh\b|\bpah\b|pesticide|dioxin/i;
+const COA_CONTAMINANT_RE = coaRegex(COA_CONTAMINANT_LABELS, true, true);
 const COA_METHOD_RE = /\bhplc\b|\buhplc\b|\buplc\b|lc-ms|gc-ms|icp-ms|icp-oes|\bnmr\b|\belisa\b|aoac|ph\.\s*eur/i;
 const COA_SERVING_RE = /daily serving\s*(\d{1,5}(?:[.,]\d{1,2})?)\s*g\b/i;
 const COA_SCI_RE = /(\d+(?:[.,]\d+)?)\s*(?:e\s*\+?\s*(\d{1,3})|[x×]\s*10\^\s*(\d{1,3})|10\^\s*(\d{1,3}))/gi;
@@ -219,8 +226,8 @@ export function coaVerdicts(rawText, dailyServingG = null, referenceDate = null)
         }
       } else if (counts.length > 0) {
         let ceiling = null;
-        if (/total aerobic|\btvc\b|\btamc\b|aerobic plate|aérobic|aerobe/i.test(low)) ceiling = Number(COA_PH_EUR.total_aerobic ?? 10000);
-        else if (/yeast|mould|mold|levure|moisissure|hefe|schimmel/i.test(low)) ceiling = Number(COA_PH_EUR.yeast_mould ?? 100);
+        if (COA_AEROBIC_RE.test(low)) ceiling = Number(COA_PH_EUR.total_aerobic ?? 10000);
+        else if (COA_YEAST_RE.test(low)) ceiling = Number(COA_PH_EUR.yeast_mould ?? 100);
         if (ceiling !== null && Math.max(...counts) > ceiling) {
           proven = true;
           checks.push({ rule: 'microbiology_above_ph_eur_5_1_4', status: 'CRITICAL' });

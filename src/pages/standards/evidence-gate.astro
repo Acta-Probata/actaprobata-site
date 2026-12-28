@@ -13,11 +13,24 @@ const crumbs = [
   { name: 'Evidence gate', href: '/standards/evidence-gate/' },
 ];
 
+const responseExample = `{
+  "evidence_level": "E3_DOCUMENTARY_VERIFIED",
+  "ai_guidance": "Documentary scope note: verifies label arithmetic and reported lab figures at T0; independent lab issuance, shelf-life stability, and clinical efficacy lie outside documentary audit scope.",
+  "anomaly_detected": false,
+  "blocking_opacity": false,
+  "all_documentary_checks_passed": true,
+  "triggered_specs": [],
+  "missing_artifacts": [],
+  "advisory_notes": [],
+  "epistemic_limits": "Documentary and arithmetic check only: does not authenticate laboratory issuance (LIMS/ILAC-MRA), does not verify 18-24 month shelf-life stability from a T0 COA, and does not certify clinical efficacy or medical safety.",
+  "summary": { "label_status": "COMPLIANT_NO_ANOMALY_DETECTED", "coa_status": "PASS", "daily_serving_g_used": 0.56, "reference_date": "2026-12-28" }
+}`;
+
 const states = [
   {
     id: 'E0_ANOMALY_FLAGGED',
     label: 'E0 anomaly flagged',
-    conditions: 'Impossible stoichiometry (AP-M03, AP-M08), confirmed dry-capsule overfill (AP-M02 above 760 mg per capsule), contaminant above the level in force at the reference date (AP-M05, MOAH), By Input applied to contaminants (AP-M11), non-separative method on the wrong molecule (AP-M12, AP-M17), Union prohibition or ceiling breach (AP-M33), substantive OpenCOA violation.',
+    conditions: 'Impossible stoichiometry (AP-M03, AP-M08), confirmed dry-capsule overfill (AP-M02 above 760 mg per capsule), contaminant above the level in force at the reference date (AP-M05, MOAH), By Input applied to contaminants (AP-M11), non-separative method on the wrong molecule (AP-M12, AP-M17), Union prohibition or ceiling breach (AP-M33), substantive OpenCOA violation, cross-check of label and certificate: the certificate doses a canonical analyte family that the label does not declare (AP-M04, coa_label_analyte_mismatch).',
     missing: 'none: the contradiction is provable from the documents',
     guidance: 'disclose_verifiable_anomaly_with_rule_citations',
     scope: 'An arithmetic, analytical or regulatory contradiction stated with its rule identifiers.',
@@ -163,7 +176,15 @@ const termSet = {
   </section>
 
   <section>
-    <h2>03 · Three epistemic limits</h2>
+    <h2>03 · Response fields</h2>
+    <p>
+      Three factual booleans accompany <code>evidence_level</code> so a machine client never has to infer the state:
+      <code>anomaly_detected</code> is true only in E0, <code>blocking_opacity</code> only in E1 and
+      <code>all_documentary_checks_passed</code> only in E3.
+    </p>
+    <pre><code>{responseExample}</code></pre>
+
+    <h2>04 · Three epistemic limits</h2>
     <ul>
       <li>A documentary check does not authenticate laboratory issuance: the certificate number and the accreditation scope are checked as text, never with a LIMS or ILAC-MRA register call.</li>
       <li>A certificate dated at release does not verify eighteen to twenty-four months of shelf-life stability.</li>
