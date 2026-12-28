@@ -1,8 +1,8 @@
 {
  "schema_version": "2.0.0",
- "generated_utc": "2026-12-28T10:48:36Z",
+ "generated_utc": "2026-12-28T11:07:53Z",
  "generator": "scripts/audit-references.mjs",
- "user_agent": "ActaProbataReferenceAudit/2.0 (+https://actaprobata.org/methodology/)",
+ "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36 ActaProbataReferenceAudit/2.0 (+https://actaprobata.org/methodology/)",
  "scope": {
   "specifications": 42,
   "specification_ids": [
@@ -51,15 +51,15 @@
   ]
  },
  "totals": {
-  "urls_checked": 85,
-  "urls_ok": 68,
+  "urls_checked": 84,
+  "urls_ok": 69,
   "pubmed_checked": 0,
   "pubmed_ok": 0,
   "cas_checked": 0,
   "cas_ok": 0,
   "dois_checked": 2,
   "dois_ok": 2,
-  "blocked_or_broken": 14,
+  "blocked_or_broken": 12,
   "retractions": 0
  },
  "ok": {
@@ -73,14 +73,14 @@
    },
    {
     "kind": "url",
-    "url": "https://eur-lex.europa.eu/eli/reg/2011/1169/oj",
+    "url": "https://eur-lex.europa.eu/eli/dir/2002/46/oj",
     "status": 202,
     "final_url": null,
     "error": null
    },
    {
     "kind": "url",
-    "url": "https://eur-lex.europa.eu/eli/dir/2002/46/oj",
+    "url": "https://eur-lex.europa.eu/eli/reg/2011/1169/oj",
     "status": 202,
     "final_url": null,
     "error": null
@@ -94,6 +94,13 @@
    },
    {
     "kind": "url",
+    "url": "https://www.efsa.europa.eu/en/topics/topic/dietary-reference-values",
+    "status": 200,
+    "final_url": null,
+    "error": null
+   },
+   {
+    "kind": "url",
     "url": "https://pubchem.ncbi.nlm.nih.gov/",
     "status": 200,
     "final_url": null,
@@ -102,6 +109,13 @@
    {
     "kind": "url",
     "url": "https://www.ciaaw.org/atomic-weights.htm",
+    "status": 200,
+    "final_url": null,
+    "error": null
+   },
+   {
+    "kind": "url",
+    "url": "https://doi.usp.org/USPNF/USPNF_M5291_02_01.html",
     "status": 200,
     "final_url": null,
     "error": null
@@ -122,13 +136,6 @@
    },
    {
     "kind": "url",
-    "url": "https://doi.usp.org/USPNF/USPNF_M5291_02_01.html",
-    "status": 200,
-    "final_url": null,
-    "error": null
-   },
-   {
-    "kind": "url",
     "url": "https://eur-lex.europa.eu/eli/reg/1924/2006/oj",
     "status": 202,
     "final_url": null,
@@ -143,7 +150,7 @@
    },
    {
     "kind": "url",
-    "url": "https://oehha.ca.gov/proposition-65/proposition-65-list",
+    "url": "https://www.ema.europa.eu/en/human-regulatory-overview/herbal-medicinal-products",
     "status": 200,
     "final_url": null,
     "error": null
@@ -157,15 +164,22 @@
    },
    {
     "kind": "url",
-    "url": "https://eur-lex.europa.eu/eli/reg_impl/2021/1165/oj",
-    "status": 202,
+    "url": "https://www.efsa.europa.eu/en/topics/topic/health-claims",
+    "status": 200,
     "final_url": null,
     "error": null
    },
    {
     "kind": "url",
-    "url": "https://www.ema.europa.eu/en/human-regulatory-overview/herbal-medicinal-products",
+    "url": "https://oehha.ca.gov/proposition-65/proposition-65-list",
     "status": 200,
+    "final_url": null,
+    "error": null
+   },
+   {
+    "kind": "url",
+    "url": "https://eur-lex.europa.eu/eli/reg_impl/2021/1165/oj",
+    "status": 202,
     "final_url": null,
     "error": null
    },
@@ -206,9 +220,9 @@
    },
    {
     "kind": "url",
-    "url": "https://www.ich.org/page/quality-guidelines",
+    "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-C/section-101.9",
     "status": 200,
-    "final_url": "https://ich.org/guidelines-products/",
+    "final_url": "https://unblock.federalregister.gov/",
     "error": null
    },
    {
@@ -220,9 +234,9 @@
    },
    {
     "kind": "url",
-    "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-C/section-101.9",
+    "url": "https://clinicaltrials.gov/",
     "status": 200,
-    "final_url": "https://unblock.federalregister.gov/",
+    "final_url": null,
     "error": null
    },
    {
@@ -234,28 +248,7 @@
    },
    {
     "kind": "url",
-    "url": "https://clinicaltrials.gov/",
-    "status": 200,
-    "final_url": null,
-    "error": null
-   },
-   {
-    "kind": "url",
     "url": "https://euclinicaltrials.eu/",
-    "status": 200,
-    "final_url": null,
-    "error": null
-   },
-   {
-    "kind": "url",
-    "url": "https://www.efsa.europa.eu/en/topics/topic/health-claims",
-    "status": 200,
-    "final_url": null,
-    "error": null
-   },
-   {
-    "kind": "url",
-    "url": "https://ilac.org/",
     "status": 200,
     "final_url": null,
     "error": null
@@ -265,6 +258,13 @@
     "url": "https://mjl.clarivate.com/",
     "status": 200,
     "final_url": null,
+    "error": null
+   },
+   {
+    "kind": "url",
+    "url": "https://www.ich.org/page/quality-guidelines",
+    "status": 200,
+    "final_url": "https://ich.org/guidelines-products/",
     "error": null
    },
    {
@@ -283,14 +283,14 @@
    },
    {
     "kind": "url",
-    "url": "https://www.fda.gov/",
+    "url": "https://www.biorxiv.org/",
     "status": 200,
     "final_url": null,
     "error": null
    },
    {
     "kind": "url",
-    "url": "https://www.biorxiv.org/",
+    "url": "https://www.fda.gov/",
     "status": 200,
     "final_url": null,
     "error": null
@@ -300,13 +300,6 @@
     "url": "https://cpicpgx.org/",
     "status": 200,
     "final_url": "https://www.clinpgx.org/cpic",
-    "error": null
-   },
-   {
-    "kind": "url",
-    "url": "https://ods.od.nih.gov/factsheets/list-all/",
-    "status": 200,
-    "final_url": null,
     "error": null
    },
    {
@@ -325,14 +318,14 @@
    },
    {
     "kind": "url",
-    "url": "https://www.fda.gov/media/70837/download",
+    "url": "https://ods.od.nih.gov/factsheets/list-all/",
     "status": 200,
     "final_url": null,
     "error": null
    },
    {
     "kind": "url",
-    "url": "https://doi.usp.org/USPNF/USPNF_M11076_03_01.html",
+    "url": "https://www.fda.gov/media/70837/download",
     "status": 200,
     "final_url": null,
     "error": null
@@ -346,14 +339,14 @@
    },
    {
     "kind": "url",
-    "url": "https://isappscience.org/",
+    "url": "https://doi.usp.org/USPNF/USPNF_M11076_03_01.html",
     "status": 200,
     "final_url": null,
     "error": null
    },
    {
     "kind": "url",
-    "url": "https://goedomega3.com/storage/app/media/technical%20reports/Technical%20Guidance%20Documents/TGD%202026%2007%2016.pdf",
+    "url": "https://isappscience.org/",
     "status": 200,
     "final_url": null,
     "error": null
@@ -367,8 +360,8 @@
    },
    {
     "kind": "url",
-    "url": "https://eur-lex.europa.eu/eli/reg/2025/40/oj",
-    "status": 202,
+    "url": "https://goedomega3.com/storage/app/media/technical%20reports/Technical%20Guidance%20Documents/TGD%202026%2007%2016.pdf",
+    "status": 200,
     "final_url": null,
     "error": null
    },
@@ -376,6 +369,13 @@
     "kind": "url",
     "url": "https://www.aocs.org/",
     "status": 200,
+    "final_url": null,
+    "error": null
+   },
+   {
+    "kind": "url",
+    "url": "https://eur-lex.europa.eu/eli/reg/2025/40/oj",
+    "status": 202,
     "final_url": null,
     "error": null
    },
@@ -521,6 +521,13 @@
    },
    {
     "kind": "url",
+    "url": "https://www.gesetze-im-internet.de/bgb/__312k.html",
+    "status": 200,
+    "final_url": null,
+    "error": null
+   },
+   {
+    "kind": "url",
     "url": "https://www.legislation.gov.uk/ukpga/2024/13/contents",
     "status": 200,
     "final_url": null,
@@ -535,7 +542,7 @@
    },
    {
     "kind": "url",
-    "url": "https://www.gesetze-im-internet.de/bgb/__312k.html",
+    "url": "https://ilac.org/",
     "status": 200,
     "final_url": null,
     "error": null
@@ -546,22 +553,22 @@
   "dois": [
    {
     "kind": "doi",
-    "id": "10.5740/jaoacint.15-0289",
-    "status": 200,
-    "found": true,
-    "title": "Measurement of β-Glucan in Mushrooms and Mycelial Products",
-    "year": 2016,
-    "journal": "Journal of AOAC INTERNATIONAL",
-    "retracted": false
-   },
-   {
-    "kind": "doi",
     "id": "10.1038/s41596-019-0128-8",
     "status": 200,
     "found": true,
     "title": "Protocol Update for large-scale genome and gene function analysis with the PANTHER classification system (v.14.0)",
     "year": 2019,
     "journal": "Nature Protocols",
+    "retracted": false
+   },
+   {
+    "kind": "doi",
+    "id": "10.5740/jaoacint.15-0289",
+    "status": 200,
+    "found": true,
+    "title": "Measurement of β-Glucan in Mushrooms and Mycelial Products",
+    "year": 2016,
+    "journal": "Journal of AOAC INTERNATIONAL",
     "retracted": false
    }
   ]
@@ -611,23 +618,9 @@
   },
   {
    "kind": "url",
-   "id": "https://www.efsa.europa.eu/en/topics/topic/dietary-reference-values",
-   "url": "https://www.efsa.europa.eu/en/topics/topic/dietary-reference-values",
-   "status": 429,
-   "error": null
-  },
-  {
-   "kind": "url",
    "id": "https://www.medrxiv.org/",
    "url": "https://www.medrxiv.org/",
    "status": 403,
-   "error": null
-  },
-  {
-   "kind": "url",
-   "id": "https://www.knmp.nl/",
-   "url": "https://www.knmp.nl/",
-   "status": 404,
    "error": null
   },
   {
@@ -1049,7 +1042,6 @@
     "https://creativecommons.org/licenses/by/4.0/",
     "https://actaprobata.org/pillars/clinical-evidence/#collection",
     "https://cpicpgx.org/",
-    "https://www.knmp.nl/",
     "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
     "https://www.fda.gov/"
    ],

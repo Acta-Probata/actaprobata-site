@@ -2,7 +2,7 @@
  "core_version": "2.0.0",
  "table": "eu_rejected_health_claims_summary",
  "licence": "CC BY 4.0",
- "generated_utc": "2026-12-28T11:01:02Z",
+ "generated_utc": "2026-12-28T11:04:47Z",
  "source_url": "https://ec.europa.eu/food/food-feed-portal/backend/api/policy-items?foodDomain=nut&authorisationType=nut_auth",
  "source_sha256": "8befc2a44b3cb92cb536a4cbf8f8d0d1eb35ec01c84198101587e890ab7ddca6",
  "fetched_at": "2026-12-28T10:59:40Z",

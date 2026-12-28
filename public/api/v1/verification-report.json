@@ -1,21 +1,21 @@
 {
   "schema_version": "1.0.0",
   "platform_version": "2.0.0",
-  "generated_utc": "2026-12-28T10:48:17Z",
+  "generated_utc": "2026-12-28T11:07:53Z",
   "generator": "scripts/gen-verification-report.mjs",
   "method_page": "https://actaprobata.org/methodology/",
   "checks": {
     "reference_audit": {
       "artifact": "/reports/reference_audit_v2.0.json",
       "specifications": 42,
-      "urls_checked": 85,
-      "urls_ok": 68,
-      "cas_checked": 1,
+      "urls_checked": 84,
+      "urls_ok": 69,
+      "cas_checked": 0,
       "cas_ok": 0,
       "dois_checked": 2,
       "dois_ok": 2,
       "pubmed_checked": 0,
-      "blocked_or_broken": 16,
+      "blocked_or_broken": 12,
       "retractions": 0
     },
     "core_parity": {
@@ -31,20 +31,26 @@
         },
         {
           "file": "efsa_ul_and_national_limits_v2.json",
-          "sha256": "135d1f7bc9a0b980079509207897867fa2553dc402652a7e2190044c532afdd0",
-          "python_sha256": "135d1f7bc9a0b980079509207897867fa2553dc402652a7e2190044c532afdd0",
+          "sha256": "cb26f529c9ba0bb56ecd214ed4ac65e321e6e6846c394220ef43c119b9a46e4c",
+          "python_sha256": "cb26f529c9ba0bb56ecd214ed4ac65e321e6e6846c394220ef43c119b9a46e4c",
           "equal": true
         },
         {
           "file": "eu_annex_iii_and_novel_food_v2.json",
-          "sha256": "a874616e18da2db8a5af737e00f03428431c7cc986667680eeb541eb417306b0",
-          "python_sha256": "a874616e18da2db8a5af737e00f03428431c7cc986667680eeb541eb417306b0",
+          "sha256": "39c4cf9eebd082f8b14d5b8ad9fb51ce5bac4e0ef7945684dca6c3f74a6ada0c",
+          "python_sha256": "39c4cf9eebd082f8b14d5b8ad9fb51ce5bac4e0ef7945684dca6c3f74a6ada0c",
+          "equal": true
+        },
+        {
+          "file": "eu_rejected_claims_summary_v2.json",
+          "sha256": "1bca6c6d7807fefee465b916a81d886c613c5a348743c2fc077f696f3c5adeaa",
+          "python_sha256": "1bca6c6d7807fefee465b916a81d886c613c5a348743c2fc077f696f3c5adeaa",
           "equal": true
         },
         {
           "file": "eu_rejected_health_claims_v2.json",
-          "sha256": "0608e25d839bbf48dc3b9df066b50bda1b255f55de4cecbe819e3be54e888882",
-          "python_sha256": "0608e25d839bbf48dc3b9df066b50bda1b255f55de4cecbe819e3be54e888882",
+          "sha256": "39b35e32a79eb289670e1f25743d4f1e9cc662a17aa2fee3ed183c6f34c676e4",
+          "python_sha256": "39b35e32a79eb289670e1f25743d4f1e9cc662a17aa2fee3ed183c6f34c676e4",
           "equal": true
         },
         {
@@ -61,8 +67,8 @@
         },
         {
           "file": "sha256sums.json",
-          "sha256": "683f315ec53cac356ec61a8d3f0024afd869aad76f4a0e5fa07c8bc3b1ce13fa",
-          "python_sha256": "683f315ec53cac356ec61a8d3f0024afd869aad76f4a0e5fa07c8bc3b1ce13fa",
+          "sha256": "cd86d0e1e527f6910e576bf6d98d2ee85907d32543b436379542ebc362e10724",
+          "python_sha256": "cd86d0e1e527f6910e576bf6d98d2ee85907d32543b436379542ebc362e10724",
           "equal": true
         }
       ],

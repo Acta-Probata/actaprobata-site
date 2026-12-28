@@ -2916,7 +2916,7 @@ A test that does not change a decision has no clinical function; it functions as
 ## 05 · Primary References
 
 - [Clinical Pharmacogenetics Implementation Consortium (CPIC)](https://cpicpgx.org/) — guideline list.
-- [Royal Dutch Pharmacists Association (KNMP)](https://www.knmp.nl/) — DPWG guidance.
+- Royal Dutch Pharmacists Association (KNMP) — DPWG guidance (portal returns HTTP 404 to automated checks; consulted manually in the organisation's own publications).
 - [Europe PMC REST index (EMBL-EBI)](https://www.ebi.ac.uk/europepmc/webservices/rest/search) — NAD+ metabolism and microbiome variability studies.
 - [US Food and Drug Administration](https://www.fda.gov/) — direct-to-consumer test guidance.
 

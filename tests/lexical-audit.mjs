@@ -55,8 +55,13 @@ const TARGETS = ['src', 'public', 'DOCTRINE.md', 'README.md', 'tests'];
 const TEXT_EXT = new Set(['.astro', '.md', '.json', '.txt', '.css', '.svg', '.mjs']);
 const PROSE_EXT = new Set(['.astro', '.md', '.txt']);
 
+// Primary-source quotations are not editorial prose: the verbatim text of the EU register of
+// health claims and of the consolidated regulations is kept unedited in the core tables.
+const VERBATIM_SOURCES = ['/public/api/v1/core/', '/src/data/core/', '/data/imports/'];
+
 function walk(target, files) {
   const full = isAbsolute(target) ? target : join(ROOT, target);
+  if (VERBATIM_SOURCES.some((marker) => full.includes(marker))) return;
   if (!existsSync(full)) return;
   const info = statSync(full);
   if (info.isFile()) {

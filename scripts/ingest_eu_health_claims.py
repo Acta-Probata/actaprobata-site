@@ -96,8 +96,13 @@ def main() -> int:
         "distinct_substances": len(substances),
         "detail": "/api/v1/core/eu_rejected_health_claims_v2.json",
     }
+    compact_claims = [
+        {key: value for key, value in claim.items() if value is not None and value != ""}
+        for claim in table["claims"]
+    ]
+    table["claims"] = compact_claims
     for name, payload in (("eu_rejected_health_claims_v2.json", table), ("eu_rejected_claims_summary_v2.json", summary)):
-        text = json.dumps(payload, indent=1, ensure_ascii=False) + "\n"
+        text = (json.dumps(payload, separators=(",", ":"), ensure_ascii=False) + "\n") if name == "eu_rejected_health_claims_v2.json" else (json.dumps(payload, indent=1, ensure_ascii=False) + "\n")
         for target in (CORE_SITE, CORE_MCP):
             (target / name).write_text(text, encoding="utf-8")
     print("register items", len(items), dict(statuses))

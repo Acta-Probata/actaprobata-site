@@ -2,7 +2,7 @@
  "core_version": "2.0.0",
  "table": "eu_annex_iii_and_novel_food",
  "licence": "CC BY 4.0",
- "generated_utc": "2026-12-28T11:01:19Z",
+ "generated_utc": "2026-12-28T11:04:39Z",
  "generator": "scripts/build_core_limits.py",
  "provenance": "acta-probata-mcp constants v1.2.0 NOVEL_FOODS and the Annex III entries cited by AP-M36",
  "coverage_note": "Annex III is parsed from the consolidated CELEX text 02006R1925-20251126 (Parts A, B and C, verbatim condition text, amendment marker per entry). Novel Food rows carry the nine substances wired in the MCP; the consolidated Union list 02017R2470-20260810 is downloaded under data/imports/ for the next ingestion.",
@@ -265,5 +265,335 @@
    "mandatory_wording": null,
    "source_url": "https://eur-lex.europa.eu/eli/reg/2019/649/oj"
   }
- ]
+ ],
+ "novel_food_entries_v2": [
+  {
+   "id": "nr_cl",
+   "label": "nicotinamide riboside chloride",
+   "status": "present_in_consolidated_union_list",
+   "snippet": "as defined in Directive 2002/46/EC 2,5 ml per day dose ▼M92 Nicotinamide riboside chloride Specified food category Maximum levels The designation of the novel food on the labelling of the foodstuffs containing it shall be ‘nicotinamide riboside chloride’. Authorised on 20 February 2020. This inclusion is based on propr",
+   "source_basis": "consolidated_2026-08-10",
+   "source_url": "https://publications.europa.eu/resource/celex/02017R2470-20260810",
+   "source_sha256": "06727aa9850cb4a531a5a148258b213e460191de5c2033ca4c4a2f7cfb59a2cb"
+  },
+  {
+   "id": "astaxanthin",
+   "label": "astaxanthin",
+   "status": "present_in_consolidated_union_list",
+   "snippet": "/46/EC In line with normal food use of vegetable oils ▼M122 Astaxanthin-rich oleoresin from Haematococcus pluvialis algae Specified food category Maximum levels of astaxanthin The designation of the novel food on the labelling of the foodstuffs containing it shall be ‘Astaxanthin rich oleoresin from Haematococcus pluvi",
+   "source_basis": "consolidated_2026-08-10",
+   "source_url": "https://publications.europa.eu/resource/celex/02017R2470-20260810",
+   "source_sha256": "06727aa9850cb4a531a5a148258b213e460191de5c2033ca4c4a2f7cfb59a2cb"
+  },
+  {
+   "id": "l_ergothioneine",
+   "label": "ergothioneine",
+   "status": "present_in_consolidated_union_list",
+   "snippet": "of extract in one portion of food or food supplement ▼M52 L-ergothioneine Specified food category Maximum levels The designation of the novel food on the labelling of the foodstuffs containing it shall be ‘L-ergothioneine’ Alcohol-free beverages 0,025 g/kg Milk-based drinks 0,025 g/kg ‘Fresh’ milk products(*) 0,040 g/k",
+   "source_basis": "consolidated_2026-08-10",
+   "source_url": "https://publications.europa.eu/resource/celex/02017R2470-20260810",
+   "source_sha256": "06727aa9850cb4a531a5a148258b213e460191de5c2033ca4c4a2f7cfb59a2cb"
+  },
+  {
+   "id": "pqq",
+   "label": "pyrroloquinoline quinone",
+   "status": "present_in_consolidated_union_list",
+   "snippet": "extract from pig kidney/day containing 0,9 mg/day DAO ▼M10 Pyrroloquinoline quinone disodium salt Specified food category Maximum levels The designation of the novel food on the labelling of the foodstuffs containing it shall be ‘Pyrroloquinoline quinone disodium salt’. Food supplements containing Pyrroloquinoline qui",
+   "source_basis": "consolidated_2026-08-10",
+   "source_url": "https://publications.europa.eu/resource/celex/02017R2470-20260810",
+   "source_sha256": "06727aa9850cb4a531a5a148258b213e460191de5c2033ca4c4a2f7cfb59a2cb"
+  },
+  {
+   "id": "citicoline",
+   "label": "citicoline",
+   "status": "present_in_consolidated_union_list",
+   "snippet": "infusions Intended daily intake: 3 g herbs/day (2 cups/day) Citicoline Specified food category Maximum levels 1. The designation of the novel food on the labelling of the foodstuffs containing it shall be ‘Citicoline’ 2. The labelling of foods containing citicoline shall bear a statement that the product is not intende",
+   "source_basis": "consolidated_2026-08-10",
+   "source_url": "https://publications.europa.eu/resource/celex/02017R2470-20260810",
+   "source_sha256": "06727aa9850cb4a531a5a148258b213e460191de5c2033ca4c4a2f7cfb59a2cb"
+  },
+  {
+   "id": "spermidine",
+   "label": "spermidine",
+   "status": "present_in_consolidated_union_list",
+   "snippet": "pulation, excluding pregnant and lactating women 100 mg/day Spermidine-rich wheat germ extract ( Triticum aestivum ) Specified food category Maximum levels The designation of the novel food on the labelling of the food supplements containing it shall be ‘spermidine-rich wheat germ extract’ Food Supplements as defined i",
+   "source_basis": "consolidated_2026-08-10",
+   "source_url": "https://publications.europa.eu/resource/celex/02017R2470-20260810",
+   "source_sha256": "06727aa9850cb4a531a5a148258b213e460191de5c2033ca4c4a2f7cfb59a2cb"
+  },
+  {
+   "id": "trans_resveratrol",
+   "label": "trans-resveratrol",
+   "status": "present_in_consolidated_union_list",
+   "snippet": "irective 2002/46/EC for the adult population 150 mg/day ▼M9 Trans-resveratrol (microbial source) Specified food category Maximum levels 1. The designation of the novel food on the labelling of the food supplements containing it shall be ‘ Trans -resveratrol’. 2. The labelling of food supplements containing trans-resver",
+   "source_basis": "consolidated_2026-08-10",
+   "source_url": "https://publications.europa.eu/resource/celex/02017R2470-20260810",
+   "source_sha256": "06727aa9850cb4a531a5a148258b213e460191de5c2033ca4c4a2f7cfb59a2cb"
+  },
+  {
+   "id": "mg_l_threonate",
+   "label": "magnesium l-threonate",
+   "status": "present_in_consolidated_union_list",
+   "snippet": "’ Food Supplements as defined in Directive 2002/46/EC ▼M154 Magnesium L-threonate Specified food category ►C1 Maximum levels of Mg ◄ 1. The designation of the novel food on the labelling of the foodstuffs containing it shall be ‘Magnesium L-threonate’. 2. The labelling of food supplements containing magnesium L-threona",
+   "source_basis": "consolidated_2026-08-10",
+   "source_url": "https://publications.europa.eu/resource/celex/02017R2470-20260810",
+   "source_sha256": "06727aa9850cb4a531a5a148258b213e460191de5c2033ca4c4a2f7cfb59a2cb"
+  },
+  {
+   "id": "urolithin_a",
+   "label": "urolithin a",
+   "status": "not_in_consolidated_union_list",
+   "source_basis": "consolidated_2026-08-10",
+   "source_url": "https://publications.europa.eu/resource/celex/02017R2470-20260810",
+   "source_sha256": "06727aa9850cb4a531a5a148258b213e460191de5c2033ca4c4a2f7cfb59a2cb"
+  },
+  {
+   "id": "fisetin",
+   "label": "fisetin",
+   "status": "not_in_consolidated_union_list",
+   "source_basis": "consolidated_2026-08-10",
+   "source_url": "https://publications.europa.eu/resource/celex/02017R2470-20260810",
+   "source_sha256": "06727aa9850cb4a531a5a148258b213e460191de5c2033ca4c4a2f7cfb59a2cb"
+  },
+  {
+   "id": "pterostilbene",
+   "label": "pterostilbene",
+   "status": "not_in_consolidated_union_list",
+   "source_basis": "consolidated_2026-08-10",
+   "source_url": "https://publications.europa.eu/resource/celex/02017R2470-20260810",
+   "source_sha256": "06727aa9850cb4a531a5a148258b213e460191de5c2033ca4c4a2f7cfb59a2cb"
+  },
+  {
+   "id": "berberine",
+   "label": "berberine",
+   "status": "not_in_consolidated_union_list",
+   "source_basis": "consolidated_2026-08-10",
+   "source_url": "https://publications.europa.eu/resource/celex/02017R2470-20260810",
+   "source_sha256": "06727aa9850cb4a531a5a148258b213e460191de5c2033ca4c4a2f7cfb59a2cb"
+  },
+  {
+   "id": "cbd",
+   "label": "cannabidiol",
+   "status": "not_in_consolidated_union_list",
+   "source_basis": "consolidated_2026-08-10",
+   "source_url": "https://publications.europa.eu/resource/celex/02017R2470-20260810",
+   "source_sha256": "06727aa9850cb4a531a5a148258b213e460191de5c2033ca4c4a2f7cfb59a2cb"
+  },
+  {
+   "id": "krill_oil",
+   "label": "krill oil",
+   "status": "present_in_consolidated_union_list",
+   "snippet": "uding pregnant and lactating women 137 mg/day ▼M9 Antarctic Krill oil from Euphausia superba Specified food category Maximum levels of combined DHA and EPA The designation of the novel food on the labelling of the foodstuffs containing it shall be ‘Lipid extract from the crustacean Antarctic Krill ( Euphausia superba )",
+   "source_basis": "consolidated_2026-08-10",
+   "source_url": "https://publications.europa.eu/resource/celex/02017R2470-20260810",
+   "source_sha256": "06727aa9850cb4a531a5a148258b213e460191de5c2033ca4c4a2f7cfb59a2cb"
+  },
+  {
+   "id": "schizochytrium_oil",
+   "label": "schizochytrium",
+   "status": "present_in_consolidated_union_list",
+   "snippet": "se by children. Bakery products and confectionary ▼M94 M127 Schizochytrium sp. oil rich in DHA and EPA Specified food category Maximum levels of DHA and EPA combined The designation of the novel food on the labelling of the foodstuffs containing it shall be ‘DHA and EPA-rich oil from the microalgae Schizochytrium sp.’",
+   "source_basis": "consolidated_2026-08-10",
+   "source_url": "https://publications.europa.eu/resource/celex/02017R2470-20260810",
+   "source_sha256": "06727aa9850cb4a531a5a148258b213e460191de5c2033ca4c4a2f7cfb59a2cb"
+  },
+  {
+   "id": "collagen",
+   "label": "collagen",
+   "status": "present_in_consolidated_union_list",
+   "snippet": "w/w): ≥ 88 Combustion according to AOAC 990.03 and AOAC 992.15 Collagen (% w/w): ≥ 15 Sircol TM Soluble Collagen Assay Elastin (% w/w): ≥ 20 Fastin TM Elastin Assay Total glycosaminoglycans (% w/w): ≥ 5 USP26 (chondroitin sulphate K0032 method) Calcium: ≤ 1 % Physical parameters pH: 6,5 – 7,6 Ash (% w/w): ≤ 8 Moisture",
+   "source_basis": "consolidated_2026-08-10",
+   "source_url": "https://publications.europa.eu/resource/celex/02017R2470-20260810",
+   "source_sha256": "06727aa9850cb4a531a5a148258b213e460191de5c2033ca4c4a2f7cfb59a2cb"
+  },
+  {
+   "id": "hyaluronic_acid",
+   "label": "hyaluronic acid",
+   "status": "present_in_consolidated_union_list",
+   "snippet": "principal constituents of rooster comb extract are the glycosaminoglycans hyaluronic acid, chondroitin sulphate A and dermatan sulphate (chondroitin sulphate B). White or almost white hygroscopic powder. Hyaluronic acid: 60-80 % Chondroitin sulphate A: ≤ 5,0 %Dermatan sulphate (chondroitin sulphate B): ≤ 25 % pH: 5,0-8",
+   "source_basis": "consolidated_2026-08-10",
+   "source_url": "https://publications.europa.eu/resource/celex/02017R2470-20260810",
+   "source_sha256": "06727aa9850cb4a531a5a148258b213e460191de5c2033ca4c4a2f7cfb59a2cb"
+  },
+  {
+   "id": "lactoferrin",
+   "label": "lactoferrin",
+   "status": "present_in_consolidated_union_list",
+   "snippet": "lements as defined in Directive 2002/46/EC 4,5 g/day Bovine lactoferrin Specified food category Maximum levels The designation of the novel food on the labelling of the foodstuffs containing it shall be ‘Lactoferrin from cows’ milk’ Infant formula and follow-on formula as defined in Regulation (EU) No 609/2013 (ready t",
+   "source_basis": "consolidated_2026-08-10",
+   "source_url": "https://publications.europa.eu/resource/celex/02017R2470-20260810",
+   "source_sha256": "06727aa9850cb4a531a5a148258b213e460191de5c2033ca4c4a2f7cfb59a2cb"
+  },
+  {
+   "id": "taxifolin",
+   "label": "taxifolin",
+   "status": "present_in_consolidated_union_list",
+   "snippet": "nsumption may produce laxative effects’. Not specified ▼M52 Taxifolin-rich extract Specified food category Maximum levels The designation of the novel food on the labelling of the foodstuffs containing it shall be ‘taxifolin-rich extract’ Yogurt plain/Yogurt with fruits (*) 0,020 g/kg Kephir (*) 0,008 g/kg Buttermilk (",
+   "source_basis": "consolidated_2026-08-10",
+   "source_url": "https://publications.europa.eu/resource/celex/02017R2470-20260810",
+   "source_sha256": "06727aa9850cb4a531a5a148258b213e460191de5c2033ca4c4a2f7cfb59a2cb"
+  },
+  {
+   "id": "hydroxytyrosol",
+   "label": "hydroxytyrosol",
+   "status": "present_in_consolidated_union_list",
+   "snippet": "ducts (in liquid, semi-liquid and spray-dried powder forms) Hydroxytyrosol Specified food category Maximum levels The designation of the novel food on the labelling of the food products containing it shall be ‘hydroxytyrosol’. The labelling of the food products containing hydroxytyrosol shall bear the following stateme",
+   "source_basis": "consolidated_2026-08-10",
+   "source_url": "https://publications.europa.eu/resource/celex/02017R2470-20260810",
+   "source_sha256": "06727aa9850cb4a531a5a148258b213e460191de5c2033ca4c4a2f7cfb59a2cb"
+  },
+  {
+   "id": "beta_glucans",
+   "label": "beta-glucan",
+   "status": "present_in_consolidated_union_list",
+   "snippet": "or addition of whole basil seeds ( Ocimum basilicum ) ▼M136 Beta-glucan from Euglena gracilis microalgae Specified food category Maximum levels The designation of the novel food on the labelling of the foodstuffs containing it shall be ‘beta-glucan from Euglena gracilis microalgae’. Authorised on 30 April 2024. This in",
+   "source_basis": "consolidated_2026-08-10",
+   "source_url": "https://publications.europa.eu/resource/celex/02017R2470-20260810",
+   "source_sha256": "06727aa9850cb4a531a5a148258b213e460191de5c2033ca4c4a2f7cfb59a2cb"
+  },
+  {
+   "id": "n_acetyl_neuraminic",
+   "label": "n-acetyl-d-neuraminic acid",
+   "status": "not_in_consolidated_union_list",
+   "source_basis": "consolidated_2026-08-10",
+   "source_url": "https://publications.europa.eu/resource/celex/02017R2470-20260810",
+   "source_sha256": "06727aa9850cb4a531a5a148258b213e460191de5c2033ca4c4a2f7cfb59a2cb"
+  },
+  {
+   "id": "chitosan",
+   "label": "chitosan",
+   "status": "present_in_consolidated_union_list",
+   "snippet": "Food Supplements as defined in Directive 2002/46/EC 5 g/day Chitosan extract from fungi ( Agaricus bisporus ; Aspergillus niger ) Specified food category Maximum levels The designation of the novel food on the labelling of the foodstuffs containing it shall be ‘Chitosan extract from Agaricus bisporus ’ or ‘Chitosan ext",
+   "source_basis": "consolidated_2026-08-10",
+   "source_url": "https://publications.europa.eu/resource/celex/02017R2470-20260810",
+   "source_sha256": "06727aa9850cb4a531a5a148258b213e460191de5c2033ca4c4a2f7cfb59a2cb"
+  },
+  {
+   "id": "coenzyme_q10",
+   "label": "coenzyme q10",
+   "status": "not_in_consolidated_union_list",
+   "source_basis": "consolidated_2026-08-10",
+   "source_url": "https://publications.europa.eu/resource/celex/02017R2470-20260810",
+   "source_sha256": "06727aa9850cb4a531a5a148258b213e460191de5c2033ca4c4a2f7cfb59a2cb"
+  },
+  {
+   "id": "curcumin",
+   "label": "curcumin",
+   "status": "present_in_consolidated_union_list",
+   "snippet": "uding pregnant and lactating women 0,7 g/day ▼M89 Tetrahydrocurcuminoids Specified food category Maximum levels The designation of the novel food on the labelling of the foodstuffs containing it shall be ‘tetrahydrocurcuminoids’. The labelling of food supplements containing tetrahydrocurcuminoids shall bear a statement",
+   "source_basis": "consolidated_2026-08-10",
+   "source_url": "https://publications.europa.eu/resource/celex/02017R2470-20260810",
+   "source_sha256": "06727aa9850cb4a531a5a148258b213e460191de5c2033ca4c4a2f7cfb59a2cb"
+  },
+  {
+   "id": "lutein",
+   "label": "lutein",
+   "status": "present_in_consolidated_union_list",
+   "snippet": "5 % Astaxanthin diesters: 0,16-32,5 % Beta-Carotene: 0,01-0,3 % Lutein: ≤ 1,8 % Canthaxanthin: ≤ 1,30 % Microbiological criteria: Total aerobic bacteria: &lt; 3 000 CFU/g Yeast and Moulds: &lt; 100 CFU/g Coliforms: &lt; 10 CFU/g E. coli: Negative Salmonella: Negative Staphylococcus: Negative ▼M131 Partially hydrolysed",
+   "source_basis": "consolidated_2026-08-10",
+   "source_url": "https://publications.europa.eu/resource/celex/02017R2470-20260810",
+   "source_sha256": "06727aa9850cb4a531a5a148258b213e460191de5c2033ca4c4a2f7cfb59a2cb"
+  },
+  {
+   "id": "lycopene",
+   "label": "lycopene",
+   "status": "present_in_consolidated_union_list",
+   "snippet": "ood supplements as defined in Directive 2002/46/EC 10 g/day Lycopene Specified food category Maximum levels The designation of the novel food on the labelling of the foodstuffs containing it shall be ‘Lycopene’ Fruit/vegetable juice-based drinks (including concentrates) 2,5 mg/100 g Drinks intended to meet the expendit",
+   "source_basis": "consolidated_2026-08-10",
+   "source_url": "https://publications.europa.eu/resource/celex/02017R2470-20260810",
+   "source_sha256": "06727aa9850cb4a531a5a148258b213e460191de5c2033ca4c4a2f7cfb59a2cb"
+  },
+  {
+   "id": "zeaxanthin",
+   "label": "zeaxanthin",
+   "status": "present_in_consolidated_union_list",
+   "snippet": "g/kg Jam, marmalade and other fruit spreads 11,3 g/kg ▼M12 Zeaxanthin Specified food category Maximum levels The designation of the novel food on the labelling of the foodstuffs containing it shall be ‘Zeaxanthin’. Food Supplements as defined in Directive 2002/46/EC 2 mg/day ▼M9 Zinc L-pidolate Specified food category",
+   "source_basis": "consolidated_2026-08-10",
+   "source_url": "https://publications.europa.eu/resource/celex/02017R2470-20260810",
+   "source_sha256": "06727aa9850cb4a531a5a148258b213e460191de5c2033ca4c4a2f7cfb59a2cb"
+  },
+  {
+   "id": "melatonin",
+   "label": "melatonin",
+   "status": "not_in_consolidated_union_list",
+   "source_basis": "consolidated_2026-08-10",
+   "source_url": "https://publications.europa.eu/resource/celex/02017R2470-20260810",
+   "source_sha256": "06727aa9850cb4a531a5a148258b213e460191de5c2033ca4c4a2f7cfb59a2cb"
+  },
+  {
+   "id": "zinc_l_carnosine",
+   "label": "l-carnosine",
+   "status": "not_in_consolidated_union_list",
+   "source_basis": "consolidated_2026-08-10",
+   "source_url": "https://publications.europa.eu/resource/celex/02017R2470-20260810",
+   "source_sha256": "06727aa9850cb4a531a5a148258b213e460191de5c2033ca4c4a2f7cfb59a2cb"
+  },
+  {
+   "id": "sodium_hyaluronate",
+   "label": "sodium hyaluronate",
+   "status": "not_in_consolidated_union_list",
+   "source_basis": "consolidated_2026-08-10",
+   "source_url": "https://publications.europa.eu/resource/celex/02017R2470-20260810",
+   "source_sha256": "06727aa9850cb4a531a5a148258b213e460191de5c2033ca4c4a2f7cfb59a2cb"
+  },
+  {
+   "id": "alpha_lipoic_acid",
+   "label": "alpha-lipoic acid",
+   "status": "not_in_consolidated_union_list",
+   "source_basis": "consolidated_2026-08-10",
+   "source_url": "https://publications.europa.eu/resource/celex/02017R2470-20260810",
+   "source_sha256": "06727aa9850cb4a531a5a148258b213e460191de5c2033ca4c4a2f7cfb59a2cb"
+  },
+  {
+   "id": "tryptophan",
+   "label": "l-tryptophan",
+   "status": "not_in_consolidated_union_list",
+   "source_basis": "consolidated_2026-08-10",
+   "source_url": "https://publications.europa.eu/resource/celex/02017R2470-20260810",
+   "source_sha256": "06727aa9850cb4a531a5a148258b213e460191de5c2033ca4c4a2f7cfb59a2cb"
+  },
+  {
+   "id": "theanine",
+   "label": "l-theanine",
+   "status": "not_in_consolidated_union_list",
+   "source_basis": "consolidated_2026-08-10",
+   "source_url": "https://publications.europa.eu/resource/celex/02017R2470-20260810",
+   "source_sha256": "06727aa9850cb4a531a5a148258b213e460191de5c2033ca4c4a2f7cfb59a2cb"
+  },
+  {
+   "id": "ashwagandha",
+   "label": "withania somnifera",
+   "status": "not_in_consolidated_union_list",
+   "source_basis": "consolidated_2026-08-10",
+   "source_url": "https://publications.europa.eu/resource/celex/02017R2470-20260810",
+   "source_sha256": "06727aa9850cb4a531a5a148258b213e460191de5c2033ca4c4a2f7cfb59a2cb"
+  },
+  {
+   "id": "bacopa",
+   "label": "bacopa monnieri",
+   "status": "not_in_consolidated_union_list",
+   "source_basis": "consolidated_2026-08-10",
+   "source_url": "https://publications.europa.eu/resource/celex/02017R2470-20260810",
+   "source_sha256": "06727aa9850cb4a531a5a148258b213e460191de5c2033ca4c4a2f7cfb59a2cb"
+  },
+  {
+   "id": "beta_nmn",
+   "label": "beta-Nicotinamide mononucleotide",
+   "status": "authorised_post_consolidation",
+   "max_per_day": 300.0,
+   "unit": "mg",
+   "authorising_regulation": null,
+   "effective": "2027-01-04",
+   "data_protection_until": "2032-01-04",
+   "source_basis": "post_consolidation_amendment",
+   "source_url": "https://eur-lex.europa.eu/eli/reg_impl/2026/2732/oj"
+  }
+ ],
+ "novel_food_source": {
+  "celex": "02017R2470-20260810",
+  "source_url": "https://publications.europa.eu/resource/celex/02017R2470-20260810",
+  "source_sha256": "06727aa9850cb4a531a5a148258b213e460191de5c2033ca4c4a2f7cfb59a2cb",
+  "consolidated_date": "2026-08-10",
+  "note": "presence and verbatim snippet per molecule; beta-NMN from the post-consolidation act (EU) 2026/2732"
+ }
 }

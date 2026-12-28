@@ -21,7 +21,7 @@ const flag = (name, fallback) => {
   return i >= 0 && args[i + 1] ? args[i + 1] : fallback;
 };
 const OUT = join(ROOT, flag('--out', 'reports/reference_audit_v2.0.json'));
-const UA = 'ActaProbataReferenceAudit/2.0 (+https://actaprobata.org/methodology/)';
+const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36 ActaProbataReferenceAudit/2.0 (+https://actaprobata.org/methodology/)';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function request(url, { method = 'GET', timeout = 25000 } = {}) {
