@@ -7,8 +7,8 @@
   "scripts": {
     "dev": "astro dev",
     "gen:api": "node scripts/gen-api.mjs",
-    "prebuild": "node scripts/gen-core-module.mjs && node scripts/gen-api.mjs && node scripts/gen-verification-report.mjs && node scripts/gen-llms-txt.mjs",
-    "pretest": "node scripts/gen-core-module.mjs && node scripts/gen-api.mjs && node scripts/gen-verification-report.mjs && node scripts/gen-llms-txt.mjs && node scripts/gen-llms-full.mjs",
+    "prebuild": "node scripts/gen-core-module.mjs && node scripts/gen-verification-report.mjs && node scripts/gen-api.mjs && node scripts/gen-llms-txt.mjs",
+    "pretest": "node scripts/gen-core-module.mjs && node scripts/gen-verification-report.mjs && node scripts/gen-api.mjs && node scripts/gen-llms-txt.mjs && node scripts/gen-llms-full.mjs",
     "postbuild": "node scripts/gen-llms-full.mjs",
     "build": "astro build",
     "preview": "astro preview",
