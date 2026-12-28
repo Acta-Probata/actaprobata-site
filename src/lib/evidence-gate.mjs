@@ -3,7 +3,7 @@
 import { analyzeLabel } from './scan-engine.mjs';
 import { coaVerdicts } from './coa-check.mjs';
 import { validateOpenCoa } from './opencoa-validate.mjs';
-import { CORE_RULES } from '../data/core/core-tables.mjs';
+import { CORE_RULES, CORE_LIMITS } from '../data/core/core-tables.mjs';
 
 export const EVIDENCE_EPISTEMIC_LIMIT =
   'Documentary and arithmetic check only: does not authenticate laboratory issuance (LIMS/ILAC-MRA), does not verify 18-24 month shelf-life stability from a T0 COA, and does not certify clinical efficacy or medical safety.';
@@ -98,13 +98,164 @@ function evidenceSignals(text, coa) {
   };
 }
 
+
+const AUDIT_DATE_RE = /(?:Audit\s+date|Reference\s+date|Date\s+d[\u2019']audit)\s*[:=]\s*(\d{4}-\d{2}-\d{2})/i;
+const SERVING_MASS_RE = /(?:Daily\s+serving(?:\s+mass)?|daily_serving_g|Masse\s+journali[\u00e8e]re)\s*[:=]\s*(\d+(?:[.,]\d+)?)\s*g\b/i;
+const COA_HEAD_RE = /^\s*(?:-{2,}\s*)?(?:COA\s*:|Certificate of Analysis|Certificat d[\u2019']analyse|Analysenzertifikat|Laboratory Report)\b/im;
+const DOSE_RE = /(\d+(?:[.,]\d+)?)\s*(mg|g|\u00b5g|\u03bcg|ug)\b/i;
+const MASS_UNIT_MG = { mg: 1, g: 1000, ug: 0.001, '\u00b5g': 0.001, '\u03bcg': 0.001 };
+const MINERAL_FAMILIES = new Set(['magnesium', 'zinc', 'iron', 'selenium', 'calcium']);
+const MINERAL_WORDS = {
+  magnesium: ['magnesium', 'magn\u00e9sium'], zinc: ['zinc', 'zink'], iron: ['iron', 'fer', 'eisen'],
+  selenium: ['selenium', 's\u00e9l\u00e9nium', 'selen'], calcium: ['calcium', 'calzium'],
+};
+const BOTANICAL_FAMILIES = new Set(['ashwagandha', 'curcumin', 'green_tea', 'valerian', 'tart_cherry', 'astaxanthin', 'spirulina', 'mushroom_beta_glucan']);
+const OPENCOA_SUFFIX = ' A validated OpenCOA v1.0 document is a complete structured ISO/IEC 17025 certificate of analysis.';
+
+function massToMg(value, unit) {
+  return Number(value) * (MASS_UNIT_MG[String(unit).toLowerCase().replace('\u03bc', '\u00b5')] ?? 1);
+}
+
+function extractOpencoaObject(text) {
+  const body = String(text || '');
+  let index = 0;
+  while (body.indexOf('{', index) !== -1) {
+    const start = body.indexOf('{', index);
+    let depth = 0;
+    let inString = false;
+    let escaped = false;
+    let end = -1;
+    for (let pos = start; pos < Math.min(body.length, start + 200000); pos += 1) {
+      const ch = body[pos];
+      if (inString) {
+        if (escaped) escaped = false;
+        else if (ch === '\\') escaped = true;
+        else if (ch === '"') inString = false;
+        continue;
+      }
+      if (ch === '"') inString = true;
+      else if (ch === '{') depth += 1;
+      else if (ch === '}') { depth -= 1; if (depth === 0) { end = pos + 1; break; } }
+    }
+    if (end === -1) return { json: null, rest: body };
+    const candidate = body.slice(start, end);
+    let doc = null;
+    try { doc = JSON.parse(candidate); } catch (error) { doc = null; }
+    if (doc && typeof doc === 'object' && !Array.isArray(doc)
+      && ('opencoa_version' in doc || ('laboratory' in doc && ['assays', 'tests', 'results', 'heavy_metals'].some((key) => key in doc)))) {
+      return { json: candidate, rest: body.slice(0, start) + body.slice(end) };
+    }
+    index = start + 1;
+  }
+  return { json: null, rest: body };
+}
+
+function splitLabelAndCoa(raw) {
+  const text = String(raw || '');
+  const match = COA_HEAD_RE.exec(text);
+  if (!match || match.index === undefined) return [text.trim(), null];
+  if (match.index === 0) return ['', text.trim()];
+  return [text.slice(0, match.index).trim(), text.slice(match.index).trim() || null];
+}
+
+function labelDoseForFamily(labelText, family, analyte) {
+  for (const line of String(labelText || '').split('\n')) {
+    if (!analyteFamilies(line).has(family)) continue;
+    const dose = DOSE_RE.exec(line);
+    if (!dose) continue;
+    const mass = massToMg(dose[1].replace(',', '.'), dose[2]);
+    if (MINERAL_FAMILIES.has(family)) {
+      const words = (MINERAL_WORDS[family] || [family]).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+      let elemental = new RegExp('(?:providing|provides|of which|dont|davon|elemental)\\s+(?:' + words + ')?\\s*(\\d+(?:[.,]\\d+)?)\\s*(mg|g|\u00b5g|\u03bcg|ug)', 'i').exec(line);
+      if (!elemental) elemental = new RegExp('(\\d+(?:[.,]\\d+)?)\\s*(mg|g|\u00b5g|\u03bcg|ug)\\s*(?:of\\s+)?elemental\\s+(?:' + words + ')', 'i').exec(line);
+      if (elemental) return massToMg(elemental[1].replace(',', '.'), elemental[2]);
+      const nutrient = new Set(MINERAL_WORDS[family] || [family]);
+      const lineTokens = tokenize(line);
+      const shared = tokenize(analyte).filter((token) => lineTokens.includes(token) && !nutrient.has(token));
+      return shared.length > 0 ? mass : null;
+    }
+    if (BOTANICAL_FAMILIES.has(family)) {
+      const pct = /(\d{1,3}(?:[.,]\d{1,2})?)\s*%/.exec(line);
+      if (!pct) return null;
+      return (mass * Number(pct[1].replace(',', '.'))) / 100;
+    }
+    return mass;
+  }
+  return null;
+}
+
+function efsaUlNotes(labelText) {
+  const notes = [];
+  for (const raw of String(labelText || '').split('\n')) {
+    const line = raw.trim().toLowerCase();
+    if (!line) continue;
+    for (const entry of CORE_LIMITS) {
+      const base = String(entry.label || entry.id || '').toLowerCase().split('(')[0].trim();
+      if (!base || !line.startsWith(base)) continue;
+      const rest = line.slice(base.length).trim();
+      if (rest && /^[a-z\u00e0-\u00ff]/.test(rest)) break;
+      const match = /^[:\s]*(\d+(?:[.,]\d+)?)\s*(mg|\u00b5g|\u03bcg|ug|g)\b/.exec(rest);
+      if (!match) break;
+      const value = massToMg(match[1].replace(',', '.'), match[2]);
+      const unit = String(entry.unit || 'mg').toLowerCase();
+      const comparable = unit.startsWith('mg') ? value : (unit.startsWith('\u00b5g') || unit.startsWith('ug')) ? value * 1000 : null;
+      if (entry.ul !== null && entry.ul !== undefined && comparable !== null && comparable > Number(entry.ul)) notes.push('efsa_ul_exceedance_advisory');
+      break;
+    }
+  }
+  return notes;
+}
+
 export function evaluateEvidenceReadiness({
+  rawSubmission = null,
   labelText = null,
   coaText = null,
   opencoaJson = null,
   dailyServingG = null,
   referenceDate = null,
 } = {}) {
+  if (opencoaJson && typeof opencoaJson === 'object') opencoaJson = JSON.stringify(opencoaJson);
+  if (typeof rawSubmission === 'string' && rawSubmission.trim()) {
+    let raw = rawSubmission;
+    if (!(typeof opencoaJson === 'string' && opencoaJson.trim())) {
+      const found = extractOpencoaObject(raw);
+      if (found.json) { opencoaJson = found.json; raw = found.rest; }
+    }
+    if (referenceDate === null) {
+      const match = AUDIT_DATE_RE.exec(raw);
+      if (match) referenceDate = match[1];
+    }
+    if (dailyServingG === null) {
+      const match = SERVING_MASS_RE.exec(raw);
+      if (match) dailyServingG = Number(match[1].replace(',', '.'));
+    }
+    raw = raw.replace(new RegExp(AUDIT_DATE_RE.source, 'gi'), '').replace(new RegExp(SERVING_MASS_RE.source, 'gi'), '').trim().replace(/^[\s:=]+|[\s:=]+$/g, '');
+    const hasLabel = typeof labelText === 'string' && labelText.trim();
+    const hasCoa = typeof coaText === 'string' && coaText.trim();
+    if (!hasLabel && !hasCoa) {
+      const [splitLabel, splitCoa] = splitLabelAndCoa(raw);
+      labelText = splitLabel || null;
+      coaText = splitCoa || null;
+    } else if (!hasCoa) {
+      const [, splitCoa] = splitLabelAndCoa(raw);
+      coaText = splitCoa || null;
+    } else if (!hasLabel) {
+      const [splitLabel] = splitLabelAndCoa(raw);
+      labelText = splitLabel || null;
+    }
+  }
+  if (referenceDate === null && typeof labelText === 'string') {
+    const match = AUDIT_DATE_RE.exec(labelText);
+    if (match) referenceDate = match[1];
+  }
+  if (referenceDate === null && typeof coaText === 'string') {
+    const match = AUDIT_DATE_RE.exec(coaText);
+    if (match) referenceDate = match[1];
+  }
+  if (dailyServingG === null && typeof labelText === 'string') {
+    const match = SERVING_MASS_RE.exec(labelText);
+    if (match) dailyServingG = Number(match[1].replace(',', '.'));
+  }
   const reference = referenceDate ? String(referenceDate) : new Date().toISOString().slice(0, 10);
   const cleanLabel = typeof labelText === 'string' && labelText.trim() ? labelText.trim() : null;
   const cleanCoa = typeof coaText === 'string' && coaText.trim() ? coaText.trim() : null;
@@ -305,6 +456,44 @@ export function evaluateEvidenceReadiness({
     }
   }
 
+  if (label !== null) {
+    for (const note of efsaUlNotes(cleanLabel)) if (!notes.includes(note)) notes.push(note);
+  }
+
+  if (opencoaDoc && typeof opencoaDoc === 'object') {
+    for (const assay of (opencoaDoc.assays || [])) {
+      if (!assay || typeof assay !== 'object') continue;
+      const claim = Number(assay.label_claim);
+      const measured = Number(assay.measured_value);
+      if (Number.isFinite(claim) && Number.isFinite(measured) && claim > 0 && measured < 0.80 * claim) {
+        e0.push('coa_potency_below_label_claim');
+        specs.add('AP-M04');
+        break;
+      }
+    }
+    if (label !== null) {
+      for (const assay of (opencoaDoc.assays || [])) {
+        if (!assay || typeof assay !== 'object') continue;
+        const families = analyteFamilies(String(assay.analyte || ''));
+        const claim = Number(assay.label_claim);
+        if (families.size !== 1 || !Number.isFinite(claim)) continue;
+        const family = [...families][0];
+        const labelMg = labelDoseForFamily(cleanLabel, family, String(assay.analyte || ''));
+        if (labelMg === null || labelMg <= 0) continue;
+        const unit = String(assay.unit || 'mg').toLowerCase();
+        const factor = (unit.includes('ug') || unit.includes('\u00b5g') || unit.startsWith('\u03bc')) ? 0.001 : 1;
+        const claimMg = claim * factor;
+        const measured = Number(assay.measured_value);
+        const measuredMg = Number.isFinite(measured) ? measured * factor : null;
+        if (Math.abs(claimMg - labelMg) / labelMg > 0.20 || (measuredMg !== null && measuredMg < 0.80 * labelMg)) {
+          e0.push('coa_label_potency_mismatch');
+          specs.add('AP-M04');
+          break;
+        }
+      }
+    }
+  }
+
   if (label !== null && (cleanCoa || opencoaDoc !== null)) {
     const certFamilies = certificateAnalyteFamilies(cleanCoa, opencoaDoc);
     const labelFamilies = analyteFamilies(cleanLabel || '');
@@ -321,9 +510,16 @@ export function evaluateEvidenceReadiness({
   else if (e2.length > 0) level = 'E2_PARTIALLY_DOCUMENTED';
   if (level === 'E3_DOCUMENTARY_VERIFIED') missing.clear();
 
+  const guidance = level === 'E3_DOCUMENTARY_VERIFIED' && opencoa !== null ? GUIDANCE[level] + OPENCOA_SUFFIX : GUIDANCE[level];
+  const certificateBasis = (coa !== null && opencoa !== null) ? 'text_and_opencoa'
+    : opencoa !== null ? 'opencoa_v1_structured_iso17025_coa'
+    : (coa !== null && evidenceSignals(cleanCoa, coa).iso17025) ? 'text_iso17025_coa'
+    : (coa !== null || opencoaUnparseable || opencoaDoc !== null) ? 'incomplete_certificate'
+    : 'none';
+
   return {
     evidence_level: level,
-    ai_guidance: GUIDANCE[level],
+    ai_guidance: guidance,
     anomaly_detected: level === 'E0_ANOMALY_FLAGGED',
     blocking_opacity: level === 'E1_INSUFFICIENT_EVIDENCE',
     all_documentary_checks_passed: level === 'E3_DOCUMENTARY_VERIFIED',
@@ -332,6 +528,7 @@ export function evaluateEvidenceReadiness({
     advisory_notes: sortedUnique(notes),
     epistemic_limits: EVIDENCE_EPISTEMIC_LIMIT,
     summary: {
+      certificate_basis: certificateBasis,
       label_status: label ? label.verdictClass : 'not_provided',
       coa_status: coa ? coa.verdictClass : 'not_provided',
       opencoa_status: opencoa ? String(opencoa.overall) : opencoaUnparseable ? 'unparseable' : 'not_provided',

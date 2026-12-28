@@ -1,4 +1,4 @@
-// Open Evidence Readiness Protocol: 36 canonical vectors, Python parity, ReDoS.
+// Open Evidence Readiness Protocol: 40 canonical vectors, Python parity, ReDoS.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
@@ -12,6 +12,7 @@ const VECTORS = JSON.parse(readFileSync(join(ROOT, 'tests/fixtures/evidence_gate
 const MCP_SRC = '/root/acta-probata-mcp/src';
 
 const run = (vector) => evaluateEvidenceReadiness({
+  rawSubmission: vector.raw_submission ?? null,
   labelText: vector.label_text,
   coaText: vector.coa_text,
   opencoaJson: vector.opencoa_json,
@@ -19,9 +20,9 @@ const run = (vector) => evaluateEvidenceReadiness({
   referenceDate: vector.reference_date,
 });
 
-test('the fixture holds thirty-six vectors with balanced classes', () => {
-  assert.equal(VECTORS.length, 36);
-  const expected = { E0_ANOMALY_FLAGGED: 10, E1_INSUFFICIENT_EVIDENCE: 8, E2_PARTIALLY_DOCUMENTED: 8, E3_DOCUMENTARY_VERIFIED: 10 };
+test('the fixture holds forty vectors with balanced classes', () => {
+  assert.equal(VECTORS.length, 40);
+  const expected = { E0_ANOMALY_FLAGGED: 12, E1_INSUFFICIENT_EVIDENCE: 8, E2_PARTIALLY_DOCUMENTED: 8, E3_DOCUMENTARY_VERIFIED: 12 };
   for (const [level, count] of Object.entries(expected)) {
     assert.equal(VECTORS.filter((vector) => vector.expected === level).length, count, level);
   }
@@ -39,6 +40,17 @@ test('cross-check, synonym match, French wording and factual booleans', () => {
   assert.equal(synonym.all_documentary_checks_passed, true);
   assert.equal(run(byId['E3-10']).evidence_level, 'E3_DOCUMENTARY_VERIFIED');
   assert.ok(run(byId['E0-10']).triggered_specs.includes('AP-M11'));
+  assert.deepEqual(run(byId['E0-11']).triggered_specs, ['AP-M04']);
+  assert.equal(run(byId['E0-12']).evidence_level, 'E0_ANOMALY_FLAGGED');
+  const guard = run(byId['E3-11']);
+  assert.equal(guard.evidence_level, 'E3_DOCUMENTARY_VERIFIED');
+  assert.equal(guard.summary.certificate_basis, 'opencoa_v1_structured_iso17025_coa');
+  const raw = evaluateEvidenceReadiness({ rawSubmission: byId['E3-12'].raw_submission });
+  assert.equal(raw.evidence_level, 'E3_DOCUMENTARY_VERIFIED');
+  assert.equal(raw.summary.reference_date, '2027-01-04');
+  assert.equal(raw.summary.daily_serving_g_used, 1.2);
+  assert.equal(raw.summary.certificate_basis, 'opencoa_v1_structured_iso17025_coa');
+  assert.ok(raw.ai_guidance.includes('structured ISO/IEC 17025 certificate of analysis'));
   for (const vector of VECTORS) {
     const res = run(vector);
     assert.equal(res.anomaly_detected, res.evidence_level === 'E0_ANOMALY_FLAGGED', vector.id);
@@ -47,7 +59,7 @@ test('cross-check, synonym match, French wording and factual booleans', () => {
   }
 });
 
-test('all thirty-six vectors reach their expected state in JavaScript', () => {
+test('all forty vectors reach their expected state in JavaScript', () => {
   const failures = [];
   for (const vector of VECTORS) {
     const result = run(vector);
@@ -75,7 +87,7 @@ test('invariants: informative signals never degrade, By Input splits E2 and E0, 
   assert.deepEqual(run(byId['E1-08']).missing_artifacts, ['finished_product_iso17025_coa', 'product_label_facts']);
 });
 
-test('payloads stay under 1 900 characters across the thirty-six vectors', () => {
+test('payloads stay under 1 900 characters across the forty vectors', () => {
   const sizes = VECTORS.map((vector) => JSON.stringify(run(vector)).length);
   assert.ok(Math.max(...sizes) < 1900, `max payload ${Math.max(...sizes)}`);
 });
@@ -90,7 +102,7 @@ test('ReDoS: a twenty kilobyte adversarial COA finishes under 30 ms', () => {
   assert.ok(ms < 30, `${ms.toFixed(1)} ms`);
 });
 
-test('Python parity: 36/36 identical states, guidance, specs and missing artifacts', (t) => {
+test('Python parity: 40/40 identical states, guidance, specs and missing artifacts', (t) => {
   if (!existsSync(MCP_SRC)) {
     t.skip('acta-probata-mcp sibling checkout absent');
     return;
@@ -102,8 +114,8 @@ from acta_probata_mcp import tools as T
 vectors = json.load(open(sys.argv[1], encoding="utf-8"))
 out = {}
 for v in vectors:
-    res = T.evaluate_evidence_readiness(label_text=v["label_text"], coa_text=v["coa_text"], opencoa_json=v["opencoa_json"],
-        daily_serving_g=v["daily_serving_g"], reference_date=v["reference_date"])
+    res = T.evaluate_evidence_readiness(label_text=v.get("label_text"), coa_text=v.get("coa_text"), opencoa_json=v.get("opencoa_json"),
+        daily_serving_g=v.get("daily_serving_g"), reference_date=v.get("reference_date"), raw_submission=v.get("raw_submission"))
     out[v["id"]] = [res["evidence_level"], res["ai_guidance"], res["triggered_specs"], res["missing_artifacts"]]
 print(json.dumps(out))
 `;

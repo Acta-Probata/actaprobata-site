@@ -23,14 +23,14 @@ const responseExample = `{
   "missing_artifacts": [],
   "advisory_notes": [],
   "epistemic_limits": "Documentary and arithmetic check only: does not authenticate laboratory issuance (LIMS/ILAC-MRA), does not verify 18-24 month shelf-life stability from a T0 COA, and does not certify clinical efficacy or medical safety.",
-  "summary": { "label_status": "COMPLIANT_NO_ANOMALY_DETECTED", "coa_status": "PASS", "daily_serving_g_used": 0.56, "reference_date": "2026-12-28" }
+  "summary": { "certificate_basis": "text_iso17025_coa", "label_status": "COMPLIANT_NO_ANOMALY_DETECTED", "coa_status": "PASS", "daily_serving_g_used": 0.56, "reference_date": "2026-12-28" }
 }`;
 
 const states = [
   {
     id: 'E0_ANOMALY_FLAGGED',
     label: 'E0 anomaly flagged',
-    conditions: 'Impossible stoichiometry (AP-M03, AP-M08), confirmed dry-capsule overfill (AP-M02 above 760 mg per capsule), contaminant above the level in force at the reference date (AP-M05, MOAH), By Input applied to contaminants (AP-M11), non-separative method on the wrong molecule (AP-M12, AP-M17), Union prohibition or ceiling breach (AP-M33), substantive OpenCOA violation, cross-check of label and certificate: the certificate doses a canonical analyte family that the label does not declare (AP-M04, coa_label_analyte_mismatch).',
+    conditions: 'Impossible stoichiometry (AP-M03, AP-M08), confirmed dry-capsule overfill (AP-M02 above 760 mg per capsule), contaminant above the level in force at the reference date (AP-M05, MOAH), By Input applied to contaminants (AP-M11), non-separative method on the wrong molecule (AP-M12, AP-M17), Union prohibition or ceiling breach (AP-M33), substantive OpenCOA violation, cross-check of label and certificate: the certificate doses a canonical analyte family that the label does not declare (AP-M04, coa_label_analyte_mismatch), or a certificate potency is more than 20 percent away from the label dose (AP-M04, coa_label_potency_mismatch, coa_potency_below_label_claim).',
     missing: 'none: the contradiction is provable from the documents',
     guidance: 'disclose_verifiable_anomaly_with_rule_citations',
     scope: 'An arithmetic, analytical or regulatory contradiction stated with its rule identifiers.',
@@ -178,7 +178,7 @@ const termSet = {
   <section>
     <h2>03 · Response fields</h2>
     <p>
-      Three factual booleans accompany <code>evidence_level</code> so a machine client never has to infer the state:
+      Three factual booleans accompany <code>evidence_level</code>, and <code>summary.certificate_basis</code> names the documentary basis (<code>opencoa_v1_structured_iso17025_coa</code>, <code>text_iso17025_coa</code>, <code>text_and_opencoa</code>, <code>incomplete_certificate</code> or <code>none</code>). A validated OpenCOA v1.0 document counts as a complete structured ISO/IEC 17025 certificate; <code>raw_submission</code> accepts the whole user text in one argument and extracts the label, the certificate, the JSON document, the audit date and the daily serving mass deterministically.
       <code>anomaly_detected</code> is true only in E0, <code>blocking_opacity</code> only in E1 and
       <code>all_documentary_checks_passed</code> only in E3.
     </p>
