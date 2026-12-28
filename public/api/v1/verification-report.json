@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "platform_version": "2.0.0",
-  "generated_utc": "2026-12-28T11:07:53Z",
+  "generated_utc": "2026-12-28T13:48:55Z",
   "generator": "scripts/gen-verification-report.mjs",
   "method_page": "https://actaprobata.org/methodology/",
   "checks": {
@@ -21,7 +21,26 @@
     "core_parity": {
       "core_version": "2.0.0",
       "licence": "CC BY 4.0",
-      "mineral_salts": 62,
+      "mineral_salts": 68,
+      "counts": {
+        "mineral_salts": 68,
+        "efsa_ul_nutrients": 31,
+        "efsa_ul_established": 14,
+        "annex_iii_part_a": 6,
+        "annex_iii_part_b": 3,
+        "annex_iii_part_c": 5,
+        "annex_iii_amendments": [
+          "32026R2677"
+        ],
+        "novel_food_entries": 37,
+        "novel_food_status": {
+          "authorized_novel_food": 23,
+          "unauthorized_novel_food": 4,
+          "not_on_union_list_check_catalogue": 10
+        },
+        "rejected_health_claims": 2067,
+        "mcp_tools": 8
+      },
       "files": [
         {
           "file": "atomic_weights_v2.json",
@@ -37,8 +56,8 @@
         },
         {
           "file": "eu_annex_iii_and_novel_food_v2.json",
-          "sha256": "39c4cf9eebd082f8b14d5b8ad9fb51ce5bac4e0ef7945684dca6c3f74a6ada0c",
-          "python_sha256": "39c4cf9eebd082f8b14d5b8ad9fb51ce5bac4e0ef7945684dca6c3f74a6ada0c",
+          "sha256": "6afdf6bd3352408086c4a7071016d5862a32524832facac63410dfee5db511f0",
+          "python_sha256": "6afdf6bd3352408086c4a7071016d5862a32524832facac63410dfee5db511f0",
           "equal": true
         },
         {
@@ -55,8 +74,8 @@
         },
         {
           "file": "mineral_salts_v2.json",
-          "sha256": "5a886e77a38b63526b981474cb6373f2d72b13d8b604da3f2fd1a34b6c33ea22",
-          "python_sha256": "5a886e77a38b63526b981474cb6373f2d72b13d8b604da3f2fd1a34b6c33ea22",
+          "sha256": "3ed77c60fe6e73384920487e72c0adfc07918d5a0b058271dd453f0b076c1836",
+          "python_sha256": "3ed77c60fe6e73384920487e72c0adfc07918d5a0b058271dd453f0b076c1836",
           "equal": true
         },
         {
@@ -67,8 +86,8 @@
         },
         {
           "file": "sha256sums.json",
-          "sha256": "cd86d0e1e527f6910e576bf6d98d2ee85907d32543b436379542ebc362e10724",
-          "python_sha256": "cd86d0e1e527f6910e576bf6d98d2ee85907d32543b436379542ebc362e10724",
+          "sha256": "d3661949c75d70f1c20d16b7e177449ced7877777e05890013353cee6f6ead37",
+          "python_sha256": "d3661949c75d70f1c20d16b7e177449ced7877777e05890013353cee6f6ead37",
           "equal": true
         }
       ],
@@ -82,7 +101,7 @@
       {
         "name": "actaprobata-site",
         "command": "npm test",
-        "suites": "machine, coherence, api, taxonomy, v1.5.0, core parity"
+        "suites": "machine, coherence, api, taxonomy, v1.5.0, core parity, engine parity Python to JavaScript"
       },
       {
         "name": "acta-probata-mcp",

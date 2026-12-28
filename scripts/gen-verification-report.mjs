@@ -19,6 +19,22 @@ const parity = coreFiles.map((name) => ({
   equal: existsSync(join(PY_CORE, name)) ? sha(join(CORE, name)) === sha(join(PY_CORE, name)) : null,
 }));
 const salts = JSON.parse(readFileSync(join(CORE, 'mineral_salts_v2.json'), 'utf8'));
+const limits = JSON.parse(readFileSync(join(CORE, 'efsa_ul_and_national_limits_v2.json'), 'utf8'));
+const annex = JSON.parse(readFileSync(join(CORE, 'eu_annex_iii_and_novel_food_v2.json'), 'utf8'));
+const claims = JSON.parse(readFileSync(join(CORE, 'eu_rejected_health_claims_v2.json'), 'utf8'));
+const counts = {
+  mineral_salts: salts.salts.length,
+  efsa_ul_nutrients: limits.nutrients.length,
+  efsa_ul_established: limits.nutrients.filter((n) => n.efsa_status === 'ul_established').length,
+  annex_iii_part_a: annex.annex_iii_consolidated.part_a.length,
+  annex_iii_part_b: annex.annex_iii_consolidated.part_b.length,
+  annex_iii_part_c: annex.annex_iii_consolidated.part_c.length,
+  annex_iii_amendments: (annex.annex_iii_consolidated.post_consolidation_amendments || []).map((a) => a.celex),
+  novel_food_entries: annex.novel_food_entries_v2.length,
+  novel_food_status: annex.novel_food_entries_v2.reduce((acc, n) => { acc[n.status] = (acc[n.status] || 0) + 1; return acc; }, {}),
+  rejected_health_claims: claims.total_entries,
+  mcp_tools: 8,
+};
 
 const report = {
   schema_version: '1.0.0',
@@ -44,12 +60,13 @@ const report = {
       core_version: salts.core_version,
       licence: salts.licence,
       mineral_salts: salts.salts.length,
+      counts,
       files: parity,
       all_equal: parity.every((row) => row.equal === true),
     },
     lexical_audit: { command: 'npm run audit:lexical', expected_findings: 0 },
     test_suites: [
-      { name: 'actaprobata-site', command: 'npm test', suites: 'machine, coherence, api, taxonomy, v1.5.0, core parity' },
+      { name: 'actaprobata-site', command: 'npm test', suites: 'machine, coherence, api, taxonomy, v1.5.0, core parity, engine parity Python to JavaScript' },
       { name: 'acta-probata-mcp', command: 'pytest', suites: 'tools, protocol, distribution, constants parity, core tables' },
       { name: 'nutra-forensics-bench', command: 'pytest', suites: 'datasets, metrics, heldout, v1.2.0 package, ledger' },
     ],
