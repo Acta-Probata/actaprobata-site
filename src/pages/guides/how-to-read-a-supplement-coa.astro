@@ -1,0 +1,195 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE, PLATFORM_VERSION, OPENCOA_SCHEMA_VERSION } from '../../data/api-source.mjs';
+
+const path = '/guides/how-to-read-a-supplement-coa/';
+const title = 'How to Read and Verify a Supplement COA | Acta Probata';
+const description = 'How to read a supplement certificate of analysis: ISO/IEC 17025 scope, LOQ traps, By Input shortcuts, multi-active coverage and CAS RN checks.';
+const TODAY = '2026-12-28';
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Guides', href: '/guides/' },
+  { name: 'Reading a supplement COA', href: path },
+];
+
+const checks = [
+  { n: '1', check: 'Identity and scope', rule: 'AP-M04', fail: 'raw-material certificate, other lot, missing product name', state: 'E1' },
+  { n: '2', check: 'Accredited method', rule: 'AP-M04 / AP-M15', fail: 'no ISO/IEC 17025 scope, no method name, UV-Vis on a structurally similar molecule', state: 'E1 or E2' },
+  { n: '3', check: 'Limit of quantification', rule: 'AP-M05', fail: 'censored result at an LOQ above the legal maximum', state: 'E1' },
+  { n: '4', check: 'By Input wording', rule: 'AP-M04 / AP-M11', fail: 'result calculated from the formula, no measurement line', state: 'E1 or E2' },
+  { n: '5', check: 'Multi-active coverage', rule: 'AP-M04', fail: 'a declared active is absent from the certificate', state: 'E2' },
+  { n: '6', check: 'Potency against the claim', rule: 'AP-M04', fail: 'measured below 80 percent of the claim, or claim drifting over 20 percent from the label', state: 'E0' },
+  { n: '7', check: 'CAS RN integrity', rule: 'AP-M04', fail: 'bad checksum, duplicate CAS across distinct analytes, CAS of another family', state: 'E0' },
+  { n: '8', check: 'Contaminant lines', rule: 'AP-M05', fail: 'no heavy-metal result, or a result above the limit in force at the reference date', state: 'E2 or E0' },
+];
+
+const articleNode = {
+  '@type': 'TechArticle',
+  '@id': `${SITE}${path}#article`,
+  headline: 'How to Read and Verify a Supplement COA',
+  description: 'How to read a supplement certificate of analysis: ISO/IEC 17025 scope, LOQ traps, By Input shortcuts, multi-active coverage and CAS RN checks.',
+  inLanguage: 'en',
+  datePublished: TODAY,
+  dateModified: TODAY,
+  author: { '@id': `${SITE}/#organization` },
+  publisher: { '@id': `${SITE}/#organization` },
+  isPartOf: { '@id': `${SITE}/#website` },
+  mainEntityOfPage: `${SITE}${path}`,
+  about: ['certificate of analysis', 'ISO/IEC 17025', 'limit of quantification', 'dietary supplement verification'],
+  citation: [`${SITE}/standards/opencoa/`, `${SITE}/standards/evidence-gate/`, `${SITE}/tables/coa-thresholds/`],
+};
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={[articleNode]}>
+  <p class="kicker">Forensic guide · certificate of analysis · <time datetime="2026-12-28">Verified 2026-12-28</time></p>
+  <h1>How to Read and Verify a Supplement COA</h1>
+  <p class="lede">
+    A certificate of analysis is a laboratory statement about one lot of one product. It proves nothing until four
+    questions are answered: who tested it, on which sample, with which method, and at which limit of quantification.
+    This guide walks the same eight checks the deterministic engine runs, with the wording and the numbers that decide
+    each step.
+  </p>
+
+  <section>
+    <h2>01 · What a certificate of analysis is, and what it is not</h2>
+    <p>
+      Under ISO/IEC 17025 a laboratory issues a result for the sample it received and for the test method inside its
+      accredited scope. A finished-product certificate names the finished lot: product name, batch number, analysis date,
+      laboratory name and accreditation reference. A raw-material certificate names a supplier lot (for example
+      <em>Coenzyme Q10 raw material, lot RM-304</em>) and says nothing about the finished capsules the customer receives.
+      The audit classifies the two differently and treats a raw-material certificate as insufficient evidence for the
+      finished product.
+    </p>
+    <p>
+      A certificate is also not a safety certificate. It records what was measured. It never certifies clinical efficacy,
+      biological safety or batch-to-batch stability, and it never replaces a periodic stability study.
+    </p>
+  </section>
+
+  <section>
+    <h2>02 · The eight checks, in the order an auditor runs them</h2>
+    <table>
+      <caption>Eight certificate checks, their AP-M rule, the failure they detect and the resulting epistemic state</caption>
+      <thead>
+        <tr><th scope="col">Step</th><th scope="col">Check</th><th scope="col">Rule</th><th scope="col">What fails</th><th scope="col">State</th></tr>
+      </thead>
+      <tbody>
+        {checks.map((row) => (
+          <tr>
+            <td>{row.n}</td>
+            <th scope="row">{row.check}</th>
+            <td>{row.rule}</td>
+            <td>{row.fail}</td>
+            <td>{row.state}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <h3>Identity and scope</h3>
+    <p>
+      The lot on the certificate must be the lot on the bottle. The analysis date must exist and must not be in the
+      future. The laboratory must declare its ISO/IEC 17025 scope or its ILAC-MRA mark, and the method must be named:
+      HPLC-UV, LC-MS/MS, ICP-MS, GC-MS. A result printed without a method cannot be audited.
+    </p>
+    <h3>The limit of quantification trap</h3>
+    <p>
+      A censored line such as <strong>Lead: &lt; 5 mg/kg</strong> does not mean the product is compliant. It means the
+      laboratory cannot see below 5 mg/kg. The European maximum level for lead is 3.0 mg/kg. When the limit of
+      quantification sits above the legal maximum, the worst possible daily intake is the LOQ multiplied by the daily
+      serving mass: 5 mg/kg times 1 g per day gives 5 microgrammes per day, which is already at the USP &lt;2232&gt;
+      permitted daily exposure. The certificate is then unscoreable for that analyte and the state is E1, not E3.
+    </p>
+    <h3>By Input and theoretical results</h3>
+    <p>
+      Some certificates carry a line reading <em>By Input</em>, <em>formulated</em>, or <em>theoretical</em>. That line
+      is an arithmetic statement derived from the recipe, not a measurement of the finished lot. It is accepted only where
+      a documented analytical route is impossible (certain botanical matrices or small molecules), and it never upgrades
+      a certificate to verified.
+    </p>
+    <h3>Multi-active coverage</h3>
+    <p>
+      A label declaring two actives and a certificate assaying only one of them leaves the second active unproven. This is
+      the most frequent shortcut in commercial documents: the cheapest ingredient is assayed and the expensive one is not.
+      The engine names the missing requirement, <code>complete_declared_actives_potency_assay</code>, and the state becomes
+      E2. Only a certificate that covers every quantified active can reach E3.
+    </p>
+  </section>
+
+  <section>
+    <h2>03 · A worked example: one certificate, two actives, one missing assay</h2>
+    <p>
+      Label: <em>Serving size 1 capsule, Magnesium 200 mg, Vitamin B6 5 mg</em>. Certificate, finished lot FIN-777,
+      ISO/IEC 17025 ILAC-MRA, analysis date 2026-12-01: HPLC Vitamin B6 99.1 percent, lead 0.02 mg/kg, cadmium
+      0.01 mg/kg, mercury 0.002 mg/kg, microbiology absent. Magnesium is not assayed.
+    </p>
+    <p>
+      The certificate is clean, the contaminant lines are compliant, the potency figure for vitamin B6 is coherent. And
+      yet the file stays at E2, because the declared magnesium has no analytical line. Filling the gap with a certificate
+      that assays magnesium at 198 mg per serving (99 percent of the 200 mg claim) moves the same file to E3.
+    </p>
+  </section>
+
+  <section>
+    <h2>04 · The quantitative link between label and certificate</h2>
+    <p>
+      The potency check compares three numbers: the dose printed on the label, the claim repeated on the certificate, and
+      the measured value. The engine applies two deterministic thresholds. A measured value below 80 percent of the
+      certificate claim is a proven potency shortfall. A gap above 20 percent between the certificate claim and the label
+      dose is a claim mismatch. Both raise E0 under AP-M04. The boundaries are inclusive on the compliant side: 80.0
+      percent passes, 79.9 percent fails; a 20.0 percent gap passes, 20.1 percent fails.
+    </p>
+    <p>
+      Example: label <em>Coenzyme Q10 100 mg</em>, certificate claim 100 mg, measured 79.9 mg. The ratio is 79.9 percent,
+      below 80, so the certificate proves the product is under its own claim. Measured 80.0 mg passes. Same arithmetic on
+      a label of 100 mg with a certificate claim of 80 mg: the gap is exactly 20.0 percent and passes.
+    </p>
+  </section>
+
+  <section>
+    <h2>05 · CAS RN integrity: checksum and duplicates</h2>
+    <p>
+      A CAS Registry Number has the form two to seven digits, a hyphen, two digits, a hyphen and one check digit. The
+      check digit is the position-weighted sum of the other digits modulo 10, counted from the right. A number that fails
+      the checksum is a typing error or a fabricated identifier and raises E0. Two distinct analytes sharing one CAS
+      number also raise E0: a document that prints the Coenzyme Q10 identifier 303-98-0 next to <em>Magnesium</em> or
+      <em>Selenium</em> describes neither substance. Finally, a known CAS number whose family contradicts the analyte name
+      raises the same anomaly. A valid CAS that is simply unknown to the table never produces a false positive.
+    </p>
+  </section>
+
+  <section>
+    <h2>06 · OpenCOA v{OPENCOA_SCHEMA_VERSION}: the same certificate as a JSON document</h2>
+    <p>
+      OpenCOA v1.0 turns a certificate into a structured JSON object under a CC BY 4.0 schema with the concept DOI
+      10.5281/zenodo.25690121: document identity, scope, product and batch, laboratory and accreditation, then one assay
+      record per analyte with claim, measured value, unit, method, LOQ, censored flag and status. The deterministic
+      validator executes ten rules: syntax, required fields, scope, assay, LOQ, censored results, exposure arithmetic,
+      accreditation, SHA-256 integrity and CAS RN controls. A valid OpenCOA document is a complete structured
+      ISO/IEC 17025 certificate and counts as documentary evidence on its own; a text certificate does the same. Run the
+      validator on <a href="/standards/opencoa/#validator">/standards/opencoa/</a>.
+    </p>
+  </section>
+
+  <section>
+    <h2>07 · Scope and limits</h2>
+    <p>
+      A documentary audit verifies what the paper says, not what the capsule contains. It cannot authenticate the
+      laboratory signature, detect a fabricated print, or replace an independent re-analysis. It evaluates one product
+      for a healthy adult and does not cover cumulative intake from diet and other products, paediatric or pregnancy
+      thresholds, or clinical outcomes. A passing state means the documents are consistent; it does not mean the product
+      is effective or safe.
+    </p>
+  </section>
+
+  <section>
+    <h2>08 · Tools and specifications</h2>
+    <p>
+      Inspect your own PDF on <a href="/coa-check/">/coa-check/</a> and audit a label on <a href="/scan/">/scan/</a>.
+      The normative protocol is the <a href="/standards/evidence-gate/">Evidence Gate</a>, the schema is
+      <a href="/standards/opencoa/">OpenCOA v{OPENCOA_SCHEMA_VERSION}</a>, the thresholds are in
+      <a href="/tables/coa-thresholds/">/tables/coa-thresholds/</a> and the rules are AP-M04 (certificate classes and
+      cross-check) and AP-M05 (exposure). The MCP server v{PLATFORM_VERSION} runs the same checks offline through the
+      <code>evaluate_evidence_readiness</code> tool.
+    </p>
+  </section>
+</BaseLayout>

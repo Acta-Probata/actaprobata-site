@@ -1,0 +1,171 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE, PLATFORM_VERSION } from '../../data/api-source.mjs';
+
+const path = '/guides/heavy-metals-eu-2023-915-vs-usp-2232-prop-65/';
+const title = 'Heavy Metals: EU 2023/915, USP 2232 and Prop 65 | Acta Probata';
+const description = 'EU 2023/915, USP 2232 and California Prop 65 are three separate frameworks: exact thresholds, exposure formula and worst-case reading.';
+const TODAY = '2026-12-28';
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Guides', href: '/guides/' },
+  { name: 'Heavy metals thresholds', href: path },
+];
+
+const articleNode = {
+  '@type': 'TechArticle',
+  '@id': `${SITE}${path}#article`,
+  headline: 'Heavy Metals in Supplements: EU 2023/915, USP 2232 and Prop 65',
+  description: 'EU 2023/915, USP 2232 and California Prop 65 are three separate frameworks: exact thresholds, exposure formula and worst-case reading.',
+  inLanguage: 'en',
+  datePublished: TODAY,
+  dateModified: TODAY,
+  author: { '@id': `${SITE}/#organization` },
+  publisher: { '@id': `${SITE}/#organization` },
+  isPartOf: { '@id': `${SITE}/#website` },
+  mainEntityOfPage: `${SITE}${path}`,
+  about: ['(EU) 2023/915', 'USP <2232>', 'California Proposition 65', 'heavy metals in dietary supplements'],
+  citation: ['https://eur-lex.europa.eu/eli/reg/2023/915/oj', `${SITE}/tables/coa-thresholds/`, `${SITE}/standards/evidence-gate/`],
+};
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={[articleNode]}>
+  <p class="kicker">Forensic guide · contaminants · <time datetime="2026-12-28">Verified 2026-12-28</time></p>
+  <h1>Heavy Metals in Supplements: EU 2023/915, USP &lt;2232&gt; and Prop 65</h1>
+  <p class="lede">
+    Three documents set heavy-metal numbers for a supplement: European Regulation (EU) 2023/915, the United States
+    Pharmacopeia general chapter &lt;2232&gt;, and California Proposition 65. They are expressed in different units, they
+    answer different questions and they carry different consequences. Mixing them produces false alarms and missed
+    violations. This guide keeps them apart and gives the arithmetic that links a certificate line to a daily exposure.
+  </p>
+
+  <section>
+    <h2>01 · Three frameworks, three authorities, never interchangeable</h2>
+    <table>
+      <caption>Heavy metal thresholds by framework, unit and authority tier</caption>
+      <thead>
+        <tr><th scope="col">Metal</th><th scope="col">(EU) 2023/915 maximum level (mg/kg)</th><th scope="col">USP &lt;2232&gt; permitted daily exposure (µg/day)</th><th scope="col">California Prop 65 MADL (µg/day)</th><th scope="col">Tier of the EU value</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Lead</th><td>3.0</td><td>5</td><td>0.5</td><td>binding_eu_law</td></tr>
+        <tr><th scope="row">Cadmium</th><td>1.0; 3.0 for seaweed and bivalve molluscs</td><td>5</td><td>4.1</td><td>binding_eu_law</td></tr>
+        <tr><th scope="row">Mercury</th><td>0.10</td><td>15</td><td>0.3</td><td>binding_eu_law</td></tr>
+        <tr><th scope="row">Arsenic</th><td>no general maximum level for supplements</td><td>15, inorganic arsenic</td><td>10, inorganic arsenic</td><td>binding_eu_law (speciation required)</td></tr>
+      </tbody>
+    </table>
+    <p>
+      The EU value is a concentration in the product, checked directly against the certificate. The USP value is a
+      permitted daily exposure in microgrammes per day, so it can only be computed once the serving mass is known. The
+      Proposition 65 value is a warning threshold under California law: exceeding it obliges a warning, it does not make
+      the product illegal in the European Union or under the pharmacopoeia. The engine keeps the three tiers in separate
+      fields (<code>binding_eu_law</code>, <code>pharmacopoeial_technical</code>, <code>state_or_private_threshold</code>)
+      and never merges them into one verdict.
+    </p>
+  </section>
+
+  <section>
+    <h2>02 · The exposure formula, with worked numbers</h2>
+    <p>
+      Daily exposure in microgrammes per day equals the concentration in milligrammes per kilogramme multiplied by the
+      daily serving mass in grammes: <strong>E = c × m</strong>. One milligramme per kilogramme is one nanogramme per
+      microgramme of product, so 1.0 mg/kg taken as 2 g per day delivers 2.0 µg/day.
+    </p>
+    <table>
+      <caption>Worked boundary cases: concentration, serving mass, exposure and resulting state</caption>
+      <thead>
+        <tr><th scope="col">Certificate line</th><th scope="col">Daily serving</th><th scope="col">Exposure</th><th scope="col">Verdict</th><th scope="col">Tier</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Lead 3.00 mg/kg</th><td>1 g</td><td>3.00 µg/day</td><td>EU maximum respected, no anomaly</td><td>none</td></tr>
+        <tr><th scope="row">Lead 3.01 mg/kg</th><td>1 g</td><td>3.01 µg/day</td><td>E0, EU maximum exceeded</td><td>binding_eu_law</td></tr>
+        <tr><th scope="row">Lead 2.5 mg/kg</th><td>2 g</td><td>5.00 µg/day</td><td>USP PDE exactly met, no anomaly</td><td>none</td></tr>
+        <tr><th scope="row">Lead 2.505 mg/kg</th><td>2 g</td><td>5.01 µg/day</td><td>E0, USP PDE exceeded, EU still respected</td><td>pharmacopoeial_technical</td></tr>
+        <tr><th scope="row">Cadmium 3.00 mg/kg, spirulina</th><td>1 g</td><td>3.00 µg/day</td><td>seaweed value 3.0 respected, no anomaly</td><td>none</td></tr>
+        <tr><th scope="row">Cadmium 3.01 mg/kg, spirulina</th><td>1 g</td><td>3.01 µg/day</td><td>E0, seaweed maximum exceeded</td><td>binding_eu_law</td></tr>
+      </tbody>
+    </table>
+    <p>
+      Three boundary conventions decide these rows, and every one of them is tested. A concentration equal to the legal
+      maximum passes; one hundredth above fails. A daily exposure equal to the permitted daily exposure passes; the
+      smallest excess fails. A seaweed or bivalve mollusc product is assessed against the 3.0 mg/kg cadmium value, not
+      the 1.0 mg/kg default, and the certificate basis is recorded in the advisory notes.
+    </p>
+  </section>
+
+  <section>
+    <h2>03 · Total arsenic and inorganic arsenic are not the same analyte</h2>
+    <p>
+      European Regulation (EU) 2023/915 sets maximum levels for arsenic only in defined food categories such as rice and
+      rice products; it does not set a general maximum level for food supplements. The pharmacopoeial chapter &lt;2232&gt;
+      limits inorganic arsenic at 15 µg/day, and Proposition 65 lists inorganic arsenic at 10 µg/day. Because an
+      inductively coupled plasma mass spectrometry total-arsenic result counts every species, compliance on inorganic
+      arsenic can only be asserted from a speciation method such as anion-exchange HPLC-ICP-MS.
+    </p>
+    <p>
+      The engine therefore records a total-arsenic line as a screening figure, names the need for speciation above the
+      permitted daily exposure, and does not convert a total-arsenic value into a proven inorganic arsenic violation.
+      This is the difference between an analytical limit that exists and a number that has no legal maximum to compare
+      against.
+    </p>
+  </section>
+
+  <section>
+    <h2>04 · California Prop 65 is a warning threshold, not a European violation</h2>
+    <p>
+      Take a certificate that respects both the EU maximum levels and the pharmacopoeial exposures: lead 2.0 mg/kg on a
+      product whose daily serving mass is 1 g. The EU maximum is 3.0 mg/kg and is respected. The daily exposure is
+      2.0 µg/day against a USP permitted daily exposure of 5 µg/day, so the chapter is respected as well. The lead value
+      is nevertheless four times the Proposition 65 maximum allowable dose level of 0.5 µg/day.
+    </p>
+    <p>
+      In that situation the audit stays at its documentary state E3 if everything else is verified, and adds two
+      non-blocking elements: the advisory note <code>ca_prop65_warning_threshold_exceeded</code> and the authority tier
+      <code>state_or_private_threshold</code>. No <code>binding_eu_law</code> tier is added and no E0 is raised, because
+      a state warning threshold is not a European maximum level. Treating Prop 65 as if it were European law is one of
+      the most common false alarms in automated supplement checkers.
+    </p>
+  </section>
+
+  <section>
+    <h2>05 · Reading multi-line certificates: worst-case wins</h2>
+    <p>
+      Certificates often repeat a metal: a first screening line, a confirmation line, a specification column, or a
+      replicate. The engine reads every occurrence and keeps the most severe one. The severity order is: proven violation
+      first, then unverifiable limit of quantification, then compliant; at equal severity the higher numeric
+      concentration is kept. A compliant line at the top of the page can therefore never mask a violation printed at the
+      bottom.
+    </p>
+    <table>
+      <caption>Two certificate layouts and the verdict the worst-case rule produces</caption>
+      <thead>
+        <tr><th scope="col">Certificate lines</th><th scope="col">Retained occurrence</th><th scope="col">State</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Lead: &lt; 0.05 mg/kg, then Lead: 5.0 mg/kg lower on the page</th><td>5.0 mg/kg</td><td>E0, AP-M05, binding_eu_law</td></tr>
+        <tr><th scope="row">Specification: Lead &lt; 3.0 mg/kg, then Lead: 0.12 mg/kg</th><td>0.12 mg/kg; the specification line is not a measured result and is ignored</td><td>E3 when the rest is verified</td></tr>
+        <tr><th scope="row">Cadmium 0.01 mg/kg and Cadmium 0.50 mg/kg</th><td>0.50 mg/kg</td><td>E0, AP-M05</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>06 · Scope and limits</h2>
+    <p>
+      Everything here is a documentary and arithmetic check on the certificate text. The engine cannot verify that the
+      laboratory exists, that the sample analysed was the lot sold, or that the printed value is genuine. It evaluates one
+      product for a healthy adult and does not aggregate dietary intake from food or other supplements. It does not give
+      legal advice and does not replace a competent authority.
+    </p>
+  </section>
+
+  <section>
+    <h2>07 · Tools and specifications</h2>
+    <p>
+      Run a certificate on <a href="/coa-check/">/coa-check/</a>, the thresholds are published in
+      <a href="/tables/coa-thresholds/">/tables/coa-thresholds/</a> and <a href="/tables/eu-vs-us-upper-limits/">/tables/eu-vs-us-upper-limits/</a>,
+      the protocol is the <a href="/standards/evidence-gate/">Evidence Gate</a> and the rules are AP-M05 (contaminants and
+      LOQ) and AP-M35 (authority hierarchy). The MCP server v{PLATFORM_VERSION} exposes the same computation through
+      <code>evaluate_evidence_readiness</code> and <code>check_heavy_metals_loq</code>.
+    </p>
+  </section>
+</BaseLayout>

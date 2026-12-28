@@ -149,6 +149,36 @@ const pages = [
     title: 'Public Correction Log (/corrections-log)',
     url: 'https://actaprobata.org/corrections-log/',
   },
+  {
+    file: 'about/index.html',
+    title: 'About Acta Probata — entity page',
+    url: 'https://actaprobata.org/about/',
+  },
+  {
+    file: 'guides/index.html',
+    title: 'Forensic Guides index',
+    url: 'https://actaprobata.org/guides/',
+  },
+  {
+    file: 'guides/how-to-read-a-supplement-coa/index.html',
+    title: 'Guide: how to read and verify a supplement COA',
+    url: 'https://actaprobata.org/guides/how-to-read-a-supplement-coa/',
+  },
+  {
+    file: 'guides/heavy-metals-eu-2023-915-vs-usp-2232-prop-65/index.html',
+    title: 'Guide: heavy metals (EU) 2023/915, USP 2232 and Prop 65',
+    url: 'https://actaprobata.org/guides/heavy-metals-eu-2023-915-vs-usp-2232-prop-65/',
+  },
+  {
+    file: 'guides/mineral-stoichiometry-and-capsule-fill-math/index.html',
+    title: 'Guide: mineral stoichiometry and capsule fill math',
+    url: 'https://actaprobata.org/guides/mineral-stoichiometry-and-capsule-fill-math/',
+  },
+  {
+    file: 'guides/eu-novel-food-efsa-ul-and-prohibited-claims/index.html',
+    title: 'Guide: EU novel food, EFSA upper limits and prohibited claims',
+    url: 'https://actaprobata.org/guides/eu-novel-food-efsa-ul-and-prohibited-claims/',
+  },
   ...PILLARS.map((pillar) => ({
     file: `pillars/${pillar.route.replace('/pillars/', '').replace(/\/$/, '')}/index.html`,
     title: `${pillar.id} · ${pillar.name}`,

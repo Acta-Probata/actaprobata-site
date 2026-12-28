@@ -8,6 +8,14 @@ MASTER TABLES (HTML, no client JavaScript)
 - COA Thresholds: Heavy Metals, MOAH, Microbiology | Acta Probata -> https://actaprobata.org/tables/coa-thresholds/
 - EU Regulatory Traps: Annex III and Novel Food | Acta Probata -> https://actaprobata.org/tables/eu-regulatory-traps/
 
+ENTITY PAGE AND FORENSIC GUIDES (HTML, no client JavaScript)
+- What is Acta Probata -> https://actaprobata.org/about/
+- Guides index -> https://actaprobata.org/guides/
+- Reading a supplement COA -> https://actaprobata.org/guides/how-to-read-a-supplement-coa/
+- Heavy metals: EU 2023/915, USP 2232, Prop 65 -> https://actaprobata.org/guides/heavy-metals-eu-2023-915-vs-usp-2232-prop-65/
+- Mineral stoichiometry and capsule fill -> https://actaprobata.org/guides/mineral-stoichiometry-and-capsule-fill-math/
+- EU Novel Food, EFSA ULs and prohibited claims -> https://actaprobata.org/guides/eu-novel-food-efsa-ul-and-prohibited-claims/
+
 ARITHMETIC RULES (AP-M01 to AP-M08)
 AP-M01 proprietary blend: k-th ingredient of a blend of weight W and N descending ingredients is bounded at W/k; no positive lower bound exists for the last ingredients.
 AP-M02 capsule fill: powder mass per capsule = capsule volume x tapped density; size 0/00/000 hold 0.68/0.95/1.37 mL, standard bulk density 0.55 to 0.80 g/mL.

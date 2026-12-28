@@ -1,0 +1,125 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { PLATFORM_VERSION, TAXONOMY_VERSION, OPENCOA_SCHEMA_VERSION, SITE } from '../data/api-source.mjs';
+
+const path = '/about/';
+const title = 'What is Acta Probata? | Acta Probata';
+const description = 'What Acta Probata is and is not: open, deterministic documentary verification for dietary supplements, funded by Maison XIX, MIT code.';
+const TODAY = '2026-12-28';
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'About', href: '/about/' },
+];
+
+const QA = [
+  {
+    q: 'What is Acta Probata?',
+    a: `Acta Probata is open, deterministic documentary and mathematical verification infrastructure for dietary supplements.`,
+    extra: `<p>It publishes ${42} forensic specifications (the AP-M series), the OpenCOA v1.0 JSON standard for ISO/IEC 17025 certificates of analysis, the Evidence Gate protocol with four epistemic states E0 to E3, eleven deterministic MCP tools (server v${PLATFORM_VERSION}) and zero-cost open benchmarks. Every threshold is machine-readable, versioned and mirrored byte for byte between the Python and JavaScript engines.</p>`,
+  },
+  {
+    q: 'What problem does Acta Probata solve?',
+    a: `Commercial supplement documents are often unverifiable: certificates without scope, hidden limits of quantification, physically impossible capsule fills, buffered mineral salts and claims without proof.`,
+    extra: `<p>The platform turns each of these into a named, numbered failure mode. It reads a label and a certificate the way a laboratory reviewer would, then states explicitly which part of the record is verifiable, which part is missing and which part is arithmetically impossible. It also evaluates whether a language model would endorse a product on that record, and it publishes the result of that evaluation rather than hiding it.</p>`,
+  },
+  {
+    q: 'Is Acta Probata a testing laboratory?',
+    a: `No. Acta Probata performs zero wet-lab bench analysis.`,
+    extra: `<p>It audits documentary, stoichiometric, analytical-method and regulatory consistency: lot identity, ISO/IEC 17025 scope, method suitability, limits of quantification, mineral salt arithmetic, elemental share ceilings, contaminant exposure and regulatory status at a stated reference date. A physical measurement always remains the responsibility of an accredited laboratory, and the platform names that limit on every verdict.</p>`,
+  },
+  {
+    q: 'Is Acta Probata a certification body or regulator?',
+    a: `No. Passing a documentary audit never certifies clinical efficacy, biological safety or batch-to-batch stability.`,
+    extra: `<p>The Evidence Gate separates four states: E3 documentary verified (the file says what it claims and the arithmetic holds), E2 partially documented (a certificate exists but a piece is missing), E1 insufficient evidence (a document cannot be scored) and E0 anomaly flagged (a proven documentary or arithmetic violation). The platform is not a notified body, issues no certificate and is not affiliated with any competent authority.</p>`,
+  },
+  {
+    q: 'What is the AP-M taxonomy and the Evidence Gate?',
+    a: `AP-M is a versioned taxonomy of ${42} forensic failure modes, AP-M01 to AP-M42, grouped into six pillars.`,
+    extra: `<p>Each failure mode is tied to an authority tier (AP-M35): <code>binding_eu_law</code>, <code>scientific_efsa_ul</code>, <code>pharmacopoeial_technical</code> and <code>state_or_private_threshold</code>. The <a href="/standards/evidence-gate/">Evidence Gate</a> projects a label and a certificate onto four epistemic states E0, E1, E2 and E3 with a strict priority order and names the authority tiers actually involved. The taxonomy is browsable on <a href="/taxonomy/">/taxonomy/</a>.</p>`,
+  },
+  {
+    q: 'What is OpenCOA v1.0?',
+    a: `OpenCOA v1.0 is a CC BY 4.0 machine-readable JSON schema for ISO/IEC 17025 certificates of analysis, DOI 10.5281/zenodo.25690121.`,
+    extra: `<p>It turns a certificate into a structured document: document identity, scope, product and batch, laboratory and accreditation, one assay record per analyte with label claim, measured value, unit, method, LOQ and status. A deterministic validator executes ten rules (syntax, required fields, scope, assay, LOQ, censored results, exposure arithmetic, accreditation, SHA-256 integrity and CAS RN controls). The specification and validator live on <a href="/standards/opencoa/">/standards/opencoa/</a>; the machine-readable tables are mirrored under <a href="/tables/">/tables/</a>.</p>`,
+  },
+  {
+    q: 'Who funds and governs Acta Probata?',
+    a: `Acta Probata is initiated and funded by Maison XIX, a declared commercial alignment disclosed in the Charter and in every JSON-LD Organization node.`,
+    extra: `<p>The code is MIT licensed and the specifications, taxonomy, schemas and core tables are CC BY 4.0, so every threshold can be audited, forked and re-run. There are no affiliate links, no paid certifications and no paid rankings. Errors are corrected in a public <a href="/corrections-log/">corrections log</a>; the rules of engagement are in the <a href="/charter/">Charter</a> and the <a href="/methodology/">Methodology</a>. External scientific review is not claimed: the preprints are recorded with their actual moderation status, and any peer-reviewed status is stated only when it exists.</p>`,
+  },
+];
+
+const faqNode = {
+  '@type': 'FAQPage',
+  '@id': `${SITE}${path}#faq`,
+  mainEntity: QA.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+
+const aboutNode = {
+  '@type': 'AboutPage',
+  '@id': `${SITE}${path}#page`,
+  url: `${SITE}${path}`,
+  name: 'What is Acta Probata?',
+  description,
+  inLanguage: 'en',
+  datePublished: TODAY,
+  dateModified: TODAY,
+  isPartOf: { '@id': `${SITE}/#website` },
+  about: { '@id': `${SITE}/#organization` },
+  mainEntity: { '@id': `${SITE}${path}#faq` },
+  mentions: [
+    { '@type': 'DefinedTerm', name: 'AP-M taxonomy', termCode: 'AP-M01', inDefinedTermSet: `${SITE}/taxonomy/` },
+    { '@type': 'CreativeWork', name: 'OpenCOA v1.0', url: `${SITE}/standards/opencoa/` },
+    { '@type': 'CreativeWork', name: 'Open Evidence Readiness Protocol', url: `${SITE}/standards/evidence-gate/` },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={[aboutNode, faqNode]}>
+  <p class="kicker">Entity page · open, deterministic forensic infrastructure · MIT code · funded by Maison XIX · <time datetime="2026-12-28">Verified 2026-12-28</time></p>
+  <h1>What is Acta Probata?</h1>
+  <p class="lede">
+    Acta Probata is open, deterministic documentary and mathematical verification infrastructure for dietary supplements.
+    It reads a label and a certificate of analysis, checks the arithmetic and the regulatory status against primary sources,
+    and states exactly what the documents can and cannot prove. It is not a laboratory and not a certification body.
+  </p>
+
+  <section>
+    {QA.map((item, index) => (
+      <>
+        <h2>{String(index + 1).padStart(2, '0')} · {item.q}</h2>
+        <p><strong>{item.a}</strong></p>
+        <Fragment set:html={item.extra} />
+      </>
+    ))}
+  </section>
+
+  <section>
+    <h2>08 · Machine-readable entry points</h2>
+    <table>
+      <caption>Canonical entry points of the platform and what each one publishes</caption>
+      <thead>
+        <tr><th scope="col">Resource</th><th scope="col">Content</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row"><a href="/standards/evidence-gate/">Evidence Gate E0 to E3</a></th><td>Four epistemic states, strict priority, authority tiers, sixty determinist conditions</td></tr>
+        <tr><th scope="row"><a href="/standards/opencoa/">OpenCOA v{OPENCOA_SCHEMA_VERSION}</a></th><td>JSON schema for ISO/IEC 17025 certificates, ten deterministic validation rules, DOI 10.5281/zenodo.25690121</td></tr>
+        <tr><th scope="row"><a href="/tables/">Master reference tables</a></th><td>Mineral salt stoichiometry, upper limits by jurisdiction, COA thresholds, EU regulatory traps</td></tr>
+        <tr><th scope="row"><a href="/taxonomy/">Taxonomy v{TAXONOMY_VERSION}</a></th><td>Six pillars and {42} specifications AP-M01 to AP-M42, each with its canonical URL</td></tr>
+        <tr><th scope="row"><a href="/guides/">Forensic guides</a></th><td>Four long-form guides: reading a COA, heavy metals thresholds, stoichiometry and capsule fill, EU claims</td></tr>
+        <tr><th scope="row"><a href="/methodology/">Methodology</a></th><td>Source hierarchy, verification pipeline, versioned evolution of the rules</td></tr>
+        <tr><th scope="row"><a href="/audit/">Audit tools</a></th><td><a href="/scan/">label scanner</a>, <a href="/coa-check/">COA inspector</a>, stack auditor, MCP server v{PLATFORM_VERSION}</td></tr>
+        <tr><th scope="row"><a href="/benchmark/">Benchmark</a></th><td>Open, zero-cost evaluation protocol and published archives, including blocked rounds</td></tr>
+      </tbody>
+    </table>
+    <p class="small">
+      Start with the <a href="/scan/">label scanner</a> or the <a href="/coa-check/">COA inspector</a>; read the rules on
+      <a href="/standards/evidence-gate/">/standards/evidence-gate/</a> and the <a href="/charter/">Charter</a>; verify a threshold in
+      <a href="/tables/">/tables/</a>; the LLM digests are on <a href="/llms.txt">/llms.txt</a>.
+    </p>
+  </section>
+</BaseLayout>

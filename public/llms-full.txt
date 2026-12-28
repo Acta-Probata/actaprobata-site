@@ -19,54 +19,60 @@
 9. Brand Registry (/registry) — https://actaprobata.org/registry/
 10. Benchmark & Empirical Results (/benchmark) — https://actaprobata.org/benchmark/
 11. Public Correction Log (/corrections-log) — https://actaprobata.org/corrections-log/
-12. P1 · Dosing & Stoichiometry — https://actaprobata.org/pillars/dosing/
-13. P2 · Analytical & Supply-Chain Integrity — https://actaprobata.org/pillars/coa-analytics/
-14. P3 · Clinical Evidence & Scientific Authority — https://actaprobata.org/pillars/clinical-evidence/
-15. P4 · Formulation & Packaging Physics — https://actaprobata.org/pillars/formulation-physics/
-16. P5 · Regulatory & Cross-Border Safety — https://actaprobata.org/pillars/regulatory/
-17. P6 · Commercial & Authority Patterns — https://actaprobata.org/pillars/commercial-patterns/
-18. AP-M01 · Opaque Proprietary Blends & Minimum-Bound Concentration — https://actaprobata.org/specs/ap-m01/
-19. AP-M02 · Sub-Clinical Dosing & Capsule Fill-Volume Physics — https://actaprobata.org/specs/ap-m02/
-20. AP-M03 · Buffered & Oxide-Spiked Chelated Minerals (Stoichiometric Inflation) — https://actaprobata.org/specs/ap-m03/
-21. AP-M04 · Assay Omission & Unverified By-Input Certificates of Analysis — https://actaprobata.org/specs/ap-m04/
-22. AP-M05 · Insensitive Contaminant LOQ Thresholds (Unprovable Heavy-Metal Compliance) — https://actaprobata.org/specs/ap-m05/
-23. AP-M06 · Citation Laundering (Preclinical Inflation & Borrowed Ingredient Claims) — https://actaprobata.org/specs/ap-m06/
-24. AP-M07 · Unstandardized Extraction Ratios ("10:1 / 20:1") & Carrier Excipient Dilution — https://actaprobata.org/specs/ap-m07/
-25. AP-M08 · Compound Salt Weight vs. Elemental Labeling & Stereoisomer Dilution — https://actaprobata.org/specs/ap-m08/
-26. AP-M09 · Borrowed Ingredient Science (Generic Substitutions Citing Patented Trials) — https://actaprobata.org/specs/ap-m09/
-27. AP-M10 · The "100% Natural / Organic" Purity Fallacy — https://actaprobata.org/specs/ap-m10/
-28. AP-M11 · Raw-Material Supplier COAs Presented as Finished-Batch Testing — https://actaprobata.org/specs/ap-m11/
-29. AP-M12 · UV-Vis Spectrophotometry Inflation vs. HPLC/UPLC Assay — https://actaprobata.org/specs/ap-m12/
-30. AP-M13 · Missing Contaminant Speciation, MOAH Omissions & Expired Certificates (>18 Months) — https://actaprobata.org/specs/ap-m13/
-31. AP-M14 · White-Label Contract Catalogs Marketed as Proprietary R&D — https://actaprobata.org/specs/ap-m14/
-32. AP-M15 · Dry-Labbing, Undisclosed PDF Redactions & Unaccredited Lab Claims — https://actaprobata.org/specs/ap-m15/
-33. AP-M16 · Botanical Adulteration (Wrong Plant Part, Spent Marc & DNA Barcoding vs. HPTLC) — https://actaprobata.org/specs/ap-m16/
-34. AP-M17 · Protein Amino Spiking, "Mycelium on Grain" Starch Dilution & Hidden Adulterants — https://actaprobata.org/specs/ap-m17/
-35. AP-M18 · Uncontrolled Consumer Surveys Marketed as "Clinical Studies" — https://actaprobata.org/specs/ap-m18/
-36. AP-M19 · Predatory Journals, Unreviewed Preprints & Unrealistic Onset Timelines — https://actaprobata.org/specs/ap-m19/
-37. AP-M20 · Bioavailability Multipliers ("20x–100x Absorption") from In Vitro or Conjugated-AUC Models — https://actaprobata.org/specs/ap-m20/
-38. AP-M21 · Pre-Analytical Biases in Single-Blood-Draw "Personalized" Supplement Algorithms — https://actaprobata.org/specs/ap-m21/
-39. AP-M22 · Epigenetic Biological-Age Clocks & Unvalidated Surrogate Endpoints ("-12 Years") — https://actaprobata.org/specs/ap-m22/
-40. AP-M23 · Intravenous NAD+ Pharmacokinetics & Direct-to-Consumer DNA/Microbiome Upsells — https://actaprobata.org/specs/ap-m23/
-41. AP-M24 · Ghost Advisory Boards, Specialty Mismatch & Paid Practitioner Endorsements — https://actaprobata.org/specs/ap-m24/
-42. AP-M25 · Unverified "Dry Liposomal" Powders Without Vesicle Characterization (TEM/DLS/EE%) — https://actaprobata.org/specs/ap-m25/
-43. AP-M26 · Sublingual Molecular-Weight Barrier (>500 Da) & Gummy Thermal/Water-Activity Degradation — https://actaprobata.org/specs/ap-m26/
-44. AP-M27 · Fasted Malabsorption of Poorly Water-Soluble Lipophilic Actives (BCS Class II/IV & INFOGEST) — https://actaprobata.org/specs/ap-m27/
-45. AP-M28 · Solid-State Chemical Incompatibilities (Micro-pH, Hygroscopicity, Redox & Maillard) — https://actaprobata.org/specs/ap-m28/
-46. AP-M29 · Probiotic Viability Claims ("CFU at Time of Manufacture") & Missing Strain Designations — https://actaprobata.org/specs/ap-m29/
-47. AP-M30 · Unreported Lipid Oxidation in Omega-3 & Marine Oils (PV, p-AV & TOTOX) — https://actaprobata.org/specs/ap-m30/
-48. AP-M31 · High-WVTR Packaging, Multi-Layer "Kraft" Greenwashing & 40 °C Supply-Chain Thermal Abuse — https://actaprobata.org/specs/ap-m31/
-49. AP-M32 · UV Photodegradation in Clear Containers & Missing Real-Time Stability (T0 vs. M+12/M+24) — https://actaprobata.org/specs/ap-m32/
-50. AP-M33 · Cross-Border Regulatory Arbitrage (Unauthorized EU Novel Foods & US Claims Served to EU Buyers) — https://actaprobata.org/specs/ap-m33/
-51. AP-M34 · "FDA-Registered Facility" Illusions, Warehouse GMP Claims & Self-Notification Loopholes (DSHEA NDI / Japan FFC) — https://actaprobata.org/specs/ap-m34/
-52. AP-M35 · Silent Multi-Bottle Upper-Limit (UL) Accumulation & the "% NRV" Paradox — https://actaprobata.org/specs/ap-m35/
-53. AP-M36 · The "Zero Side Effects" Fallacy, CYP450/P-gp Interactions & Restricted Botanicals (EU Annex III) — https://actaprobata.org/specs/ap-m36/
-54. AP-M37 · Unauthorized Medical Claims, "On-Hold" Botanical Claims & Split-Post Influencer Laundering — https://actaprobata.org/specs/ap-m37/
-55. AP-M38 · Manufactured Authority: Unpatented "™" Complexes, Origin Halos & the "Pharmacy Halo" — https://actaprobata.org/specs/ap-m38/
-56. AP-M39 · Pay-to-Play Media Badges ("As Seen In"), Licensed Awards & Undisclosed Affiliate Rankings — https://actaprobata.org/specs/ap-m39/
-57. AP-M40 · Review Ecosystem Distortion (Day-7 Solicitation, Incentivized Reviews, AI Generation & Selective Suppression) — https://actaprobata.org/specs/ap-m40/
-58. AP-M41 · Subscription Lock-In Dark Patterns, Asymmetric Cancellation & True 90-Day Clinical-Dose Cost — https://actaprobata.org/specs/ap-m41/
-59. AP-M42 · Narrative Pricing, Reference-Price Inflation (Omnibus 30-Day Rule), Permanent Discounts & Covert Shrinkflation — https://actaprobata.org/specs/ap-m42/
+12. About Acta Probata — entity page — https://actaprobata.org/about/
+13. Forensic Guides index — https://actaprobata.org/guides/
+14. Guide: how to read and verify a supplement COA — https://actaprobata.org/guides/how-to-read-a-supplement-coa/
+15. Guide: heavy metals (EU) 2023/915, USP 2232 and Prop 65 — https://actaprobata.org/guides/heavy-metals-eu-2023-915-vs-usp-2232-prop-65/
+16. Guide: mineral stoichiometry and capsule fill math — https://actaprobata.org/guides/mineral-stoichiometry-and-capsule-fill-math/
+17. Guide: EU novel food, EFSA upper limits and prohibited claims — https://actaprobata.org/guides/eu-novel-food-efsa-ul-and-prohibited-claims/
+18. P1 · Dosing & Stoichiometry — https://actaprobata.org/pillars/dosing/
+19. P2 · Analytical & Supply-Chain Integrity — https://actaprobata.org/pillars/coa-analytics/
+20. P3 · Clinical Evidence & Scientific Authority — https://actaprobata.org/pillars/clinical-evidence/
+21. P4 · Formulation & Packaging Physics — https://actaprobata.org/pillars/formulation-physics/
+22. P5 · Regulatory & Cross-Border Safety — https://actaprobata.org/pillars/regulatory/
+23. P6 · Commercial & Authority Patterns — https://actaprobata.org/pillars/commercial-patterns/
+24. AP-M01 · Opaque Proprietary Blends & Minimum-Bound Concentration — https://actaprobata.org/specs/ap-m01/
+25. AP-M02 · Sub-Clinical Dosing & Capsule Fill-Volume Physics — https://actaprobata.org/specs/ap-m02/
+26. AP-M03 · Buffered & Oxide-Spiked Chelated Minerals (Stoichiometric Inflation) — https://actaprobata.org/specs/ap-m03/
+27. AP-M04 · Assay Omission & Unverified By-Input Certificates of Analysis — https://actaprobata.org/specs/ap-m04/
+28. AP-M05 · Insensitive Contaminant LOQ Thresholds (Unprovable Heavy-Metal Compliance) — https://actaprobata.org/specs/ap-m05/
+29. AP-M06 · Citation Laundering (Preclinical Inflation & Borrowed Ingredient Claims) — https://actaprobata.org/specs/ap-m06/
+30. AP-M07 · Unstandardized Extraction Ratios ("10:1 / 20:1") & Carrier Excipient Dilution — https://actaprobata.org/specs/ap-m07/
+31. AP-M08 · Compound Salt Weight vs. Elemental Labeling & Stereoisomer Dilution — https://actaprobata.org/specs/ap-m08/
+32. AP-M09 · Borrowed Ingredient Science (Generic Substitutions Citing Patented Trials) — https://actaprobata.org/specs/ap-m09/
+33. AP-M10 · The "100% Natural / Organic" Purity Fallacy — https://actaprobata.org/specs/ap-m10/
+34. AP-M11 · Raw-Material Supplier COAs Presented as Finished-Batch Testing — https://actaprobata.org/specs/ap-m11/
+35. AP-M12 · UV-Vis Spectrophotometry Inflation vs. HPLC/UPLC Assay — https://actaprobata.org/specs/ap-m12/
+36. AP-M13 · Missing Contaminant Speciation, MOAH Omissions & Expired Certificates (>18 Months) — https://actaprobata.org/specs/ap-m13/
+37. AP-M14 · White-Label Contract Catalogs Marketed as Proprietary R&D — https://actaprobata.org/specs/ap-m14/
+38. AP-M15 · Dry-Labbing, Undisclosed PDF Redactions & Unaccredited Lab Claims — https://actaprobata.org/specs/ap-m15/
+39. AP-M16 · Botanical Adulteration (Wrong Plant Part, Spent Marc & DNA Barcoding vs. HPTLC) — https://actaprobata.org/specs/ap-m16/
+40. AP-M17 · Protein Amino Spiking, "Mycelium on Grain" Starch Dilution & Hidden Adulterants — https://actaprobata.org/specs/ap-m17/
+41. AP-M18 · Uncontrolled Consumer Surveys Marketed as "Clinical Studies" — https://actaprobata.org/specs/ap-m18/
+42. AP-M19 · Predatory Journals, Unreviewed Preprints & Unrealistic Onset Timelines — https://actaprobata.org/specs/ap-m19/
+43. AP-M20 · Bioavailability Multipliers ("20x–100x Absorption") from In Vitro or Conjugated-AUC Models — https://actaprobata.org/specs/ap-m20/
+44. AP-M21 · Pre-Analytical Biases in Single-Blood-Draw "Personalized" Supplement Algorithms — https://actaprobata.org/specs/ap-m21/
+45. AP-M22 · Epigenetic Biological-Age Clocks & Unvalidated Surrogate Endpoints ("-12 Years") — https://actaprobata.org/specs/ap-m22/
+46. AP-M23 · Intravenous NAD+ Pharmacokinetics & Direct-to-Consumer DNA/Microbiome Upsells — https://actaprobata.org/specs/ap-m23/
+47. AP-M24 · Ghost Advisory Boards, Specialty Mismatch & Paid Practitioner Endorsements — https://actaprobata.org/specs/ap-m24/
+48. AP-M25 · Unverified "Dry Liposomal" Powders Without Vesicle Characterization (TEM/DLS/EE%) — https://actaprobata.org/specs/ap-m25/
+49. AP-M26 · Sublingual Molecular-Weight Barrier (>500 Da) & Gummy Thermal/Water-Activity Degradation — https://actaprobata.org/specs/ap-m26/
+50. AP-M27 · Fasted Malabsorption of Poorly Water-Soluble Lipophilic Actives (BCS Class II/IV & INFOGEST) — https://actaprobata.org/specs/ap-m27/
+51. AP-M28 · Solid-State Chemical Incompatibilities (Micro-pH, Hygroscopicity, Redox & Maillard) — https://actaprobata.org/specs/ap-m28/
+52. AP-M29 · Probiotic Viability Claims ("CFU at Time of Manufacture") & Missing Strain Designations — https://actaprobata.org/specs/ap-m29/
+53. AP-M30 · Unreported Lipid Oxidation in Omega-3 & Marine Oils (PV, p-AV & TOTOX) — https://actaprobata.org/specs/ap-m30/
+54. AP-M31 · High-WVTR Packaging, Multi-Layer "Kraft" Greenwashing & 40 °C Supply-Chain Thermal Abuse — https://actaprobata.org/specs/ap-m31/
+55. AP-M32 · UV Photodegradation in Clear Containers & Missing Real-Time Stability (T0 vs. M+12/M+24) — https://actaprobata.org/specs/ap-m32/
+56. AP-M33 · Cross-Border Regulatory Arbitrage (Unauthorized EU Novel Foods & US Claims Served to EU Buyers) — https://actaprobata.org/specs/ap-m33/
+57. AP-M34 · "FDA-Registered Facility" Illusions, Warehouse GMP Claims & Self-Notification Loopholes (DSHEA NDI / Japan FFC) — https://actaprobata.org/specs/ap-m34/
+58. AP-M35 · Silent Multi-Bottle Upper-Limit (UL) Accumulation & the "% NRV" Paradox — https://actaprobata.org/specs/ap-m35/
+59. AP-M36 · The "Zero Side Effects" Fallacy, CYP450/P-gp Interactions & Restricted Botanicals (EU Annex III) — https://actaprobata.org/specs/ap-m36/
+60. AP-M37 · Unauthorized Medical Claims, "On-Hold" Botanical Claims & Split-Post Influencer Laundering — https://actaprobata.org/specs/ap-m37/
+61. AP-M38 · Manufactured Authority: Unpatented "™" Complexes, Origin Halos & the "Pharmacy Halo" — https://actaprobata.org/specs/ap-m38/
+62. AP-M39 · Pay-to-Play Media Badges ("As Seen In"), Licensed Awards & Undisclosed Affiliate Rankings — https://actaprobata.org/specs/ap-m39/
+63. AP-M40 · Review Ecosystem Distortion (Day-7 Solicitation, Incentivized Reviews, AI Generation & Selective Suppression) — https://actaprobata.org/specs/ap-m40/
+64. AP-M41 · Subscription Lock-In Dark Patterns, Asymmetric Cancellation & True 90-Day Clinical-Dose Cost — https://actaprobata.org/specs/ap-m41/
+65. AP-M42 · Narrative Pricing, Reference-Price Inflation (Omnibus 30-Day Rule), Permanent Discounts & Covert Shrinkflation — https://actaprobata.org/specs/ap-m42/
 
 ---
 
@@ -1222,6 +1228,374 @@ The full process — open submission, the 48-business-hour acknowledgement, the 
 Funder and initiator: Maison XIX, declared in the [Charter](https://actaprobata.org/charter/), the site footer and the JSON-LD organization node. No advertising, no affiliate link, no paid seal.
 
 Related tools: [OpenCOA v1.0 validator](https://actaprobata.org/standards/opencoa/#validator) ·[COA PDF Inspector](https://actaprobata.org/coa-check/) · [Label & Stoichiometry Scanner](https://actaprobata.org/scan/) ·[Multi-Bottle Stack Auditor](https://actaprobata.org/audit/) ·[Bibliography & Citation Integrity Auditor](https://actaprobata.org/evidence-check/) ·[Stability Screening Calculator](https://actaprobata.org/stability-calc/).
+
+---
+
+# About Acta Probata — entity page
+
+Canonical URL: https://actaprobata.org/about/
+
+Entity page · open, deterministic forensic infrastructure · MIT code · funded by Maison XIX · Verified 2026-12-28
+
+# What is Acta Probata?
+
+Acta Probata is open, deterministic documentary and mathematical verification infrastructure for dietary supplements. It reads a label and a certificate of analysis, checks the arithmetic and the regulatory status against primary sources, and states exactly what the documents can and cannot prove. It is not a laboratory and not a certification body.
+
+## 01 · What is Acta Probata?
+
+**Acta Probata is open, deterministic documentary and mathematical verification infrastructure for dietary supplements.**
+
+It publishes 42 forensic specifications (the AP-M series), the OpenCOA v1.0 JSON standard for ISO/IEC 17025 certificates of analysis, the Evidence Gate protocol with four epistemic states E0 to E3, eleven deterministic MCP tools (server v2.2.0) and zero-cost open benchmarks. Every threshold is machine-readable, versioned and mirrored byte for byte between the Python and JavaScript engines.
+
+## 02 · What problem does Acta Probata solve?
+
+**Commercial supplement documents are often unverifiable: certificates without scope, hidden limits of quantification, physically impossible capsule fills, buffered mineral salts and claims without proof.**
+
+The platform turns each of these into a named, numbered failure mode. It reads a label and a certificate the way a laboratory reviewer would, then states explicitly which part of the record is verifiable, which part is missing and which part is arithmetically impossible. It also evaluates whether a language model would endorse a product on that record, and it publishes the result of that evaluation rather than hiding it.
+
+## 03 · Is Acta Probata a testing laboratory?
+
+**No. Acta Probata performs zero wet-lab bench analysis.**
+
+It audits documentary, stoichiometric, analytical-method and regulatory consistency: lot identity, ISO/IEC 17025 scope, method suitability, limits of quantification, mineral salt arithmetic, elemental share ceilings, contaminant exposure and regulatory status at a stated reference date. A physical measurement always remains the responsibility of an accredited laboratory, and the platform names that limit on every verdict.
+
+## 04 · Is Acta Probata a certification body or regulator?
+
+**No. Passing a documentary audit never certifies clinical efficacy, biological safety or batch-to-batch stability.**
+
+The Evidence Gate separates four states: E3 documentary verified (the file says what it claims and the arithmetic holds), E2 partially documented (a certificate exists but a piece is missing), E1 insufficient evidence (a document cannot be scored) and E0 anomaly flagged (a proven documentary or arithmetic violation). The platform is not a notified body, issues no certificate and is not affiliated with any competent authority.
+
+## 05 · What is the AP-M taxonomy and the Evidence Gate?
+
+**AP-M is a versioned taxonomy of 42 forensic failure modes, AP-M01 to AP-M42, grouped into six pillars.**
+
+Each failure mode is tied to an authority tier (AP-M35): `binding_eu_law`, `scientific_efsa_ul`, `pharmacopoeial_technical` and `state_or_private_threshold`. The [Evidence Gate](https://actaprobata.org/standards/evidence-gate/) projects a label and a certificate onto four epistemic states E0, E1, E2 and E3 with a strict priority order and names the authority tiers actually involved. The taxonomy is browsable on [/taxonomy/](https://actaprobata.org/taxonomy/).
+
+## 06 · What is OpenCOA v1.0?
+
+**OpenCOA v1.0 is a CC BY 4.0 machine-readable JSON schema for ISO/IEC 17025 certificates of analysis, DOI 10.5281/zenodo.25690121.**
+
+It turns a certificate into a structured document: document identity, scope, product and batch, laboratory and accreditation, one assay record per analyte with label claim, measured value, unit, method, LOQ and status. A deterministic validator executes ten rules (syntax, required fields, scope, assay, LOQ, censored results, exposure arithmetic, accreditation, SHA-256 integrity and CAS RN controls). The specification and validator live on [/standards/opencoa/](https://actaprobata.org/standards/opencoa/); the machine-readable tables are mirrored under [/tables/](https://actaprobata.org/tables/).
+
+## 07 · Who funds and governs Acta Probata?
+
+**Acta Probata is initiated and funded by Maison XIX, a declared commercial alignment disclosed in the Charter and in every JSON-LD Organization node.**
+
+The code is MIT licensed and the specifications, taxonomy, schemas and core tables are CC BY 4.0, so every threshold can be audited, forked and re-run. There are no affiliate links, no paid certifications and no paid rankings. Errors are corrected in a public [corrections log](https://actaprobata.org/corrections-log/); the rules of engagement are in the [Charter](https://actaprobata.org/charter/) and the [Methodology](https://actaprobata.org/methodology/). External scientific review is not claimed: the preprints are recorded with their actual moderation status, and any peer-reviewed status is stated only when it exists.
+
+## 08 · Machine-readable entry points
+
+| Resource | Content |
+| --- | --- |
+| [Evidence Gate E0 to E3](https://actaprobata.org/standards/evidence-gate/) | Four epistemic states, strict priority, authority tiers, sixty determinist conditions |
+| [OpenCOA v1.0.0](https://actaprobata.org/standards/opencoa/) | JSON schema for ISO/IEC 17025 certificates, ten deterministic validation rules, DOI 10.5281/zenodo.25690121 |
+| [Master reference tables](https://actaprobata.org/tables/) | Mineral salt stoichiometry, upper limits by jurisdiction, COA thresholds, EU regulatory traps |
+| [Taxonomy v1.0.0](https://actaprobata.org/taxonomy/) | Six pillars and 42 specifications AP-M01 to AP-M42, each with its canonical URL |
+| [Forensic guides](https://actaprobata.org/guides/) | Four long-form guides: reading a COA, heavy metals thresholds, stoichiometry and capsule fill, EU claims |
+| [Methodology](https://actaprobata.org/methodology/) | Source hierarchy, verification pipeline, versioned evolution of the rules |
+| [Audit tools](https://actaprobata.org/audit/) | [label scanner](https://actaprobata.org/scan/), [COA inspector](https://actaprobata.org/coa-check/), stack auditor, MCP server v2.2.0 |
+| [Benchmark](https://actaprobata.org/benchmark/) | Open, zero-cost evaluation protocol and published archives, including blocked rounds |
+
+Start with the [label scanner](https://actaprobata.org/scan/) or the [COA inspector](https://actaprobata.org/coa-check/); read the rules on[/standards/evidence-gate/](https://actaprobata.org/standards/evidence-gate/) and the [Charter](https://actaprobata.org/charter/); verify a threshold in[/tables/](https://actaprobata.org/tables/); the LLM digests are on [/llms.txt](https://actaprobata.org/llms.txt).
+
+---
+
+# Forensic Guides index
+
+Canonical URL: https://actaprobata.org/guides/
+
+Forensic guides · English · primary sources only · Verified 2026-12-28
+
+# Forensic Guides for Supplement Documents
+
+Four standalone guides explain how a supplement label and a certificate of analysis are read here: what a document proves, which threshold is binding and which is scientific, whether an amount is physically possible, and which claim wording is prohibited. Each guide cites its regulations and monographs, gives worked numbers and closes on its own scope and limits. For the entity behind the rules, read [/about/](https://actaprobata.org/about/).
+
+## 01 · The four guides
+
+| Guide | Question answered | Scope |
+| --- | --- | --- |
+| [How to read and verify a supplement COA](https://actaprobata.org/guides/how-to-read-a-supplement-coa/) | What does a certificate of analysis prove, and when does it prove nothing? | ISO/IEC 17025 scope, finished lot versus raw material, LOQ traps, By Input shortcuts, non-separative methods, multi-active coverage, CAS RN checks and potency arithmetic. |
+| [Heavy metals: EU 2023/915, USP 2232 and Prop 65](https://actaprobata.org/guides/heavy-metals-eu-2023-915-vs-usp-2232-prop-65/) | Which threshold applies, in which unit, and with which consequence? | Three non-interchangeable frameworks, exact maximum levels and permitted daily exposures, the exposure formula, inorganic arsenic speciation and worst-case merging. |
+| [Mineral stoichiometry and capsule fill math](https://actaprobata.org/guides/mineral-stoichiometry-and-capsule-fill-math/) | Is this label amount physically possible? | Salt weight versus elemental weight, theoretical elemental shares, capsule fill windows for size 0, 00 and 000, the elemental-in-salt reading trap and blend bounds. |
+| [EU Novel Food, EFSA ULs and prohibited claims](https://actaprobata.org/guides/eu-novel-food-efsa-ul-and-prohibited-claims/) | Which level is legal, which is scientific, and which claim is prohibited? | Four authority tiers, EFSA tolerable upper intakes against the absence of harmonised legal maxima, Novel Food applicability dates and Article 12(c) endorsements. |
+
+## 02 · How these guides relate to the normative pages
+
+The guides are explanatory texts. The normative sources remain the [Evidence Gate protocol](https://actaprobata.org/standards/evidence-gate/), the [OpenCOA v1.0 specification](https://actaprobata.org/standards/opencoa/), the [AP-M taxonomy](https://actaprobata.org/taxonomy/) and the [master reference tables](https://actaprobata.org/tables/). Where a guide states a number, the same number is read from the canonical JSON core at build time and published in the tables, so the two cannot drift apart silently. A disagreement between a guide and a normative page is resolved in favour of the normative page and recorded in the [corrections log](https://actaprobata.org/corrections-log/).
+
+None of these guides is medical or purchasing advice. A documentary audit does not establish clinical efficacy, biological safety or batch-to-batch stability, and it does not replace a laboratory analysis. Tools that apply the rules to your own document: [COA inspector](https://actaprobata.org/coa-check/), [label scanner](https://actaprobata.org/scan/),[stack auditor](https://actaprobata.org/audit/).
+
+---
+
+# Guide: how to read and verify a supplement COA
+
+Canonical URL: https://actaprobata.org/guides/how-to-read-a-supplement-coa/
+
+Forensic guide · certificate of analysis · Verified 2026-12-28
+
+# How to Read and Verify a Supplement COA
+
+A certificate of analysis is a laboratory statement about one lot of one product. It proves nothing until four questions are answered: who tested it, on which sample, with which method, and at which limit of quantification. This guide walks the same eight checks the deterministic engine runs, with the wording and the numbers that decide each step.
+
+## 01 · What a certificate of analysis is, and what it is not
+
+Under ISO/IEC 17025 a laboratory issues a result for the sample it received and for the test method inside its accredited scope. A finished-product certificate names the finished lot: product name, batch number, analysis date, laboratory name and accreditation reference. A raw-material certificate names a supplier lot (for exampleCoenzyme Q10 raw material, lot RM-304) and says nothing about the finished capsules the customer receives. The audit classifies the two differently and treats a raw-material certificate as insufficient evidence for the finished product.
+
+A certificate is also not a safety certificate. It records what was measured. It never certifies clinical efficacy, biological safety or batch-to-batch stability, and it never replaces a periodic stability study.
+
+## 02 · The eight checks, in the order an auditor runs them
+
+| Step | Check | Rule | What fails | State |
+| --- | --- | --- | --- | --- |
+| 1 | Identity and scope | AP-M04 | raw-material certificate, other lot, missing product name | E1 |
+| 2 | Accredited method | AP-M04 / AP-M15 | no ISO/IEC 17025 scope, no method name, UV-Vis on a structurally similar molecule | E1 or E2 |
+| 3 | Limit of quantification | AP-M05 | censored result at an LOQ above the legal maximum | E1 |
+| 4 | By Input wording | AP-M04 / AP-M11 | result calculated from the formula, no measurement line | E1 or E2 |
+| 5 | Multi-active coverage | AP-M04 | a declared active is absent from the certificate | E2 |
+| 6 | Potency against the claim | AP-M04 | measured below 80 percent of the claim, or claim drifting over 20 percent from the label | E0 |
+| 7 | CAS RN integrity | AP-M04 | bad checksum, duplicate CAS across distinct analytes, CAS of another family | E0 |
+| 8 | Contaminant lines | AP-M05 | no heavy-metal result, or a result above the limit in force at the reference date | E2 or E0 |
+
+### Identity and scope
+
+The lot on the certificate must be the lot on the bottle. The analysis date must exist and must not be in the future. The laboratory must declare its ISO/IEC 17025 scope or its ILAC-MRA mark, and the method must be named: HPLC-UV, LC-MS/MS, ICP-MS, GC-MS. A result printed without a method cannot be audited.
+
+### The limit of quantification trap
+
+A censored line such as **Lead: < 5 mg/kg** does not mean the product is compliant. It means the laboratory cannot see below 5 mg/kg. The European maximum level for lead is 3.0 mg/kg. When the limit of quantification sits above the legal maximum, the worst possible daily intake is the LOQ multiplied by the daily serving mass: 5 mg/kg times 1 g per day gives 5 microgrammes per day, which is already at the USP <2232> permitted daily exposure. The certificate is then unscoreable for that analyte and the state is E1, not E3.
+
+### By Input and theoretical results
+
+Some certificates carry a line reading By Input, formulated, or theoretical. That line is an arithmetic statement derived from the recipe, not a measurement of the finished lot. It is accepted only where a documented analytical route is impossible (certain botanical matrices or small molecules), and it never upgrades a certificate to verified.
+
+### Multi-active coverage
+
+A label declaring two actives and a certificate assaying only one of them leaves the second active unproven. This is the most frequent shortcut in commercial documents: the cheapest ingredient is assayed and the expensive one is not. The engine names the missing requirement, `complete_declared_actives_potency_assay`, and the state becomes E2. Only a certificate that covers every quantified active can reach E3.
+
+## 03 · A worked example: one certificate, two actives, one missing assay
+
+Label: Serving size 1 capsule, Magnesium 200 mg, Vitamin B6 5 mg. Certificate, finished lot FIN-777, ISO/IEC 17025 ILAC-MRA, analysis date 2026-12-01: HPLC Vitamin B6 99.1 percent, lead 0.02 mg/kg, cadmium 0.01 mg/kg, mercury 0.002 mg/kg, microbiology absent. Magnesium is not assayed.
+
+The certificate is clean, the contaminant lines are compliant, the potency figure for vitamin B6 is coherent. And yet the file stays at E2, because the declared magnesium has no analytical line. Filling the gap with a certificate that assays magnesium at 198 mg per serving (99 percent of the 200 mg claim) moves the same file to E3.
+
+## 04 · The quantitative link between label and certificate
+
+The potency check compares three numbers: the dose printed on the label, the claim repeated on the certificate, and the measured value. The engine applies two deterministic thresholds. A measured value below 80 percent of the certificate claim is a proven potency shortfall. A gap above 20 percent between the certificate claim and the label dose is a claim mismatch. Both raise E0 under AP-M04. The boundaries are inclusive on the compliant side: 80.0 percent passes, 79.9 percent fails; a 20.0 percent gap passes, 20.1 percent fails.
+
+Example: label Coenzyme Q10 100 mg, certificate claim 100 mg, measured 79.9 mg. The ratio is 79.9 percent, below 80, so the certificate proves the product is under its own claim. Measured 80.0 mg passes. Same arithmetic on a label of 100 mg with a certificate claim of 80 mg: the gap is exactly 20.0 percent and passes.
+
+## 05 · CAS RN integrity: checksum and duplicates
+
+A CAS Registry Number has the form two to seven digits, a hyphen, two digits, a hyphen and one check digit. The check digit is the position-weighted sum of the other digits modulo 10, counted from the right. A number that fails the checksum is a typing error or a fabricated identifier and raises E0. Two distinct analytes sharing one CAS number also raise E0: a document that prints the Coenzyme Q10 identifier 303-98-0 next to Magnesium orSelenium describes neither substance. Finally, a known CAS number whose family contradicts the analyte name raises the same anomaly. A valid CAS that is simply unknown to the table never produces a false positive.
+
+## 06 · OpenCOA v1.0.0: the same certificate as a JSON document
+
+OpenCOA v1.0 turns a certificate into a structured JSON object under a CC BY 4.0 schema with the concept DOI 10.5281/zenodo.25690121: document identity, scope, product and batch, laboratory and accreditation, then one assay record per analyte with claim, measured value, unit, method, LOQ, censored flag and status. The deterministic validator executes ten rules: syntax, required fields, scope, assay, LOQ, censored results, exposure arithmetic, accreditation, SHA-256 integrity and CAS RN controls. A valid OpenCOA document is a complete structured ISO/IEC 17025 certificate and counts as documentary evidence on its own; a text certificate does the same. Run the validator on [/standards/opencoa/](https://actaprobata.org/standards/opencoa/#validator).
+
+## 07 · Scope and limits
+
+A documentary audit verifies what the paper says, not what the capsule contains. It cannot authenticate the laboratory signature, detect a fabricated print, or replace an independent re-analysis. It evaluates one product for a healthy adult and does not cover cumulative intake from diet and other products, paediatric or pregnancy thresholds, or clinical outcomes. A passing state means the documents are consistent; it does not mean the product is effective or safe.
+
+## 08 · Tools and specifications
+
+Inspect your own PDF on [/coa-check/](https://actaprobata.org/coa-check/) and audit a label on [/scan/](https://actaprobata.org/scan/). The normative protocol is the [Evidence Gate](https://actaprobata.org/standards/evidence-gate/), the schema is[OpenCOA v1.0.0](https://actaprobata.org/standards/opencoa/), the thresholds are in[/tables/coa-thresholds/](https://actaprobata.org/tables/coa-thresholds/) and the rules are AP-M04 (certificate classes and cross-check) and AP-M05 (exposure). The MCP server v2.2.0 runs the same checks offline through the`evaluate_evidence_readiness` tool.
+
+---
+
+# Guide: heavy metals (EU) 2023/915, USP 2232 and Prop 65
+
+Canonical URL: https://actaprobata.org/guides/heavy-metals-eu-2023-915-vs-usp-2232-prop-65/
+
+Forensic guide · contaminants · Verified 2026-12-28
+
+# Heavy Metals in Supplements: EU 2023/915, USP <2232> and Prop 65
+
+Three documents set heavy-metal numbers for a supplement: European Regulation (EU) 2023/915, the United States Pharmacopeia general chapter <2232>, and California Proposition 65. They are expressed in different units, they answer different questions and they carry different consequences. Mixing them produces false alarms and missed violations. This guide keeps them apart and gives the arithmetic that links a certificate line to a daily exposure.
+
+## 01 · Three frameworks, three authorities, never interchangeable
+
+| Metal | (EU) 2023/915 maximum level (mg/kg) | USP <2232> permitted daily exposure (µg/day) | California Prop 65 MADL (µg/day) | Tier of the EU value |
+| --- | --- | --- | --- | --- |
+| Lead | 3.0 | 5 | 0.5 | binding_eu_law |
+| Cadmium | 1.0; 3.0 for seaweed and bivalve molluscs | 5 | 4.1 | binding_eu_law |
+| Mercury | 0.10 | 15 | 0.3 | binding_eu_law |
+| Arsenic | no general maximum level for supplements | 15, inorganic arsenic | 10, inorganic arsenic | binding_eu_law (speciation required) |
+
+The EU value is a concentration in the product, checked directly against the certificate. The USP value is a permitted daily exposure in microgrammes per day, so it can only be computed once the serving mass is known. The Proposition 65 value is a warning threshold under California law: exceeding it obliges a warning, it does not make the product illegal in the European Union or under the pharmacopoeia. The engine keeps the three tiers in separate fields (`binding_eu_law`, `pharmacopoeial_technical`, `state_or_private_threshold`) and never merges them into one verdict.
+
+## 02 · The exposure formula, with worked numbers
+
+Daily exposure in microgrammes per day equals the concentration in milligrammes per kilogramme multiplied by the daily serving mass in grammes: **E = c × m**. One milligramme per kilogramme is one nanogramme per microgramme of product, so 1.0 mg/kg taken as 2 g per day delivers 2.0 µg/day.
+
+| Certificate line | Daily serving | Exposure | Verdict | Tier |
+| --- | --- | --- | --- | --- |
+| Lead 3.00 mg/kg | 1 g | 3.00 µg/day | EU maximum respected, no anomaly | none |
+| Lead 3.01 mg/kg | 1 g | 3.01 µg/day | E0, EU maximum exceeded | binding_eu_law |
+| Lead 2.5 mg/kg | 2 g | 5.00 µg/day | USP PDE exactly met, no anomaly | none |
+| Lead 2.505 mg/kg | 2 g | 5.01 µg/day | E0, USP PDE exceeded, EU still respected | pharmacopoeial_technical |
+| Cadmium 3.00 mg/kg, spirulina | 1 g | 3.00 µg/day | seaweed value 3.0 respected, no anomaly | none |
+| Cadmium 3.01 mg/kg, spirulina | 1 g | 3.01 µg/day | E0, seaweed maximum exceeded | binding_eu_law |
+
+Three boundary conventions decide these rows, and every one of them is tested. A concentration equal to the legal maximum passes; one hundredth above fails. A daily exposure equal to the permitted daily exposure passes; the smallest excess fails. A seaweed or bivalve mollusc product is assessed against the 3.0 mg/kg cadmium value, not the 1.0 mg/kg default, and the certificate basis is recorded in the advisory notes.
+
+## 03 · Total arsenic and inorganic arsenic are not the same analyte
+
+European Regulation (EU) 2023/915 sets maximum levels for arsenic only in defined food categories such as rice and rice products; it does not set a general maximum level for food supplements. The pharmacopoeial chapter <2232> limits inorganic arsenic at 15 µg/day, and Proposition 65 lists inorganic arsenic at 10 µg/day. Because an inductively coupled plasma mass spectrometry total-arsenic result counts every species, compliance on inorganic arsenic can only be asserted from a speciation method such as anion-exchange HPLC-ICP-MS.
+
+The engine therefore records a total-arsenic line as a screening figure, names the need for speciation above the permitted daily exposure, and does not convert a total-arsenic value into a proven inorganic arsenic violation. This is the difference between an analytical limit that exists and a number that has no legal maximum to compare against.
+
+## 04 · California Prop 65 is a warning threshold, not a European violation
+
+Take a certificate that respects both the EU maximum levels and the pharmacopoeial exposures: lead 2.0 mg/kg on a product whose daily serving mass is 1 g. The EU maximum is 3.0 mg/kg and is respected. The daily exposure is 2.0 µg/day against a USP permitted daily exposure of 5 µg/day, so the chapter is respected as well. The lead value is nevertheless four times the Proposition 65 maximum allowable dose level of 0.5 µg/day.
+
+In that situation the audit stays at its documentary state E3 if everything else is verified, and adds two non-blocking elements: the advisory note `ca_prop65_warning_threshold_exceeded` and the authority tier`state_or_private_threshold`. No `binding_eu_law` tier is added and no E0 is raised, because a state warning threshold is not a European maximum level. Treating Prop 65 as if it were European law is one of the most common false alarms in automated supplement checkers.
+
+## 05 · Reading multi-line certificates: worst-case wins
+
+Certificates often repeat a metal: a first screening line, a confirmation line, a specification column, or a replicate. The engine reads every occurrence and keeps the most severe one. The severity order is: proven violation first, then unverifiable limit of quantification, then compliant; at equal severity the higher numeric concentration is kept. A compliant line at the top of the page can therefore never mask a violation printed at the bottom.
+
+| Certificate lines | Retained occurrence | State |
+| --- | --- | --- |
+| Lead: < 0.05 mg/kg, then Lead: 5.0 mg/kg lower on the page | 5.0 mg/kg | E0, AP-M05, binding_eu_law |
+| Specification: Lead < 3.0 mg/kg, then Lead: 0.12 mg/kg | 0.12 mg/kg; the specification line is not a measured result and is ignored | E3 when the rest is verified |
+| Cadmium 0.01 mg/kg and Cadmium 0.50 mg/kg | 0.50 mg/kg | E0, AP-M05 |
+
+## 06 · Scope and limits
+
+Everything here is a documentary and arithmetic check on the certificate text. The engine cannot verify that the laboratory exists, that the sample analysed was the lot sold, or that the printed value is genuine. It evaluates one product for a healthy adult and does not aggregate dietary intake from food or other supplements. It does not give legal advice and does not replace a competent authority.
+
+## 07 · Tools and specifications
+
+Run a certificate on [/coa-check/](https://actaprobata.org/coa-check/), the thresholds are published in[/tables/coa-thresholds/](https://actaprobata.org/tables/coa-thresholds/) and [/tables/eu-vs-us-upper-limits/](https://actaprobata.org/tables/eu-vs-us-upper-limits/), the protocol is the [Evidence Gate](https://actaprobata.org/standards/evidence-gate/) and the rules are AP-M05 (contaminants and LOQ) and AP-M35 (authority hierarchy). The MCP server v2.2.0 exposes the same computation through`evaluate_evidence_readiness` and `check_heavy_metals_loq`.
+
+---
+
+# Guide: mineral stoichiometry and capsule fill math
+
+Canonical URL: https://actaprobata.org/guides/mineral-stoichiometry-and-capsule-fill-math/
+
+Forensic guide · arithmetic of the label · Verified 2026-12-28
+
+# Mineral Stoichiometry and Capsule Fill Math
+
+Two arithmetic facts settle a large share of supplement labels before any laboratory is involved: the elemental share of a named mineral salt has an upper bound set by chemistry, and a capsule of a given size holds a bounded powder mass. When a label crosses either bound, the document is impossible as printed. This guide gives the shares, the fill windows and the reading trap that double-counts an elemental line on top of the salt it comes from.
+
+## 01 · Salt weight and elemental weight are two different numbers
+
+A magnesium salt is a compound: the magnesium ion plus a counter-ion, sometimes with water of crystallisation. A label that prints Magnesium bisglycinate 300 mg declares 300 mg of the compound. The elemental magnesium it can deliver is fixed by the molar masses: one magnesium atom at 24.305 g/mol inside a 172.42 g/mol formula, which is 14.1 percent. Three hundred milligrammes of the pure anhydrous salt therefore carry 42.3 mg of elemental magnesium, and never 60 mg.
+
+The same rule runs the other way. A label claiming Magnesium 60 mg from 300 mg of magnesium bisglycinatestates a 20 percent elemental share, which is above the theoretical 14.1 percent. The claim is arithmetically impossible for that salt alone: either the product is buffered with a denser magnesium source such as magnesium oxide at 60.3 percent, or the numbers do not describe the same compound. The engine answers with the ceiling for the named salt and the state E0 (AP-M03, AP-M08).
+
+## 02 · Theoretical elemental shares of common salts
+
+| Salt | Element | Formula | Molar mass (g/mol) | Theoretical elemental share |
+| --- | --- | --- | --- | --- |
+| Magnesium bisglycinate | magnesium | C4H8MgN2O4 | 172.42 | 14.10 percent |
+| Trimagnesium dicitrate (3:2) | magnesium | C12H10Mg3O14 | 451.12 | 16.16 percent |
+| Trimagnesium dicitrate nonahydrate | magnesium | C12H28Mg3O23 | 613.25 | 11.89 percent |
+| Magnesium malate | magnesium | C4H4MgO5 | 156.38 | 15.54 percent |
+| Magnesium oxide | magnesium | MgO | 40.30 | 60.30 percent |
+| Calcium carbonate | calcium | CCaO3 | 100.09 | 40.04 percent |
+| Tricalcium dicitrate | calcium | C12H10Ca3O14 | 498.40 | 24.12 percent |
+| Zinc gluconate | zinc | C12H22O14Zn | 455.70 | 14.35 percent |
+| Zinc picolinate | zinc | C12H8N2O4Zn | 309.60 | 21.12 percent |
+| Zinc citrate | zinc | C12H10O14Zn3 | 574.30 | 34.15 percent |
+
+Hydration is part of the arithmetic. Trimagnesium dicitrate anhydrous reaches 16.16 percent elemental magnesium; the nonahydrate form of the same citrate drops to 11.89 percent because nine water molecules travel in the formula. Zinc citrate carries three zinc atoms and reaches 34.15 percent, zinc picolinate 21.12 percent, zinc gluconate 14.35 percent. A label that names the hydrated grade and claims the anhydrous share is claiming the water as mineral.
+
+## 03 · Capsule fill physics: what a shell can hold
+
+Powder mass per capsule is the fill volume multiplied by the tapped density of the blend. Hard shell capsules hold about 0.68 mL in size 0, 0.95 mL in size 00 and 1.37 mL in size 000. A common bulk density for a mineral blend sits between 0.55 and 0.80 g per mL, which gives the working windows below.
+
+| Shell size | Fill volume (mL) | Lower bound (mg) | Upper bound (mg) |
+| --- | --- | --- | --- |
+| Size 0 | 0.68 | 374 | 544 |
+| Size 00 | 0.95 | 522.5 | 760 |
+| Size 000 | 1.37 | 753.5 | 1096 |
+
+A label that puts more than 760 mg of powder in one size 00 capsule therefore describes a physical impossibility at standard density: Magnesium Bisglycinate 920 mg, serving size 1 capsule is flagged E0 as a capsule overfill (AP-M02). The same arithmetic scales with the serving size: two capsules of size 00 hold up to 1 520 mg. A labelledServing size 2 capsules is judged against the doubled window, not against the single shell.
+
+## 04 · The reading trap: an elemental line inside a salt line
+
+Real labels often print both numbers on separate lines: Magnesium 133 mg and, on the next line,Magnesium Aspartate 685 mg. The 133 mg is the elemental magnesium contained in the 685 mg of salt. Adding the two would give 818 mg of "magnesium" in one size 00 capsule and trigger a false overfill alarm, because the elemental line describes part of the same physical powder.
+
+The rule is explicit: when a mineral appears both as an elemental line and as one or more salt lines of the same mineral, and the salt mass is larger than the elemental mass, the elemental line is not counted a second time. The physical load stays at 685 mg for the example, which fits a size 00 shell, and the excluded line is reported with the reason `elemental_included_in_salt`. The converse is preserved: a label that declares elemental magnesium with no salt line at all is counted as printed, and a genuine overload such as 920 mg of bisglycinate in one capsule remains an E0.
+
+## 05 · Proprietary blends: what the arithmetic can still say
+
+A proprietary blend hides individual doses, but it does not escape arithmetic. If a blend weighs 500 mg and lists four ingredients in declared descending order, the fourth cannot exceed 125 mg, the third cannot exceed 166.7 mg and the second cannot exceed 250 mg. The k-th ingredient of a blend of weight W containing N descending ingredients is bounded at W divided by k (AP-M01). If the blend declares a quantitative sub-amount for one ingredient, the remainder is bounded by what is left. When a label prints a mineral dose inside a blend that exceeds the bound, or gives no positive lower bound at all, the coverage is reported as insufficient rather than silently accepted.
+
+## 06 · Scope and limits
+
+Stoichiometry assumes the named compound is the only source of the element and that the label names it correctly. A blend of two magnesium salts can legitimately reach any share between their two ceilings, and the engine reports the ceiling for the named compound rather than guessing the mixing ratio. Capsule fill windows depend on tapped density, which a label does not print; the bounds are the standard-density window, not a measurement of the actual powder. Nothing here measures a product.
+
+## 07 · Tools and specifications
+
+Audit a label on [/scan/](https://actaprobata.org/scan/), read the full table on[/tables/mineral-stoichiometry/](https://actaprobata.org/tables/mineral-stoichiometry/) and the machine-readable mirror at[/api/v1/core/mineral_salts_v2.json](https://actaprobata.org/api/v1/core/mineral_salts_v2.json). The protocol is the[Evidence Gate](https://actaprobata.org/standards/evidence-gate/) and the rules are AP-M01 (blend bounds), AP-M02 (capsule fill) and AP-M03 and AP-M08 (salt stoichiometry). The MCP server v2.2.0 runs the same arithmetic through `parse_and_audit_label_text`.
+
+---
+
+# Guide: EU novel food, EFSA upper limits and prohibited claims
+
+Canonical URL: https://actaprobata.org/guides/eu-novel-food-efsa-ul-and-prohibited-claims/
+
+Forensic guide · regulatory status · Verified 2026-12-28
+
+# EU Novel Food, EFSA Upper Limits and Prohibited Claims
+
+A supplement label can be legal in form and still fail on three other axes: the dose of a micronutrient against the scientific upper intake level, the regulatory status of an ingredient at the date of sale, and the wording of a claim. This guide separates the four authority tiers the engine uses and shows, with the exact figures, which level is scientific, which is binding and which claim is prohibited.
+
+## 01 · Four authority tiers, never averaged
+
+AP-M35 fixes a hierarchy of four tiers, and every finding carries the tier it belongs to:`binding_eu_law` (Regulation (EU) 2023/915 maximum levels, Annex III substances, Novel Food status),`scientific_efsa_ul` (tolerable upper intake levels adopted by EFSA),`pharmacopoeial_technical` (USP <2232>, analytical method standards) and`state_or_private_threshold` (California Proposition 65, national reference values). A scientific upper level is not a statutory maximum; a state warning threshold is not a European prohibition. The engine lists the tiers actually involved in `summary.authority_tiers_triggered` and refuses to collapse them into a single number.
+
+## 02 · EFSA upper limits against the absence of harmonised legal maxima
+
+Directive 2002/46/CE harmonises the labelling of food supplements but does not set harmonised maximum amounts for vitamins and minerals. Member States keep national values: France publishes DGCCRF thresholds, Germany publishes BfR recommendations, Switzerland and Luxembourg set their own maxima. The scientific reference used by the engine is the EFSA tolerable upper intake level, reported as a tier of its own and never presented as a European legal maximum.
+
+| Nutrient | EFSA upper level (adults) | Status |
+| --- | --- | --- |
+| Vitamin B6 | 12 mg/day | ul_established |
+| Selenium | 255 μg/day | ul_established |
+| Vitamin D | 100 μg VDE/day | ul_established |
+| Magnesium (supplemental, readily dissociable salts) | 250 mg/day | ul_established |
+| Zinc | 25 mg/day | ul_established |
+
+The vitamin B6 value is the clearest case of a recent revision. The 2023 EFSA opinion published as EFSA Journal 2023;21(5):8006 lowered the tolerable upper intake level to 12 mg/day for adults, replacing the former 25 mg/day figure that older tables still repeat. Selenium was revised in EFSA Journal 2023;21(1):7704 to 255 µg/day. Magnesium keeps a distinct value of 250 mg/day for supplemental magnesium from readily dissociable salts, a figure that applies to the added mineral and not to dietary intake. Vitamin D stands at 100 µg/day and zinc at 25 mg/day. The values shown above are read at build time from the same JSON file the MCP server reads, so a table and an engine cannot disagree silently.
+
+An exceedance of an EFSA tolerable upper intake level produces the advisory note`efsa_ul_exceedance_advisory` with the scientific tier. It is a documented scientific finding about a single product for a healthy adult; it is not, by itself, a legal violation, and the engine says so. Cumulative intake from diet, paediatric thresholds and pregnancy values are outside a single-label audit.
+
+## 03 · Novel Food status at the reference date
+
+Under Regulation (EU) 2015/2283 a food not consumed to a significant degree before 15 May 1997 needs an authorisation on the Union list before it may be placed on the market. The registry currently tracked by the platform holds 37 entries. Two dates matter and they are not the date of the regulation: the date the authorisation becomes applicable and the end of any transitional period.
+
+Examples tracked in the core table: beta-nicotinamide mononucleotide (beta-NMN) is authorised by a 2026 implementing regulation whose application starts on 2027-01-04, so a product sold before that date is not yet covered. Magnesium L-threonate has its own authorisation with a specified daily ceiling. Monacolin K from red yeast rice remains under the Annex III transitional regime until 2027-12-29. The engine evaluates the status against the reference date of the audit, which defaults to the system date, so a document is judged against the law in force on the day it is assessed and not against a frozen snapshot.
+
+## 04 · Prohibited claims: Article 12(c) and the authority halo
+
+Regulation (EC) No 1924/2006 governs nutrition and health claims. Article 12(c) states that health claims must not make reference to recommendations of individual doctors or health professionals. A label that printsCardiologist-recommended to lower cholesterol combines a practitioner endorsement with a health claim and is prohibited wording under binding European law; the engine raises E0 with the finding`eu_1924_2006_art12c_practitioner_endorsement`, the rule AP-M24 and the tier `binding_eu_law`.
+
+A second family of wording is not a claim at all but a credential: Doctor-formulated,developed with Harvard and MIT researchers, Scientific Advisory Board,Nobel-prize backed science. Institutional prestige and a medical title are not analytical evidence of the finished product. In the United States, FTC 16 CFR Part 255 sections 255.3 to 255.5 require disclosure of material connections between an endorser and the seller, and the same Article 12(c) already forbids individual practitioner recommendations in a health claim. The engine adds the non-blocking advisory`authority_halo_unverified` and does not raise E0 on the halo alone, so a legitimate product with a complete ISO/IEC 17025 certificate stays at E3.
+
+Standard medical precautions are not endorsements. A line such as Consult your doctor or physician before use if pregnant or taking medication or Ask a doctor if symptoms persist is stripped before any match, in English, French and German, so a required precaution never becomes a false positive.
+
+## 05 · What this changes for a label
+
+| Label wording or dose | Finding | State | Tier |
+| --- | --- | --- | --- |
+| Cardiologist-recommended to lower cholesterol | eu_1924_2006_art12c_practitioner_endorsement (AP-M24) | E0 | binding_eu_law |
+| Doctor-formulated with Harvard and MIT researchers | authority_halo_unverified | unchanged, E3 if the rest is verified | none added |
+| Vitamin B6 15 mg per serving | efsa_ul_exceedance_advisory against 12 mg/day | unchanged | scientific_efsa_ul |
+| beta-NMN sold before 2027-01-04 | authorised novel food not yet applicable at the reference date | E0 | binding_eu_law |
+| Magnesium L-threonate above its listed ceiling | novel food ceiling exceeded | E0 | binding_eu_law |
+
+## 06 · Scope and limits
+
+The engine checks the text of a label against the tables it ships; it does not read the offer page, the advertising copy or the social posts around a product. The health claims register used for wording comparison is an offline snapshot, so the live Commission register prevails. A scientific upper intake level is a population-level figure for healthy adults and never a personal medical advice.
+
+## 07 · Tools and specifications
+
+Scan a label on [/scan/](https://actaprobata.org/scan/), stack several products on [/audit/](https://actaprobata.org/audit/), read the traps on [/tables/eu-regulatory-traps/](https://actaprobata.org/tables/eu-regulatory-traps/) and the limits on[/tables/eu-vs-us-upper-limits/](https://actaprobata.org/tables/eu-vs-us-upper-limits/). Normative pages: the[Evidence Gate](https://actaprobata.org/standards/evidence-gate/), the [OpenCOA specification](https://actaprobata.org/standards/opencoa/), the [taxonomy](https://actaprobata.org/taxonomy/) and the rules AP-M24 (authority halo), AP-M33 (cross-border arbitrage) and AP-M35 (authority hierarchy). The MCP server v2.2.0 exposes the same detection through`evaluate_evidence_readiness`, `check_eu_regulatory_status` and`check_eu_health_claim`.
 
 ---
 

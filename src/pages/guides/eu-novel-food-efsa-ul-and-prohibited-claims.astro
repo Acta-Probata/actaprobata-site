@@ -1,0 +1,186 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE, PLATFORM_VERSION } from '../../data/api-source.mjs';
+import limits from '../../data/core/efsa_ul_and_national_limits_v2.json';
+import annex from '../../data/core/eu_annex_iii_and_novel_food_v2.json';
+
+const path = '/guides/eu-novel-food-efsa-ul-and-prohibited-claims/';
+const title = 'EU Novel Food, EFSA ULs and Claims Guide | Acta Probata';
+const description = 'Four authority tiers: EFSA upper limits without harmonised legal maxima, Novel Food applicability dates and Article 12(c) claim bans.';
+const TODAY = '2026-12-28';
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Guides', href: '/guides/' },
+  { name: 'Novel food, ULs and claims', href: path },
+];
+
+const picks = ['vitamin_b6', 'selenium', 'vitamin_d', 'magnesium', 'zinc'];
+const rows = picks.map((id) => limits.nutrients.find((item) => item.id === id)).filter(Boolean);
+const novelCount = (annex.novel_food_entries_v2 ?? []).length;
+
+const articleNode = {
+  '@type': 'TechArticle',
+  '@id': `${SITE}${path}#article`,
+  headline: 'EU Novel Food, EFSA ULs and Prohibited Claims',
+  description: 'Four authority tiers: EFSA upper limits without harmonised legal maxima, Novel Food applicability dates and Article 12(c) claim bans.',
+  inLanguage: 'en',
+  datePublished: TODAY,
+  dateModified: TODAY,
+  author: { '@id': `${SITE}/#organization` },
+  publisher: { '@id': `${SITE}/#organization` },
+  isPartOf: { '@id': `${SITE}/#website` },
+  mainEntityOfPage: `${SITE}${path}`,
+  about: ['EFSA tolerable upper intake level', 'Regulation (EU) 2015/2283 novel food', 'Regulation (EC) No 1924/2006 Article 12(c)', 'dietary supplement claims'],
+  citation: ['https://eur-lex.europa.eu/eli/reg/2015/2283/oj', 'https://eur-lex.europa.eu/eli/reg/2006/1924/oj', `${SITE}/tables/eu-regulatory-traps/`],
+};
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={[articleNode]}>
+  <p class="kicker">Forensic guide · regulatory status · <time datetime="2026-12-28">Verified 2026-12-28</time></p>
+  <h1>EU Novel Food, EFSA Upper Limits and Prohibited Claims</h1>
+  <p class="lede">
+    A supplement label can be legal in form and still fail on three other axes: the dose of a micronutrient against the
+    scientific upper intake level, the regulatory status of an ingredient at the date of sale, and the wording of a claim.
+    This guide separates the four authority tiers the engine uses and shows, with the exact figures, which level is
+    scientific, which is binding and which claim is prohibited.
+  </p>
+
+  <section>
+    <h2>01 · Four authority tiers, never averaged</h2>
+    <p>
+      AP-M35 fixes a hierarchy of four tiers, and every finding carries the tier it belongs to:
+      <code>binding_eu_law</code> (Regulation (EU) 2023/915 maximum levels, Annex III substances, Novel Food status),
+      <code>scientific_efsa_ul</code> (tolerable upper intake levels adopted by EFSA),
+      <code>pharmacopoeial_technical</code> (USP &lt;2232&gt;, analytical method standards) and
+      <code>state_or_private_threshold</code> (California Proposition 65, national reference values). A scientific upper
+      level is not a statutory maximum; a state warning threshold is not a European prohibition. The engine lists the tiers
+      actually involved in <code>summary.authority_tiers_triggered</code> and refuses to collapse them into a single
+      number.
+    </p>
+  </section>
+
+  <section>
+    <h2>02 · EFSA upper limits against the absence of harmonised legal maxima</h2>
+    <p>
+      Directive 2002/46/CE harmonises the labelling of food supplements but does not set harmonised maximum amounts for
+      vitamins and minerals. Member States keep national values: France publishes DGCCRF thresholds, Germany publishes BfR
+      recommendations, Switzerland and Luxembourg set their own maxima. The scientific reference used by the engine is the
+      EFSA tolerable upper intake level, reported as a tier of its own and never presented as a European legal maximum.
+    </p>
+    <table>
+      <caption>Tolerable upper intake levels for adults and the date of the EFSA opinion behind each value, read from the canonical core table</caption>
+      <thead>
+        <tr><th scope="col">Nutrient</th><th scope="col">EFSA upper level (adults)</th><th scope="col">Status</th></tr>
+      </thead>
+      <tbody>
+        {rows.map((row) => (
+          <tr>
+            <th scope="row">{row.label}</th>
+            <td>{row.efsa_ul_text}</td>
+            <td>{row.efsa_status}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p>
+      The vitamin B6 value is the clearest case of a recent revision. The 2023 EFSA opinion published as EFSA Journal
+      2023;21(5):8006 lowered the tolerable upper intake level to 12 mg/day for adults, replacing the former 25 mg/day
+      figure that older tables still repeat. Selenium was revised in EFSA Journal 2023;21(1):7704 to 255 µg/day. Magnesium
+      keeps a distinct value of 250 mg/day for supplemental magnesium from readily dissociable salts, a figure that applies
+      to the added mineral and not to dietary intake. Vitamin D stands at 100 µg/day and zinc at 25 mg/day. The values
+      shown above are read at build time from the same JSON file the MCP server reads, so a table and an engine cannot
+      disagree silently.
+    </p>
+    <p>
+      An exceedance of an EFSA tolerable upper intake level produces the advisory note
+      <code>efsa_ul_exceedance_advisory</code> with the scientific tier. It is a documented scientific finding about a
+      single product for a healthy adult; it is not, by itself, a legal violation, and the engine says so. Cumulative
+      intake from diet, paediatric thresholds and pregnancy values are outside a single-label audit.
+    </p>
+  </section>
+
+  <section>
+    <h2>03 · Novel Food status at the reference date</h2>
+    <p>
+      Under Regulation (EU) 2015/2283 a food not consumed to a significant degree before 15 May 1997 needs an
+      authorisation on the Union list before it may be placed on the market. The registry currently tracked by the
+      platform holds {novelCount} entries. Two dates matter and they are not the date of the regulation: the date the
+      authorisation becomes applicable and the end of any transitional period.
+    </p>
+    <p>
+      Examples tracked in the core table: beta-nicotinamide mononucleotide (beta-NMN) is authorised by a 2026 implementing
+      regulation whose application starts on 2027-01-04, so a product sold before that date is not yet covered. Magnesium
+      L-threonate has its own authorisation with a specified daily ceiling. Monacolin K from red yeast rice remains under
+      the Annex III transitional regime until 2027-12-29. The engine evaluates the status against the reference date of
+      the audit, which defaults to the system date, so a document is judged against the law in force on the day it is
+      assessed and not against a frozen snapshot.
+    </p>
+  </section>
+
+  <section>
+    <h2>04 · Prohibited claims: Article 12(c) and the authority halo</h2>
+    <p>
+      Regulation (EC) No 1924/2006 governs nutrition and health claims. Article 12(c) states that health claims must not
+      make reference to recommendations of individual doctors or health professionals. A label that prints
+      <em>Cardiologist-recommended to lower cholesterol</em> combines a practitioner endorsement with a health claim and
+      is prohibited wording under binding European law; the engine raises E0 with the finding
+      <code>eu_1924_2006_art12c_practitioner_endorsement</code>, the rule AP-M24 and the tier <code>binding_eu_law</code>.
+    </p>
+    <p>
+      A second family of wording is not a claim at all but a credential: <em>Doctor-formulated</em>,
+      <em>developed with Harvard and MIT researchers</em>, <em>Scientific Advisory Board</em>,
+      <em>Nobel-prize backed science</em>. Institutional prestige and a medical title are not analytical evidence of the
+      finished product. In the United States, FTC 16 CFR Part 255 sections 255.3 to 255.5 require disclosure of material
+      connections between an endorser and the seller, and the same Article 12(c) already forbids individual practitioner
+      recommendations in a health claim. The engine adds the non-blocking advisory
+      <code>authority_halo_unverified</code> and does not raise E0 on the halo alone, so a legitimate product with a
+      complete ISO/IEC 17025 certificate stays at E3.
+    </p>
+    <p>
+      Standard medical precautions are not endorsements. A line such as <em>Consult your doctor or physician before use if
+      pregnant or taking medication</em> or <em>Ask a doctor if symptoms persist</em> is stripped before any match, in
+      English, French and German, so a required precaution never becomes a false positive.
+    </p>
+  </section>
+
+  <section>
+    <h2>05 · What this changes for a label</h2>
+    <table>
+      <caption>Typical findings and the state and tier each one produces</caption>
+      <thead>
+        <tr><th scope="col">Label wording or dose</th><th scope="col">Finding</th><th scope="col">State</th><th scope="col">Tier</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Cardiologist-recommended to lower cholesterol</th><td>eu_1924_2006_art12c_practitioner_endorsement (AP-M24)</td><td>E0</td><td>binding_eu_law</td></tr>
+        <tr><th scope="row">Doctor-formulated with Harvard and MIT researchers</th><td>authority_halo_unverified</td><td>unchanged, E3 if the rest is verified</td><td>none added</td></tr>
+        <tr><th scope="row">Vitamin B6 15 mg per serving</th><td>efsa_ul_exceedance_advisory against 12 mg/day</td><td>unchanged</td><td>scientific_efsa_ul</td></tr>
+        <tr><th scope="row">beta-NMN sold before 2027-01-04</th><td>authorised novel food not yet applicable at the reference date</td><td>E0</td><td>binding_eu_law</td></tr>
+        <tr><th scope="row">Magnesium L-threonate above its listed ceiling</th><td>novel food ceiling exceeded</td><td>E0</td><td>binding_eu_law</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>06 · Scope and limits</h2>
+    <p>
+      The engine checks the text of a label against the tables it ships; it does not read the offer page, the advertising
+      copy or the social posts around a product. The health claims register used for wording comparison is an offline
+      snapshot, so the live Commission register prevails. A scientific upper intake level is a population-level figure
+      for healthy adults and never a personal medical advice.
+    </p>
+  </section>
+
+  <section>
+    <h2>07 · Tools and specifications</h2>
+    <p>
+      Scan a label on <a href="/scan/">/scan/</a>, stack several products on <a href="/audit/">/audit/</a>, read the traps
+      on <a href="/tables/eu-regulatory-traps/">/tables/eu-regulatory-traps/</a> and the limits on
+      <a href="/tables/eu-vs-us-upper-limits/">/tables/eu-vs-us-upper-limits/</a>. Normative pages: the
+      <a href="/standards/evidence-gate/">Evidence Gate</a>, the <a href="/standards/opencoa/">OpenCOA specification</a>,
+      the <a href="/taxonomy/">taxonomy</a> and the rules AP-M24 (authority halo), AP-M33 (cross-border arbitrage) and
+      AP-M35 (authority hierarchy). The MCP server v{PLATFORM_VERSION} exposes the same detection through
+      <code>evaluate_evidence_readiness</code>, <code>check_eu_regulatory_status</code> and
+      <code>check_eu_health_claim</code>.
+    </p>
+  </section>
+</BaseLayout>

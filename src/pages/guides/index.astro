@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/api-source.mjs';
+
+const path = '/guides/';
+const title = 'Forensic Guides on Supplement Documents | Acta Probata';
+const description = 'Four forensic guides: reading a supplement COA, heavy metals limits in the EU and US, mineral stoichiometry and capsule fill, EU claims.';
+const TODAY = '2026-12-28';
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Guides', href: '/guides/' },
+];
+
+const guides = [
+  {
+    href: '/guides/how-to-read-a-supplement-coa/',
+    title: 'How to read and verify a supplement COA',
+    question: 'What does a certificate of analysis prove, and when does it prove nothing?',
+    scope: 'ISO/IEC 17025 scope, finished lot versus raw material, LOQ traps, By Input shortcuts, non-separative methods, multi-active coverage, CAS RN checks and potency arithmetic.',
+  },
+  {
+    href: '/guides/heavy-metals-eu-2023-915-vs-usp-2232-prop-65/',
+    title: 'Heavy metals: EU 2023/915, USP 2232 and Prop 65',
+    question: 'Which threshold applies, in which unit, and with which consequence?',
+    scope: 'Three non-interchangeable frameworks, exact maximum levels and permitted daily exposures, the exposure formula, inorganic arsenic speciation and worst-case merging.',
+  },
+  {
+    href: '/guides/mineral-stoichiometry-and-capsule-fill-math/',
+    title: 'Mineral stoichiometry and capsule fill math',
+    question: 'Is this label amount physically possible?',
+    scope: 'Salt weight versus elemental weight, theoretical elemental shares, capsule fill windows for size 0, 00 and 000, the elemental-in-salt reading trap and blend bounds.',
+  },
+  {
+    href: '/guides/eu-novel-food-efsa-ul-and-prohibited-claims/',
+    title: 'EU Novel Food, EFSA ULs and prohibited claims',
+    question: 'Which level is legal, which is scientific, and which claim is prohibited?',
+    scope: 'Four authority tiers, EFSA tolerable upper intakes against the absence of harmonised legal maxima, Novel Food applicability dates and Article 12(c) endorsements.',
+  },
+];
+
+const collectionNode = {
+  '@type': 'CollectionPage',
+  '@id': `${SITE}${path}#page`,
+  url: `${SITE}${path}`,
+  name: 'Forensic guides',
+  description,
+  inLanguage: 'en',
+  datePublished: TODAY,
+  dateModified: TODAY,
+  isPartOf: { '@id': `${SITE}/#website` },
+  about: ['dietary supplement documentation', 'certificate of analysis', 'heavy metals thresholds', 'mineral stoichiometry', 'EU health claims'],
+  hasPart: guides.map((guide) => ({ '@type': 'TechArticle', name: guide.title, url: `${SITE}${guide.href}` })),
+};
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={[collectionNode]}>
+  <p class="kicker">Forensic guides · English · primary sources only · <time datetime="2026-12-28">Verified 2026-12-28</time></p>
+  <h1>Forensic Guides for Supplement Documents</h1>
+  <p class="lede">
+    Four standalone guides explain how a supplement label and a certificate of analysis are read here: what a document
+    proves, which threshold is binding and which is scientific, whether an amount is physically possible, and which
+    claim wording is prohibited. Each guide cites its regulations and monographs, gives worked numbers and closes on its
+    own scope and limits. For the entity behind the rules, read <a href="/about/">/about/</a>.
+  </p>
+
+  <section>
+    <h2>01 · The four guides</h2>
+    <table>
+      <caption>Forensic guides, the question each one answers and the scope it covers</caption>
+      <thead>
+        <tr><th scope="col">Guide</th><th scope="col">Question answered</th><th scope="col">Scope</th></tr>
+      </thead>
+      <tbody>
+        {guides.map((guide) => (
+          <tr>
+            <th scope="row"><a href={guide.href}>{guide.title}</a></th>
+            <td>{guide.question}</td>
+            <td>{guide.scope}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>02 · How these guides relate to the normative pages</h2>
+    <p>
+      The guides are explanatory texts. The normative sources remain the <a href="/standards/evidence-gate/">Evidence Gate
+      protocol</a>, the <a href="/standards/opencoa/">OpenCOA v1.0 specification</a>, the <a href="/taxonomy/">AP-M
+      taxonomy</a> and the <a href="/tables/">master reference tables</a>. Where a guide states a number, the same
+      number is read from the canonical JSON core at build time and published in the tables, so the two cannot drift
+      apart silently. A disagreement between a guide and a normative page is resolved in favour of the normative page
+      and recorded in the <a href="/corrections-log/">corrections log</a>.
+    </p>
+    <p>
+      None of these guides is medical or purchasing advice. A documentary audit does not establish clinical efficacy,
+      biological safety or batch-to-batch stability, and it does not replace a laboratory analysis. Tools that apply
+      the rules to your own document: <a href="/coa-check/">COA inspector</a>, <a href="/scan/">label scanner</a>,
+      <a href="/audit/">stack auditor</a>.
+    </p>
+  </section>
+</BaseLayout>

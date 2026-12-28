@@ -1,0 +1,185 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE, PLATFORM_VERSION } from '../../data/api-source.mjs';
+import salts from '../../data/core/mineral_salts_v2.json';
+
+const path = '/guides/mineral-stoichiometry-and-capsule-fill-math/';
+const title = 'Mineral Stoichiometry and Capsule Fill Math | Acta Probata';
+const description = 'Salt weight is not elemental weight: stoichiometric shares, capsule fill windows and the elemental-in-salt reading trap with worked numbers.';
+const TODAY = '2026-12-28';
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Guides', href: '/guides/' },
+  { name: 'Stoichiometry and capsule fill', href: path },
+];
+
+const wanted = [
+  'magnesium_bisglycinate', 'magnesium_citrate_3_2', 'magnesium_citrate_3_2_nonahydrate', 'magnesium_malate',
+  'magnesium_oxide', 'calcium_carbonate', 'calcium_citrate', 'zinc_gluconate', 'zinc_picolinate', 'zinc_citrate',
+];
+const rows = wanted
+  .map((id) => salts.salts.find((salt) => salt.id === id))
+  .filter(Boolean);
+
+const fills = [
+  { size: '0', volume: 0.68, low: 374, high: 544 },
+  { size: '00', volume: 0.95, low: 522.5, high: 760 },
+  { size: '000', volume: 1.37, low: 753.5, high: 1096 },
+];
+
+const articleNode = {
+  '@type': 'TechArticle',
+  '@id': `${SITE}${path}#article`,
+  headline: 'Mineral Stoichiometry and Capsule Fill Math',
+  description: 'Salt weight is not elemental weight: stoichiometric shares, capsule fill windows and the elemental-in-salt reading trap with worked numbers.',
+  inLanguage: 'en',
+  datePublished: TODAY,
+  dateModified: TODAY,
+  author: { '@id': `${SITE}/#organization` },
+  publisher: { '@id': `${SITE}/#organization` },
+  isPartOf: { '@id': `${SITE}/#website` },
+  mainEntityOfPage: `${SITE}${path}`,
+  about: ['mineral salt stoichiometry', 'elemental share', 'capsule fill weight', 'proprietary blend bounds'],
+  citation: [`${SITE}/tables/mineral-stoichiometry/`, `${SITE}/standards/evidence-gate/`, 'https://pubchem.ncbi.nlm.nih.gov/'],
+};
+---
+
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={[articleNode]}>
+  <p class="kicker">Forensic guide · arithmetic of the label · <time datetime="2026-12-28">Verified 2026-12-28</time></p>
+  <h1>Mineral Stoichiometry and Capsule Fill Math</h1>
+  <p class="lede">
+    Two arithmetic facts settle a large share of supplement labels before any laboratory is involved: the elemental share
+    of a named mineral salt has an upper bound set by chemistry, and a capsule of a given size holds a bounded powder
+    mass. When a label crosses either bound, the document is impossible as printed. This guide gives the shares, the fill
+    windows and the reading trap that double-counts an elemental line on top of the salt it comes from.
+  </p>
+
+  <section>
+    <h2>01 · Salt weight and elemental weight are two different numbers</h2>
+    <p>
+      A magnesium salt is a compound: the magnesium ion plus a counter-ion, sometimes with water of crystallisation. A
+      label that prints <em>Magnesium bisglycinate 300 mg</em> declares 300 mg of the compound. The elemental magnesium it
+      can deliver is fixed by the molar masses: one magnesium atom at 24.305 g/mol inside a 172.42 g/mol formula, which is
+      14.1 percent. Three hundred milligrammes of the pure anhydrous salt therefore carry 42.3 mg of elemental magnesium,
+      and never 60 mg.
+    </p>
+    <p>
+      The same rule runs the other way. A label claiming <em>Magnesium 60 mg from 300 mg of magnesium bisglycinate</em>
+      states a 20 percent elemental share, which is above the theoretical 14.1 percent. The claim is arithmetically
+      impossible for that salt alone: either the product is buffered with a denser magnesium source such as magnesium oxide
+      at 60.3 percent, or the numbers do not describe the same compound. The engine answers with the ceiling for the named
+      salt and the state E0 (AP-M03, AP-M08).
+    </p>
+  </section>
+
+  <section>
+    <h2>02 · Theoretical elemental shares of common salts</h2>
+    <table>
+      <caption>Theoretical elemental share, formula and molar mass of common supplement salts, read from the canonical core table</caption>
+      <thead>
+        <tr><th scope="col">Salt</th><th scope="col">Element</th><th scope="col">Formula</th><th scope="col">Molar mass (g/mol)</th><th scope="col">Theoretical elemental share</th></tr>
+      </thead>
+      <tbody>
+        {rows.map((salt) => (
+          <tr>
+            <th scope="row">{salt.display_name ?? salt.canonical_name}</th>
+            <td>{salt.element}</td>
+            <td>{salt.formula}</td>
+            <td>{Number(salt.molar_mass_g_mol).toFixed(2)}</td>
+            <td>{Number(salt.theoretical_elemental_pct).toFixed(2)} percent</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p>
+      Hydration is part of the arithmetic. Trimagnesium dicitrate anhydrous reaches 16.16 percent elemental magnesium; the
+      nonahydrate form of the same citrate drops to 11.89 percent because nine water molecules travel in the formula.
+      Zinc citrate carries three zinc atoms and reaches 34.15 percent, zinc picolinate 21.12 percent, zinc gluconate 14.35
+      percent. A label that names the hydrated grade and claims the anhydrous share is claiming the water as mineral.
+    </p>
+  </section>
+
+  <section>
+    <h2>03 · Capsule fill physics: what a shell can hold</h2>
+    <p>
+      Powder mass per capsule is the fill volume multiplied by the tapped density of the blend. Hard shell capsules hold
+      about 0.68 mL in size 0, 0.95 mL in size 00 and 1.37 mL in size 000. A common bulk density for a mineral blend sits
+      between 0.55 and 0.80 g per mL, which gives the working windows below.
+    </p>
+    <table>
+      <caption>Dry capsule fill windows per shell size at bulk densities from 0.55 to 0.80 grams per millilitre</caption>
+      <thead>
+        <tr><th scope="col">Shell size</th><th scope="col">Fill volume (mL)</th><th scope="col">Lower bound (mg)</th><th scope="col">Upper bound (mg)</th></tr>
+      </thead>
+      <tbody>
+        {fills.map((row) => (
+          <tr>
+            <th scope="row">Size {row.size}</th>
+            <td>{row.volume}</td>
+            <td>{row.low}</td>
+            <td>{row.high}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p>
+      A label that puts more than 760 mg of powder in one size 00 capsule therefore describes a physical impossibility at
+      standard density: <em>Magnesium Bisglycinate 920 mg, serving size 1 capsule</em> is flagged E0 as a capsule overfill
+      (AP-M02). The same arithmetic scales with the serving size: two capsules of size 00 hold up to 1 520 mg. A labelled
+      <em>Serving size 2 capsules</em> is judged against the doubled window, not against the single shell.
+    </p>
+  </section>
+
+  <section>
+    <h2>04 · The reading trap: an elemental line inside a salt line</h2>
+    <p>
+      Real labels often print both numbers on separate lines: <em>Magnesium 133 mg</em> and, on the next line,
+      <em>Magnesium Aspartate 685 mg</em>. The 133 mg is the elemental magnesium contained in the 685 mg of salt. Adding
+      the two would give 818 mg of "magnesium" in one size 00 capsule and trigger a false overfill alarm, because the
+      elemental line describes part of the same physical powder.
+    </p>
+    <p>
+      The rule is explicit: when a mineral appears both as an elemental line and as one or more salt lines of the same
+      mineral, and the salt mass is larger than the elemental mass, the elemental line is not counted a second time. The
+      physical load stays at 685 mg for the example, which fits a size 00 shell, and the excluded line is reported with the
+      reason <code>elemental_included_in_salt</code>. The converse is preserved: a label that declares elemental magnesium
+      with no salt line at all is counted as printed, and a genuine overload such as 920 mg of bisglycinate in one capsule
+      remains an E0.
+    </p>
+  </section>
+
+  <section>
+    <h2>05 · Proprietary blends: what the arithmetic can still say</h2>
+    <p>
+      A proprietary blend hides individual doses, but it does not escape arithmetic. If a blend weighs 500 mg and lists
+      four ingredients in declared descending order, the fourth cannot exceed 125 mg, the third cannot exceed 166.7 mg and
+      the second cannot exceed 250 mg. The k-th ingredient of a blend of weight W containing N descending ingredients is
+      bounded at W divided by k (AP-M01). If the blend declares a quantitative sub-amount for one ingredient, the
+      remainder is bounded by what is left. When a label prints a mineral dose inside a blend that exceeds the bound, or
+      gives no positive lower bound at all, the coverage is reported as insufficient rather than silently accepted.
+    </p>
+  </section>
+
+  <section>
+    <h2>06 · Scope and limits</h2>
+    <p>
+      Stoichiometry assumes the named compound is the only source of the element and that the label names it correctly.
+      A blend of two magnesium salts can legitimately reach any share between their two ceilings, and the engine reports
+      the ceiling for the named compound rather than guessing the mixing ratio. Capsule fill windows depend on tapped
+      density, which a label does not print; the bounds are the standard-density window, not a measurement of the actual
+      powder. Nothing here measures a product.
+    </p>
+  </section>
+
+  <section>
+    <h2>07 · Tools and specifications</h2>
+    <p>
+      Audit a label on <a href="/scan/">/scan/</a>, read the full table on
+      <a href="/tables/mineral-stoichiometry/">/tables/mineral-stoichiometry/</a> and the machine-readable mirror at
+      <a href="/api/v1/core/mineral_salts_v2.json">/api/v1/core/mineral_salts_v2.json</a>. The protocol is the
+      <a href="/standards/evidence-gate/">Evidence Gate</a> and the rules are AP-M01 (blend bounds), AP-M02 (capsule
+      fill) and AP-M03 and AP-M08 (salt stoichiometry). The MCP server v{PLATFORM_VERSION} runs the same arithmetic
+      through <code>parse_and_audit_label_text</code>.
+    </p>
+  </section>
+</BaseLayout>
