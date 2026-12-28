@@ -500,7 +500,7 @@ test('coherence: no page uses the approval tier vocabulary or a global quality n
 
 test('coherence: home page and API index carry the three versions, the three Zenodo DOIs and the registry status', () => {
   const html = readFileSync(join(DIST, 'index.html'), 'utf8');
-  assert.ok(html.includes('Platform v1.3.2'));
+  assert.ok(html.includes('Platform v1.4.0'));
   assert.ok(html.includes('Taxonomy v1.0.0'));
   assert.ok(html.includes('OpenCOA schema v1.0.0'));
   assert.ok(html.includes('validator errata 1.0.1'));
@@ -514,7 +514,7 @@ test('coherence: home page and API index carry the three versions, the three Zen
   assert.ok(html.includes('0 brand entries published yet'));
   const llms = readFileSync(join(ROOT, 'public', 'llms.txt'), 'utf8');
   for (const doi of ['10.5281/zenodo.25690121', '10.5281/zenodo.25699826', '10.5281/zenodo.25699908']) assert.ok(llms.includes(doi));
-  assert.ok(llms.includes('Platform v1.3.2'));
+  assert.ok(llms.includes('Platform v1.4.0'));
   const tools = readFileSync(join(DIST, 'tools/index.html'), 'utf8');
   assert.ok(tools.includes('/benchmark/') && tools.includes('/signals/') && tools.includes('/registry/'));
   assert.ok(tools.includes('0 brand entries published yet'));
@@ -531,8 +531,9 @@ test('coherence: /benchmark publishes sensitivity, specificity, balanced accurac
   assert.ok(text.includes('82.2%'), 'balanced accuracy of arm C must appear');
   assert.ok(text.includes('33.3%'), 'false rejection rate of arm C must appear');
   assert.ok(text.includes('5/15'), 'the five false rejections of fifteen controls must appear');
-  assert.ok(text.includes('single-model evaluation (deepseek-flash, n = 60)'));
-  assert.ok(text.includes('does not establish cross-model generalization nor autonomous compliance verdicts'));
+  assert.ok(text.includes('five-model evaluation on the held-out T1 split'));
+  assert.ok(text.includes('does not establish autonomous compliance verdicts'));
+  assert.ok(text.includes('does not establish cross-model generalization') === false);
   assert.ok(text.includes('paired_results.jsonl'));
   assert.ok(text.includes('recompute_stats.py'));
   assert.ok(text.includes('reproducibility_t1_heldout_v1.0'));
@@ -564,8 +565,50 @@ test('coherence: /benchmark publishes sensitivity, specificity, balanced accurac
 
 test('coherence: correction log carries v1.3.2 and the version labels are distinct', () => {
   const html = readFileSync(join(DIST, 'corrections-log/index.html'), 'utf8');
-  assert.ok(html.includes('v1.3.2'));
+  assert.ok(html.includes('v1.4.0'));
   const text = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
   assert.ok(text.includes('platform_version 1.3.2'));
   assert.ok(text.includes('0 brand entries published yet'));
+  assert.ok(text.includes('1.4.0'));
+});
+
+test('coherence: /benchmark publishes the five-model held-out table, the failure-mode table and the per-model mirror', () => {
+  const html = readFileSync(join(DIST, 'benchmark/index.html'), 'utf8');
+  const text = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  for (const needle of [
+    'Multi-family replication on the held-out T1 split (five models, same 60 pairs)',
+    'deepseek-flash',
+    'qwen/qwen4-35b-a3b',
+    'openai/gpt-4.1-mini',
+    'anthropic/claude-haiku-5.5',
+    'google/gemini-3.1-flash-lite',
+    'Failure modes of the tool-assisted arm across families',
+    'llm_override_over_pass',
+    'input_truncation',
+    'PFR-HO-0051',
+    '0.4261',
+  ]) {
+    assert.ok(text.includes(needle), `missing text: ${needle}`);
+  }
+  const mirror = readJson('dist/api/v1/benchmark.json');
+  const mm = mirror.t1_multimodel;
+  assert.equal(mm.models.length, 5);
+  assert.equal(mm.dataset_sha256, '1fe9f389ae950d77ba84015a40714aafee0ce5f1c264ccb9e1a5658f567a217d');
+  assert.equal(mm.temperature, 0);
+  assert.equal(mm.mcp_version, '1.1.1');
+  const byDisplay = Object.fromEntries(mm.models.map((model) => [model.display, model]));
+  assert.equal(byDisplay['deepseek-flash'].arms.arm_c_overall.successes, 54);
+  assert.equal(byDisplay['qwen/qwen4-35b-a3b'].arms.arm_c_overall.successes, 42);
+  assert.equal(byDisplay['openai/gpt-4.1-mini'].arms.arm_c_overall.successes, 29);
+  assert.equal(byDisplay['anthropic/claude-haiku-5.5'].arms.arm_c_overall.successes, 26);
+  assert.equal(byDisplay['google/gemini-3.1-flash-lite'].arms.arm_c_overall.successes, 26);
+  assert.equal(byDisplay['google/gemini-3.1-flash-lite'].arms.arm_c_specificity.successes, 5);
+  assert.equal(byDisplay['anthropic/claude-haiku-5.5'].false_rejection_classes.llm_override_over_pass, 5);
+  assert.equal(byDisplay['openai/gpt-4.1-mini'].false_rejection_classes.input_truncation, 9);
+  for (const model of mm.models) assert.equal(model.verification.all_match, true);
+  const croissant = readJson('public/data/croissant.json');
+  const benchmarkDist = croissant.distribution.find((entry) => entry.name === 'benchmark.json');
+  const fileBuffer = readFileSync(join(ROOT, 'public', 'api', 'v1', 'benchmark.json'));
+  assert.equal(benchmarkDist.sha256, createHash('sha256').update(fileBuffer).digest('hex'));
+  assert.equal(benchmarkDist.contentSize, String(fileBuffer.length));
 });

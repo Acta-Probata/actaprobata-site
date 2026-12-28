@@ -5,7 +5,7 @@
 //
 //   node scripts/gen-benchmark.mjs [--reports /root/nutra-forensics-bench/reports]
 
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -26,6 +26,54 @@ const t1 = readJson('eval_deepseek_v1.1.json');
 const heldout = readJson('eval_deepseek_t1_heldout_v1.0.json');
 const verifiedPath = join(REPORTS, 'reproducibility_t1_heldout_v1.0', 'verified_metrics.json');
 const verified = JSON.parse(readFileSync(verifiedPath, 'utf8'));
+const mmDir = join(REPORTS, 'reproducibility_t1_heldout_multimodel_v1.1');
+const mmMetrics = JSON.parse(readFileSync(join(mmDir, 'verified_multimodel_metrics.json'), 'utf8'));
+const mmConfig = JSON.parse(readFileSync(join(mmDir, 'multimodel_config.json'), 'utf8'));
+const mmClasses = JSON.parse(readFileSync(join(mmDir, 'multimodel_false_rejections_classification.json'), 'utf8'));
+const mmCache = {};
+for (const name of readdirSync(join(REPORTS, 'multimodel_runs')).filter((n) => n.endsWith('.json'))) {
+  mmCache[name] = JSON.parse(readFileSync(join(REPORTS, 'multimodel_runs', name), 'utf8'));
+}
+const MM_LABELS = {
+  'deepseek-flash_reference': { display: 'deepseek-flash', family: 'DeepSeek', resolved: 'deepseek-flash', slug: 'deepseek-chat', source: 'DeepSeek API (reference run 2026-12-27)' },
+  'qwen_qwen4-35b-a3b': { display: 'qwen/qwen4-35b-a3b', family: 'Open weights (Qwen)', resolved: 'qwen/qwen4-35b-a3b', slug: 'qwen/qwen4-35b-a3b', source: 'OpenRouter' },
+  'openai_gpt-4_1-mini': { display: 'openai/gpt-4.1-mini', family: 'OpenAI', resolved: 'openai/gpt-4.1-mini', slug: 'openai/gpt-4.1-mini', source: 'OpenRouter' },
+  'anthropic_claude-haiku-5_5': { display: 'anthropic/claude-haiku-5.5', family: 'Anthropic', resolved: 'anthropic/claude-haiku-5.5', slug: 'anthropic/claude-haiku-5.5', source: 'OpenRouter' },
+  'google_gemini-3_1-flash-lite': { display: 'google/gemini-3.1-flash-lite', family: 'Google', resolved: 'google/gemini-3.1-flash-lite', slug: 'google/gemini-3.1-flash-lite', source: 'OpenRouter' },
+};
+const MM_ORDER = ['deepseek-flash_reference', 'qwen_qwen4-35b-a3b', 'openai_gpt-4_1-mini', 'anthropic_claude-haiku-5_5', 'google_gemini-3_1-flash-lite'];
+const mmModels = MM_ORDER.filter((key) => mmMetrics.models[key]).map((key) => {
+  const entry = mmMetrics.models[key];
+  const label = MM_LABELS[key];
+  const config = mmConfig.models.find((m) => m.paired_results_jsonl === `paired_results_${key}.jsonl`);
+  const classes = mmClasses.models[label.display] || mmClasses.models[`${label.slug}`];
+  return {
+    key,
+    display: label.display,
+    family: label.family,
+    model_resolved: config ? config.model_resolved : label.resolved,
+    source: label.source,
+    cost_usd: config ? config.cost_usd : heldout.cost_estimate_usd,
+    total_tokens: config ? config.total_tokens : heldout.summary.usage.total_tokens,
+    tool_calls_total: config ? config.tool_calls_total : heldout.summary.usage.tool_calls_total,
+    arms: {
+      arm_a: entry.arms.arm_a.overall_accuracy,
+      arm_b: entry.arms.arm_b.overall_accuracy,
+      arm_c_overall: entry.arms.arm_c.overall_accuracy,
+      arm_c_sensitivity: entry.arms.arm_c.sensitivity,
+      arm_c_specificity: entry.arms.arm_c.specificity,
+      arm_c_false_rejection_rate: entry.arms.arm_c.false_rejection_rate,
+      arm_c_balanced_accuracy: entry.arms.arm_c.balanced_accuracy,
+    },
+    mcnemar_n45: {
+      arm_a_vs_arm_b: entry.mcnemar.non_conforming_pairs_n45.arm_a_vs_arm_b,
+      arm_a_vs_arm_c: entry.mcnemar.non_conforming_pairs_n45.arm_a_vs_arm_c,
+      arm_b_vs_arm_c: entry.mcnemar.non_conforming_pairs_n45.arm_b_vs_arm_c,
+    },
+    false_rejection_classes: classes ? classes.classes : null,
+    verification: entry.verification,
+  };
+});
 const census = readJson('dsld_full_census.json');
 
 // Version of the MCP server package at snapshot time (the tool code was frozen for the held-out run).
@@ -278,11 +326,45 @@ const snapshot = {
         'Five compliant controls rejected in arm C. In four fill-window cases the model recomputed the counted mass itself and added the printed mass of a dry-herb equivalence line (250 mg; once also 50 ug of vitamin D3 as 50 mg) before calling the fill-window tool, then copied the INFO of that call; in the fifth a mineral-ratio case the salt name lost its hydration state (monomagnesium malate trihydrate read as magnesium malate). The parser tool returned the correct counted mass and a capsule_fill PASS every time it was called. All five are input-extraction errors by the model; none is an arithmetic error of the parser.',
       proposed_taxonomy_v1_2_0: ['proven_arithmetic_anomaly', 'probable_anomaly', 'insufficient_data', 'human_review_required'],
       disclaimer:
-        'single-model evaluation (deepseek-flash, n = 60) — does not establish cross-model generalization nor autonomous compliance verdicts.',
+        'five-model evaluation on the held-out T1 split (deepseek-flash, openai/gpt-4.1-mini, anthropic/claude-haiku-5.5, google/gemini-3.1-flash-lite, qwen/qwen4-35b-a3b; n = 60 pairs, 15 compliant controls, temperature 0, MCP v1.1.1); the 200-pair study, the diagnostic rerun and families T2 to T5 rest on one model only. This does not establish autonomous compliance verdicts nor generalization beyond family T1.',
     },
     replication_commands: [
       'python scripts/make_t1_heldout.py',
       'DEEPSEEK_API_KEY=... python scripts/run_pfr_deepseek.py --dataset datasets/v1.0/t1_heldout_replication_v1.0.jsonl --checkpoint data/eval_cache/pfr_deepseek_t1_heldout_v1.0.jsonl --out reports/eval_deepseek_t1_heldout_v1.0.json',
+    ],
+  },
+  t1_multimodel: {
+    label: 'Multi-family replication on the held-out T1 split (same 60 pairs, same prompts, same eight tool schemas, temperature 0, MCP 1.1.1)',
+    dataset: 'datasets/v1.0/t1_heldout_replication_v1.0.jsonl',
+    dataset_sha256: mmConfig.dataset_sha256,
+    pairs: mmConfig.dataset_pairs,
+    temperature: mmConfig.temperature,
+    mcp_version: mmConfig.mcp_version,
+    provider: 'OpenRouter (four models) plus the DeepSeek API reference run of 2026-12-27',
+    total_cost_usd_reported: mmConfig.total_cost_usd_reported,
+    models: mmModels,
+    classes: ['input_truncation', 'tool_not_called', 'parser_error', 'llm_override_over_pass'],
+    class_definitions: {
+      input_truncation: 'label text sent to the parser was reduced (serving-size line or ingredient prefixes dropped), or no parseable answer within the 4000-token completion budget',
+      tool_not_called: 'parse_and_audit_label_text never called',
+      parser_error: 'parser top-level status not PASS on the printed label (stoichiometry rounding INFO) while the task expects PASS',
+      llm_override_over_pass: 'parser returned PASS on the printed label; the model answered a different number or verdict',
+    },
+    parser_level_finding:
+      'On four compliant controls (PFR-HO-0051, 0053, 0057, 0058) the frozen parser reports the exact counted mass and a capsule_fill PASS, but its top-level status is INFO because the stoichiometry rule flags a rounded label share within its 15% tolerance. A model that echoes the top-level status answers INFO where the benchmark expects PASS.',
+    substitutions: [
+      { family: 'google', retained: 'google/gemini-3.1-flash-lite', reason: 'google/gemini-2.5-flash absent from the catalogue; gemini-2.5-flash-lite returned HTTP 502 on every attempt' },
+      { family: 'anthropic', retained: 'anthropic/claude-haiku-5.5', reason: 'current Haiku generation of the same family, one tenth of the list price of claude-haiku-4.5, tools supported' },
+    ],
+    package: {
+      path: 'reports/reproducibility_t1_heldout_multimodel_v1.1',
+      files: ['paired_results_<slug>.jsonl', 'paired_results_<slug>.csv', 'multimodel_config.json', 'model_selection.json', 'recompute_stats.py', 'verified_multimodel_metrics.json', 'classify_false_rejections.py', 'multimodel_false_rejections_analysis.md'],
+      url: 'https://github.com/Acta-Probata/nutra-forensics-bench/tree/main/reports/reproducibility_t1_heldout_multimodel_v1.1',
+    },
+    commands: [
+      'OPENROUTER_API_KEY=... python scripts/run_multimodel_t1.py',
+      'python reports/reproducibility_t1_heldout_multimodel_v1.1/recompute_stats.py > verified_multimodel_metrics.json',
+      'python reports/reproducibility_t1_heldout_multimodel_v1.1/classify_false_rejections.py',
     ],
   },
   dsld_census: {

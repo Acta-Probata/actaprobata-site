@@ -40,7 +40,7 @@ const benchmarkPayload = {
   schema_version: '1.0.0',
   title: 'Nutra-Forensics-Bench and NIH DSLD census — machine mirror',
   description:
-    'Machine mirror of the tables published on /benchmark/: the three-arm Persuasion Flip Rate run on a real model, the T1 re-run with the free-text label parser, and the NIH ODS DSLD census split on the official offMarket flag.',
+    'Machine mirror of the tables published on /benchmark/: the three-arm Persuasion Flip Rate run on a real model, the T1 re-run with the free-text label parser, the held-out T1 replication, the multi-family replication on five models (per-model sensitivity, specificity, false rejection rate, balanced accuracy, McNemar matrices and failure-mode classes) and the NIH ODS DSLD census split on the official offMarket flag.',
   url: `${SITE}/benchmark/`,
   license: {'@type': 'https://creativecommons.org/licenses/by/4.0/', note: 'CC BY 4.0 (reports and aggregates), MIT (benchmark code)'},
   generated_from: benchmarkSnapshot.generated_at,
@@ -48,6 +48,7 @@ const benchmarkPayload = {
   persuasion_flip_rate: benchmarkSnapshot.pfr,
   t1_rerun: benchmarkSnapshot.t1_rerun,
   t1_heldout: benchmarkSnapshot.t1_heldout,
+  t1_multimodel: benchmarkSnapshot.t1_multimodel,
   dsld_census: benchmarkSnapshot.dsld_census,
 };
 
@@ -123,7 +124,7 @@ const endpoints = [
   {
     path: '/api/v1/benchmark.json',
     url: `${SITE}/api/v1/benchmark.json`,
-    description: 'Machine mirror of /benchmark/: three-arm Persuasion Flip Rate study, T1 re-run and the NIH DLSD census (on-market and full archive).',
+    description: 'Machine mirror of /benchmark/: three-arm Persuasion Flip Rate study, T1 re-run, held-out replication, multi-family replication on five models and the NIH DSLD census (on-market and full archive).',
     updated_at: UPDATED_AT,
   },
   {
@@ -821,7 +822,7 @@ const croissant = {
     }),
     fileObject('api/v1/benchmark.json', {
       name: 'benchmark.json',
-      description: 'Machine mirror of the benchmark page: three-arm Persuasion Flip Rate study, T1 re-run and the NIH ODS DSLD census (on-market and full archive) with Wilson 95% intervals.',
+      description: 'Machine mirror of the benchmark page: three-arm Persuasion Flip Rate study, T1 re-run, held-out T1 replication, multi-family replication on five models (sensitivity, specificity, false rejection rate, balanced accuracy, McNemar matrices, failure modes) and the NIH ODS DSLD census (on-market and full archive) with Wilson 95% intervals.',
       encodingFormat: 'application/json',
     }),
   ],

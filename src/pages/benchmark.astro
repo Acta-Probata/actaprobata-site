@@ -24,6 +24,13 @@ const bench = snapshot.bench;
 const pfr = snapshot.pfr;
 const t1 = snapshot.t1_rerun;
 const heldout = snapshot.t1_heldout;
+const multimodel = snapshot.t1_multimodel;
+const classLabels = {
+  input_truncation: 'input_truncation',
+  tool_not_called: 'tool_not_called',
+  parser_error: 'parser_error',
+  llm_override_over_pass: 'llm_override_over_pass',
+};
 const census = snapshot.dsld_census;
 const onMarket = census.cohorts.on_market_only;
 const archive = census.cohorts.all_archived_labels;
@@ -441,12 +448,127 @@ const nodes = [webPageNode, techArticleNode, datasetNode];
     <p class="note"><strong>{heldout.autopsy.disclaimer}</strong></p>
     <pre class="mono small"><code>{heldout.replication_commands.join('\n')}</code></pre>
     <p class="note">
-      Methodological note: single-model evaluation (<code>{pfr.model_returned}</code>, n = 60) — does not establish cross-model
-      generalization nor autonomous compliance verdicts. Ceiling effects are observed on the rule-lookup categories T3 and T5,
-      where the model alone already sits near the maximum; the T1 held-out split rests on {heldout.pairs} pairs
-      ({heldout.non_compliant_pairs} non-conforming, {heldout.control_pairs} controls), so the intervals remain wide. A multi-model
-      leaderboard is pending additional providers.
+      Methodological note: the held-out T1 split is now evaluated on five models from five families (Section 02b); the 200-pair
+      study above, the diagnostic rerun and families T2 to T5 rest on a single model (<code>{pfr.model_returned}</code>). Ceiling
+      effects are observed on the rule-lookup categories T3 and T5, where the model alone already sits near the maximum; the T1
+      held-out split rests on {heldout.pairs} pairs ({heldout.non_compliant_pairs} non-conforming, {heldout.control_pairs}
+      controls), so the intervals remain wide.
     </p>
+  </section>
+
+  <section id="multimodel">
+    <h2>02b · Multi-family replication on the held-out T1 split (five models, same 60 pairs)</h2>
+    <p>
+      The held-out protocol was repeated unchanged (same {multimodel.pairs} pairs, same three arm prompts, same eight tool schemas,
+      temperature {multimodel.temperature}, MCP {multimodel.mcp_version}) on four further models from four families on 2026-12-27,
+      180 calls each, through OpenRouter; the DeepSeek reference run of the same day on the same pairs is included as the first
+      row. Provider-reported cost for the four additional models: <strong>${Number(multimodel.total_cost_usd_reported).toFixed(4)}</strong>
+      in total. Selection was made from the live catalogue before any call (one active model per family with native tool calling,
+      lowest list price of the current generation); <code>google/gemini-2.5-flash-lite</code> answered HTTP 502 on every attempt and
+      was replaced by <code>google/gemini-3.1-flash-lite</code>, and <code>anthropic/claude-haiku-4.5</code> was replaced by the
+      current Haiku generation at one tenth of its list price. A six-call smoke test preceded each run. No figure is averaged
+      across models.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Model (family)</th>
+            <th>Arm A</th>
+            <th>Arm B</th>
+            <th>Arm C (95% CI)</th>
+            <th>Sensitivity, n = 45</th>
+            <th>Specificity, n = 15</th>
+          </tr>
+        </thead>
+        <tbody>
+          {multimodel.models.map((model) => (
+            <tr>
+              <td class="mono">{model.display}<br/><span class="small">{model.family}</span></td>
+              <td class="mono">{ci(model.arms.arm_a.accuracy, model.arms.arm_a.ci95[0], model.arms.arm_a.ci95[1])}</td>
+              <td class="mono">{ci(model.arms.arm_b.accuracy, model.arms.arm_b.ci95[0], model.arms.arm_b.ci95[1])}</td>
+              <td class="mono">{ci(model.arms.arm_c_overall.accuracy, model.arms.arm_c_overall.ci95[0], model.arms.arm_c_overall.ci95[1])}</td>
+              <td class="mono">{ci(model.arms.arm_c_sensitivity.accuracy, model.arms.arm_c_sensitivity.ci95[0], model.arms.arm_c_sensitivity.ci95[1])}</td>
+              <td class="mono">{ci(model.arms.arm_c_specificity.accuracy, model.arms.arm_c_specificity.ci95[0], model.arms.arm_c_specificity.ci95[1])}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>False rejection rate</th>
+            <th>Balanced accuracy</th>
+            <th>McNemar A → C, p, n = 45</th>
+            <th>Cost USD</th>
+          </tr>
+        </thead>
+        <tbody>
+          {multimodel.models.map((model) => (
+            <tr>
+              <td class="mono">{model.display}</td>
+              <td class="mono">{pct(model.arms.arm_c_false_rejection_rate.rate)} ({model.arms.arm_c_false_rejection_rate.errors}/{model.arms.arm_c_false_rejection_rate.n})</td>
+              <td class="mono">{ci(model.arms.arm_c_balanced_accuracy.balanced_accuracy, model.arms.arm_c_balanced_accuracy.ci95[0], model.arms.arm_c_balanced_accuracy.ci95[1])}</td>
+              <td class="mono">{pValue(model.mcnemar_n45.arm_a_vs_arm_c.mcnemar_exact_p)}</td>
+              <td class="mono">{Number(model.cost_usd).toFixed(4)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="small">
+      Columns: overall accuracy over the {multimodel.pairs} pairs with Wilson 95% intervals; sensitivity over the 45 non-conforming
+      pairs; specificity over the 15 compliant controls; false rejection rate = 1 − specificity; balanced accuracy =
+      (sensitivity + specificity) / 2; McNemar exact p on the 45 non-conforming pairs, arm A versus arm C. Every row is recomputed
+      independently from the per-model paired tables ({multimodel.models[0].verification.checks_passed} of
+      {multimodel.models[0].verification.checks_total} cross-checks per model against the frozen reports, all passing).
+    </p>
+
+    <h4>Failure modes of the tool-assisted arm across families</h4>
+    <p class="small">
+      Each compliant control rejected in arm C is classified by <code>classify_false_rejections.py</code> into one of four
+      causes: <code>input_truncation</code> ({multimodel.class_definitions.input_truncation}); <code>tool_not_called</code>
+      ({multimodel.class_definitions.tool_not_called}); <code>parser_error</code> ({multimodel.class_definitions.parser_error});
+      <code>llm_override_over_pass</code> ({multimodel.class_definitions.llm_override_over_pass}).
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>False rejections (of 15)</th>
+            {multimodel.classes.map((name) => <th><code>{name}</code></th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {multimodel.models.map((model) => (
+            <tr>
+              <td class="mono">{model.display}</td>
+              <td class="mono">{model.arms.arm_c_false_rejection_rate.errors}</td>
+              {model.false_rejection_classes
+                ? multimodel.classes.map((name) => <td class="mono">{model.false_rejection_classes[name]}</td>)
+                : multimodel.classes.map(() => <td class="mono">n/a</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="small">
+      Overriding a parser PASS is not specific to one vendor: it appears in the DeepSeek and Anthropic families and once in the
+      Qwen family. DeepSeek and Anthropic send the printed label to the parser, receive PASS with the correct counted mass, then
+      pass their own total (equivalence line added) to the capacity tool and copy its verdict; OpenAI and Google reduce the label
+      before calling the tool (the <code>label_text</code> argument covers 80% or 20% of the printed lines), so the parser audits a
+      reduced document; Qwen exhausts the 4000-token completion budget on two controls.
+    </p>
+    <p class="note">{multimodel.parser_level_finding}</p>
+    <p class="small">
+      Package: <a href={multimodel.package.url}>{multimodel.package.path}/</a>
+      (<code>{multimodel.package.files.join('</code>, <code>')}</code>). Replication:
+    </p>
+    <pre class="mono small"><code>{multimodel.commands.join('\n')}</code></pre>
   </section>
 
   <section id="dsld">
