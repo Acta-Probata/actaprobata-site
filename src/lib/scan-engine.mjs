@@ -346,7 +346,7 @@ export function calcStoichiometry(saltId, compoundMg, elementalMg) {
 
 // Quantity token: a run of digits with optional separators, always ending on a digit.
 const NUM = String.raw`(?:\d[\d.,]{0,14}\d|\d)`;
-const MASS_RE = new RegExp(`(${NUM})\\s*(mg|mcg|µg|μg|ug|\\bg\\b|iu)\\b`, 'gi');
+const MASS_RE = new RegExp(`(${NUM})\\s*(mg|mcg|µg|μg|ug|g|iu)(?![\\p{L}\\p{N}_])`, 'giu');
 
 /**
  * Parse a printed quantity without ever turning a European decimal comma (1,5 mg; 0,500 mg)
@@ -385,7 +385,7 @@ function extractTokens(line) {
       unit,
       mg: toMg(match[1], unit),
       index: match.index,
-      before: line.slice(Math.max(0, match.index - 34), match.index).toLowerCase(),
+      before: line.slice(Math.max(0, match.index - 70), match.index).toLowerCase(),
       after: line.slice(match.index + match[0].length, match.index + match[0].length + 34).toLowerCase(),
     });
   }
@@ -393,7 +393,10 @@ function extractTokens(line) {
 }
 
 function isEquivalentToken(token) {
-  return /equiv(alent)?\.?\s*(to)?\s*$/.test(token.before.slice(-20)) || /^\s*(dry|of dry|equiv|equivalent)/.test(token.after);
+  return (
+    /(?:equiv(alent)?\.?\s*(to)?|\bdont\b|\bdavon\b|of\s+which|\u00e9quivalent|entspricht)\s*[^0-9]{0,30}$/.test(token.before) ||
+    /^\s*(dry|of dry|equiv|equivalent)/.test(token.after)
+  );
 }
 
 const SALT_WORDS = '(?:magnesium|zinc|calcium)\\s+(?:bisglycinate|glycinate|citrate|dicitrate|malate|oxide|gluconate|picolinate|carbonate)|bisglycinate|dicitrate|gluconate|picolinate';
@@ -404,8 +407,21 @@ function countServing(text) {
   const lower = text.toLowerCase();
   const patterns = [
     /serving\s*size[^0-9]{0,20}(\d{1,4})\s{0,3}(?:\([^)]*\)\s*)?(?:hpmc\s+|veggie\s+|veg\s+|gelatin\s+|hypromellose\s+)?(capsules?|softgels?|tablets?|caplets?|gummies|scoops?)/i,
-    /(\d{1,4})\s{0,3}(?:hpmc\s+|veggie\s+|veg\s+|gelatin\s+|hypromellose\s+)?(capsules?|softgels?|tablets?|caplets?|gummies|scoops?)\b/i,
+    /(\d{1,4})\s{0,3}(?:hpmc\s+|veggie\s+|veg\s+|gelatin\s+|hypromellose\s+)?(capsules?|softgels?|tablets?|caplets?|gummies|scoops?|veg\s*caps?|vcaps?)\b/i,
+    /pro\s*tagesdosis\s*\(\s*(\d{1,3})\s*(kapseln?|tabletten?|softgels?)\s*\)/i,
+    /pour\s+(\d{1,3})\s*(g[\u00e9e]lules?|comprim[\u00e9e]s?|capsules?|softgels?)/i,
+    /verzehrempfehlung[^0-9]{0,20}(\d{1,3})\s*(kapseln?|tabletten?)/i,
+    /\bpro\s+(kapsel|tablette)\b/i,
+    /\bpar\s+(g[\u00e9e]lule|comprim[\u00e9e])\b/i,
   ];
+  for (const pattern of patterns.slice(2)) {
+    const match = lower.match(pattern);
+    if (match) {
+      const count = match[1] && /^\d+$/.test(match[1]) ? Number(match[1]) : 1;
+      const unit = (match[2] || match[1] || 'capsule').replace(/s$/, '');
+      return { count, unit };
+    }
+  }
   for (const pattern of patterns) {
     const match = lower.match(pattern);
     if (match) {
@@ -417,11 +433,13 @@ function countServing(text) {
 
 function detectFormat(text) {
   const lower = text.toLowerCase();
-  if (/soft\s?gel|softgel|soft cap|liquid cap/.test(lower)) return 'softgel';
-  if (/hpmc|hypromellose|capsule|veggie cap|veg cap|gelatin cap|gelcap/.test(lower)) return 'capsule';
-  if (/tablet|caplet/.test(lower)) return 'tablet';
-  if (/\bscoop\b|\bpowder\b/.test(lower)) return 'powder';
-  if (/gummy|gummies/.test(lower)) return 'gummy';
+  if (/soft\s?gel|softgel|soft cap|liquid cap|weichkapsel|capsule molle/.test(lower)) return 'softgel';
+  if (/hpmc|hypromellose|capsule|veggie cap|veg cap|gelatin cap|gelcap|g\u00e9lule|gelule|kapsel/.test(lower)) return 'capsule';
+  if (/tablet|caplet|comprim|tablette|tabletten/.test(lower)) return 'tablet';
+  if (/\bscoop\b|\bpowder\b|poudre|pulver|messl[o\u00f6]ffel/.test(lower)) return 'powder';
+  if (/gummy|gummies|gomme|fruchtgummi/.test(lower)) return 'gummy';
+  if (/\bml\b|\bdrops?\b|goutte|tropfen|liquid/.test(lower)) return 'liquid';
+  if (/sachet|stick|beutel/.test(lower)) return 'sachet';
   return 'unknown';
 }
 
@@ -1028,7 +1046,7 @@ export function analyzeLabel(rawText, options = {}) {
   };
   const rawLines = text
     .split(/\r?\n/)
-    .map((line) => line.replace(/\s+/g, ' ').trim())
+    .map((line) => line.replace(/(?<=\d)[\u00a0 ](?=\d{3}\b)/g, '').replace(/\s+/g, ' ').trim())
     .filter((line) => line.length > 0);
 
   // Continuation lines that start with a parenthesis (common in OCR output and wrapped labels)
@@ -1121,6 +1139,23 @@ export function analyzeLabel(rawText, options = {}) {
     engineExtracts(lines, meta),
     engineRegulatory(lines),
   ];
+  if (/(?:5OO|2OO|lOO|I00|mcq|rn9)\b|\b\d+[OlI]\b/.test(text)) {
+    meta.ocrCorrupted = true;
+    engines.push({
+      id: 'syntax',
+      spec: 'AP-M01',
+      title: 'Label Syntax & OCR Integrity',
+      status: 'MISSING',
+      findings: [
+        {
+          status: 'MISSING',
+          spec: 'AP-M01',
+          text: 'OCR_DIGIT_CORRUPTION: a numeric token carries a letter (O, l or I) or an unreadable unit; the declared mass cannot be trusted and no arithmetic conclusion is drawn.',
+        },
+      ],
+      citations: [],
+    });
+  }
 
   const summary = { PASS: 0, INFO: 0, WARN: 0, MISSING: 0 };
   const flat = [];
