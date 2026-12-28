@@ -27,9 +27,9 @@ test('api index manifest: version, license, openapi link and endpoint list', () 
   assert.equal(index.license, 'https://creativecommons.org/licenses/by/4.0/');
   assert.equal(index.charter_url, 'https://actaprobata.org/charter/');
   assert.equal(index.openapi_url, 'https://actaprobata.org/api/v1/openapi.json');
-  assert.equal(index.updated_at, '2026-12-27');
+  assert.equal(index.updated_at, '2026-12-28');
   // version labels are dissociated: platform, taxonomy and the OpenCOA schema are three different things
-  assert.equal(index.platform_version, '1.4.1');
+  assert.equal(index.platform_version, '1.5.0');
   assert.equal(index.taxonomy_version, '1.0.0');
   assert.equal(index.opencoa_schema_version, '1.0.0');
   assert.equal(index.validator_errata, '1.0.1');
@@ -59,6 +59,7 @@ test('api index manifest: version, license, openapi link and endpoint list', () 
     '/.well-known/api-catalog.json',
     '/api/v1/api-catalog.json',
     '/api/v1/benchmark.json',
+    '/api/v1/error-ledger.json',
     '/api/v1/index.json',
     '/api/v1/openapi.json',
     '/api/v1/registry.json',
@@ -199,6 +200,7 @@ test('api openapi: valid OpenAPI 3.1.0 covering every static endpoint', () => {
   assert.deepEqual(paths, [
     '/api/v1/benchmark.json',
     '/api/v1/brands/{slug}.json',
+    '/api/v1/error-ledger.json',
     '/api/v1/index.json',
     '/api/v1/registry.json',
     '/api/v1/signals.json',

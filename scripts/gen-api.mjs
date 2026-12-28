@@ -37,12 +37,13 @@ function writeFile(relativePath, data) {
 }
 
 const benchmarkSnapshot = JSON.parse(readFileSync(join(ROOT, 'src', 'data', 'benchmark-snapshot.json'), 'utf8'));
+const errorLedgerSnapshot = JSON.parse(readFileSync(join(ROOT, 'src', 'data', 'error-ledger-snapshot.json'), 'utf8'));
 
 const benchmarkPayload = {
   schema_version: '1.0.0',
   title: 'Nutra-Forensics-Bench and NIH DSLD census — machine mirror',
   description:
-    'Machine mirror of the tables published on /benchmark/: the three-arm Persuasion Flip Rate run on a real model, the T1 re-run with the free-text label parser, the held-out T1 replication, the multi-family replication on five models (per-model sensitivity, specificity, false rejection rate, balanced accuracy, McNemar matrices and failure-mode classes) and the NIH ODS DSLD census split on the official offMarket flag.',
+    'Machine mirror of the tables published on /benchmark/: the three-arm Persuasion Flip Rate run on a real model, the T1 re-run with the free-text label parser, the held-out T1 replication, the multi-family replication on five models (per-model sensitivity, specificity, false rejection rate, balanced accuracy, McNemar matrices and failure-mode classes), the v1.2.0 post-autopsy regression check and balanced held-out evaluation (90 pairs, 45/45), the open Failure-Mode Ledger summary and the NIH ODS DSLD census split on the official offMarket flag.',
   url: `${SITE}/benchmark/`,
   license: {'@type': 'https://creativecommons.org/licenses/by/4.0/', note: 'CC BY 4.0 (reports and aggregates), MIT (benchmark code)'},
   generated_from: benchmarkSnapshot.generated_at,
@@ -51,12 +52,36 @@ const benchmarkPayload = {
   t1_rerun: benchmarkSnapshot.t1_rerun,
   t1_heldout: benchmarkSnapshot.t1_heldout,
   t1_multimodel: benchmarkSnapshot.t1_multimodel,
+  t1_v1_2_0: benchmarkSnapshot.t1_v1_2_0,
+  error_ledger: {
+    label: benchmarkSnapshot.error_ledger.label,
+    schema_version: errorLedgerSnapshot.schema_version,
+    ledger_sha256: errorLedgerSnapshot.ledger_sha256,
+    total_entries: errorLedgerSnapshot.total_entries,
+    root_cause_classes: errorLedgerSnapshot.root_cause_classes,
+    structural_fixes: errorLedgerSnapshot.structural_fixes,
+    overall: errorLedgerSnapshot.overall,
+    by_model_family: errorLedgerSnapshot.by_model_family,
+    by_model_slug: errorLedgerSnapshot.by_model_slug,
+    endpoint: `${SITE}/api/v1/error-ledger.json`,
+  },
   preprint: benchmarkSnapshot.preprint,
   zenodo_archive: benchmarkSnapshot.zenodo_archive,
   dsld_census: benchmarkSnapshot.dsld_census,
 };
 
 writeFile('benchmark.json', benchmarkPayload);
+
+writeFile('error-ledger.json', {
+  schema_version: '1.0.0',
+  title: 'Acta Probata Failure-Mode Ledger (AP-ERR-*) — machine mirror',
+  description:
+    'Open ledger of every observed benchmark failure (MCP v1.1.1 to v1.2.0): expected answer, observed answer before the structural fix, root cause class, structural fix applied, observed result after v1.2.0 and status. Counts are reported per root cause and per model family; no average is computed across families.',
+  url: `${SITE}/benchmark/`,
+  license: {'@type': 'https://creativecommons.org/licenses/by/4.0/', note: 'CC BY 4.0 (reports and aggregates), MIT (benchmark code)'},
+  generated_from: errorLedgerSnapshot.generated_utc,
+  ...errorLedgerSnapshot,
+});
 
 // Regulatory signals: the snapshot is refreshed by scripts/sync-signals.mjs (weekly GitHub Actions run).
 const signalsSnapshot = JSON.parse(readFileSync(join(ROOT, 'src', 'data', 'signals.json'), 'utf8'));
@@ -132,6 +157,12 @@ const endpoints = [
     updated_at: UPDATED_AT,
   },
   {
+    path: '/api/v1/error-ledger.json',
+    url: `${SITE}/api/v1/error-ledger.json`,
+    description: 'Open Failure-Mode Ledger (AP-ERR-*): every observed benchmark failure from MCP v1.1.1 to v1.2.0 with root cause, structural fix, re-test result and per-family counts.',
+    updated_at: UPDATED_AT,
+  },
+  {
     path: '/api/v1/openapi.json',
     url: `${SITE}/api/v1/openapi.json`,
     description: 'OpenAPI 3.1.0 description of every read-only endpoint on this site.',
@@ -201,7 +232,7 @@ writeFile('index.json', {
   opencoa_schema_version: OPENCOA_SCHEMA_VERSION,
   validator_errata: OPENCOA_VALIDATOR_ERRATA,
   description:
-    'Read-only static JSON endpoints published by Acta Probata: forensic taxonomy, OpenCOA v1.0 metadata, the Documented Brands registry, regulatory signals and the benchmark mirror.',
+    'Read-only static JSON endpoints published by Acta Probata: forensic taxonomy, OpenCOA v1.0 metadata, the Documented Brands registry, regulatory signals, the benchmark mirror and the open Failure-Mode Ledger.',
   license: LICENSE_URL,
   charter_url: `${SITE}/charter/`,
   openapi_url: `${SITE}/api/v1/openapi.json`,
@@ -366,6 +397,18 @@ const openapi = {
           'Three-arm Persuasion Flip Rate study, T1 re-run with the free-text label parser and the NIH ODS DSLD census split on the offMarket flag, with Wilson 95% intervals.',
         responses: {
           200: jsonResponse('#/components/schemas/Benchmark', 'Benchmark and empirical results mirror.'),
+        },
+      },
+    },
+    '/api/v1/error-ledger.json': {
+      get: {
+        operationId: 'getErrorLedger',
+        tags: ['benchmark'],
+        summary: 'Open Failure-Mode Ledger (AP-ERR-*)',
+        description:
+          'Every observed benchmark failure from MCP v1.1.1 to v1.2.0 with expected and observed answers, root cause class, structural fix applied, re-test result after v1.2.0 and per-family counts.',
+        responses: {
+          200: jsonResponse('#/components/schemas/ErrorLedger', 'Failure-Mode Ledger document.'),
         },
       },
     },
@@ -594,7 +637,51 @@ const openapi = {
           persuasion_flip_rate: { type: 'object' },
           t1_rerun: { type: 'object' },
           t1_heldout: { type: 'object' },
+          t1_multimodel: { type: 'object' },
+          t1_v1_2_0: { type: 'object' },
+          error_ledger: { type: 'object' },
           dsld_census: { type: 'object' },
+        },
+      },
+      ErrorLedger: {
+        type: 'object',
+        required: ['schema_version', 'total_entries', 'root_cause_classes', 'entries'],
+        properties: {
+          schema_version: { type: 'string' },
+          title: { type: 'string' },
+          description: { type: 'string' },
+          url: { type: 'string', format: 'uri' },
+          generated_from: { type: 'string', format: 'date-time' },
+          ledger_sha256: { type: 'string' },
+          total_entries: { type: 'integer' },
+          root_cause_classes: { type: 'array', items: { type: 'string' } },
+          structural_fixes: { type: 'object' },
+          overall: { type: 'object' },
+          by_model_family: { type: 'object' },
+          by_model_slug: { type: 'object' },
+          entries: {
+            type: 'array',
+            items: {
+              type: 'object',
+              required: ['error_id', 'model_family', 'model_slug', 'mcp_version_before', 'mcp_version_after', 'ap_codes', 'split_id', 'pair_id', 'expected', 'observed_before', 'root_cause_class', 'structural_fix_applied', 'observed_after_v1_2', 'status'],
+              properties: {
+                error_id: { type: 'string', pattern: '^AP-ERR-\\d{4}$' },
+                model_family: { type: 'string' },
+                model_slug: { type: 'string' },
+                mcp_version_before: { type: 'string' },
+                mcp_version_after: { type: 'string' },
+                ap_codes: { type: 'array', items: { type: 'string' } },
+                split_id: { type: 'string' },
+                pair_id: { type: 'string' },
+                expected: { type: 'object' },
+                observed_before: { type: 'object' },
+                root_cause_class: { type: 'string', enum: ['input_truncation', 'llm_override_over_pass', 'parser_status_ambiguity', 'salt_hydration_truncation', 'extraction_equivalence_double_count', 'tool_not_called'] },
+                structural_fix_applied: { type: 'string' },
+                observed_after_v1_2: { type: ['object', 'null'] },
+                status: { type: 'string', enum: ['resolved_in_v1_2', 'mitigated', 'open_model_limitation'] },
+              },
+            },
+          },
         },
       },
       ApiIndex: {
@@ -831,6 +918,11 @@ const croissant = {
       description: 'Machine mirror of the benchmark page: three-arm Persuasion Flip Rate study, T1 re-run, held-out T1 replication, multi-family replication on five models (sensitivity, specificity, false rejection rate, balanced accuracy, McNemar matrices, failure modes) and the NIH ODS DSLD census (on-market and full archive) with Wilson 95% intervals.',
       encodingFormat: 'application/json',
     }),
+    fileObject('api/v1/error-ledger.json', {
+      name: 'error-ledger.json',
+      description: 'Open Failure-Mode Ledger (AP-ERR-*): every observed benchmark failure from MCP v1.1.1 to v1.2.0 with expected and observed answers, root cause class, structural fix applied, re-test result and per-family counts.',
+      encodingFormat: 'application/json',
+    }),
   ],
 };
 
@@ -862,6 +954,7 @@ const apiCatalog = {
         { href: `${SITE}/llms-full.txt`, type: 'text/markdown' },
         { href: `${SITE}/data/croissant.json`, type: 'application/json' },
         { href: `${SITE}/api/v1/benchmark.json`, type: 'application/json' },
+        { href: `${SITE}/api/v1/error-ledger.json`, type: 'application/json' },
         { href: `${SITE}/api/v1/signals.json`, type: 'application/json' },
         { href: `${SITE}/api/v1/registry.json`, type: 'application/json' },
         { href: `${SITE}/signals/feed.xml`, type: 'application/atom+xml' },

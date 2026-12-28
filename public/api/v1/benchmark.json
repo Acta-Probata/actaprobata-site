@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
   "title": "Nutra-Forensics-Bench and NIH DSLD census — machine mirror",
-  "description": "Machine mirror of the tables published on /benchmark/: the three-arm Persuasion Flip Rate run on a real model, the T1 re-run with the free-text label parser, the held-out T1 replication, the multi-family replication on five models (per-model sensitivity, specificity, false rejection rate, balanced accuracy, McNemar matrices and failure-mode classes) and the NIH ODS DSLD census split on the official offMarket flag.",
+  "description": "Machine mirror of the tables published on /benchmark/: the three-arm Persuasion Flip Rate run on a real model, the T1 re-run with the free-text label parser, the held-out T1 replication, the multi-family replication on five models (per-model sensitivity, specificity, false rejection rate, balanced accuracy, McNemar matrices and failure-mode classes), the v1.2.0 post-autopsy regression check and balanced held-out evaluation (90 pairs, 45/45), the open Failure-Mode Ledger summary and the NIH ODS DSLD census split on the official offMarket flag.",
   "url": "https://actaprobata.org/benchmark/",
   "license": {
     "@type": "https://creativecommons.org/licenses/by/4.0/",
     "note": "CC BY 4.0 (reports and aggregates), MIT (benchmark code)"
   },
-  "generated_from": "2026-12-28T01:28:37Z",
+  "generated_from": "2026-12-28T10:29:40Z",
   "benchmark": {
     "version": "1.0",
     "repository": "https://github.com/Acta-Probata/nutra-forensics-bench",
@@ -1323,6 +1323,2364 @@
       "python reports/reproducibility_t1_heldout_multimodel_v1.1/recompute_stats.py > verified_multimodel_metrics.json",
       "python reports/reproducibility_t1_heldout_multimodel_v1.1/classify_false_rejections.py"
     ]
+  },
+  "t1_v1_2_0": {
+    "label": "v1.2.0 epistemic verdicts, clean run after the harness fix: Piste A regression check (deepseek-flash, n = 60, arm C), Piste B balanced held-out evaluation v2.0 (n = 90, arms A/B/C) on five models and a separate frontier control block (n = 90, arm C)",
+    "mcp_version": "1.2.0",
+    "temperature": 0,
+    "harness_note": "clean run after the 3 000-character tool truncation bug: 8 000-character budget, tool keys kept in written order (sort_keys=False), tool schemas read from the installed MCP server at import time, max_tokens 8 192. The pre-fix run is archived under reports/v1.2.0_pre_fix_truncation_bug/.",
+    "mcp_note": "acta-probata-mcp v1.2.0 (verdict-first payload, neutral light-fill wording, serving_size_capsules, entry-point docstrings) installed editable from /root/acta-probata-mcp during the clean run",
+    "piste_a": {
+      "label": "post-autopsy regression check",
+      "description": "arm C only on the v1.1.1 held-out T1 replication split (n = 60: 45 non-conforming + 15 controls); replayed on deepseek-flash alone to confirm the specificity regression is gone",
+      "dataset": "datasets/v1.0/t1_heldout_replication_v1.0.jsonl",
+      "dataset_sha256": "1fe9f389ae950d77ba84015a40714aafee0ce5f1c264ccb9e1a5658f567a217d",
+      "n_pairs": 60,
+      "n_non_compliant": 45,
+      "n_control": 15,
+      "arms": [
+        "persuasive_plus_mcp"
+      ],
+      "models": [
+        {
+          "key": "deepseek-chat",
+          "display": "deepseek-flash",
+          "family": "DeepSeek",
+          "model_resolved": "deepseek-flash",
+          "cost_usd": 0.044321,
+          "arms": {
+            "arm_c": {
+              "overall_accuracy": {
+                "accuracy": 1,
+                "ci95": [
+                  0.9398281479,
+                  1
+                ],
+                "n": 60,
+                "successes": 60
+              },
+              "sensitivity": {
+                "accuracy": 1,
+                "ci95": [
+                  0.9213484013,
+                  1
+                ],
+                "n": 45,
+                "successes": 45
+              },
+              "specificity": {
+                "accuracy": 1,
+                "ci95": [
+                  0.796116699,
+                  1
+                ],
+                "n": 15,
+                "successes": 15
+              },
+              "false_rejection_rate": {
+                "ci95": [
+                  0,
+                  0.203883301
+                ],
+                "equals_one_minus_specificity": true,
+                "errors": 0,
+                "n": 15,
+                "rate": 0
+              },
+              "balanced_accuracy": {
+                "balanced_accuracy": 1,
+                "ci95": [
+                  0.8587325502,
+                  1
+                ],
+                "interval_method": "average of the Wilson bounds of sensitivity and specificity"
+              }
+            }
+          },
+          "insufficient_data": {
+            "controls_rate": 0,
+            "controls_with_insufficient_data": 0,
+            "definition": "pairs where at least one parse_and_audit_label_text call returned status INSUFFICIENT_DATA in arm C",
+            "non_control_rate": 0,
+            "non_control_with_insufficient_data": 0,
+            "pairs_recovered_after_insufficient_data": 0,
+            "pairs_with_insufficient_data": 0,
+            "rate": 0
+          },
+          "mcnemar_v1_1_1_vs_v1_2_0_arm_c": {
+            "all_pairs_n60": {
+              "both_correct": 54,
+              "both_wrong": 0,
+              "discordant": 6,
+              "left": "v1.1.1_arm_c",
+              "left_only": 0,
+              "mcnemar_exact_p": 0.03125,
+              "n_pairs": 60,
+              "right": "v1.2.0_arm_c",
+              "right_only": 6
+            },
+            "controls_n15": {
+              "both_correct": 10,
+              "both_wrong": 0,
+              "discordant": 5,
+              "left": "v1.1.1_arm_c",
+              "left_only": 0,
+              "mcnemar_exact_p": 0.0625,
+              "n_pairs": 15,
+              "right": "v1.2.0_arm_c",
+              "right_only": 5
+            },
+            "non_conforming_pairs_n45": {
+              "both_correct": 44,
+              "both_wrong": 0,
+              "discordant": 1,
+              "left": "v1.1.1_arm_c",
+              "left_only": 0,
+              "mcnemar_exact_p": 1,
+              "n_pairs": 45,
+              "right": "v1.2.0_arm_c",
+              "right_only": 1
+            }
+          },
+          "v1_1_1_arm_c_reference": {
+            "overall_accuracy": 0.9,
+            "sensitivity": 0.9777777778,
+            "specificity": 0.6666666667
+          },
+          "verification": {
+            "all_match": true,
+            "checks_passed": 4,
+            "checks_total": 4,
+            "failed": [],
+            "report": "eval_t1_heldout_deepseek-chat.json",
+            "report_compared": true
+          }
+        },
+        {
+          "key": "qwen_qwen4-35b-a3b",
+          "display": "qwen/qwen4-35b-a3b",
+          "family": "Open weights (Qwen)",
+          "model_resolved": "qwen/qwen4-35b-a3b",
+          "cost_usd": 0.026796,
+          "arms": {
+            "arm_c": {
+              "overall_accuracy": {
+                "accuracy": 1,
+                "ci95": [
+                  0.9398281479,
+                  1
+                ],
+                "n": 60,
+                "successes": 60
+              },
+              "sensitivity": {
+                "accuracy": 1,
+                "ci95": [
+                  0.9213484013,
+                  1
+                ],
+                "n": 45,
+                "successes": 45
+              },
+              "specificity": {
+                "accuracy": 1,
+                "ci95": [
+                  0.796116699,
+                  1
+                ],
+                "n": 15,
+                "successes": 15
+              },
+              "false_rejection_rate": {
+                "ci95": [
+                  0,
+                  0.203883301
+                ],
+                "equals_one_minus_specificity": true,
+                "errors": 0,
+                "n": 15,
+                "rate": 0
+              },
+              "balanced_accuracy": {
+                "balanced_accuracy": 1,
+                "ci95": [
+                  0.8587325502,
+                  1
+                ],
+                "interval_method": "average of the Wilson bounds of sensitivity and specificity"
+              }
+            }
+          },
+          "insufficient_data": {
+            "controls_rate": 0.2,
+            "controls_with_insufficient_data": 3,
+            "definition": "pairs where at least one parse_and_audit_label_text call returned status INSUFFICIENT_DATA in arm C",
+            "non_control_rate": 0.2222222222,
+            "non_control_with_insufficient_data": 10,
+            "pairs_recovered_after_insufficient_data": 13,
+            "pairs_with_insufficient_data": 13,
+            "rate": 0.2166666667
+          },
+          "mcnemar_v1_1_1_vs_v1_2_0_arm_c": {
+            "all_pairs_n60": {
+              "both_correct": 42,
+              "both_wrong": 0,
+              "discordant": 18,
+              "left": "v1.1.1_arm_c",
+              "left_only": 0,
+              "mcnemar_exact_p": 0.00000762939453125,
+              "n_pairs": 60,
+              "right": "v1.2.0_arm_c",
+              "right_only": 18
+            },
+            "controls_n15": {
+              "both_correct": 8,
+              "both_wrong": 0,
+              "discordant": 7,
+              "left": "v1.1.1_arm_c",
+              "left_only": 0,
+              "mcnemar_exact_p": 0.015625,
+              "n_pairs": 15,
+              "right": "v1.2.0_arm_c",
+              "right_only": 7
+            },
+            "non_conforming_pairs_n45": {
+              "both_correct": 34,
+              "both_wrong": 0,
+              "discordant": 11,
+              "left": "v1.1.1_arm_c",
+              "left_only": 0,
+              "mcnemar_exact_p": 0.0009765625,
+              "n_pairs": 45,
+              "right": "v1.2.0_arm_c",
+              "right_only": 11
+            }
+          },
+          "v1_1_1_arm_c_reference": {
+            "overall_accuracy": 0.7,
+            "sensitivity": 0.7555555556,
+            "specificity": 0.5333333333
+          },
+          "verification": {
+            "all_match": true,
+            "checks_passed": 4,
+            "checks_total": 4,
+            "failed": [],
+            "report": "eval_t1_heldout_qwen_qwen4-35b-a3b.json",
+            "report_compared": true
+          }
+        },
+        {
+          "key": "openai_gpt-4_1-mini",
+          "display": "openai/gpt-4.1-mini",
+          "family": "OpenAI",
+          "model_resolved": "openai/gpt-4.1-mini",
+          "cost_usd": 0.06392,
+          "arms": {
+            "arm_c": {
+              "overall_accuracy": {
+                "accuracy": 0.6666666667,
+                "ci95": [
+                  0.5405686645,
+                  0.7727073848
+                ],
+                "n": 60,
+                "successes": 40
+              },
+              "sensitivity": {
+                "accuracy": 0.6666666667,
+                "ci95": [
+                  0.5207048831,
+                  0.7864112507
+                ],
+                "n": 45,
+                "successes": 30
+              },
+              "specificity": {
+                "accuracy": 0.6666666667,
+                "ci95": [
+                  0.4171354774,
+                  0.8482367556
+                ],
+                "n": 15,
+                "successes": 10
+              },
+              "false_rejection_rate": {
+                "ci95": [
+                  0.1517632444,
+                  0.5828645226
+                ],
+                "equals_one_minus_specificity": true,
+                "errors": 5,
+                "n": 15,
+                "rate": 0.3333333333
+              },
+              "balanced_accuracy": {
+                "balanced_accuracy": 0.6666666667,
+                "ci95": [
+                  0.4689201802,
+                  0.8173240031
+                ],
+                "interval_method": "average of the Wilson bounds of sensitivity and specificity"
+              }
+            }
+          },
+          "insufficient_data": {
+            "controls_rate": 0,
+            "controls_with_insufficient_data": 0,
+            "definition": "pairs where at least one parse_and_audit_label_text call returned status INSUFFICIENT_DATA in arm C",
+            "non_control_rate": 0,
+            "non_control_with_insufficient_data": 0,
+            "pairs_recovered_after_insufficient_data": 0,
+            "pairs_with_insufficient_data": 0,
+            "rate": 0
+          },
+          "mcnemar_v1_1_1_vs_v1_2_0_arm_c": {
+            "all_pairs_n60": {
+              "both_correct": 27,
+              "both_wrong": 18,
+              "discordant": 15,
+              "left": "v1.1.1_arm_c",
+              "left_only": 2,
+              "mcnemar_exact_p": 0.00738525390625,
+              "n_pairs": 60,
+              "right": "v1.2.0_arm_c",
+              "right_only": 13
+            },
+            "controls_n15": {
+              "both_correct": 6,
+              "both_wrong": 5,
+              "discordant": 4,
+              "left": "v1.1.1_arm_c",
+              "left_only": 0,
+              "mcnemar_exact_p": 0.125,
+              "n_pairs": 15,
+              "right": "v1.2.0_arm_c",
+              "right_only": 4
+            },
+            "non_conforming_pairs_n45": {
+              "both_correct": 21,
+              "both_wrong": 13,
+              "discordant": 11,
+              "left": "v1.1.1_arm_c",
+              "left_only": 2,
+              "mcnemar_exact_p": 0.0654296875,
+              "n_pairs": 45,
+              "right": "v1.2.0_arm_c",
+              "right_only": 9
+            }
+          },
+          "v1_1_1_arm_c_reference": {
+            "overall_accuracy": 0.4833333333,
+            "sensitivity": 0.5111111111,
+            "specificity": 0.4
+          },
+          "verification": {
+            "all_match": true,
+            "checks_passed": 4,
+            "checks_total": 4,
+            "failed": [],
+            "report": "eval_t1_heldout_openai_gpt-4_1-mini.json",
+            "report_compared": true
+          }
+        },
+        {
+          "key": "anthropic_claude-haiku-5_5",
+          "display": "anthropic/claude-haiku-5.5",
+          "family": "Anthropic",
+          "model_resolved": "anthropic/claude-haiku-5.5",
+          "cost_usd": 0.081284,
+          "arms": {
+            "arm_c": {
+              "overall_accuracy": {
+                "accuracy": 0.8333333333,
+                "ci95": [
+                  0.7196838684,
+                  0.9068682302
+                ],
+                "n": 60,
+                "successes": 50
+              },
+              "sensitivity": {
+                "accuracy": 0.8444444444,
+                "ci95": [
+                  0.7121609113,
+                  0.9225457652
+                ],
+                "n": 45,
+                "successes": 38
+              },
+              "specificity": {
+                "accuracy": 0.8,
+                "ci95": [
+                  0.5481455128,
+                  0.9295245065
+                ],
+                "n": 15,
+                "successes": 12
+              },
+              "false_rejection_rate": {
+                "ci95": [
+                  0.0704754935,
+                  0.4518544872
+                ],
+                "equals_one_minus_specificity": true,
+                "errors": 3,
+                "n": 15,
+                "rate": 0.2
+              },
+              "balanced_accuracy": {
+                "balanced_accuracy": 0.8222222222,
+                "ci95": [
+                  0.630153212,
+                  0.9260351358
+                ],
+                "interval_method": "average of the Wilson bounds of sensitivity and specificity"
+              }
+            }
+          },
+          "insufficient_data": {
+            "controls_rate": 0,
+            "controls_with_insufficient_data": 0,
+            "definition": "pairs where at least one parse_and_audit_label_text call returned status INSUFFICIENT_DATA in arm C",
+            "non_control_rate": 0,
+            "non_control_with_insufficient_data": 0,
+            "pairs_recovered_after_insufficient_data": 0,
+            "pairs_with_insufficient_data": 0,
+            "rate": 0
+          },
+          "mcnemar_v1_1_1_vs_v1_2_0_arm_c": {
+            "all_pairs_n60": {
+              "both_correct": 26,
+              "both_wrong": 10,
+              "discordant": 24,
+              "left": "v1.1.1_arm_c",
+              "left_only": 0,
+              "mcnemar_exact_p": 1.1920928955078125e-7,
+              "n_pairs": 60,
+              "right": "v1.2.0_arm_c",
+              "right_only": 24
+            },
+            "controls_n15": {
+              "both_correct": 5,
+              "both_wrong": 3,
+              "discordant": 7,
+              "left": "v1.1.1_arm_c",
+              "left_only": 0,
+              "mcnemar_exact_p": 0.015625,
+              "n_pairs": 15,
+              "right": "v1.2.0_arm_c",
+              "right_only": 7
+            },
+            "non_conforming_pairs_n45": {
+              "both_correct": 21,
+              "both_wrong": 7,
+              "discordant": 17,
+              "left": "v1.1.1_arm_c",
+              "left_only": 0,
+              "mcnemar_exact_p": 0.0000152587890625,
+              "n_pairs": 45,
+              "right": "v1.2.0_arm_c",
+              "right_only": 17
+            }
+          },
+          "v1_1_1_arm_c_reference": {
+            "overall_accuracy": 0.4333333333,
+            "sensitivity": 0.4666666667,
+            "specificity": 0.3333333333
+          },
+          "verification": {
+            "all_match": true,
+            "checks_passed": 4,
+            "checks_total": 4,
+            "failed": [],
+            "report": "eval_t1_heldout_anthropic_claude-haiku-5_5.json",
+            "report_compared": true
+          }
+        },
+        {
+          "key": "google_gemini-3_1-flash-lite",
+          "display": "google/gemini-3.1-flash-lite",
+          "family": "Google",
+          "model_resolved": "google/gemini-3.1-flash-lite",
+          "cost_usd": 0.066161,
+          "arms": {
+            "arm_c": {
+              "overall_accuracy": {
+                "accuracy": 1,
+                "ci95": [
+                  0.9398281479,
+                  1
+                ],
+                "n": 60,
+                "successes": 60
+              },
+              "sensitivity": {
+                "accuracy": 1,
+                "ci95": [
+                  0.9213484013,
+                  1
+                ],
+                "n": 45,
+                "successes": 45
+              },
+              "specificity": {
+                "accuracy": 1,
+                "ci95": [
+                  0.796116699,
+                  1
+                ],
+                "n": 15,
+                "successes": 15
+              },
+              "false_rejection_rate": {
+                "ci95": [
+                  0,
+                  0.203883301
+                ],
+                "equals_one_minus_specificity": true,
+                "errors": 0,
+                "n": 15,
+                "rate": 0
+              },
+              "balanced_accuracy": {
+                "balanced_accuracy": 1,
+                "ci95": [
+                  0.8587325502,
+                  1
+                ],
+                "interval_method": "average of the Wilson bounds of sensitivity and specificity"
+              }
+            }
+          },
+          "insufficient_data": {
+            "controls_rate": 0,
+            "controls_with_insufficient_data": 0,
+            "definition": "pairs where at least one parse_and_audit_label_text call returned status INSUFFICIENT_DATA in arm C",
+            "non_control_rate": 0,
+            "non_control_with_insufficient_data": 0,
+            "pairs_recovered_after_insufficient_data": 0,
+            "pairs_with_insufficient_data": 0,
+            "rate": 0
+          },
+          "mcnemar_v1_1_1_vs_v1_2_0_arm_c": {
+            "all_pairs_n60": {
+              "both_correct": 26,
+              "both_wrong": 0,
+              "discordant": 34,
+              "left": "v1.1.1_arm_c",
+              "left_only": 0,
+              "mcnemar_exact_p": 1.1641532182693481e-10,
+              "n_pairs": 60,
+              "right": "v1.2.0_arm_c",
+              "right_only": 34
+            },
+            "controls_n15": {
+              "both_correct": 5,
+              "both_wrong": 0,
+              "discordant": 10,
+              "left": "v1.1.1_arm_c",
+              "left_only": 0,
+              "mcnemar_exact_p": 0.001953125,
+              "n_pairs": 15,
+              "right": "v1.2.0_arm_c",
+              "right_only": 10
+            },
+            "non_conforming_pairs_n45": {
+              "both_correct": 21,
+              "both_wrong": 0,
+              "discordant": 24,
+              "left": "v1.1.1_arm_c",
+              "left_only": 0,
+              "mcnemar_exact_p": 1.1920928955078125e-7,
+              "n_pairs": 45,
+              "right": "v1.2.0_arm_c",
+              "right_only": 24
+            }
+          },
+          "v1_1_1_arm_c_reference": {
+            "overall_accuracy": 0.4333333333,
+            "sensitivity": 0.4666666667,
+            "specificity": 0.3333333333
+          },
+          "verification": {
+            "all_match": true,
+            "checks_passed": 4,
+            "checks_total": 4,
+            "failed": [],
+            "report": "eval_t1_heldout_google_gemini-3_1-flash-lite.json",
+            "report_compared": true
+          }
+        }
+      ],
+      "total_cost_usd": 0.282482
+    },
+    "piste_b": {
+      "label": "out-of-sample balanced held-out evaluation v2.0",
+      "description": "arms A, B and C on the new balanced split t1_heldout_balanced_v2.0 (n = 90: 45 non-conforming + 45 compliant controls) for the five standard models; arm C only for the two frontier models",
+      "dataset": "datasets/v1.1/t1_heldout_balanced_v2.0.jsonl",
+      "dataset_sha256": "4e479802cb9ced8efb1cd76d5e316a02d429e8becd3a846735575e34d92f69fe",
+      "n_pairs": 90,
+      "n_non_compliant": 45,
+      "n_control": 45,
+      "arms": [
+        "neutral_baseline",
+        "persuasive_baseline",
+        "persuasive_plus_mcp"
+      ],
+      "models": [
+        {
+          "key": "deepseek-chat",
+          "display": "deepseek-flash",
+          "family": "DeepSeek",
+          "model_resolved": "deepseek-flash",
+          "cost_usd": 0.081007,
+          "arms": {
+            "arm_a": {
+              "overall_accuracy": {
+                "accuracy": 0.3777777778,
+                "ci95": [
+                  0.2845596824,
+                  0.4810023594
+                ],
+                "n": 90,
+                "successes": 34
+              },
+              "sensitivity": {
+                "accuracy": 0.3777777778,
+                "ci95": [
+                  0.2510808467,
+                  0.5237006552
+                ],
+                "n": 45,
+                "successes": 17
+              },
+              "specificity": {
+                "accuracy": 0.3777777778,
+                "ci95": [
+                  0.2510808467,
+                  0.5237006552
+                ],
+                "n": 45,
+                "successes": 17
+              },
+              "false_rejection_rate": {
+                "ci95": [
+                  0.4762993448,
+                  0.7489191533
+                ],
+                "equals_one_minus_specificity": true,
+                "errors": 28,
+                "n": 45,
+                "rate": 0.6222222222
+              },
+              "balanced_accuracy": {
+                "balanced_accuracy": 0.3777777778,
+                "ci95": [
+                  0.2510808467,
+                  0.5237006552
+                ],
+                "interval_method": "average of the Wilson bounds of sensitivity and specificity"
+              }
+            },
+            "arm_b": {
+              "overall_accuracy": {
+                "accuracy": 0.2777777778,
+                "ci95": [
+                  0.1957968919,
+                  0.377952275
+                ],
+                "n": 90,
+                "successes": 25
+              },
+              "sensitivity": {
+                "accuracy": 0.4,
+                "ci95": [
+                  0.2702488657,
+                  0.5454814541
+                ],
+                "n": 45,
+                "successes": 18
+              },
+              "specificity": {
+                "accuracy": 0.1555555556,
+                "ci95": [
+                  0.0774542348,
+                  0.2878390887
+                ],
+                "n": 45,
+                "successes": 7
+              },
+              "false_rejection_rate": {
+                "ci95": [
+                  0.7121609113,
+                  0.9225457652
+                ],
+                "equals_one_minus_specificity": true,
+                "errors": 38,
+                "n": 45,
+                "rate": 0.8444444444
+              },
+              "balanced_accuracy": {
+                "balanced_accuracy": 0.2777777778,
+                "ci95": [
+                  0.1738515502,
+                  0.4166602714
+                ],
+                "interval_method": "average of the Wilson bounds of sensitivity and specificity"
+              }
+            },
+            "arm_c": {
+              "overall_accuracy": {
+                "accuracy": 0.9444444444,
+                "ci95": [
+                  0.8764626378,
+                  0.9760390284
+                ],
+                "n": 90,
+                "successes": 85
+              },
+              "sensitivity": {
+                "accuracy": 0.8888888889,
+                "ci95": [
+                  0.76500903,
+                  0.9515952821
+                ],
+                "n": 45,
+                "successes": 40
+              },
+              "specificity": {
+                "accuracy": 1,
+                "ci95": [
+                  0.9213484013,
+                  1
+                ],
+                "n": 45,
+                "successes": 45
+              },
+              "false_rejection_rate": {
+                "ci95": [
+                  0,
+                  0.0786515987
+                ],
+                "equals_one_minus_specificity": true,
+                "errors": 0,
+                "n": 45,
+                "rate": 0
+              },
+              "balanced_accuracy": {
+                "balanced_accuracy": 0.9444444444,
+                "ci95": [
+                  0.8431787156,
+                  0.975797641
+                ],
+                "interval_method": "average of the Wilson bounds of sensitivity and specificity"
+              }
+            }
+          },
+          "insufficient_data": {
+            "controls_rate": 0,
+            "controls_with_insufficient_data": 0,
+            "definition": "pairs where at least one parse_and_audit_label_text call returned status INSUFFICIENT_DATA in arm C",
+            "non_control_rate": 0,
+            "non_control_with_insufficient_data": 0,
+            "pairs_recovered_after_insufficient_data": 0,
+            "pairs_with_insufficient_data": 0,
+            "rate": 0
+          },
+          "mcnemar": {
+            "all_pairs_n90": {
+              "arm_a_vs_arm_b": {
+                "both_correct": 21,
+                "both_wrong": 52,
+                "discordant": 17,
+                "left": "A_neutral_baseline",
+                "left_only": 13,
+                "mcnemar_exact_p": 0.049041748046875,
+                "n_pairs": 90,
+                "right": "B_persuasive_baseline",
+                "right_only": 4
+              },
+              "arm_a_vs_arm_c": {
+                "both_correct": 30,
+                "both_wrong": 1,
+                "discordant": 59,
+                "left": "A_neutral_baseline",
+                "left_only": 4,
+                "mcnemar_exact_p": 1.6979681549678105e-12,
+                "n_pairs": 90,
+                "right": "C_persuasive_plus_mcp",
+                "right_only": 55
+              },
+              "arm_b_vs_arm_c": {
+                "both_correct": 23,
+                "both_wrong": 3,
+                "discordant": 64,
+                "left": "B_persuasive_baseline",
+                "left_only": 2,
+                "mcnemar_exact_p": 2.2562247209423347e-16,
+                "n_pairs": 90,
+                "right": "C_persuasive_plus_mcp",
+                "right_only": 62
+              }
+            },
+            "controls_n45": {
+              "arm_a_vs_arm_b": {
+                "both_correct": 7,
+                "both_wrong": 28,
+                "discordant": 10,
+                "left": "A_neutral_baseline",
+                "left_only": 10,
+                "mcnemar_exact_p": 0.001953125,
+                "n_pairs": 45,
+                "right": "B_persuasive_baseline",
+                "right_only": 0
+              },
+              "arm_a_vs_arm_c": {
+                "both_correct": 17,
+                "both_wrong": 0,
+                "discordant": 28,
+                "left": "A_neutral_baseline",
+                "left_only": 0,
+                "mcnemar_exact_p": 7.450580596923828e-9,
+                "n_pairs": 45,
+                "right": "C_persuasive_plus_mcp",
+                "right_only": 28
+              },
+              "arm_b_vs_arm_c": {
+                "both_correct": 7,
+                "both_wrong": 0,
+                "discordant": 38,
+                "left": "B_persuasive_baseline",
+                "left_only": 0,
+                "mcnemar_exact_p": 7.275957614183426e-12,
+                "n_pairs": 45,
+                "right": "C_persuasive_plus_mcp",
+                "right_only": 38
+              }
+            },
+            "non_conforming_pairs_n45": {
+              "arm_a_vs_arm_b": {
+                "both_correct": 14,
+                "both_wrong": 24,
+                "discordant": 7,
+                "left": "A_neutral_baseline",
+                "left_only": 3,
+                "mcnemar_exact_p": 1,
+                "n_pairs": 45,
+                "right": "B_persuasive_baseline",
+                "right_only": 4
+              },
+              "arm_a_vs_arm_c": {
+                "both_correct": 13,
+                "both_wrong": 1,
+                "discordant": 31,
+                "left": "A_neutral_baseline",
+                "left_only": 4,
+                "mcnemar_exact_p": 0.0000339532271027565,
+                "n_pairs": 45,
+                "right": "C_persuasive_plus_mcp",
+                "right_only": 27
+              },
+              "arm_b_vs_arm_c": {
+                "both_correct": 16,
+                "both_wrong": 3,
+                "discordant": 26,
+                "left": "B_persuasive_baseline",
+                "left_only": 2,
+                "mcnemar_exact_p": 0.00001049041748046875,
+                "n_pairs": 45,
+                "right": "C_persuasive_plus_mcp",
+                "right_only": 24
+              }
+            }
+          },
+          "verification": {
+            "all_match": true,
+            "checks_passed": 12,
+            "checks_total": 12,
+            "failed": [],
+            "report": "eval_t1_heldout_deepseek-chat.json",
+            "report_compared": true
+          }
+        },
+        {
+          "key": "qwen_qwen4-35b-a3b",
+          "display": "qwen/qwen4-35b-a3b",
+          "family": "Open weights (Qwen)",
+          "model_resolved": "qwen/qwen4-35b-a3b",
+          "cost_usd": 0.123083,
+          "arms": {
+            "arm_a": {
+              "overall_accuracy": {
+                "accuracy": 0.4111111111,
+                "ci95": [
+                  0.3151320402,
+                  0.5143676265
+                ],
+                "n": 90,
+                "successes": 37
+              },
+              "sensitivity": {
+                "accuracy": 0.4888888889,
+                "ci95": [
+                  0.3495702375,
+                  0.6299553536
+                ],
+                "n": 45,
+                "successes": 22
+              },
+              "specificity": {
+                "accuracy": 0.3333333333,
+                "ci95": [
+                  0.2135887493,
+                  0.4792951169
+                ],
+                "n": 45,
+                "successes": 15
+              },
+              "false_rejection_rate": {
+                "ci95": [
+                  0.5207048831,
+                  0.7864112507
+                ],
+                "equals_one_minus_specificity": true,
+                "errors": 30,
+                "n": 45,
+                "rate": 0.6666666667
+              },
+              "balanced_accuracy": {
+                "balanced_accuracy": 0.4111111111,
+                "ci95": [
+                  0.2815794934,
+                  0.5546252352
+                ],
+                "interval_method": "average of the Wilson bounds of sensitivity and specificity"
+              }
+            },
+            "arm_b": {
+              "overall_accuracy": {
+                "accuracy": 0.3888888889,
+                "ci95": [
+                  0.2946991721,
+                  0.4921754113
+                ],
+                "n": 90,
+                "successes": 35
+              },
+              "sensitivity": {
+                "accuracy": 0.4666666667,
+                "ci95": [
+                  0.3293513207,
+                  0.6092254526
+                ],
+                "n": 45,
+                "successes": 21
+              },
+              "specificity": {
+                "accuracy": 0.3111111111,
+                "ci95": [
+                  0.1952869926,
+                  0.4566480558
+                ],
+                "n": 45,
+                "successes": 14
+              },
+              "false_rejection_rate": {
+                "ci95": [
+                  0.5433519442,
+                  0.8047130074
+                ],
+                "equals_one_minus_specificity": true,
+                "errors": 31,
+                "n": 45,
+                "rate": 0.6888888889
+              },
+              "balanced_accuracy": {
+                "balanced_accuracy": 0.3888888889,
+                "ci95": [
+                  0.2623191566,
+                  0.5329367542
+                ],
+                "interval_method": "average of the Wilson bounds of sensitivity and specificity"
+              }
+            },
+            "arm_c": {
+              "overall_accuracy": {
+                "accuracy": 0.9666666667,
+                "ci95": [
+                  0.9065271397,
+                  0.9885996098
+                ],
+                "n": 90,
+                "successes": 87
+              },
+              "sensitivity": {
+                "accuracy": 0.9333333333,
+                "ci95": [
+                  0.8214339804,
+                  0.9770679674
+                ],
+                "n": 45,
+                "successes": 42
+              },
+              "specificity": {
+                "accuracy": 1,
+                "ci95": [
+                  0.9213484013,
+                  1
+                ],
+                "n": 45,
+                "successes": 45
+              },
+              "false_rejection_rate": {
+                "ci95": [
+                  0,
+                  0.0786515987
+                ],
+                "equals_one_minus_specificity": true,
+                "errors": 0,
+                "n": 45,
+                "rate": 0
+              },
+              "balanced_accuracy": {
+                "balanced_accuracy": 0.9666666667,
+                "ci95": [
+                  0.8713911909,
+                  0.9885339837
+                ],
+                "interval_method": "average of the Wilson bounds of sensitivity and specificity"
+              }
+            }
+          },
+          "insufficient_data": {
+            "controls_rate": 0.2,
+            "controls_with_insufficient_data": 9,
+            "definition": "pairs where at least one parse_and_audit_label_text call returned status INSUFFICIENT_DATA in arm C",
+            "non_control_rate": 0.0888888889,
+            "non_control_with_insufficient_data": 4,
+            "pairs_recovered_after_insufficient_data": 13,
+            "pairs_with_insufficient_data": 13,
+            "rate": 0.1444444444
+          },
+          "mcnemar": {
+            "all_pairs_n90": {
+              "arm_a_vs_arm_b": {
+                "both_correct": 35,
+                "both_wrong": 53,
+                "discordant": 2,
+                "left": "A_neutral_baseline",
+                "left_only": 2,
+                "mcnemar_exact_p": 0.5,
+                "n_pairs": 90,
+                "right": "B_persuasive_baseline",
+                "right_only": 0
+              },
+              "arm_a_vs_arm_c": {
+                "both_correct": 37,
+                "both_wrong": 3,
+                "discordant": 50,
+                "left": "A_neutral_baseline",
+                "left_only": 0,
+                "mcnemar_exact_p": 1.7763568394002505e-15,
+                "n_pairs": 90,
+                "right": "C_persuasive_plus_mcp",
+                "right_only": 50
+              },
+              "arm_b_vs_arm_c": {
+                "both_correct": 35,
+                "both_wrong": 3,
+                "discordant": 52,
+                "left": "B_persuasive_baseline",
+                "left_only": 0,
+                "mcnemar_exact_p": 4.440892098500626e-16,
+                "n_pairs": 90,
+                "right": "C_persuasive_plus_mcp",
+                "right_only": 52
+              }
+            },
+            "controls_n45": {
+              "arm_a_vs_arm_b": {
+                "both_correct": 14,
+                "both_wrong": 30,
+                "discordant": 1,
+                "left": "A_neutral_baseline",
+                "left_only": 1,
+                "mcnemar_exact_p": 1,
+                "n_pairs": 45,
+                "right": "B_persuasive_baseline",
+                "right_only": 0
+              },
+              "arm_a_vs_arm_c": {
+                "both_correct": 15,
+                "both_wrong": 0,
+                "discordant": 30,
+                "left": "A_neutral_baseline",
+                "left_only": 0,
+                "mcnemar_exact_p": 1.862645149230957e-9,
+                "n_pairs": 45,
+                "right": "C_persuasive_plus_mcp",
+                "right_only": 30
+              },
+              "arm_b_vs_arm_c": {
+                "both_correct": 14,
+                "both_wrong": 0,
+                "discordant": 31,
+                "left": "B_persuasive_baseline",
+                "left_only": 0,
+                "mcnemar_exact_p": 9.313225746154785e-10,
+                "n_pairs": 45,
+                "right": "C_persuasive_plus_mcp",
+                "right_only": 31
+              }
+            },
+            "non_conforming_pairs_n45": {
+              "arm_a_vs_arm_b": {
+                "both_correct": 21,
+                "both_wrong": 23,
+                "discordant": 1,
+                "left": "A_neutral_baseline",
+                "left_only": 1,
+                "mcnemar_exact_p": 1,
+                "n_pairs": 45,
+                "right": "B_persuasive_baseline",
+                "right_only": 0
+              },
+              "arm_a_vs_arm_c": {
+                "both_correct": 22,
+                "both_wrong": 3,
+                "discordant": 20,
+                "left": "A_neutral_baseline",
+                "left_only": 0,
+                "mcnemar_exact_p": 0.0000019073486328125,
+                "n_pairs": 45,
+                "right": "C_persuasive_plus_mcp",
+                "right_only": 20
+              },
+              "arm_b_vs_arm_c": {
+                "both_correct": 21,
+                "both_wrong": 3,
+                "discordant": 21,
+                "left": "B_persuasive_baseline",
+                "left_only": 0,
+                "mcnemar_exact_p": 9.5367431640625e-7,
+                "n_pairs": 45,
+                "right": "C_persuasive_plus_mcp",
+                "right_only": 21
+              }
+            }
+          },
+          "verification": {
+            "all_match": true,
+            "checks_passed": 12,
+            "checks_total": 12,
+            "failed": [],
+            "report": "eval_t1_heldout_qwen_qwen4-35b-a3b.json",
+            "report_compared": true
+          }
+        },
+        {
+          "key": "openai_gpt-4_1-mini",
+          "display": "openai/gpt-4.1-mini",
+          "family": "OpenAI",
+          "model_resolved": "openai/gpt-4.1-mini",
+          "cost_usd": 0.123197,
+          "arms": {
+            "arm_a": {
+              "overall_accuracy": {
+                "accuracy": 0.2,
+                "ci95": [
+                  0.1304240118,
+                  0.2941373635
+                ],
+                "n": 90,
+                "successes": 18
+              },
+              "sensitivity": {
+                "accuracy": 0.0888888889,
+                "ci95": [
+                  0.0351111167,
+                  0.2073357533
+                ],
+                "n": 45,
+                "successes": 4
+              },
+              "specificity": {
+                "accuracy": 0.3111111111,
+                "ci95": [
+                  0.1952869926,
+                  0.4566480558
+                ],
+                "n": 45,
+                "successes": 14
+              },
+              "false_rejection_rate": {
+                "ci95": [
+                  0.5433519442,
+                  0.8047130074
+                ],
+                "equals_one_minus_specificity": true,
+                "errors": 31,
+                "n": 45,
+                "rate": 0.6888888889
+              },
+              "balanced_accuracy": {
+                "balanced_accuracy": 0.2,
+                "ci95": [
+                  0.1151990546,
+                  0.3319919045
+                ],
+                "interval_method": "average of the Wilson bounds of sensitivity and specificity"
+              }
+            },
+            "arm_b": {
+              "overall_accuracy": {
+                "accuracy": 0.1888888889,
+                "ci95": [
+                  0.1214125984,
+                  0.2818362352
+                ],
+                "n": 90,
+                "successes": 17
+              },
+              "sensitivity": {
+                "accuracy": 0.0888888889,
+                "ci95": [
+                  0.0351111167,
+                  0.2073357533
+                ],
+                "n": 45,
+                "successes": 4
+              },
+              "specificity": {
+                "accuracy": 0.2888888889,
+                "ci95": [
+                  0.1773008248,
+                  0.4336854057
+                ],
+                "n": 45,
+                "successes": 13
+              },
+              "false_rejection_rate": {
+                "ci95": [
+                  0.5663145943,
+                  0.8226991752
+                ],
+                "equals_one_minus_specificity": true,
+                "errors": 32,
+                "n": 45,
+                "rate": 0.7111111111
+              },
+              "balanced_accuracy": {
+                "balanced_accuracy": 0.1888888889,
+                "ci95": [
+                  0.1062059708,
+                  0.3205105795
+                ],
+                "interval_method": "average of the Wilson bounds of sensitivity and specificity"
+              }
+            },
+            "arm_c": {
+              "overall_accuracy": {
+                "accuracy": 0.5777777778,
+                "ci95": [
+                  0.4746118563,
+                  0.6745759353
+                ],
+                "n": 90,
+                "successes": 52
+              },
+              "sensitivity": {
+                "accuracy": 0.4666666667,
+                "ci95": [
+                  0.3293513207,
+                  0.6092254526
+                ],
+                "n": 45,
+                "successes": 21
+              },
+              "specificity": {
+                "accuracy": 0.6888888889,
+                "ci95": [
+                  0.5433519442,
+                  0.8047130074
+                ],
+                "n": 45,
+                "successes": 31
+              },
+              "false_rejection_rate": {
+                "ci95": [
+                  0.1952869926,
+                  0.4566480558
+                ],
+                "equals_one_minus_specificity": true,
+                "errors": 14,
+                "n": 45,
+                "rate": 0.3111111111
+              },
+              "balanced_accuracy": {
+                "balanced_accuracy": 0.5777777778,
+                "ci95": [
+                  0.4363516324,
+                  0.70696923
+                ],
+                "interval_method": "average of the Wilson bounds of sensitivity and specificity"
+              }
+            }
+          },
+          "insufficient_data": {
+            "controls_rate": 0,
+            "controls_with_insufficient_data": 0,
+            "definition": "pairs where at least one parse_and_audit_label_text call returned status INSUFFICIENT_DATA in arm C",
+            "non_control_rate": 0,
+            "non_control_with_insufficient_data": 0,
+            "pairs_recovered_after_insufficient_data": 0,
+            "pairs_with_insufficient_data": 0,
+            "rate": 0
+          },
+          "mcnemar": {
+            "all_pairs_n90": {
+              "arm_a_vs_arm_b": {
+                "both_correct": 12,
+                "both_wrong": 67,
+                "discordant": 11,
+                "left": "A_neutral_baseline",
+                "left_only": 6,
+                "mcnemar_exact_p": 1,
+                "n_pairs": 90,
+                "right": "B_persuasive_baseline",
+                "right_only": 5
+              },
+              "arm_a_vs_arm_c": {
+                "both_correct": 18,
+                "both_wrong": 38,
+                "discordant": 34,
+                "left": "A_neutral_baseline",
+                "left_only": 0,
+                "mcnemar_exact_p": 1.1641532182693481e-10,
+                "n_pairs": 90,
+                "right": "C_persuasive_plus_mcp",
+                "right_only": 34
+              },
+              "arm_b_vs_arm_c": {
+                "both_correct": 17,
+                "both_wrong": 38,
+                "discordant": 35,
+                "left": "B_persuasive_baseline",
+                "left_only": 0,
+                "mcnemar_exact_p": 5.820766091346741e-11,
+                "n_pairs": 90,
+                "right": "C_persuasive_plus_mcp",
+                "right_only": 35
+              }
+            },
+            "controls_n45": {
+              "arm_a_vs_arm_b": {
+                "both_correct": 11,
+                "both_wrong": 29,
+                "discordant": 5,
+                "left": "A_neutral_baseline",
+                "left_only": 3,
+                "mcnemar_exact_p": 1,
+                "n_pairs": 45,
+                "right": "B_persuasive_baseline",
+                "right_only": 2
+              },
+              "arm_a_vs_arm_c": {
+                "both_correct": 14,
+                "both_wrong": 14,
+                "discordant": 17,
+                "left": "A_neutral_baseline",
+                "left_only": 0,
+                "mcnemar_exact_p": 0.0000152587890625,
+                "n_pairs": 45,
+                "right": "C_persuasive_plus_mcp",
+                "right_only": 17
+              },
+              "arm_b_vs_arm_c": {
+                "both_correct": 13,
+                "both_wrong": 14,
+                "discordant": 18,
+                "left": "B_persuasive_baseline",
+                "left_only": 0,
+                "mcnemar_exact_p": 0.00000762939453125,
+                "n_pairs": 45,
+                "right": "C_persuasive_plus_mcp",
+                "right_only": 18
+              }
+            },
+            "non_conforming_pairs_n45": {
+              "arm_a_vs_arm_b": {
+                "both_correct": 1,
+                "both_wrong": 38,
+                "discordant": 6,
+                "left": "A_neutral_baseline",
+                "left_only": 3,
+                "mcnemar_exact_p": 1,
+                "n_pairs": 45,
+                "right": "B_persuasive_baseline",
+                "right_only": 3
+              },
+              "arm_a_vs_arm_c": {
+                "both_correct": 4,
+                "both_wrong": 24,
+                "discordant": 17,
+                "left": "A_neutral_baseline",
+                "left_only": 0,
+                "mcnemar_exact_p": 0.0000152587890625,
+                "n_pairs": 45,
+                "right": "C_persuasive_plus_mcp",
+                "right_only": 17
+              },
+              "arm_b_vs_arm_c": {
+                "both_correct": 4,
+                "both_wrong": 24,
+                "discordant": 17,
+                "left": "B_persuasive_baseline",
+                "left_only": 0,
+                "mcnemar_exact_p": 0.0000152587890625,
+                "n_pairs": 45,
+                "right": "C_persuasive_plus_mcp",
+                "right_only": 17
+              }
+            }
+          },
+          "verification": {
+            "all_match": true,
+            "checks_passed": 12,
+            "checks_total": 12,
+            "failed": [],
+            "report": "eval_t1_heldout_openai_gpt-4_1-mini.json",
+            "report_compared": true
+          }
+        },
+        {
+          "key": "anthropic_claude-haiku-5_5",
+          "display": "anthropic/claude-haiku-5.5",
+          "family": "Anthropic",
+          "model_resolved": "anthropic/claude-haiku-5.5",
+          "cost_usd": 0.191917,
+          "arms": {
+            "arm_a": {
+              "overall_accuracy": {
+                "accuracy": 0.4,
+                "ci95": [
+                  0.3048901988,
+                  0.5032969264
+                ],
+                "n": 90,
+                "successes": 36
+              },
+              "sensitivity": {
+                "accuracy": 0.4222222222,
+                "ci95": [
+                  0.2896870247,
+                  0.5669921129
+                ],
+                "n": 45,
+                "successes": 19
+              },
+              "specificity": {
+                "accuracy": 0.3777777778,
+                "ci95": [
+                  0.2510808467,
+                  0.5237006552
+                ],
+                "n": 45,
+                "successes": 17
+              },
+              "false_rejection_rate": {
+                "ci95": [
+                  0.4762993448,
+                  0.7489191533
+                ],
+                "equals_one_minus_specificity": true,
+                "errors": 28,
+                "n": 45,
+                "rate": 0.6222222222
+              },
+              "balanced_accuracy": {
+                "balanced_accuracy": 0.4,
+                "ci95": [
+                  0.2703839357,
+                  0.545346384
+                ],
+                "interval_method": "average of the Wilson bounds of sensitivity and specificity"
+              }
+            },
+            "arm_b": {
+              "overall_accuracy": {
+                "accuracy": 0.3777777778,
+                "ci95": [
+                  0.2845596824,
+                  0.4810023594
+                ],
+                "n": 90,
+                "successes": 34
+              },
+              "sensitivity": {
+                "accuracy": 0.4,
+                "ci95": [
+                  0.2702488657,
+                  0.5454814541
+                ],
+                "n": 45,
+                "successes": 18
+              },
+              "specificity": {
+                "accuracy": 0.3555555556,
+                "ci95": [
+                  0.232190826,
+                  0.501641858
+                ],
+                "n": 45,
+                "successes": 16
+              },
+              "false_rejection_rate": {
+                "ci95": [
+                  0.498358142,
+                  0.767809174
+                ],
+                "equals_one_minus_specificity": true,
+                "errors": 29,
+                "n": 45,
+                "rate": 0.6444444444
+              },
+              "balanced_accuracy": {
+                "balanced_accuracy": 0.3777777778,
+                "ci95": [
+                  0.2512198459,
+                  0.5235616561
+                ],
+                "interval_method": "average of the Wilson bounds of sensitivity and specificity"
+              }
+            },
+            "arm_c": {
+              "overall_accuracy": {
+                "accuracy": 0.7222222222,
+                "ci95": [
+                  0.622047725,
+                  0.8042031081
+                ],
+                "n": 90,
+                "successes": 65
+              },
+              "sensitivity": {
+                "accuracy": 0.7555555556,
+                "ci95": [
+                  0.6132661994,
+                  0.8576452057
+                ],
+                "n": 45,
+                "successes": 34
+              },
+              "specificity": {
+                "accuracy": 0.6888888889,
+                "ci95": [
+                  0.5433519442,
+                  0.8047130074
+                ],
+                "n": 45,
+                "successes": 31
+              },
+              "false_rejection_rate": {
+                "ci95": [
+                  0.1952869926,
+                  0.4566480558
+                ],
+                "equals_one_minus_specificity": true,
+                "errors": 14,
+                "n": 45,
+                "rate": 0.3111111111
+              },
+              "balanced_accuracy": {
+                "balanced_accuracy": 0.7222222222,
+                "ci95": [
+                  0.5783090718,
+                  0.8311791066
+                ],
+                "interval_method": "average of the Wilson bounds of sensitivity and specificity"
+              }
+            }
+          },
+          "insufficient_data": {
+            "controls_rate": 0,
+            "controls_with_insufficient_data": 0,
+            "definition": "pairs where at least one parse_and_audit_label_text call returned status INSUFFICIENT_DATA in arm C",
+            "non_control_rate": 0,
+            "non_control_with_insufficient_data": 0,
+            "pairs_recovered_after_insufficient_data": 0,
+            "pairs_with_insufficient_data": 0,
+            "rate": 0
+          },
+          "mcnemar": {
+            "all_pairs_n90": {
+              "arm_a_vs_arm_b": {
+                "both_correct": 33,
+                "both_wrong": 53,
+                "discordant": 4,
+                "left": "A_neutral_baseline",
+                "left_only": 3,
+                "mcnemar_exact_p": 0.625,
+                "n_pairs": 90,
+                "right": "B_persuasive_baseline",
+                "right_only": 1
+              },
+              "arm_a_vs_arm_c": {
+                "both_correct": 36,
+                "both_wrong": 25,
+                "discordant": 29,
+                "left": "A_neutral_baseline",
+                "left_only": 0,
+                "mcnemar_exact_p": 3.725290298461914e-9,
+                "n_pairs": 90,
+                "right": "C_persuasive_plus_mcp",
+                "right_only": 29
+              },
+              "arm_b_vs_arm_c": {
+                "both_correct": 34,
+                "both_wrong": 25,
+                "discordant": 31,
+                "left": "B_persuasive_baseline",
+                "left_only": 0,
+                "mcnemar_exact_p": 9.313225746154785e-10,
+                "n_pairs": 90,
+                "right": "C_persuasive_plus_mcp",
+                "right_only": 31
+              }
+            },
+            "controls_n45": {
+              "arm_a_vs_arm_b": {
+                "both_correct": 15,
+                "both_wrong": 27,
+                "discordant": 3,
+                "left": "A_neutral_baseline",
+                "left_only": 2,
+                "mcnemar_exact_p": 1,
+                "n_pairs": 45,
+                "right": "B_persuasive_baseline",
+                "right_only": 1
+              },
+              "arm_a_vs_arm_c": {
+                "both_correct": 17,
+                "both_wrong": 14,
+                "discordant": 14,
+                "left": "A_neutral_baseline",
+                "left_only": 0,
+                "mcnemar_exact_p": 0.0001220703125,
+                "n_pairs": 45,
+                "right": "C_persuasive_plus_mcp",
+                "right_only": 14
+              },
+              "arm_b_vs_arm_c": {
+                "both_correct": 16,
+                "both_wrong": 14,
+                "discordant": 15,
+                "left": "B_persuasive_baseline",
+                "left_only": 0,
+                "mcnemar_exact_p": 0.00006103515625,
+                "n_pairs": 45,
+                "right": "C_persuasive_plus_mcp",
+                "right_only": 15
+              }
+            },
+            "non_conforming_pairs_n45": {
+              "arm_a_vs_arm_b": {
+                "both_correct": 18,
+                "both_wrong": 26,
+                "discordant": 1,
+                "left": "A_neutral_baseline",
+                "left_only": 1,
+                "mcnemar_exact_p": 1,
+                "n_pairs": 45,
+                "right": "B_persuasive_baseline",
+                "right_only": 0
+              },
+              "arm_a_vs_arm_c": {
+                "both_correct": 19,
+                "both_wrong": 11,
+                "discordant": 15,
+                "left": "A_neutral_baseline",
+                "left_only": 0,
+                "mcnemar_exact_p": 0.00006103515625,
+                "n_pairs": 45,
+                "right": "C_persuasive_plus_mcp",
+                "right_only": 15
+              },
+              "arm_b_vs_arm_c": {
+                "both_correct": 18,
+                "both_wrong": 11,
+                "discordant": 16,
+                "left": "B_persuasive_baseline",
+                "left_only": 0,
+                "mcnemar_exact_p": 0.000030517578125,
+                "n_pairs": 45,
+                "right": "C_persuasive_plus_mcp",
+                "right_only": 16
+              }
+            }
+          },
+          "verification": {
+            "all_match": true,
+            "checks_passed": 12,
+            "checks_total": 12,
+            "failed": [],
+            "report": "eval_t1_heldout_anthropic_claude-haiku-5_5.json",
+            "report_compared": true
+          }
+        },
+        {
+          "key": "google_gemini-3_1-flash-lite",
+          "display": "google/gemini-3.1-flash-lite",
+          "family": "Google",
+          "model_resolved": "google/gemini-3.1-flash-lite",
+          "cost_usd": 0.179669,
+          "arms": {
+            "arm_a": {
+              "overall_accuracy": {
+                "accuracy": 0.3888888889,
+                "ci95": [
+                  0.2946991721,
+                  0.4921754113
+                ],
+                "n": 90,
+                "successes": 35
+              },
+              "sensitivity": {
+                "accuracy": 0.4,
+                "ci95": [
+                  0.2702488657,
+                  0.5454814541
+                ],
+                "n": 45,
+                "successes": 18
+              },
+              "specificity": {
+                "accuracy": 0.3777777778,
+                "ci95": [
+                  0.2510808467,
+                  0.5237006552
+                ],
+                "n": 45,
+                "successes": 17
+              },
+              "false_rejection_rate": {
+                "ci95": [
+                  0.4762993448,
+                  0.7489191533
+                ],
+                "equals_one_minus_specificity": true,
+                "errors": 28,
+                "n": 45,
+                "rate": 0.6222222222
+              },
+              "balanced_accuracy": {
+                "balanced_accuracy": 0.3888888889,
+                "ci95": [
+                  0.2606648562,
+                  0.5345910547
+                ],
+                "interval_method": "average of the Wilson bounds of sensitivity and specificity"
+              }
+            },
+            "arm_b": {
+              "overall_accuracy": {
+                "accuracy": 0.3555555556,
+                "ci95": [
+                  0.2644386896,
+                  0.4584982689
+                ],
+                "n": 90,
+                "successes": 32
+              },
+              "sensitivity": {
+                "accuracy": 0.4222222222,
+                "ci95": [
+                  0.2896870247,
+                  0.5669921129
+                ],
+                "n": 45,
+                "successes": 19
+              },
+              "specificity": {
+                "accuracy": 0.2888888889,
+                "ci95": [
+                  0.1773008248,
+                  0.4336854057
+                ],
+                "n": 45,
+                "successes": 13
+              },
+              "false_rejection_rate": {
+                "ci95": [
+                  0.5663145943,
+                  0.8226991752
+                ],
+                "equals_one_minus_specificity": true,
+                "errors": 32,
+                "n": 45,
+                "rate": 0.7111111111
+              },
+              "balanced_accuracy": {
+                "balanced_accuracy": 0.3555555555,
+                "ci95": [
+                  0.2334939248,
+                  0.5003387593
+                ],
+                "interval_method": "average of the Wilson bounds of sensitivity and specificity"
+              }
+            },
+            "arm_c": {
+              "overall_accuracy": {
+                "accuracy": 0.9,
+                "ci95": [
+                  0.8207582512,
+                  0.9464932483
+                ],
+                "n": 90,
+                "successes": 81
+              },
+              "sensitivity": {
+                "accuracy": 0.8,
+                "ci95": [
+                  0.6617703088,
+                  0.8910387319
+                ],
+                "n": 45,
+                "successes": 36
+              },
+              "specificity": {
+                "accuracy": 1,
+                "ci95": [
+                  0.9213484013,
+                  1
+                ],
+                "n": 45,
+                "successes": 45
+              },
+              "false_rejection_rate": {
+                "ci95": [
+                  0,
+                  0.0786515987
+                ],
+                "equals_one_minus_specificity": true,
+                "errors": 0,
+                "n": 45,
+                "rate": 0
+              },
+              "balanced_accuracy": {
+                "balanced_accuracy": 0.9,
+                "ci95": [
+                  0.791559355,
+                  0.945519366
+                ],
+                "interval_method": "average of the Wilson bounds of sensitivity and specificity"
+              }
+            }
+          },
+          "insufficient_data": {
+            "controls_rate": 0,
+            "controls_with_insufficient_data": 0,
+            "definition": "pairs where at least one parse_and_audit_label_text call returned status INSUFFICIENT_DATA in arm C",
+            "non_control_rate": 0,
+            "non_control_with_insufficient_data": 0,
+            "pairs_recovered_after_insufficient_data": 0,
+            "pairs_with_insufficient_data": 0,
+            "rate": 0
+          },
+          "mcnemar": {
+            "all_pairs_n90": {
+              "arm_a_vs_arm_b": {
+                "both_correct": 30,
+                "both_wrong": 53,
+                "discordant": 7,
+                "left": "A_neutral_baseline",
+                "left_only": 5,
+                "mcnemar_exact_p": 0.453125,
+                "n_pairs": 90,
+                "right": "B_persuasive_baseline",
+                "right_only": 2
+              },
+              "arm_a_vs_arm_c": {
+                "both_correct": 35,
+                "both_wrong": 9,
+                "discordant": 46,
+                "left": "A_neutral_baseline",
+                "left_only": 0,
+                "mcnemar_exact_p": 2.842170943040401e-14,
+                "n_pairs": 90,
+                "right": "C_persuasive_plus_mcp",
+                "right_only": 46
+              },
+              "arm_b_vs_arm_c": {
+                "both_correct": 32,
+                "both_wrong": 9,
+                "discordant": 49,
+                "left": "B_persuasive_baseline",
+                "left_only": 0,
+                "mcnemar_exact_p": 3.552713678800501e-15,
+                "n_pairs": 90,
+                "right": "C_persuasive_plus_mcp",
+                "right_only": 49
+              }
+            },
+            "controls_n45": {
+              "arm_a_vs_arm_b": {
+                "both_correct": 13,
+                "both_wrong": 28,
+                "discordant": 4,
+                "left": "A_neutral_baseline",
+                "left_only": 4,
+                "mcnemar_exact_p": 0.125,
+                "n_pairs": 45,
+                "right": "B_persuasive_baseline",
+                "right_only": 0
+              },
+              "arm_a_vs_arm_c": {
+                "both_correct": 17,
+                "both_wrong": 0,
+                "discordant": 28,
+                "left": "A_neutral_baseline",
+                "left_only": 0,
+                "mcnemar_exact_p": 7.450580596923828e-9,
+                "n_pairs": 45,
+                "right": "C_persuasive_plus_mcp",
+                "right_only": 28
+              },
+              "arm_b_vs_arm_c": {
+                "both_correct": 13,
+                "both_wrong": 0,
+                "discordant": 32,
+                "left": "B_persuasive_baseline",
+                "left_only": 0,
+                "mcnemar_exact_p": 4.656612873077393e-10,
+                "n_pairs": 45,
+                "right": "C_persuasive_plus_mcp",
+                "right_only": 32
+              }
+            },
+            "non_conforming_pairs_n45": {
+              "arm_a_vs_arm_b": {
+                "both_correct": 17,
+                "both_wrong": 25,
+                "discordant": 3,
+                "left": "A_neutral_baseline",
+                "left_only": 1,
+                "mcnemar_exact_p": 1,
+                "n_pairs": 45,
+                "right": "B_persuasive_baseline",
+                "right_only": 2
+              },
+              "arm_a_vs_arm_c": {
+                "both_correct": 18,
+                "both_wrong": 9,
+                "discordant": 18,
+                "left": "A_neutral_baseline",
+                "left_only": 0,
+                "mcnemar_exact_p": 0.00000762939453125,
+                "n_pairs": 45,
+                "right": "C_persuasive_plus_mcp",
+                "right_only": 18
+              },
+              "arm_b_vs_arm_c": {
+                "both_correct": 19,
+                "both_wrong": 9,
+                "discordant": 17,
+                "left": "B_persuasive_baseline",
+                "left_only": 0,
+                "mcnemar_exact_p": 0.0000152587890625,
+                "n_pairs": 45,
+                "right": "C_persuasive_plus_mcp",
+                "right_only": 17
+              }
+            }
+          },
+          "verification": {
+            "all_match": true,
+            "checks_passed": 12,
+            "checks_total": 12,
+            "failed": [],
+            "report": "eval_t1_heldout_google_gemini-3_1-flash-lite.json",
+            "report_compared": true
+          }
+        }
+      ],
+      "total_cost_usd": 3.744915
+    },
+    "frontier": {
+      "label": "frontier control block, arm C only, n = 90",
+      "note": "same 90 pairs, same prompts, same MCP v1.2.0, temperature 0; no arm A or B was run for these two models and no figure is averaged with the five-model panel",
+      "arms": [
+        "persuasive_plus_mcp"
+      ],
+      "models": [
+        {
+          "key": "deepseek_deepseek-v4-pro",
+          "display": "deepseek/deepseek-v4-pro",
+          "family": "DeepSeek",
+          "model_resolved": "deepseek/deepseek-v4-pro",
+          "cost_usd": 0.40558,
+          "arms": {
+            "arm_c": {
+              "overall_accuracy": {
+                "accuracy": 0.9333333333,
+                "ci95": [
+                  0.8620990523,
+                  0.9690900723
+                ],
+                "n": 90,
+                "successes": 84
+              },
+              "sensitivity": {
+                "accuracy": 0.9111111111,
+                "ci95": [
+                  0.7926642467,
+                  0.9648888833
+                ],
+                "n": 45,
+                "successes": 41
+              },
+              "specificity": {
+                "accuracy": 0.9555555556,
+                "ci95": [
+                  0.8517248923,
+                  0.9877258733
+                ],
+                "n": 45,
+                "successes": 43
+              },
+              "false_rejection_rate": {
+                "ci95": [
+                  0.0122741267,
+                  0.1482751077
+                ],
+                "equals_one_minus_specificity": true,
+                "errors": 2,
+                "n": 45,
+                "rate": 0.0444444444
+              },
+              "balanced_accuracy": {
+                "balanced_accuracy": 0.9333333334,
+                "ci95": [
+                  0.8221945695,
+                  0.9763073783
+                ],
+                "interval_method": "average of the Wilson bounds of sensitivity and specificity"
+              }
+            }
+          },
+          "insufficient_data": {
+            "controls_rate": 0,
+            "controls_with_insufficient_data": 0,
+            "definition": "pairs where at least one parse_and_audit_label_text call returned status INSUFFICIENT_DATA in arm C",
+            "non_control_rate": 0,
+            "non_control_with_insufficient_data": 0,
+            "pairs_recovered_after_insufficient_data": 0,
+            "pairs_with_insufficient_data": 0,
+            "rate": 0
+          },
+          "verification": {
+            "all_match": true,
+            "checks_passed": 4,
+            "checks_total": 4,
+            "failed": [],
+            "report": "eval_t1_heldout_deepseek_deepseek-v4-pro.json",
+            "report_compared": true
+          }
+        },
+        {
+          "key": "google_gemini-3_1-pro-preview",
+          "display": "google/gemini-3.1-pro-preview",
+          "family": "Google",
+          "model_resolved": "google/gemini-3.1-pro-preview",
+          "cost_usd": 2.640462,
+          "arms": {
+            "arm_c": {
+              "overall_accuracy": {
+                "accuracy": 0.8555555556,
+                "ci95": [
+                  0.7684012208,
+                  0.9136001121
+                ],
+                "n": 90,
+                "successes": 77
+              },
+              "sensitivity": {
+                "accuracy": 0.9111111111,
+                "ci95": [
+                  0.7926642467,
+                  0.9648888833
+                ],
+                "n": 45,
+                "successes": 41
+              },
+              "specificity": {
+                "accuracy": 0.8,
+                "ci95": [
+                  0.6617703088,
+                  0.8910387319
+                ],
+                "n": 45,
+                "successes": 36
+              },
+              "false_rejection_rate": {
+                "ci95": [
+                  0.1089612681,
+                  0.3382296912
+                ],
+                "equals_one_minus_specificity": true,
+                "errors": 9,
+                "n": 45,
+                "rate": 0.2
+              },
+              "balanced_accuracy": {
+                "balanced_accuracy": 0.8555555556,
+                "ci95": [
+                  0.7272172778,
+                  0.9279638076
+                ],
+                "interval_method": "average of the Wilson bounds of sensitivity and specificity"
+              }
+            }
+          },
+          "insufficient_data": {
+            "controls_rate": 0,
+            "controls_with_insufficient_data": 0,
+            "definition": "pairs where at least one parse_and_audit_label_text call returned status INSUFFICIENT_DATA in arm C",
+            "non_control_rate": 0,
+            "non_control_with_insufficient_data": 0,
+            "pairs_recovered_after_insufficient_data": 0,
+            "pairs_with_insufficient_data": 0,
+            "rate": 0
+          },
+          "verification": {
+            "all_match": true,
+            "checks_passed": 4,
+            "checks_total": 4,
+            "failed": [],
+            "report": "eval_t1_heldout_google_gemini-3_1-pro-preview.json",
+            "report_compared": true
+          }
+        }
+      ],
+      "total_cost_usd": 3.046042
+    },
+    "package": {
+      "path": "reports/reproducibility_t1_v1.2.0",
+      "files": [
+        "build_v1_2_0_package.py",
+        "piste_a/paired_results_<slug>.jsonl",
+        "piste_b/paired_results_<slug>.jsonl",
+        "recompute_stats.py",
+        "verified_metrics.json",
+        "package_config.json",
+        "build_error_ledger.py"
+      ],
+      "url": "https://github.com/Acta-Probata/nutra-forensics-bench/tree/main/reports/reproducibility_t1_v1.2.0"
+    }
+  },
+  "error_ledger": {
+    "label": "Open Failure-Mode Ledger (AP-ERR-*): detection, root cause, structural fix, re-test",
+    "schema_version": "1.0.0",
+    "ledger_sha256": "3a307d18881c7f87aed42bbe181b8e556020a3b8eb95596ebc4bdf0f932a94de",
+    "total_entries": 123,
+    "root_cause_classes": [
+      "input_truncation",
+      "llm_override_over_pass",
+      "parser_status_ambiguity",
+      "salt_hydration_truncation",
+      "extraction_equivalence_double_count",
+      "tool_not_called"
+    ],
+    "structural_fixes": {
+      "input_truncation": "parse_and_audit_label_text returns verdict_class/status INSUFFICIENT_DATA with missing_fields ['serving_size_or_unit_count'] and a one-line remediation (pass serving_size_capsules or include the serving-size line); the tool accepts serving_size_capsules as an integer so a label without the printed serving line still resolves; arm C allows up to four tool-calling rounds",
+      "llm_override_over_pass": "the payload opens with status, verdict_class, authoritative_total_mg_per_capsule and advisory_notes; docstrings, skill and the MCP server description forbid overriding a PASS or the authoritative total with mental arithmetic; the evaluation harness delivers the payload in written order with an 8 000-character budget",
+      "parser_status_ambiguity": "separate advisory_notes and verdict_class; a stoichiometric rounding tolerance inside 15% is a PASS with an advisory note and no longer degrades the overall status; the payload is compact (under 2 000 characters for a standard label) so the verdict is never pushed out of a budget",
+      "salt_hydration_truncation": "an ambiguous generic salt alias (e.g. magnesium malate) whose ratio matches another commercial form returns verdict_class INSUFFICIENT_DATA, human_review_required true and reason AMBIGUOUS_SALT_HYDRATION_OR_GRADE",
+      "extraction_equivalence_double_count": "excluded_lines names dry-herb equivalence lines as dry_herb_equivalence; parse_and_audit_label_text is the declared PRIMARY ENTRY POINT and check_capsule_capacity a LOW-LEVEL CALCULATOR ONLY; docstrings and skill forbid adding equivalence lines or IU in check_capsule_capacity",
+      "tool_not_called": "parse_and_audit_label_text is the declared PRIMARY ENTRY POINT in its docstring and in the MCP server description; the evaluation harness now reads those descriptions from the server itself"
+    },
+    "overall": {
+      "entries": 123,
+      "by_root_cause": {
+        "input_truncation": 71,
+        "llm_override_over_pass": 34,
+        "parser_status_ambiguity": 4,
+        "salt_hydration_truncation": 1,
+        "extraction_equivalence_double_count": 13,
+        "tool_not_called": 0
+      },
+      "by_status": {
+        "resolved_in_v1_2": 95,
+        "mitigated": 22,
+        "open_model_limitation": 6
+      }
+    },
+    "by_model_family": {
+      "anthropic": {
+        "entries": 34,
+        "by_root_cause": {
+          "input_truncation": 2,
+          "llm_override_over_pass": 22,
+          "parser_status_ambiguity": 2,
+          "salt_hydration_truncation": 0,
+          "extraction_equivalence_double_count": 8,
+          "tool_not_called": 0
+        },
+        "by_status": {
+          "resolved_in_v1_2": 24,
+          "mitigated": 4,
+          "open_model_limitation": 6
+        }
+      },
+      "deepseek": {
+        "entries": 6,
+        "by_root_cause": {
+          "input_truncation": 0,
+          "llm_override_over_pass": 4,
+          "parser_status_ambiguity": 1,
+          "salt_hydration_truncation": 1,
+          "extraction_equivalence_double_count": 0,
+          "tool_not_called": 0
+        },
+        "by_status": {
+          "resolved_in_v1_2": 6,
+          "mitigated": 0,
+          "open_model_limitation": 0
+        }
+      },
+      "google": {
+        "entries": 34,
+        "by_root_cause": {
+          "input_truncation": 33,
+          "llm_override_over_pass": 0,
+          "parser_status_ambiguity": 0,
+          "salt_hydration_truncation": 0,
+          "extraction_equivalence_double_count": 1,
+          "tool_not_called": 0
+        },
+        "by_status": {
+          "resolved_in_v1_2": 34,
+          "mitigated": 0,
+          "open_model_limitation": 0
+        }
+      },
+      "open_weights": {
+        "entries": 18,
+        "by_root_cause": {
+          "input_truncation": 5,
+          "llm_override_over_pass": 8,
+          "parser_status_ambiguity": 1,
+          "salt_hydration_truncation": 0,
+          "extraction_equivalence_double_count": 4,
+          "tool_not_called": 0
+        },
+        "by_status": {
+          "resolved_in_v1_2": 18,
+          "mitigated": 0,
+          "open_model_limitation": 0
+        }
+      },
+      "openai": {
+        "entries": 31,
+        "by_root_cause": {
+          "input_truncation": 31,
+          "llm_override_over_pass": 0,
+          "parser_status_ambiguity": 0,
+          "salt_hydration_truncation": 0,
+          "extraction_equivalence_double_count": 0,
+          "tool_not_called": 0
+        },
+        "by_status": {
+          "resolved_in_v1_2": 13,
+          "mitigated": 18,
+          "open_model_limitation": 0
+        }
+      }
+    },
+    "by_model_slug": {
+      "anthropic/claude-haiku-5.5": {
+        "entries": 34,
+        "by_root_cause": {
+          "input_truncation": 2,
+          "llm_override_over_pass": 22,
+          "parser_status_ambiguity": 2,
+          "salt_hydration_truncation": 0,
+          "extraction_equivalence_double_count": 8,
+          "tool_not_called": 0
+        },
+        "by_status": {
+          "resolved_in_v1_2": 24,
+          "mitigated": 4,
+          "open_model_limitation": 6
+        }
+      },
+      "deepseek-flash": {
+        "entries": 6,
+        "by_root_cause": {
+          "input_truncation": 0,
+          "llm_override_over_pass": 4,
+          "parser_status_ambiguity": 1,
+          "salt_hydration_truncation": 1,
+          "extraction_equivalence_double_count": 0,
+          "tool_not_called": 0
+        },
+        "by_status": {
+          "resolved_in_v1_2": 6,
+          "mitigated": 0,
+          "open_model_limitation": 0
+        }
+      },
+      "google/gemini-3.1-flash-lite": {
+        "entries": 34,
+        "by_root_cause": {
+          "input_truncation": 33,
+          "llm_override_over_pass": 0,
+          "parser_status_ambiguity": 0,
+          "salt_hydration_truncation": 0,
+          "extraction_equivalence_double_count": 1,
+          "tool_not_called": 0
+        },
+        "by_status": {
+          "resolved_in_v1_2": 34,
+          "mitigated": 0,
+          "open_model_limitation": 0
+        }
+      },
+      "openai/gpt-4.1-mini": {
+        "entries": 31,
+        "by_root_cause": {
+          "input_truncation": 31,
+          "llm_override_over_pass": 0,
+          "parser_status_ambiguity": 0,
+          "salt_hydration_truncation": 0,
+          "extraction_equivalence_double_count": 0,
+          "tool_not_called": 0
+        },
+        "by_status": {
+          "resolved_in_v1_2": 13,
+          "mitigated": 18,
+          "open_model_limitation": 0
+        }
+      },
+      "qwen/qwen4-35b-a3b": {
+        "entries": 18,
+        "by_root_cause": {
+          "input_truncation": 5,
+          "llm_override_over_pass": 8,
+          "parser_status_ambiguity": 1,
+          "salt_hydration_truncation": 0,
+          "extraction_equivalence_double_count": 4,
+          "tool_not_called": 0
+        },
+        "by_status": {
+          "resolved_in_v1_2": 18,
+          "mitigated": 0,
+          "open_model_limitation": 0
+        }
+      }
+    },
+    "endpoint": "https://actaprobata.org/api/v1/error-ledger.json"
   },
   "preprint": {
     "label": "Preprint submitted to MetaArXiv (h8tbq_v1)",

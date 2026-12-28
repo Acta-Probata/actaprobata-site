@@ -136,6 +136,28 @@
         }
       }
     },
+    "/api/v1/error-ledger.json": {
+      "get": {
+        "operationId": "getErrorLedger",
+        "tags": [
+          "benchmark"
+        ],
+        "summary": "Open Failure-Mode Ledger (AP-ERR-*)",
+        "description": "Every observed benchmark failure from MCP v1.1.1 to v1.2.0 with expected and observed answers, root cause class, structural fix applied, re-test result after v1.2.0 and per-family counts.",
+        "responses": {
+          "200": {
+            "description": "Failure-Mode Ledger document.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorLedger"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/registry.json": {
       "get": {
         "operationId": "getRegistrySchema",
@@ -623,8 +645,155 @@
           "t1_heldout": {
             "type": "object"
           },
+          "t1_multimodel": {
+            "type": "object"
+          },
+          "t1_v1_2_0": {
+            "type": "object"
+          },
+          "error_ledger": {
+            "type": "object"
+          },
           "dsld_census": {
             "type": "object"
+          }
+        }
+      },
+      "ErrorLedger": {
+        "type": "object",
+        "required": [
+          "schema_version",
+          "total_entries",
+          "root_cause_classes",
+          "entries"
+        ],
+        "properties": {
+          "schema_version": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "generated_from": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "ledger_sha256": {
+            "type": "string"
+          },
+          "total_entries": {
+            "type": "integer"
+          },
+          "root_cause_classes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "structural_fixes": {
+            "type": "object"
+          },
+          "overall": {
+            "type": "object"
+          },
+          "by_model_family": {
+            "type": "object"
+          },
+          "by_model_slug": {
+            "type": "object"
+          },
+          "entries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "error_id",
+                "model_family",
+                "model_slug",
+                "mcp_version_before",
+                "mcp_version_after",
+                "ap_codes",
+                "split_id",
+                "pair_id",
+                "expected",
+                "observed_before",
+                "root_cause_class",
+                "structural_fix_applied",
+                "observed_after_v1_2",
+                "status"
+              ],
+              "properties": {
+                "error_id": {
+                  "type": "string",
+                  "pattern": "^AP-ERR-\\d{4}$"
+                },
+                "model_family": {
+                  "type": "string"
+                },
+                "model_slug": {
+                  "type": "string"
+                },
+                "mcp_version_before": {
+                  "type": "string"
+                },
+                "mcp_version_after": {
+                  "type": "string"
+                },
+                "ap_codes": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "split_id": {
+                  "type": "string"
+                },
+                "pair_id": {
+                  "type": "string"
+                },
+                "expected": {
+                  "type": "object"
+                },
+                "observed_before": {
+                  "type": "object"
+                },
+                "root_cause_class": {
+                  "type": "string",
+                  "enum": [
+                    "input_truncation",
+                    "llm_override_over_pass",
+                    "parser_status_ambiguity",
+                    "salt_hydration_truncation",
+                    "extraction_equivalence_double_count",
+                    "tool_not_called"
+                  ]
+                },
+                "structural_fix_applied": {
+                  "type": "string"
+                },
+                "observed_after_v1_2": {
+                  "type": [
+                    "object",
+                    "null"
+                  ]
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "resolved_in_v1_2",
+                    "mitigated",
+                    "open_model_limitation"
+                  ]
+                }
+              }
+            }
           }
         }
       },

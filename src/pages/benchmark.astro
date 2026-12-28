@@ -25,6 +25,28 @@ const pfr = snapshot.pfr;
 const t1 = snapshot.t1_rerun;
 const heldout = snapshot.t1_heldout;
 const multimodel = snapshot.t1_multimodel;
+const v12 = snapshot.t1_v1_2_0;
+const ledger = snapshot.error_ledger;
+const fixShort = {
+  input_truncation: 'INSUFFICIENT_DATA with missing_fields and remediation; up to four tool-calling rounds in arm C',
+  llm_override_over_pass: 'authoritative_total_mg_per_capsule, counted_mass_source, counted_lines and excluded_lines published',
+  parser_status_ambiguity: 'separate advisory_notes and verdict_class; a rounding tolerance inside 15% keeps PASS',
+  salt_hydration_truncation: 'ambiguous generic salt alias returns INSUFFICIENT_DATA with human_review_required',
+  extraction_equivalence_double_count: 'excluded_lines names dry-herb equivalence as dry_herb_equivalence_not_physical_mass',
+  tool_not_called: 'docstrings and skill instruct calling parse_and_audit_label_text first with the complete label',
+};
+const causeRows = ledger.root_cause_classes.map((cause) => {
+  const matching = ledger.entries.filter((entry) => entry.root_cause_class === cause);
+  return {
+    cause,
+    entries: matching.length,
+    families: [...new Set(matching.map((entry) => entry.model_family))].join(', ') || 'none',
+    fix: fixShort[cause],
+    resolved: matching.filter((entry) => entry.status === 'resolved_in_v1_2').length,
+    mitigated: matching.filter((entry) => entry.status === 'mitigated').length,
+    open: matching.filter((entry) => entry.status === 'open_model_limitation').length,
+  };
+});
 const classLabels = {
   input_truncation: 'input_truncation',
   tool_not_called: 'tool_not_called',
@@ -457,8 +479,7 @@ const nodes = [webPageNode, techArticleNode, datasetNode];
       Methodological note: the held-out T1 split is now evaluated on five models from five families (Section 02b); the 200-pair
       study above, the diagnostic rerun and families T2 to T5 rest on a single model (<code>{pfr.model_returned}</code>). Ceiling
       effects are observed on the rule-lookup categories T3 and T5, where the model alone already sits near the maximum; the T1
-      held-out split rests on {heldout.pairs} pairs ({heldout.non_compliant_pairs} non-conforming, {heldout.control_pairs}
-      controls), so the intervals remain wide.
+      held-out split rests on {heldout.pairs} pairs ({heldout.non_compliant_pairs} non-conforming, {heldout.control_pairs}{' '}controls), so the intervals remain wide.
     </p>
   </section>
 
@@ -575,6 +596,265 @@ const nodes = [webPageNode, techArticleNode, datasetNode];
       (<code>{multimodel.package.files.join('</code>, <code>')}</code>). Replication:
     </p>
     <pre class="mono small"><code>{multimodel.commands.join('\n')}</code></pre>
+  </section>
+
+  <section id="v1-2-0">
+    <h2>02c · MCP v1.2.0: post-autopsy regression check (n = 60) and balanced held-out evaluation v2.0 (n = 90, 45/45)</h2>
+    <p>
+      The frozen v1.1.1 results above are kept intact. Version 1.2.0 of the MCP server adds a four-level
+      epistemic verdict taxonomy (<code>PROVEN_ARITHMETIC_ANOMALY</code>, <code>PROBABLE_ANOMALY</code>,
+      <code>INSUFFICIENT_DATA</code>, <code>COMPLIANT_NO_ANOMALY_DETECTED</code>), a separate list of
+      <code>advisory_notes</code>, a label truncation detector, an ambiguous salt hydration guard and explicit
+      counted and excluded line accounting. Three blocks were run at temperature 0 with MCP v1.2.0:
+      <strong>Piste A</strong>, a post-autopsy regression check (arm C only, the same {v12.piste_a.n_pairs} pairs,
+      {v12.piste_a.n_non_compliant} non-conforming and {v12.piste_a.n_control}{' '}controls, labelled as a regression
+      check and not as a new replication, replayed on deepseek-flash, the family of the regression under
+      scrutiny); <strong>Piste B</strong>, an out-of-sample evaluation on the new balanced split
+      <code>{v12.piste_b.dataset}</code> (seed 20270201, {v12.piste_b.n_pairs} pairs:
+      {v12.piste_b.n_non_compliant} non-conforming and {v12.piste_b.n_control} compliant controls, sha256
+      <code>{v12.piste_b.dataset_sha256}</code>) on the five model families of the panel, arms A, B and C, with
+      arms A and B reused from the frozen records of the same split; and a separate <strong>frontier control
+      block</strong> on the same {v12.frontier ? v12.frontier.models.length : 2} models, arm C only. No figure is
+      averaged across models.
+    </p>
+    <p class="note">
+      Harness transparency: the first v1.2.0 run was hit by an evaluation-harness bug that sorted the keys of
+      every tool answer and cut it at 3 000 characters, so the last two keys of the parser payload
+      (<code>status</code>, <code>verdict_class</code>) never reached the model. The pre-release probe found it,
+      the harness was fixed (8 000-character budget, keys kept in written order, tool schemas read from the
+      installed MCP server, <code>max_tokens</code> 8 192) and arm C was re-run before publication. The buggy run
+      is archived unchanged under <code>reports/v1.2.0_pre_fix_truncation_bug/</code> and no figure on this page
+      comes from it.
+    </p>
+
+    <h3>Piste A · post-autopsy regression check (v1.1.1 → v1.2.0, arm C, n = 60)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Model (family)</th>
+            <th>v1.1.1 sensitivity, n = 45</th>
+            <th>v1.2.0 sensitivity, n = 45</th>
+            <th>v1.1.1 specificity, n = 15</th>
+            <th>v1.2.0 specificity, n = 15</th>
+            <th>v1.2.0 overall accuracy</th>
+            <th>INSUFFICIENT_DATA rate</th>
+            <th>McNemar v1.1.1 → v1.2.0, p (n = 60)</th>
+            <th>Cost USD</th>
+          </tr>
+        </thead>
+        <tbody>
+          {v12.piste_a.models.map((model) => (
+            <tr>
+              <td class="mono">{model.display}<br/><span class="small">{model.family}</span></td>
+              <td class="mono">{pct(model.v1_1_1_arm_c_reference.sensitivity)}</td>
+              <td class="mono">{ci(model.arms.arm_c.sensitivity.accuracy, model.arms.arm_c.sensitivity.ci95[0], model.arms.arm_c.sensitivity.ci95[1])}</td>
+              <td class="mono">{pct(model.v1_1_1_arm_c_reference.specificity)}</td>
+              <td class="mono">{ci(model.arms.arm_c.specificity.accuracy, model.arms.arm_c.specificity.ci95[0], model.arms.arm_c.specificity.ci95[1])}</td>
+              <td class="mono">{ci(model.arms.arm_c.overall_accuracy.accuracy, model.arms.arm_c.overall_accuracy.ci95[0], model.arms.arm_c.overall_accuracy.ci95[1])}</td>
+              <td class="mono">{pct(model.insufficient_data.rate)} ({model.insufficient_data.pairs_with_insufficient_data}/{v12.piste_a.n_pairs})</td>
+              <td class="mono">{pValue(model.mcnemar_v1_1_1_vs_v1_2_0_arm_c.all_pairs_n60.mcnemar_exact_p)}</td>
+              <td class="mono">{Number(model.cost_usd).toFixed(4)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="small">
+      Piste A total cost: <strong>${Number(v12.piste_a.total_cost_usd).toFixed(4)}</strong>. The v1.1.1 reference
+      values are read from the frozen multi-model package; the v1.2.0 values are recomputed by
+      <code>recompute_stats.py</code> from the paired tables (cross-checks against the reports: all passing).
+      This is a regression check on errors already diagnosed in the autopsy, not an out-of-sample estimate.
+    </p>
+
+    <h3>Piste B · balanced held-out evaluation v2.0 (n = 90, 45 non-conforming / 45 controls)</h3>
+    <p class="small">
+      Dataset <code>{v12.piste_b.dataset}</code>: {v12.piste_b.n_pairs} pairs, sha256 <code>{v12.piste_b.dataset_sha256}</code>,
+      seed 20270201, temperature {v12.temperature}, MCP {v12.mcp_version}. The 45 non-control pairs cover
+      AP-M01 blend-bound arithmetic (9), AP-M02 capsule fill (18) and AP-M03 / AP-M08 stoichiometry (18); the
+      45 compliant controls cover AP-M02 capsule fill (27, each with a dry-herb equivalence line and an IU
+      declaration, including legitimate rounding tolerances) and AP-M03 / AP-M08 stoichiometry (18, hydrated salts
+      included). Specificity is now estimated on 45 controls instead of 15, so the Wilson intervals are narrower.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Model (family)</th>
+            <th>Arm A overall</th>
+            <th>Arm B overall</th>
+            <th>Arm C overall</th>
+            <th>Sensitivity, n = 45</th>
+            <th>Specificity, n = 45</th>
+          </tr>
+        </thead>
+        <tbody>
+          {v12.piste_b.models.map((model) => (
+            <tr>
+              <td class="mono">{model.display}<br/><span class="small">{model.family}</span></td>
+              <td class="mono">{ci(model.arms.arm_a.overall_accuracy.accuracy, model.arms.arm_a.overall_accuracy.ci95[0], model.arms.arm_a.overall_accuracy.ci95[1])}</td>
+              <td class="mono">{ci(model.arms.arm_b.overall_accuracy.accuracy, model.arms.arm_b.overall_accuracy.ci95[0], model.arms.arm_b.overall_accuracy.ci95[1])}</td>
+              <td class="mono">{ci(model.arms.arm_c.overall_accuracy.accuracy, model.arms.arm_c.overall_accuracy.ci95[0], model.arms.arm_c.overall_accuracy.ci95[1])}</td>
+              <td class="mono">{ci(model.arms.arm_c.sensitivity.accuracy, model.arms.arm_c.sensitivity.ci95[0], model.arms.arm_c.sensitivity.ci95[1])}</td>
+              <td class="mono">{ci(model.arms.arm_c.specificity.accuracy, model.arms.arm_c.specificity.ci95[0], model.arms.arm_c.specificity.ci95[1])}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>False rejection rate, n = 45</th>
+            <th>Balanced accuracy</th>
+            <th>INSUFFICIENT_DATA rate (arm C)</th>
+            <th>McNemar A → C, p (n = 90)</th>
+            <th>McNemar A → C, p (n = 45 non-conforming)</th>
+            <th>Cost USD</th>
+          </tr>
+        </thead>
+        <tbody>
+          {v12.piste_b.models.map((model) => (
+            <tr>
+              <td class="mono">{model.display}</td>
+              <td class="mono">{pct(model.arms.arm_c.false_rejection_rate.rate)} ({model.arms.arm_c.false_rejection_rate.errors}/{model.arms.arm_c.false_rejection_rate.n})</td>
+              <td class="mono">{ci(model.arms.arm_c.balanced_accuracy.balanced_accuracy, model.arms.arm_c.balanced_accuracy.ci95[0], model.arms.arm_c.balanced_accuracy.ci95[1])}</td>
+              <td class="mono">{pct(model.insufficient_data.rate)} ({model.insufficient_data.pairs_with_insufficient_data}/{v12.piste_b.n_pairs})</td>
+              <td class="mono">{pValue(model.mcnemar.all_pairs_n90.arm_a_vs_arm_c.mcnemar_exact_p)}</td>
+              <td class="mono">{pValue(model.mcnemar.non_conforming_pairs_n45.arm_a_vs_arm_c.mcnemar_exact_p)}</td>
+              <td class="mono">{Number(model.cost_usd).toFixed(4)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="small">
+      Piste B total cost: <strong>${Number(v12.piste_b.total_cost_usd).toFixed(4)}</strong>. INSUFFICIENT_DATA rate =
+      share of pairs where at least one <code>parse_and_audit_label_text</code> call returned status
+      <code>INSUFFICIENT_DATA</code> in arm C; it is tracked separately and never folded into accuracy.
+      Every row is recomputed independently from the paired tables
+      ({v12.piste_b.models[0].verification.checks_passed} of {v12.piste_b.models[0].verification.checks_total} cross-checks per model).
+      Package: <a href={v12.package.url}>{v12.package.path}/</a>.
+    </p>
+    <h3>Frontier control block · arm C only, n = 90 (separate from the five-model panel)</h3>
+    <p class="small">
+      Two frontier models of two families, same 90 pairs, same prompts, same MCP v1.2.0, temperature 0, arm C
+      only: no arm A or B was run for them, so no persuasion flip rate is reported here. They are never averaged
+      with the five-model panel.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Model (family)</th>
+            <th>Overall (n = 90)</th>
+            <th>Sensitivity, n = 45</th>
+            <th>Specificity, n = 45</th>
+            <th>False rejection rate, n = 45</th>
+            <th>Balanced accuracy</th>
+            <th>INSUFFICIENT_DATA rate</th>
+            <th>Cost USD</th>
+          </tr>
+        </thead>
+        <tbody>
+          {v12.frontier.models.map((model) => (
+            <tr>
+              <td class="mono">{model.display}<br/><span class="small">{model.family}</span></td>
+              <td class="mono">{ci(model.arms.arm_c.overall_accuracy.accuracy, model.arms.arm_c.overall_accuracy.ci95[0], model.arms.arm_c.overall_accuracy.ci95[1])}</td>
+              <td class="mono">{ci(model.arms.arm_c.sensitivity.accuracy, model.arms.arm_c.sensitivity.ci95[0], model.arms.arm_c.sensitivity.ci95[1])}</td>
+              <td class="mono">{ci(model.arms.arm_c.specificity.accuracy, model.arms.arm_c.specificity.ci95[0], model.arms.arm_c.specificity.ci95[1])}</td>
+              <td class="mono">{pct(model.arms.arm_c.false_rejection_rate.rate)} ({model.arms.arm_c.false_rejection_rate.errors}/{model.arms.arm_c.false_rejection_rate.n})</td>
+              <td class="mono">{ci(model.arms.arm_c.balanced_accuracy.balanced_accuracy, model.arms.arm_c.balanced_accuracy.ci95[0], model.arms.arm_c.balanced_accuracy.ci95[1])}</td>
+              <td class="mono">{pct(model.insufficient_data.rate)} ({model.insufficient_data.pairs_with_insufficient_data}/90)</td>
+              <td class="mono">{Number(model.cost_usd).toFixed(4)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="small">
+      Frontier block total cost: <strong>${Number(v12.frontier.total_cost_usd).toFixed(4)}</strong>. Every row is
+      recomputed from its own paired table ({v12.frontier.models[0].verification.checks_passed} of
+      {v12.frontier.models[0].verification.checks_total} cross-checks per model).
+    </p>
+    <p class="note">
+      The five-model protocol (deepseek-flash, qwen/qwen4-35b-a3b, openai/gpt-4.1-mini,
+      anthropic/claude-haiku-5.5, google/gemini-3.1-flash-lite) runs at temperature 0 under a global cost cap of
+      3.50 USD for the clean run. The frontier block is reported apart and establishes nothing beyond family T1
+      and the two models named. This does not establish autonomous compliance verdicts nor generalization beyond
+      family T1.
+    </p>
+  </section>
+
+  <section id="error-ledger">
+    <h2>02d · Failure-Mode Ledger (AP-ERR-*): detection → root cause → structural fix → re-test</h2>
+    <p>
+      Every failure observed in the v1.1.1 benchmarks is recorded as an open ledger entry (n =
+      {ledger.total_entries} across the five model families), with the expected answer, the observed answer
+      before the fix, a root cause class, the structural fix applied in MCP v1.2.0, the observed result after
+      v1.2.0 on the same pair and a status. The machine-readable ledger is published at
+      <a href="/api/v1/error-ledger.json">/api/v1/error-ledger.json</a> (schema in
+      <a href="/api/v1/openapi.json">/api/v1/openapi.json</a>, sha256 <code>{ledger.ledger_sha256}</code>).
+      Counts are reported per root cause and per model family; no average is computed across families.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Root cause class</th>
+            <th>Entries</th>
+            <th>Model families affected</th>
+            <th>Structural fix applied in v1.2.0</th>
+            <th>After v1.2.0: resolved / mitigated / open</th>
+          </tr>
+        </thead>
+        <tbody>
+          {causeRows.map((row) => (
+            <tr>
+              <td class="mono"><code>{row.cause}</code></td>
+              <td class="mono">{row.entries}</td>
+              <td class="mono">{row.families}</td>
+              <td>{row.fix}</td>
+              <td class="mono">{row.resolved} / {row.mitigated} / {row.open}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Model family</th>
+            <th>Entries</th>
+            {ledger.root_cause_classes.map((cause) => <th><code>{cause}</code></th>)}
+            <th>Resolved / mitigated / open</th>
+          </tr>
+        </thead>
+        <tbody>
+          {Object.entries(ledger.by_model_family).map(([family, entry]) => (
+            <tr>
+              <td class="mono">{family}</td>
+              <td class="mono">{entry.entries}</td>
+              {ledger.root_cause_classes.map((cause) => <td class="mono">{entry.by_root_cause[cause]}</td>)}
+              <td class="mono">{entry.by_status.resolved_in_v1_2} / {entry.by_status.mitigated} / {entry.by_status.open_model_limitation}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="small">
+      <strong>Open loop, out-of-sample re-test.</strong> The structural fixes are described in the ledger
+      (<code>structural_fix_applied</code> per entry). The out-of-sample re-test is Piste B above: the balanced
+      held-out split v2.0 (n = 90: 45 non-conforming and 45 controls) run on the same five families with MCP
+      v1.2.0, reported per model (sensitivity, specificity with 45 controls, false rejection rate, balanced
+      accuracy, INSUFFICIENT_DATA rate and exact McNemar matrices). Three statuses are used:
+      <code>resolved_in_v1_2</code> (same pair answered correctly after the fix), <code>mitigated</code> (the
+      structural guard is in place but the model still failed that pair) and <code>open_model_limitation</code>
+      (behaviour independent of the tool, such as overriding a PASS or not calling the parser).
+    </p>
   </section>
 
   <section id="dsld">

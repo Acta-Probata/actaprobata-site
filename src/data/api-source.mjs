@@ -16,7 +16,7 @@ import {
 
 export const LICENSE_URL = 'https://creativecommons.org/licenses/by/4.0/';
 export const SITE = 'https://actaprobata.org';
-export const PLATFORM_VERSION = '1.4.1';
+export const PLATFORM_VERSION = '1.5.0';
 export const TAXONOMY_VERSION = '1.0.0';
 export const OPENCOA_SCHEMA_VERSION = '1.0.0';
 export const OPENCOA_VALIDATOR_ERRATA = '1.0.1';
@@ -76,7 +76,7 @@ export const BENCH_ZENODO_V1_2_0 = {
 
 
 export const API_VERSION = '1.0.0';
-export const UPDATED_AT = '2026-12-27';
+export const UPDATED_AT = '2026-12-28';
 
 const idRange = (start, end) =>
   Array.from({ length: end - start + 1 }, (_, index) => `AP-M${String(start + index).padStart(2, '0')}`);

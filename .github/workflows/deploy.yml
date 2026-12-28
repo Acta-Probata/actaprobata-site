@@ -52,6 +52,17 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
+      - name: Checkout (for the IndexNow key file)
+        uses: actions/checkout@v4
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Submit sitemap URLs to IndexNow (non-blocking)
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          KEY=$(tr -d '[:space:]' < public/e88caf20e2dce67bdeb2d9bd1ad94d3b.txt)
+          curl -fsSL https://actaprobata.org/sitemap-0.xml -o /tmp/sitemap-0.xml
+          URLS=$(grep -o '<loc>[^<]*</loc>' /tmp/sitemap-0.xml | sed 's/<[^>]*>//g')
+          printf '%s\n' "$URLS" | python3 -c 'import json,sys; urls=[line.strip() for line in sys.stdin if line.strip()]; print(json.dumps({"host":"actaprobata.org","key":"'$KEY'","keyLocation":"https://actaprobata.org/e88caf20e2dce67bdeb2d9bd1ad94d3b.txt","urlList":urls}))' > /tmp/indexnow.json
+          curl -fsS -X POST "https://api.indexnow.org/indexnow" -H "Content-Type: application/json; charset=utf-8" --data @/tmp/indexnow.json || true

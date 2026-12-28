@@ -64,6 +64,10 @@
           "type": "application/json"
         },
         {
+          "href": "https://actaprobata.org/api/v1/error-ledger.json",
+          "type": "application/json"
+        },
+        {
           "href": "https://actaprobata.org/api/v1/signals.json",
           "type": "application/json"
         },

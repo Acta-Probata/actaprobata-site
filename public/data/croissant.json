@@ -10,7 +10,7 @@
   "description": "Machine-readable distribution of the Acta Probata forensic taxonomy (6 pillars, 42 canonical identifiers, 42 published AP-M specifications, 0 scheduled) and of the OpenCOA v1.0 JSON Schema for dietary supplement certificates of analysis.",
   "url": "https://actaprobata.org/taxonomy/",
   "version": "1.0.0",
-  "datePublished": "2026-12-27",
+  "datePublished": "2026-12-28",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "dct:conformsTo": "http://mlcommons.org/croissant/1.0",
   "citeAs": "Acta Probata (2026). OpenCOA: Open JSON Schema and Verification Standard for Dietary Supplement Certificates of Analysis. Version 1.0.0. Zenodo. https://doi.org/10.5281/zenodo.25690121",
@@ -42,7 +42,7 @@
       "description": "AP-M taxonomy index: 6 pillars, 42 published specifications, 0 scheduled.",
       "contentUrl": "https://actaprobata.org/data/ap-taxonomy-v1.0.json",
       "encodingFormat": "application/json",
-      "sha256": "650ead3faf7b7cdb9020acadfaf0fdd278b6134b4d6ddddf500f844dae84f8cf",
+      "sha256": "349fb7ce3e4828320a3a641e940a82820f19d8cee0ecbc80fa796c170e847b86",
       "contentSize": "32321"
     },
     {
@@ -52,7 +52,7 @@
       "description": "Static API export of the AP-M taxonomy with verification signals, legitimate exceptions and primary references.",
       "contentUrl": "https://actaprobata.org/api/v1/taxonomy.json",
       "encodingFormat": "application/json",
-      "sha256": "ba4dabe51169e67829a08d4895b9c611706a05b91a83f2a18f3afb0a3cec5bcc",
+      "sha256": "6c8132259a8ab16535cb6e3a7c2f2098419bb521b9f50ae77b30a2a801c38d43",
       "contentSize": "90522"
     },
     {
@@ -72,8 +72,18 @@
       "description": "Machine mirror of the benchmark page: three-arm Persuasion Flip Rate study, T1 re-run, held-out T1 replication, multi-family replication on five models (sensitivity, specificity, false rejection rate, balanced accuracy, McNemar matrices, failure modes) and the NIH ODS DSLD census (on-market and full archive) with Wilson 95% intervals.",
       "contentUrl": "https://actaprobata.org/api/v1/benchmark.json",
       "encodingFormat": "application/json",
-      "sha256": "738410ba89240ca49cd434dcfb84ca2ae9af3365513950f1fbc5fd7fd4608764",
-      "contentSize": "55665"
+      "sha256": "d2beb03e187a6cd6586046571019fcf769c002a5edf54cc3782e3c717f997de8",
+      "contentSize": "134630"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "https://actaprobata.org/api/v1/error-ledger.json",
+      "name": "error-ledger.json",
+      "description": "Open Failure-Mode Ledger (AP-ERR-*): every observed benchmark failure from MCP v1.1.1 to v1.2.0 with expected and observed answers, root cause class, structural fix applied, re-test result and per-family counts.",
+      "contentUrl": "https://actaprobata.org/api/v1/error-ledger.json",
+      "encodingFormat": "application/json",
+      "sha256": "e8ed073f9b0edc94a740d324d191b93d72bd0bdda29313bb5cbe008b4adb09ff",
+      "contentSize": "245715"
     }
   ]
 }

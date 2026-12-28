@@ -143,7 +143,7 @@ test('coherence: every AP-Mxx cited by a tool exists as published in taxonomy.js
 
 test('coherence: croissant.json hashes and sizes match the built files byte for byte', () => {
   const croissant = readJson('public/data/croissant.json');
-  assert.equal(croissant.distribution.length, 5, 'croissant distribution must list five files');
+  assert.equal(croissant.distribution.length, 6, 'croissant distribution must list six files');
   for (const entry of croissant.distribution) {
     const url = new URL(entry.contentUrl);
     const relative = url.pathname.replace(/^\//, '');
@@ -505,7 +505,7 @@ test('coherence: no page uses the approval tier vocabulary or a global quality n
 
 test('coherence: home page and API index carry the three versions, the three Zenodo DOIs and the registry status', () => {
   const html = readFileSync(join(DIST, 'index.html'), 'utf8');
-  assert.ok(html.includes('Platform v1.4.1'));
+  assert.ok(html.includes('Platform v1.5.0'));
   assert.ok(html.includes('Taxonomy v1.0.0'));
   assert.ok(html.includes('OpenCOA schema v1.0.0'));
   assert.ok(html.includes('validator errata 1.0.1'));
@@ -519,7 +519,7 @@ test('coherence: home page and API index carry the three versions, the three Zen
   assert.ok(html.includes('0 brand entries published yet'));
   const llms = readFileSync(join(ROOT, 'public', 'llms.txt'), 'utf8');
   for (const doi of ['10.5281/zenodo.25690121', '10.5281/zenodo.25699826', '10.5281/zenodo.25699908']) assert.ok(llms.includes(doi));
-  assert.ok(llms.includes('Platform v1.4.1'));
+  assert.ok(llms.includes('Platform v1.5.0'));
   const tools = readFileSync(join(DIST, 'tools/index.html'), 'utf8');
   assert.ok(tools.includes('/benchmark/') && tools.includes('/signals/') && tools.includes('/registry/'));
   assert.ok(tools.includes('0 brand entries published yet'));
@@ -642,7 +642,7 @@ test('coherence: no microbiological signal carries AP-M05 (source snapshot and b
 });
 
 test('coherence: one version line on every page, llms.txt link in the head and in the footer, epistemic hierarchy on /charter', () => {
-  const expected = 'Platform v1.4.1 · Taxonomy v1.0.0 · OpenCOA v1.0.0 (validator errata 1.0.1)';
+  const expected = 'Platform v1.5.0 · Taxonomy v1.0.0 · OpenCOA v1.0.0 (validator errata 1.0.1)';
   for (const page of ['index.html', 'charter/index.html', 'signals/index.html', 'benchmark/index.html', 'tools/index.html']) {
     const html = readFileSync(join(DIST, page), 'utf8');
     assert.ok(html.includes(expected), `${page}: the version line is missing from the layout`);

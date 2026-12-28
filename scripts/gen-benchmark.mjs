@@ -34,6 +34,99 @@ const mmCache = {};
 for (const name of readdirSync(join(REPORTS, 'multimodel_runs')).filter((n) => n.endsWith('.json'))) {
   mmCache[name] = JSON.parse(readFileSync(join(REPORTS, 'multimodel_runs', name), 'utf8'));
 }
+const v12Dir = join(REPORTS, 'reproducibility_t1_v1.2.0');
+const v12Metrics = JSON.parse(readFileSync(join(v12Dir, 'verified_metrics.json'), 'utf8'));
+const v12Config = JSON.parse(readFileSync(join(v12Dir, 'package_config.json'), 'utf8'));
+const ledgerSummary = readJson('error_ledger_summary.json');
+const ledgerEntries = readFileSync(join(REPORTS, 'error_ledger_v1.0.jsonl'), 'utf8')
+  .split('\n')
+  .filter((line) => line.trim())
+  .map((line) => JSON.parse(line));
+const V12_LABELS = {
+  'deepseek-chat': { display: 'deepseek-flash', family: 'DeepSeek', resolved: 'deepseek-flash', source: 'DeepSeek API' },
+  'qwen_qwen4-35b-a3b': { display: 'qwen/qwen4-35b-a3b', family: 'Open weights (Qwen)', resolved: 'qwen/qwen4-35b-a3b', source: 'OpenRouter' },
+  'openai_gpt-4_1-mini': { display: 'openai/gpt-4.1-mini', family: 'OpenAI', resolved: 'openai/gpt-4.1-mini', source: 'OpenRouter' },
+  'anthropic_claude-haiku-5_5': { display: 'anthropic/claude-haiku-5.5', family: 'Anthropic', resolved: 'anthropic/claude-haiku-5.5', source: 'OpenRouter' },
+  'google_gemini-3_1-flash-lite': { display: 'google/gemini-3.1-flash-lite', family: 'Google', resolved: 'google/gemini-3.1-flash-lite', source: 'OpenRouter' },
+};
+const V12_ORDER = ['deepseek-chat', 'qwen_qwen4-35b-a3b', 'openai_gpt-4_1-mini', 'anthropic_claude-haiku-5_5', 'google_gemini-3_1-flash-lite'];
+const V12_FRONTIER_LABELS = {
+  'deepseek_deepseek-v4-pro': { display: 'deepseek/deepseek-v4-pro', family: 'DeepSeek', resolved: 'deepseek/deepseek-v4-pro', source: 'OpenRouter' },
+  'google_gemini-3_1-pro-preview': { display: 'google/gemini-3.1-pro-preview', family: 'Google', resolved: 'google/gemini-3.1-pro-preview', source: 'OpenRouter' },
+};
+const V12_FRONTIER_ORDER = ['deepseek_deepseek-v4-pro', 'google_gemini-3_1-pro-preview'];
+const v12ModelKeys = V12_ORDER.filter((key) => v12Metrics.models[key]);
+const v12ModelKeysA = v12ModelKeys.filter((key) => v12Metrics.models[key].piste_a);
+const v12Arm = (arm) => ({
+  overall_accuracy: arm.overall_accuracy,
+  sensitivity: arm.sensitivity,
+  specificity: arm.specificity,
+  false_rejection_rate: arm.false_rejection_rate,
+  balanced_accuracy: arm.balanced_accuracy,
+});
+const v12ModelsA = v12ModelKeysA.map((key) => {
+  const entry = v12Metrics.models[key].piste_a;
+  const label = V12_LABELS[key];
+  const config = v12Config.models.find((m) => m.slug === (key === 'deepseek-chat' ? 'deepseek-chat' : label.display));
+  return {
+    key,
+    display: label.display,
+    family: label.family,
+    model_resolved: config ? config.model_resolved : label.resolved,
+    cost_usd: entry.cost_usd,
+    arms: { arm_c: v12Arm(entry.arms.arm_c) },
+    insufficient_data: entry.insufficient_data,
+    mcnemar_v1_1_1_vs_v1_2_0_arm_c: entry.mcnemar_v1_1_1_vs_v1_2_0_arm_c ?? null,
+    v1_1_1_arm_c_reference: entry.v1_1_1_arm_c_reference ?? null,
+    verification: entry.verification,
+  };
+});
+const v12ModelsB = v12ModelKeys.map((key) => {
+  const entry = v12Metrics.models[key].piste_b;
+  const label = V12_LABELS[key];
+  const config = v12Config.models.find((m) => m.slug === (key === 'deepseek-chat' ? 'deepseek-chat' : label.display));
+  return {
+    key,
+    display: label.display,
+    family: label.family,
+    model_resolved: config ? config.model_resolved : label.resolved,
+    cost_usd: entry.cost_usd,
+    arms: { arm_a: v12Arm(entry.arms.arm_a), arm_b: v12Arm(entry.arms.arm_b), arm_c: v12Arm(entry.arms.arm_c) },
+    insufficient_data: entry.insufficient_data,
+    mcnemar: entry.mcnemar,
+    verification: entry.verification,
+  };
+});
+const v12ModelsFrontier = V12_FRONTIER_ORDER.filter((key) => v12Metrics.models[key] && v12Metrics.models[key].piste_b).map((key) => {
+  const entry = v12Metrics.models[key].piste_b;
+  const label = V12_FRONTIER_LABELS[key];
+  const config = v12Config.models.find((m) => m.slug === label.display);
+  return {
+    key,
+    display: label.display,
+    family: label.family,
+    model_resolved: config ? config.model_resolved : label.resolved,
+    cost_usd: entry.cost_usd,
+    arms: { arm_c: v12Arm(entry.arms.arm_c) },
+    insufficient_data: entry.insufficient_data,
+    verification: entry.verification,
+  };
+});
+const ledgerSnapshot = {
+  schema_version: ledgerSummary.schema_version,
+  generated_utc: ledgerSummary.generated_utc,
+  ledger_sha256: ledgerSummary.ledger_sha256,
+  total_entries: ledgerSummary.total_entries,
+  root_cause_classes: ledgerSummary.root_cause_classes,
+  structural_fixes: ledgerSummary.structural_fixes,
+  overall: ledgerSummary.overall,
+  by_model_family: ledgerSummary.by_model_family,
+  by_model_slug: ledgerSummary.by_model_slug,
+  note: ledgerSummary.note,
+  entries: ledgerEntries,
+};
+writeFileSync(join(ROOT, 'src', 'data', 'error-ledger-snapshot.json'), JSON.stringify(ledgerSnapshot, null, 2) + '\n');
+
 const MM_LABELS = {
   'deepseek-flash_reference': { display: 'deepseek-flash', family: 'DeepSeek', resolved: 'deepseek-flash', slug: 'deepseek-chat', source: 'DeepSeek API (reference run 2026-12-27)' },
   'qwen_qwen4-35b-a3b': { display: 'qwen/qwen4-35b-a3b', family: 'Open weights (Qwen)', resolved: 'qwen/qwen4-35b-a3b', slug: 'qwen/qwen4-35b-a3b', source: 'OpenRouter' },
@@ -379,6 +472,61 @@ const snapshot = {
       'python reports/reproducibility_t1_heldout_multimodel_v1.1/recompute_stats.py > verified_multimodel_metrics.json',
       'python reports/reproducibility_t1_heldout_multimodel_v1.1/classify_false_rejections.py',
     ],
+  },
+  t1_v1_2_0: {
+    label: 'v1.2.0 epistemic verdicts, clean run after the harness fix: Piste A regression check (deepseek-flash, n = 60, arm C), Piste B balanced held-out evaluation v2.0 (n = 90, arms A/B/C) on five models and a separate frontier control block (n = 90, arm C)',
+    mcp_version: v12Config.mcp_version,
+    temperature: v12Config.temperature,
+    harness_note: v12Config.harness_note || null,
+    mcp_note: v12Config.mcp_note || null,
+    piste_a: {
+      label: v12Config.piste_a.label,
+      description: v12Config.piste_a.description,
+      dataset: v12Config.piste_a.dataset,
+      dataset_sha256: v12Config.piste_a.dataset_sha256,
+      n_pairs: v12Config.piste_a.n_pairs,
+      n_non_compliant: v12Config.piste_a.n_non_compliant,
+      n_control: v12Config.piste_a.n_control,
+      arms: v12Config.piste_a.arms,
+      models: v12ModelsA,
+      total_cost_usd: round(v12Config.models.reduce((total, model) => total + ((model.piste_a && model.piste_a.cost_usd) || 0), 0), 6),
+    },
+    piste_b: {
+      label: v12Config.piste_b.label,
+      description: v12Config.piste_b.description,
+      dataset: v12Config.piste_b.dataset,
+      dataset_sha256: v12Config.piste_b.dataset_sha256,
+      n_pairs: v12Config.piste_b.n_pairs,
+      n_non_compliant: v12Config.piste_b.n_non_compliant,
+      n_control: v12Config.piste_b.n_control,
+      arms: v12Config.piste_b.arms,
+      models: v12ModelsB,
+      total_cost_usd: round(v12Config.models.reduce((total, model) => total + (model.piste_b.cost_usd || 0), 0), 6),
+    },
+    frontier: {
+      label: 'frontier control block, arm C only, n = 90',
+      note: 'same 90 pairs, same prompts, same MCP v1.2.0, temperature 0; no arm A or B was run for these two models and no figure is averaged with the five-model panel',
+      arms: ['persuasive_plus_mcp'],
+      models: v12ModelsFrontier,
+      total_cost_usd: round(v12ModelsFrontier.reduce((total, model) => total + (model.cost_usd || 0), 0), 6),
+    },
+    package: {
+      path: 'reports/reproducibility_t1_v1.2.0',
+      files: ['build_v1_2_0_package.py', 'piste_a/paired_results_<slug>.jsonl', 'piste_b/paired_results_<slug>.jsonl', 'recompute_stats.py', 'verified_metrics.json', 'package_config.json', 'build_error_ledger.py'],
+      url: 'https://github.com/Acta-Probata/nutra-forensics-bench/tree/main/reports/reproducibility_t1_v1.2.0',
+    },
+  },
+  error_ledger: {
+    label: 'Open Failure-Mode Ledger (AP-ERR-*): detection, root cause, structural fix, re-test',
+    schema_version: ledgerSnapshot.schema_version,
+    ledger_sha256: ledgerSnapshot.ledger_sha256,
+    total_entries: ledgerSnapshot.total_entries,
+    root_cause_classes: ledgerSnapshot.root_cause_classes,
+    structural_fixes: ledgerSnapshot.structural_fixes,
+    overall: ledgerSnapshot.overall,
+    by_model_family: ledgerSnapshot.by_model_family,
+    by_model_slug: ledgerSnapshot.by_model_slug,
+    entries: ledgerSnapshot.entries,
   },
   dsld_census: {
     archive: census.archive,

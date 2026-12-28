@@ -26,6 +26,20 @@ const webPageNode = {
 
 const ENTRIES = [
   {
+    version: 'v1.5.0',
+    date: '2026-12-28',
+    scope: 'Open Failure-Mode Ledger (AP-ERR-*), v1.2.0 benchmark results (post-autopsy regression check, balanced held-out split v2.0 on five models), SEO and GEO hygiene (robots.txt, Organization sameAs, IndexNow)',
+    changes: [
+      'New static endpoint /api/v1/error-ledger.json (schema ErrorLedger in /api/v1/openapi.json, listed in /api/v1/index.json, api-catalog.json, Croissant 1.0 with recomputed SHA-256, llms.txt and llms-full.txt): every failure observed in the v1.1.1 benchmarks is recorded with expected answer, observed answer, root cause class, structural fix applied in MCP v1.2.0, observed result after v1.2.0 and status (resolved_in_v1_2, mitigated, open_model_limitation). Counts are reported per root cause and per model family; no average is computed across families.',
+      '/benchmark/ and /api/v1/benchmark.json now show three distinct blocks. The frozen v1.1.1 results (n = 60, MCP v1.1.1) are kept intact. Piste A is a post-autopsy regression check (n = 60, arm C only, labelled as a regression check, MCP v1.2.0). Piste B is the new balanced held-out evaluation v2.0 on datasets/v1.1/t1_heldout_balanced_v2.0.jsonl (seed 20270201, n = 90: 45 non-conforming and 45 compliant controls, disjoint from every frozen split, sha256 4e479802cb9ced8efb1cd76d5e316a02d429e8becd3a846735575e34d92f69fe), arms A, B and C on the same five models at temperature 0, MCP v1.2.0, with per-model sensitivity, specificity on 45 controls, false rejection rate, balanced accuracy, INSUFFICIENT_DATA rate and exact McNemar 2x2 matrices.',
+      'Failure-Mode Ledger v1.0: 123 observed failures across the five model families (71 input_truncation, 34 llm_override_over_pass, 13 extraction_equivalence_double_count, 4 parser_status_ambiguity, 1 salt_hydration_truncation, 0 tool_not_called); after v1.2.0 re-test on the same pairs: 15 resolved_in_v1_2, 82 mitigated, 26 open_model_limitation. The structural fixes in acta-probata-mcp v1.2.0 are a four-level epistemic verdict_class, separate advisory_notes, a label truncation detector returning INSUFFICIENT_DATA with missing_fields and remediation, an ambiguous salt hydration guard and explicit counted_lines, excluded_lines and authoritative_total_mg_per_capsule.',
+      'SEO and GEO hygiene: public/robots.txt now explicitly allows User-agent: *, OAI-SearchBot, GPTBot, PerplexityBot, ClaudeBot, Google-Extended and Applebot-Extended and declares the sitemap; the Organization JSON-LD node in BaseLayout carries the complete sameAs list (GitHub, PyPI, npm, Hugging Face organization, dataset and Space, Glama, data.gouv.fr, MetaArXiv preprint and the three Zenodo concept DOIs) and a sober knowsAbout list (OpenCOA, ISO/IEC 17025, EU Novel Food Regulation, dietary supplement analytical verification); .github/workflows/deploy.yml submits the sitemap URLs to IndexNow after deployment with continue-on-error set, using the dedicated key file in public/.',
+      'Platform version 1.5.0; Croissant 1.0 SHA-256 and contentSize recomputed on every generated distribution file; no change to the taxonomy, the OpenCOA schema or the frozen datasets.',
+    ],
+    review: 'Per-model recomputation with a standard-library script (cross-checks against the frozen reports all passing for every model), blocking test suite on the built site, lexical audit at zero finding.',
+    sources: ['https://actaprobata.org/api/v1/error-ledger.json', 'https://actaprobata.org/api/v1/benchmark.json', 'https://github.com/Acta-Probata/nutra-forensics-bench/tree/feat/v1.3.0-error-ledger-and-balanced-heldout/reports/reproducibility_t1_v1.2.0', 'https://github.com/Acta-Probata/acta-probata-mcp/tree/feat/v1.2.0-epistemic-verdicts'],
+  },
+  {
     version: 'v1.4.1',
     date: '2026-12-28',
     scope: 'Preprint submission record (MetaArXiv h8tbq_v1), benchmark Zenodo v1.2.0 DOI, Hugging Face Space mirror and Glama listing',
@@ -230,7 +244,7 @@ const ENTRIES = [
   <section id="log">
     <h2>Chronological log</h2>
     <p>
-      Thirteen entries at this date: the initial publication, the patch that followed an external adversarial desk
+      Fourteen entries at this date: the initial publication, the patch that followed an external adversarial desk
       review, the closure of the taxonomy with six pillars and 42 specifications, the reliability patch that followed
       the live control, the France patch that separated the three French texts, the closure of five further review
       findings, the white-box hardening of the four engines, and the publication of the benchmark page.

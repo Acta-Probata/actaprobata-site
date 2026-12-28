@@ -1,11 +1,11 @@
 {
   "name": "Acta Probata Static API",
   "api_version": "1.0.0",
-  "platform_version": "1.4.1",
+  "platform_version": "1.5.0",
   "taxonomy_version": "1.0.0",
   "opencoa_schema_version": "1.0.0",
   "validator_errata": "1.0.1",
-  "description": "Read-only static JSON endpoints published by Acta Probata: forensic taxonomy, OpenCOA v1.0 metadata, the Documented Brands registry, regulatory signals and the benchmark mirror.",
+  "description": "Read-only static JSON endpoints published by Acta Probata: forensic taxonomy, OpenCOA v1.0 metadata, the Documented Brands registry, regulatory signals, the benchmark mirror and the open Failure-Mode Ledger.",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "charter_url": "https://actaprobata.org/charter/",
   "openapi_url": "https://actaprobata.org/api/v1/openapi.json",
@@ -71,103 +71,109 @@
   "llms_full_url": "https://actaprobata.org/llms-full.txt",
   "croissant_url": "https://actaprobata.org/data/croissant.json",
   "api_catalog_url": "https://actaprobata.org/api/v1/api-catalog.json",
-  "updated_at": "2026-12-27",
+  "updated_at": "2026-12-28",
   "endpoints": [
     {
       "path": "/api/v1/index.json",
       "url": "https://actaprobata.org/api/v1/index.json",
       "description": "Root manifest of the static API: endpoints, version, license and contacts.",
-      "updated_at": "2026-12-27"
+      "updated_at": "2026-12-28"
     },
     {
       "path": "/api/v1/taxonomy.json",
       "url": "https://actaprobata.org/api/v1/taxonomy.json",
       "description": "Structured export of the six structural pillars and every published AP-M specification.",
-      "updated_at": "2026-12-27"
+      "updated_at": "2026-12-28"
     },
     {
       "path": "/api/v1/standards/opencoa.json",
       "url": "https://actaprobata.org/api/v1/standards/opencoa.json",
       "description": "Machine metadata of the OpenCOA v1.0 standard: schema links and normative validation rules.",
-      "updated_at": "2026-12-27"
+      "updated_at": "2026-12-28"
     },
     {
       "path": "/api/v1/registry.json",
       "url": "https://actaprobata.org/api/v1/registry.json",
       "description": "Public brand registry: twelve-field documentary grid, seven-day contradictory protocol, discovery manifest convention and entries (empty while no brand is published).",
-      "updated_at": "2026-12-27"
+      "updated_at": "2026-12-28"
     },
     {
       "path": "/api/v1/signals.json",
       "url": "https://actaprobata.org/api/v1/signals.json",
       "description": "Rolling window of the last 50 government recall notices on dietary supplements, normalised as immutable AP-SIG records.",
-      "updated_at": "2026-12-27"
+      "updated_at": "2026-12-28"
     },
     {
       "path": "/api/v1/benchmark.json",
       "url": "https://actaprobata.org/api/v1/benchmark.json",
       "description": "Machine mirror of /benchmark/: three-arm Persuasion Flip Rate study, T1 re-run, held-out replication, multi-family replication on five models and the NIH DSLD census (on-market and full archive).",
-      "updated_at": "2026-12-27"
+      "updated_at": "2026-12-28"
+    },
+    {
+      "path": "/api/v1/error-ledger.json",
+      "url": "https://actaprobata.org/api/v1/error-ledger.json",
+      "description": "Open Failure-Mode Ledger (AP-ERR-*): every observed benchmark failure from MCP v1.1.1 to v1.2.0 with root cause, structural fix, re-test result and per-family counts.",
+      "updated_at": "2026-12-28"
     },
     {
       "path": "/api/v1/openapi.json",
       "url": "https://actaprobata.org/api/v1/openapi.json",
       "description": "OpenAPI 3.1.0 description of every read-only endpoint on this site.",
-      "updated_at": "2026-12-27"
+      "updated_at": "2026-12-28"
     },
     {
       "path": "/llms-full.txt",
       "url": "https://actaprobata.org/llms-full.txt",
       "description": "Single-document Markdown digest: Charter, OpenCOA v1.0, six pillars and the published AP-M specifications.",
-      "updated_at": "2026-12-27"
+      "updated_at": "2026-12-28"
     },
     {
       "path": "/data/croissant.json",
       "url": "https://actaprobata.org/data/croissant.json",
       "description": "MLCommons Croissant 1.0 dataset description with SHA-256 and content size of each distribution file.",
-      "updated_at": "2026-12-27"
+      "updated_at": "2026-12-28"
     },
     {
       "path": "/api/v1/api-catalog.json",
       "url": "https://actaprobata.org/api/v1/api-catalog.json",
       "description": "RFC 9727 / RFC 9264 linkset pointing to the OpenAPI description, documentation and metadata.",
-      "updated_at": "2026-12-27"
+      "updated_at": "2026-12-28"
     },
     {
       "path": "/.well-known/api-catalog.json",
       "url": "https://actaprobata.org/.well-known/api-catalog.json",
       "description": "Well-known location of the RFC 9727 linkset (identical to /api/v1/api-catalog.json).",
-      "updated_at": "2026-12-27"
+      "updated_at": "2026-12-28"
     },
     {
       "path": "/scan/",
       "url": "https://actaprobata.org/scan/",
       "description": "Label & Stoichiometry Scanner: client-side label audit tool with five deterministic engines and self-hosted OCR.",
-      "updated_at": "2026-12-27"
+      "updated_at": "2026-12-28"
     },
     {
       "path": "/audit/",
       "url": "https://actaprobata.org/audit/",
       "description": "Multi-Bottle Stack Auditor: cumulative micronutrient totals against EFSA UL, national ceilings, duplicates, interactions and 90-day cost.",
-      "updated_at": "2026-12-27"
+      "updated_at": "2026-12-28"
     },
     {
       "path": "/evidence-check/",
       "url": "https://actaprobata.org/evidence-check/",
       "description": "Bibliography & Citation Integrity Auditor: offline citation parsing plus live Europe PMC / CrossRef metadata lookup, seven evidence tiers and objective signals.",
-      "updated_at": "2026-12-27"
+      "updated_at": "2026-12-28"
     },
     {
       "path": "/stability-calc/",
       "url": "https://actaprobata.org/stability-calc/",
       "description": "Stability Screening Calculator: WVTR moisture ingress scaled to ICH storage conditions, desiccant saturation and the Arrhenius acceleration factor.",
-      "updated_at": "2026-12-27"
+      "updated_at": "2026-12-28"
     },
     {
       "path": "/corrections-log/",
       "url": "https://actaprobata.org/corrections-log/",
       "description": "Public correction log: every published change to the specifications, the OpenCOA standard, the API and the tools, with version, date and primary sources.",
-      "updated_at": "2026-12-27"
+      "updated_at": "2026-12-28"
     }
   ]
 }
