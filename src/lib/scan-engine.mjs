@@ -287,6 +287,9 @@ const SALT_ALIASES = [
   [/oxyde\s+de\s+magn[e\u00e9]sium|magnesiumoxid|magn[e\u00e9]siumoxid/gi, 'magnesium oxide'],
   [/malate\s+de\s+magn[e\u00e9]sium|magnesiummalat/gi, 'magnesium malate'],
   [/glycinate?\s+de\s+zinc|zinkbisglycinat|zincbisglycinat/gi, 'zinc glycinate'],
+  [/picolinate\s+de\s+zinc|zinkpicolinat|zincpicolinat/gi, 'zinc picolinate'],
+  [/gluconate\s+de\s+zinc|zinkgluconat|zincgluconat/gi, 'zinc gluconate'],
+  [/oxyde\s+de\s+zinc|zinkoxid|zincoxid/gi, 'zinc oxide'],
   [/citrate\s+de\s+zinc|zinkcitrat/gi, 'zinc citrate'],
   [/carbonate\s+de\s+calcium|calciumcarbonat/gi, 'calcium carbonate'],
   [/citrate\s+de\s+calcium|calciumcitrat/gi, 'calcium citrate'],
@@ -299,12 +302,31 @@ function normalizeSaltWords(line) {
 }
 
 function findSaltInLine(line) {
-  line = normalizeSaltWords(line);
-  const lower = line.toLowerCase();
+  const normalized = normalizeSaltWords(line);
+  const lower = normalized.toLowerCase();
   for (const [pattern, id] of SALT_PATTERNS) {
-    if (pattern.test(lower)) return MINERAL_SALTS.find((salt) => salt.id === id);
+    const match = lower.match(pattern);
+    if (match) return { salt: MINERAL_SALTS.find((salt) => salt.id === id), index: match.index };
   }
   return null;
+}
+
+const STOICH_CUE_RE = /providing|elemental|yielding|from\s+which|\bdont\b|\bdavon\b|of\s+which|\u00e9l\u00e9mentaire|elementares|equiv/i;
+
+// Compound / elemental pairing on the salt declaration only, larger mass = compound (Python parity).
+function pairSaltTokens(line, saltHit, tokens) {
+  const anchor = saltHit.index ?? -1;
+  let local = tokens.filter((token) => anchor >= 0 && token.index > anchor);
+  if (local.length < 2) local = tokens.slice();
+  const declaredCue =
+    STOICH_CUE_RE.test(line)
+    || tokens.some(
+      (token) => /from\s*\(?\s*$/.test(token.before) || /from\s+$/.test(token.before)
+        || SALT_AFTER_RE.test(token.after) || SALT_BEFORE_RE.test(token.before),
+    );
+  if (local.length < 2 || !declaredCue) return { compound: null, elemental: null };
+  const ordered = local.slice().sort((a, b) => b.mg - a.mg);
+  return { compound: ordered[0], elemental: ordered[1] };
 }
 
 /** Classify a ratio against a salt's thresholds. */
@@ -412,8 +434,11 @@ function extractTokens(line) {
 }
 
 function isEquivalentToken(token) {
+  // A cue closed inside a parenthesis ("(equiv. to 3,000 mg dry root) 300 mg") belongs to that
+  // parenthesis only: strip complete groups before testing the top-level declaration.
+  const before = token.before.replace(/\([^()]*\)/g, ' ');
   return (
-    /(?:equiv(alent)?\.?\s*(to)?|\bdont\b|\bdavon\b|of\s+which|\u00e9quivalent|entspricht)\s*[^0-9]{0,30}$/.test(token.before) ||
+    /(?:equiv(alent)?\.?\s*(to)?|\bdont\b|\bdavon\b|of\s+which|\u00e9quivalent|entspricht)/.test(before) ||
     /^\s*(dry|of dry|equiv|equivalent)/.test(token.after)
   );
 }
@@ -422,11 +447,15 @@ const SALT_WORDS = '(?:magnesium|zinc|calcium)\\s+(?:bisglycinate|glycinate|citr
 const SALT_AFTER_RE = new RegExp(`^\\s*(?:of\\s+)?${SALT_WORDS}`);
 const SALT_BEFORE_RE = new RegExp(`(?:bisglycinate|glycinate|citrate|dicitrate|malate|oxide|gluconate|picolinate|carbonate)\\s*$`);
 
+const SERVING_PREFIX = '(?:hpmc\\s+|veggie\\s+|veg\\s+|vegetarian\\s+|plant\\s+|gelatin\\s+|hypromellose\\s+|soft\\s+)?';
+const SERVING_FORMS = 'capsules?|softgels?|tablets?|caplets?|gumm(?:yies|ies|y)|scoops?|grams?|veg(?:gie)?\\s*caps?|vcaps?|g[\\u00e9e]lules?|kapseln?|tabletten?|weichkapseln?|fruchtgummis?|gommes?|comprim[\\u00e9e]s?';
+const SERVING_FORMS_UNIT = 'capsules?|softgels?|tablets?|caplets?|gumm(?:yies|ies|y)|scoops?|veg(?:gie)?\\s*caps?|vcaps?|g[\\u00e9e]lules?|kapseln?|tabletten?|weichkapseln?|fruchtgummis?|gommes?|comprim[\\u00e9e]s?';
+
 function countServing(text) {
   const lower = text.toLowerCase();
   const patterns = [
-    /serving\s*size[^0-9]{0,20}(\d{1,4})\s{0,3}(?:\([^)]*\)\s*)?(?:hpmc\s+|veggie\s+|veg\s+|gelatin\s+|hypromellose\s+)?(capsules?|softgels?|tablets?|caplets?|gummies|scoops?)/i,
-    /(\d{1,4})\s{0,3}(?:hpmc\s+|veggie\s+|veg\s+|gelatin\s+|hypromellose\s+)?(capsules?|softgels?|tablets?|caplets?|gummies|scoops?|veg\s*caps?|vcaps?)\b/i,
+    new RegExp(`serving\\s*size[^0-9]{0,20}(\\d{1,4})\\s{0,3}(?:\\([^)]*\\)\\s*)?${SERVING_PREFIX}(${SERVING_FORMS})`, 'i'),
+    new RegExp(`(\\d{1,4})\\s{0,3}${SERVING_PREFIX}(${SERVING_FORMS_UNIT})\\b`, 'i'),
     /pro\s*tagesdosis\s*\(\s*(\d{1,3})\s*(kapseln?|tabletten?|softgels?)\s*\)/i,
     /pour\s+(\d{1,3})\s*(g[\u00e9e]lules?|comprim[\u00e9e]s?|capsules?|softgels?)/i,
     /verzehrempfehlung[^0-9]{0,20}(\d{1,3})\s*(kapseln?|tabletten?)/i,
@@ -448,6 +477,60 @@ function countServing(text) {
     }
   }
   return { count: null, unit: null };
+}
+
+const COLUMN_SPLIT = /[|\t]/;
+
+function columnCountsOf(line) {
+  const cells = line.split(COLUMN_SPLIT).map((cell) => cell.trim());
+  if (cells.length < 2) return null;
+  if (cells.some((cell) => /\d[\d.,]*\s*(?:mg|mcg|\u00b5g|\u03bcg|ug|g|iu)\b/i.test(cell))) return null;
+  const counts = [];
+  for (const cell of cells) {
+    const low = cell.toLowerCase();
+    if (low.includes('%') || low.includes('nrv') || low.includes('reference')) {
+      counts.push(0);
+      continue;
+    }
+    const numbered = low.match(/(\d{1,3})\s*(?:kapseln?|capsules?|tabletten?|g[\u00e9e]lules?|comprim[\u00e9e]s?|softgels?)/);
+    if (numbered) {
+      counts.push(Number(numbered[1]));
+      continue;
+    }
+    if (/par\s+g[\u00e9e]lule|pro\s+kapsel|per\s+(?:capsule|tablet|softgel)|pour\s+1\b|pro\s+tagesdosis|per\s+serving/.test(low)) {
+      counts.push(1);
+      continue;
+    }
+    counts.push(null);
+  }
+  if (!counts.some((count) => count)) return null;
+  return counts;
+}
+
+function selectColumnTokens(line, tokens, counts, servingCount) {
+  if (tokens.length < 2 || !counts) return tokens;
+  const cells = line.split(COLUMN_SPLIT).map((cell) => cell.trim());
+  if (cells.length !== counts.length) return tokens;
+  const spans = [];
+  let cursor = 0;
+  for (const cell of cells) {
+    const start = line.indexOf(cell, cursor);
+    if (start < 0) return tokens;
+    spans.push([start, start + cell.length]);
+    cursor = start + cell.length;
+  }
+  const perCell = spans.map(([start, end]) => tokens.filter((token) => token.index >= start && token.index <= end));
+  if (perCell.filter((group) => group.length > 0).length < 2) return tokens;
+  let chosen = null;
+  if (servingCount) {
+    chosen = counts.findIndex((count, index) => count === servingCount && perCell[index].length > 0);
+    if (chosen < 0) chosen = null;
+  }
+  if (chosen === null) {
+    const first = perCell.findIndex((group) => group.length > 0);
+    chosen = first >= 0 ? first : null;
+  }
+  return chosen === null ? tokens : perCell[chosen];
 }
 
 function detectFormat(text) {
@@ -527,28 +610,13 @@ function engineStoichiometry(lines) {
   let mineralLines = 0;
 
   for (const line of lines) {
-    const salt = findSaltInLine(line);
-    if (!salt) continue;
-    const tokens = extractTokens(line).filter((token) => !isEquivalentToken(token));
+    const hit = findSaltInLine(line);
+    if (!hit) continue;
+    const salt = hit.salt;
+    const tokens = extractTokens(line).filter((token) => token.mg !== null);
     if (tokens.length === 0) continue;
 
-    let compound = null;
-    let elemental = null;
-    for (const token of tokens) {
-      const fromBefore = /from\s*\(?\s*$/.test(token.before) || /from\s+$/.test(token.before);
-      const saltAfter = SALT_AFTER_RE.test(token.after) || SALT_BEFORE_RE.test(token.before);
-      const providing = /(providing|yielding|delivering|supplying|elemental)\s*$/.test(token.before) || /^\s*elemental/.test(token.after);
-      if ((fromBefore || saltAfter) && !compound) compound = token;
-      else if (providing && !elemental) elemental = token;
-    }
-    // Second pass: the remaining mass token is the elemental (or compound) counterpart.
-    if (compound && !elemental) {
-      elemental = tokens.find((token) => token !== compound) ?? null;
-    } else if (!compound && elemental) {
-      compound = tokens.find((token) => token !== elemental) ?? null;
-    } else if (!compound && !elemental && tokens.length === 1) {
-      compound = tokens[0];
-    }
+    const { compound, elemental } = pairSaltTokens(line, hit, tokens);
 
     mineralLines += 1;
     if (!compound || compound.mg === null) {
@@ -636,7 +704,18 @@ export function capsuleCapacityWindow(options = {}) {
 
 function engineFill(lines, meta, fillOptions) {
   const findings = [];
-  const { format, servingCount, totalActiveMassMg, ingredientCount } = meta;
+  const { format, servingCount, totalActiveMassMg } = meta;
+
+  if (meta.ocrCorrupted) {
+    return {
+      id: 'fill', spec: 'AP-M02', title: 'Hard-Capsule Fill-Volume Physics', status: 'NOT_APPLICABLE',
+      findings: [{
+        status: 'NOT_APPLICABLE',
+        spec: 'AP-M02',
+        text: 'OCR digit corruption detected: the declared mass cannot be trusted, so the fill-volume window is not scored.',
+      }],
+    };
+  }
 
   if (format === 'capsule') {
     if (!servingCount) {
@@ -682,17 +761,6 @@ function engineFill(lines, meta, fillOptions) {
       spec: 'AP-M02',
       text: 'Dosage form not declared; two-piece hard-capsule fill-volume check skipped.',
     });
-  }
-
-  if (ingredientCount >= 15 && servingCount && servingCount <= 4) {
-    const mean = totalActiveMassMg / ingredientCount;
-    if (mean < 80) {
-      findings.push({
-        status: 'WARN',
-        spec: 'AP-M02',
-        text: `${ingredientCount} distinct ingredients in ${servingCount} capsule(s) with a mean of ${mean.toFixed(1)} mg per ingredient — high ingredient count per capsule consistent with potential sub-clinical dosing; verify each dose against human trial ranges.`,
-      });
-    }
   }
 
   return { id: 'fill', spec: 'AP-M02', title: 'Hard-Capsule Fill-Volume Physics', status: worstStatus(findings), findings };
@@ -1082,48 +1150,44 @@ export function analyzeLabel(rawText, options = {}) {
 
   const format = detectFormat(text);
   const serving = countServing(text);
+  const servingCount = serving.count;
+  const ocrCorrupted = /(?:5OO|2OO|lOO|I00|mcq|rn9)\b|\b\d+[OlI]\b/.test(text);
+
+  const EQUIVALENT_LINE_RE = /\(\s*equiv|equiv(?:alent)?\.?\s+to\b/i;
 
   // Mass accounting with anti-double-counting rules (AP-M02 / AP-M07).
   let totalActiveMassMg = 0;
   let ingredientCount = 0;
+  let columnCounts = null;
 
   for (let i = 0; i < lines.length; i += 1) {
     const line = lines[i];
     if (/^serving|^supplements? facts|^other ingredients|^amount per|^% ?(daily|dv)/i.test(line)) continue;
 
-    const salt = findSaltInLine(line);
-    const tokens = extractTokens(line).filter((token) => token.mg !== null && !isEquivalentToken(token));
+    const rawTokens = extractTokens(line).filter((token) => token.mg !== null);
+    if (rawTokens.length === 0) {
+      const header = columnCountsOf(line);
+      if (header) columnCounts = header;
+      continue;
+    }
+    const declared = columnCounts ? selectColumnTokens(line, rawTokens, columnCounts, servingCount) : rawTokens;
+    const tokens = declared.filter((token) => !isEquivalentToken(token));
+    const hit = findSaltInLine(line);
+    const pair = hit && declared.length >= 2 ? pairSaltTokens(line, hit, declared) : { compound: null, elemental: null };
+
+    if (pair.compound) {
+      if (!EQUIVALENT_LINE_RE.test(line)) totalActiveMassMg += pair.compound.mg;
+      ingredientCount += 1;
+      continue;
+    }
     if (tokens.length === 0) {
       // Blend block continuation lines are counted with the blend line.
       continue;
     }
 
-    if (salt) {
-      let compound = null;
-      let elemental = null;
-      for (const token of tokens) {
-        const fromBefore = /from\s*\(?\s*$/.test(token.before);
-        const saltAfter = SALT_AFTER_RE.test(token.after) || SALT_BEFORE_RE.test(token.before);
-        const providing =
-          /(providing|yielding|delivering|supplying|elemental)\s*$/.test(token.before) || /^\s*elemental/.test(token.after);
-        if ((fromBefore || saltAfter) && !compound) compound = token;
-        else if (providing && !elemental) elemental = token;
-      }
-      if (compound) {
-        totalActiveMassMg += compound.mg;
-      } else if (elemental && tokens.length > 1) {
-        totalActiveMassMg += tokens.find((token) => token !== elemental).mg;
-      } else {
-        totalActiveMassMg += tokens[0].mg;
-      }
-      ingredientCount += 1;
-      continue;
-    }
-
     const blendHere = BLEND_RE.test(line);
     if (blendHere) {
-      const blendToken = extractTokens(line)[0];
-      totalActiveMassMg += blendToken.mg;
+      totalActiveMassMg += tokens.reduce((sum, token) => sum + token.mg, 0);
       // Count following name-only lines as ingredients.
       let items = 0;
       for (let j = i + 1; j < lines.length; j += 1) {
@@ -1136,15 +1200,15 @@ export function analyzeLabel(rawText, options = {}) {
       continue;
     }
 
-    totalActiveMassMg += tokens[0].mg;
+    totalActiveMassMg += tokens.reduce((sum, token) => sum + token.mg, 0);
     ingredientCount += 1;
   }
 
-  const servingCount = serving.count;
   const meta = {
     format,
     servingUnit: serving.unit,
     servingCount,
+    ocrCorrupted,
     totalActiveMassMg,
     mgPerCapsule: format === 'capsule' && servingCount ? totalActiveMassMg / servingCount : null,
     fillAssumptions: capsuleCapacityWindow(fillOptions),
@@ -1158,7 +1222,7 @@ export function analyzeLabel(rawText, options = {}) {
     engineExtracts(lines, meta),
     engineRegulatory(lines),
   ];
-  if (/(?:5OO|2OO|lOO|I00|mcq|rn9)\b|\b\d+[OlI]\b/.test(text)) {
+  if (ocrCorrupted) {
     meta.ocrCorrupted = true;
     engines.push({
       id: 'syntax',
