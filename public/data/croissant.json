@@ -72,8 +72,8 @@
       "description": "Machine mirror of the benchmark page: three-arm Persuasion Flip Rate study, T1 re-run, held-out T1 replication, multi-family replication on five models (sensitivity, specificity, false rejection rate, balanced accuracy, McNemar matrices, failure modes) and the NIH ODS DSLD census (on-market and full archive) with Wilson 95% intervals.",
       "contentUrl": "https://actaprobata.org/api/v1/benchmark.json",
       "encodingFormat": "application/json",
-      "sha256": "543a71be47a66f8853179ebe998978c44723d92f7f7a36d558493df32e90c912",
-      "contentSize": "55031"
+      "sha256": "738410ba89240ca49cd434dcfb84ca2ae9af3365513950f1fbc5fd7fd4608764",
+      "contentSize": "55665"
     }
   ]
 }

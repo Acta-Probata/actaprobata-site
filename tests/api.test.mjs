@@ -29,20 +29,26 @@ test('api index manifest: version, license, openapi link and endpoint list', () 
   assert.equal(index.openapi_url, 'https://actaprobata.org/api/v1/openapi.json');
   assert.equal(index.updated_at, '2026-12-27');
   // version labels are dissociated: platform, taxonomy and the OpenCOA schema are three different things
-  assert.equal(index.platform_version, '1.4.0');
+  assert.equal(index.platform_version, '1.4.1');
   assert.equal(index.taxonomy_version, '1.0.0');
   assert.equal(index.opencoa_schema_version, '1.0.0');
   assert.equal(index.validator_errata, '1.0.1');
   assert.equal(index.doi, '10.5281/zenodo.25690121');
-  assert.equal(index.zenodo_dois.length, 3);
+  assert.equal(index.zenodo_dois.length, 4);
   assert.deepEqual(
     index.zenodo_dois.map((entry) => [entry.component, entry.doi, entry.concept_doi]),
     [
       ['opencoa', '10.5281/zenodo.25690121', '10.5281/zenodo.25690120'],
       ['acta-probata-mcp', '10.5281/zenodo.25699826', '10.5281/zenodo.25698763'],
       ['nutra-forensics-bench', '10.5281/zenodo.25699908', '10.5281/zenodo.25699907'],
+      ['nutra-forensics-bench', '10.5281/zenodo.25701383', '10.5281/zenodo.25699907'],
     ],
   );
+  assert.equal(index.preprint.url, 'https://osf.io/preprints/metaarxiv/h8tbq_v1');
+  assert.equal(index.preprint.status, 'submitted_pending_moderation');
+  assert.match(index.preprint.label, /Preprint submitted to MetaArXiv \(h8tbq_v1\)/);
+  assert.equal(index.benchmark_zenodo_v1_2_0.doi, '10.5281/zenodo.25701383');
+  assert.equal(index.benchmark_zenodo_v1_2_0.concept_doi, '10.5281/zenodo.25699907');
   for (const entry of index.zenodo_dois) assert.equal(entry.url, `https://doi.org/${entry.doi}`);
   assert.equal(index.pages.benchmark, 'https://actaprobata.org/benchmark/');
   assert.equal(index.pages.signals, 'https://actaprobata.org/signals/');

@@ -16,7 +16,7 @@ import {
 
 export const LICENSE_URL = 'https://creativecommons.org/licenses/by/4.0/';
 export const SITE = 'https://actaprobata.org';
-export const PLATFORM_VERSION = '1.4.0';
+export const PLATFORM_VERSION = '1.4.1';
 export const TAXONOMY_VERSION = '1.0.0';
 export const OPENCOA_SCHEMA_VERSION = '1.0.0';
 export const OPENCOA_VALIDATOR_ERRATA = '1.0.1';
@@ -50,7 +50,30 @@ export const ZENODO_DOIS = [
     url: 'https://doi.org/10.5281/zenodo.25699908',
     repository_url: 'https://github.com/Acta-Probata/nutra-forensics-bench',
   },
+  {
+    component: 'nutra-forensics-bench',
+    title: 'Nutra-Forensics-Bench v1.2.0 — multi-family held-out replication, reproducibility package, preprint v1.1',
+    version: '1.2.0',
+    doi: '10.5281/zenodo.25701383',
+    concept_doi: '10.5281/zenodo.25699907',
+    url: 'https://doi.org/10.5281/zenodo.25701383',
+    repository_url: 'https://github.com/Acta-Probata/nutra-forensics-bench',
+  },
 ];
+
+// Preprint submitted to MetaArXiv; pending moderation at the date of this release, no OSF DOI assigned yet.
+export const PREPRINT_METAARXIV = {
+  label: 'Preprint submitted to MetaArXiv (h8tbq_v1)',
+  url: 'https://osf.io/preprints/metaarxiv/h8tbq_v1',
+  status: 'submitted_pending_moderation',
+};
+export const BENCH_ZENODO_V1_2_0 = {
+  version: '1.2.0',
+  doi: '10.5281/zenodo.25701383',
+  concept_doi: '10.5281/zenodo.25699907',
+  url: 'https://doi.org/10.5281/zenodo.25701383',
+};
+
 
 export const API_VERSION = '1.0.0';
 export const UPDATED_AT = '2026-12-27';

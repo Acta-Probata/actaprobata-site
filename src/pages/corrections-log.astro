@@ -26,6 +26,18 @@ const webPageNode = {
 
 const ENTRIES = [
   {
+    version: 'v1.4.1',
+    date: '2026-12-28',
+    scope: 'Preprint submission record (MetaArXiv h8tbq_v1), benchmark Zenodo v1.2.0 DOI, Hugging Face Space mirror and Glama listing',
+    changes: [
+      'Recorded on /benchmark/, /api/v1/benchmark.json, /api/v1/index.json and llms.txt: the preprint is submitted to MetaArXiv (h8tbq_v1, https://osf.io/preprints/metaarxiv/h8tbq_v1) and pending moderation, with no OSF DOI assigned at this date; the benchmark repository archive at tag v1.2.0 is cited by its Zenodo DOI 10.5281/zenodo.25701383 (concept DOI 10.5281/zenodo.25699907).',
+      'Added on /tools/: link to the static Hugging Face Space mirror of the COA PDF Forensic Inspector and the Label & Stoichiometry Scanner (client-side only, local PDF worker and OCR) at https://huggingface.co/spaces/Acta-Probata/forensic-tools, and to the Glama listing of the MCP server at https://glama.ai/mcp/servers/oqdsw7ye6d.',
+      'Platform version 1.4.1; Croissant 1.0 hashes recomputed on the regenerated files; no change to the taxonomy, the schema or the benchmark numbers.',
+    ],
+    review: 'Internal check; links verified live at publication (HTTP 200).',
+    sources: ['https://osf.io/preprints/metaarxiv/h8tbq_v1', 'https://doi.org/10.5281/zenodo.25701383', 'https://huggingface.co/spaces/Acta-Probata/forensic-tools', 'https://glama.ai/mcp/servers/oqdsw7ye6d'],
+  },
+  {
     version: 'v1.4.0',
     date: '2026-12-28',
     scope: 'Multi-family replication on the held-out T1 split (five models), failure-mode classification, OSF preprint v1.1 with PDF',
@@ -218,7 +230,7 @@ const ENTRIES = [
   <section id="log">
     <h2>Chronological log</h2>
     <p>
-      Twelve entries at this date: the initial publication, the patch that followed an external adversarial desk
+      Thirteen entries at this date: the initial publication, the patch that followed an external adversarial desk
       review, the closure of the taxonomy with six pillars and 42 specifications, the reliability patch that followed
       the live control, the France patch that separated the three French texts, the closure of five further review
       findings, the white-box hardening of the four engines, and the publication of the benchmark page.

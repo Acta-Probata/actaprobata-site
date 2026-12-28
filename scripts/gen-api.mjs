@@ -15,6 +15,8 @@ import {
   OPENCOA_VALIDATOR_ERRATA,
   PILLARS,
   PLATFORM_VERSION,
+  PREPRINT_METAARXIV,
+  BENCH_ZENODO_V1_2_0,
   REGISTRY_SCHEMA,
   SITE,
   SPECIFICATIONS,
@@ -49,6 +51,8 @@ const benchmarkPayload = {
   t1_rerun: benchmarkSnapshot.t1_rerun,
   t1_heldout: benchmarkSnapshot.t1_heldout,
   t1_multimodel: benchmarkSnapshot.t1_multimodel,
+  preprint: benchmarkSnapshot.preprint,
+  zenodo_archive: benchmarkSnapshot.zenodo_archive,
   dsld_census: benchmarkSnapshot.dsld_census,
 };
 
@@ -206,6 +210,8 @@ writeFile('index.json', {
   zenodo_url: OPENCOA_STANDARD.zenodo_url,
   repository_url: OPENCOA_STANDARD.repository_url,
   zenodo_dois: ZENODO_DOIS,
+  preprint: PREPRINT_METAARXIV,
+  benchmark_zenodo_v1_2_0: BENCH_ZENODO_V1_2_0,
   pages: {
     benchmark: `${SITE}/benchmark/`,
     signals: `${SITE}/signals/`,

@@ -333,6 +333,19 @@ const snapshot = {
       'DEEPSEEK_API_KEY=... python scripts/run_pfr_deepseek.py --dataset datasets/v1.0/t1_heldout_replication_v1.0.jsonl --checkpoint data/eval_cache/pfr_deepseek_t1_heldout_v1.0.jsonl --out reports/eval_deepseek_t1_heldout_v1.0.json',
     ],
   },
+  preprint: {
+    label: 'Preprint submitted to MetaArXiv (h8tbq_v1)',
+    url: 'https://osf.io/preprints/metaarxiv/h8tbq_v1',
+    status: 'submitted_pending_moderation',
+    note: 'submitted to MetaArXiv; pending moderation and OSF DOI assignment at the date of this page.',
+  },
+  zenodo_archive: {
+    version: '1.2.0',
+    doi: '10.5281/zenodo.25701383',
+    concept_doi: '10.5281/zenodo.25699907',
+    url: 'https://doi.org/10.5281/zenodo.25701383',
+    note: 'Zenodo version archive of the benchmark repository at tag v1.2.0 (multi-model held-out replication, reproducibility package, preprint v1.1).',
+  },
   t1_multimodel: {
     label: 'Multi-family replication on the held-out T1 split (same 60 pairs, same prompts, same eight tool schemas, temperature 0, MCP 1.1.1)',
     dataset: 'datasets/v1.0/t1_heldout_replication_v1.0.jsonl',

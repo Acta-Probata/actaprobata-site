@@ -1,7 +1,7 @@
 {
   "name": "Acta Probata Static API",
   "api_version": "1.0.0",
-  "platform_version": "1.4.0",
+  "platform_version": "1.4.1",
   "taxonomy_version": "1.0.0",
   "opencoa_schema_version": "1.0.0",
   "validator_errata": "1.0.1",
@@ -40,8 +40,28 @@
       "concept_doi": "10.5281/zenodo.25699907",
       "url": "https://doi.org/10.5281/zenodo.25699908",
       "repository_url": "https://github.com/Acta-Probata/nutra-forensics-bench"
+    },
+    {
+      "component": "nutra-forensics-bench",
+      "title": "Nutra-Forensics-Bench v1.2.0 — multi-family held-out replication, reproducibility package, preprint v1.1",
+      "version": "1.2.0",
+      "doi": "10.5281/zenodo.25701383",
+      "concept_doi": "10.5281/zenodo.25699907",
+      "url": "https://doi.org/10.5281/zenodo.25701383",
+      "repository_url": "https://github.com/Acta-Probata/nutra-forensics-bench"
     }
   ],
+  "preprint": {
+    "label": "Preprint submitted to MetaArXiv (h8tbq_v1)",
+    "url": "https://osf.io/preprints/metaarxiv/h8tbq_v1",
+    "status": "submitted_pending_moderation"
+  },
+  "benchmark_zenodo_v1_2_0": {
+    "version": "1.2.0",
+    "doi": "10.5281/zenodo.25701383",
+    "concept_doi": "10.5281/zenodo.25699907",
+    "url": "https://doi.org/10.5281/zenodo.25701383"
+  },
   "pages": {
     "benchmark": "https://actaprobata.org/benchmark/",
     "signals": "https://actaprobata.org/signals/",

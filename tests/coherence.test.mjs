@@ -505,7 +505,7 @@ test('coherence: no page uses the approval tier vocabulary or a global quality n
 
 test('coherence: home page and API index carry the three versions, the three Zenodo DOIs and the registry status', () => {
   const html = readFileSync(join(DIST, 'index.html'), 'utf8');
-  assert.ok(html.includes('Platform v1.4.0'));
+  assert.ok(html.includes('Platform v1.4.1'));
   assert.ok(html.includes('Taxonomy v1.0.0'));
   assert.ok(html.includes('OpenCOA schema v1.0.0'));
   assert.ok(html.includes('validator errata 1.0.1'));
@@ -519,7 +519,7 @@ test('coherence: home page and API index carry the three versions, the three Zen
   assert.ok(html.includes('0 brand entries published yet'));
   const llms = readFileSync(join(ROOT, 'public', 'llms.txt'), 'utf8');
   for (const doi of ['10.5281/zenodo.25690121', '10.5281/zenodo.25699826', '10.5281/zenodo.25699908']) assert.ok(llms.includes(doi));
-  assert.ok(llms.includes('Platform v1.4.0'));
+  assert.ok(llms.includes('Platform v1.4.1'));
   const tools = readFileSync(join(DIST, 'tools/index.html'), 'utf8');
   assert.ok(tools.includes('/benchmark/') && tools.includes('/signals/') && tools.includes('/registry/'));
   assert.ok(tools.includes('0 brand entries published yet'));
@@ -642,7 +642,7 @@ test('coherence: no microbiological signal carries AP-M05 (source snapshot and b
 });
 
 test('coherence: one version line on every page, llms.txt link in the head and in the footer, epistemic hierarchy on /charter', () => {
-  const expected = 'Platform v1.4.0 · Taxonomy v1.0.0 · OpenCOA v1.0.0 (validator errata 1.0.1)';
+  const expected = 'Platform v1.4.1 · Taxonomy v1.0.0 · OpenCOA v1.0.0 (validator errata 1.0.1)';
   for (const page of ['index.html', 'charter/index.html', 'signals/index.html', 'benchmark/index.html', 'tools/index.html']) {
     const html = readFileSync(join(DIST, page), 'utf8');
     assert.ok(html.includes(expected), `${page}: the version line is missing from the layout`);
@@ -677,4 +677,31 @@ test('coherence: one version line on every page, llms.txt link in the head and i
   ]) {
     assert.ok(llms.includes(line), `llms.txt missing: ${line}`);
   }
+});
+
+test('coherence: v1.4.1 records the MetaArXiv preprint, the benchmark Zenodo v1.2.0 DOI, the HF Space and Glama', () => {
+  const bench = readFileSync(join(DIST, 'benchmark/index.html'), 'utf8');
+  assert.ok(bench.includes('https://osf.io/preprints/metaarxiv/h8tbq_v1'));
+  assert.ok(bench.includes('Preprint submitted to MetaArXiv (h8tbq_v1)'));
+  assert.ok(bench.includes('https://doi.org/10.5281/zenodo.25701383'));
+  assert.ok(bench.includes('10.5281/zenodo.25699907'));
+  const mirror = readJson('dist/api/v1/benchmark.json');
+  assert.equal(mirror.preprint.url, 'https://osf.io/preprints/metaarxiv/h8tbq_v1');
+  assert.equal(mirror.preprint.status, 'submitted_pending_moderation');
+  assert.equal(mirror.zenodo_archive.doi, '10.5281/zenodo.25701383');
+  assert.equal(mirror.zenodo_archive.version, '1.2.0');
+  const tools = readFileSync(join(DIST, 'tools/index.html'), 'utf8');
+  assert.ok(tools.includes('https://huggingface.co/spaces/Acta-Probata/forensic-tools'));
+  assert.ok(tools.includes('https://glama.ai/mcp/servers/oqdsw7ye6d'));
+  const llms = readFileSync(join(ROOT, 'public', 'llms.txt'), 'utf8');
+  assert.ok(llms.includes('https://osf.io/preprints/metaarxiv/h8tbq_v1'));
+  assert.ok(llms.includes('10.5281/zenodo.25701383'));
+  assert.ok(llms.includes('spaces/Acta-Probata/forensic-tools'));
+  assert.ok(llms.includes('glama.ai/mcp/servers/oqdsw7ye6d'));
+  const log = readFileSync(join(DIST, 'corrections-log/index.html'), 'utf8');
+  assert.ok(log.includes('v1.4.1'));
+  const croissant = readJson('public/data/croissant.json');
+  const benchmarkDist = croissant.distribution.find((entry) => entry.name === 'benchmark.json');
+  const fileBuffer = readFileSync(join(ROOT, 'public', 'api', 'v1', 'benchmark.json'));
+  assert.equal(benchmarkDist.sha256, createHash('sha256').update(fileBuffer).digest('hex'));
 });

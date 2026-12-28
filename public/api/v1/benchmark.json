@@ -7,7 +7,7 @@
     "@type": "https://creativecommons.org/licenses/by/4.0/",
     "note": "CC BY 4.0 (reports and aggregates), MIT (benchmark code)"
   },
-  "generated_from": "2026-12-28T00:06:48Z",
+  "generated_from": "2026-12-28T01:28:37Z",
   "benchmark": {
     "version": "1.0",
     "repository": "https://github.com/Acta-Probata/nutra-forensics-bench",
@@ -1323,6 +1323,19 @@
       "python reports/reproducibility_t1_heldout_multimodel_v1.1/recompute_stats.py > verified_multimodel_metrics.json",
       "python reports/reproducibility_t1_heldout_multimodel_v1.1/classify_false_rejections.py"
     ]
+  },
+  "preprint": {
+    "label": "Preprint submitted to MetaArXiv (h8tbq_v1)",
+    "url": "https://osf.io/preprints/metaarxiv/h8tbq_v1",
+    "status": "submitted_pending_moderation",
+    "note": "submitted to MetaArXiv; pending moderation and OSF DOI assignment at the date of this page."
+  },
+  "zenodo_archive": {
+    "version": "1.2.0",
+    "doi": "10.5281/zenodo.25701383",
+    "concept_doi": "10.5281/zenodo.25699907",
+    "url": "https://doi.org/10.5281/zenodo.25701383",
+    "note": "Zenodo version archive of the benchmark repository at tag v1.2.0 (multi-model held-out replication, reproducibility package, preprint v1.1)."
   },
   "dsld_census": {
     "archive": {

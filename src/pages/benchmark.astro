@@ -139,7 +139,13 @@ const nodes = [webPageNode, techArticleNode, datasetNode];
   </p>
 
   <section id="archives">
-    <h2>Zenodo archives (DOI)</h2>
+    <h2>Archives, preprint and DOI</h2>
+    <p class="small">
+      <strong>{multimodel && snapshot.preprint ? snapshot.preprint.label : 'Preprint submitted to MetaArXiv (h8tbq_v1)'}</strong>:
+      <a href={snapshot.preprint.url}>{snapshot.preprint.url}</a> — {snapshot.preprint.note}
+      Zenodo archive of this repository at tag v{snapshot.zenodo_archive.version}:
+      <a href={snapshot.zenodo_archive.url}>https://doi.org/{snapshot.zenodo_archive.doi}</a> (concept DOI {snapshot.zenodo_archive.concept_doi}).
+    </p>
     <div class="table-wrap">
       <table>
         <thead>
