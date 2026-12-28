@@ -387,7 +387,7 @@ export function calcStoichiometry(saltId, compoundMg, elementalMg) {
 
 // Quantity token: a run of digits with optional separators, always ending on a digit.
 const NUM = String.raw`(?:\d[\d.,]{0,14}\d|\d)`;
-const MASS_RE = new RegExp(`(${NUM})\\s*(mg|mcg|µg|μg|ug|g|iu)(?![\\p{L}\\p{N}_])`, 'giu');
+const MASS_RE = new RegExp(`(?<!\\d)(${NUM})\\s*(mg|mcg|µg|μg|ug|g|iu)(?![\\p{L}\\p{N}_])`, 'giu');
 
 /**
  * Parse a printed quantity without ever turning a European decimal comma (1,5 mg; 0,500 mg)
@@ -531,6 +531,75 @@ function selectColumnTokens(line, tokens, counts, servingCount) {
     chosen = first >= 0 ? first : null;
   }
   return chosen === null ? tokens : perCell[chosen];
+}
+
+const EU_REFERENCE_DATE = '2026-12-28';
+const EU_ALIASES = {
+  beta_nmn: ['beta-nmn', 'beta nmn', 'nicotinamide mononucleotide', 'nmn'],
+  coenzyme_q10: ['coenzyme q10', 'coenzym q10', 'coenzyme q-10', 'q10', 'ubiquinone'],
+  ashwagandha: ['withania somnifera', 'ashwagandha'],
+  urolithin_a: ['urolithin'],
+  cbd: ['cannabidiol', 'cbd'],
+  alpha_lipoic_acid: ['alpha-lipoic', 'alpha lipoic', 'acide alpha-lipoique'],
+  trans_resveratrol: ['resveratrol'],
+  pqq: ['pyrroloquinoline', 'pqq'],
+  l_ergothioneine: ['ergothioneine'],
+  nr_cl: ['nicotinamide riboside'],
+  zinc_l_carnosine: ['l-carnosine'],
+};
+
+function egcgMass(line, tokens) {
+  const low = line.toLowerCase();
+  for (const token of tokens) {
+    const before = low.slice(Math.max(0, token.index - 60), token.index);
+    if (/egcg|catech|cat\u00e9ch/.test(before)) return token.mg;
+  }
+  const percent = line.match(/(\d{1,3}(?:[.,]\d{1,3})?)\s{0,3}%/);
+  if (percent && tokens.length > 0) {
+    const pct = toNumber(percent[1]);
+    if (pct > 0 && pct <= 100) return Math.max(...tokens.map((token) => token.mg)) * pct / 100;
+  }
+  return null;
+}
+
+/** Compact EU screening: PROBABLE elevates the verdict, INFO never degrades a PASS. */
+function euRegulatoryFlags(lines) {
+  const flags = [];
+  const seen = new Set();
+  const add = (code, status, id) => {
+    if (seen.has(code)) return;
+    seen.add(code);
+    flags.push({ code, status, id });
+  };
+  for (const line of lines) {
+    const low = line.toLowerCase();
+    const tokens = extractTokens(line).filter((token) => token.mg !== null);
+    if (tokens.length === 0) continue;
+    const dose = Math.max(...tokens.map((token) => token.mg));
+    if (/monacolin|red yeast|rote[\s-]?reis|levure de riz|riz rouge/.test(low)) {
+      add('annex_iii_part_a_monacolins', 'PROBABLE', 'red_yeast_rice_monacolins');
+    }
+    if (/egcg|catech|cat\u00e9ch/.test(low)) {
+      const egcg = egcgMass(line, tokens);
+      if (egcg !== null) {
+        if (egcg >= 800) add('annex_iii_egcg_ceiling_exceeded', 'PROBABLE', 'green_tea_catechins_egcg');
+        else add('annex_iii_egcg_within_cap', 'INFO', 'green_tea_catechins_egcg');
+      }
+    }
+    for (const entry of CORE_NOVEL) {
+      const keys = EU_ALIASES[entry.id] ?? [String(entry.label || '').toLowerCase()];
+      if (!keys.some((key) => key && low.includes(key))) continue;
+      if (entry.status === 'unauthorized_novel_food') add('unauthorized_novel_food', 'PROBABLE', entry.id);
+      else if (entry.status === 'authorized_novel_food') {
+        if (entry.max_per_day && dose > entry.max_per_day) add('novel_food_ceiling_exceeded', 'PROBABLE', entry.id);
+        else if (entry.effective && String(entry.effective) > EU_REFERENCE_DATE) add('authorized_novel_food_not_yet_applicable', 'PROBABLE', entry.id);
+        else add('authorized_novel_food_within_ceiling', 'INFO', entry.id);
+      } else if (entry.status === 'not_on_union_list_check_catalogue') {
+        add('not_on_union_list_check_catalogue', 'INFO', entry.id);
+      }
+    }
+  }
+  return flags;
 }
 
 function detectFormat(text) {
@@ -706,13 +775,15 @@ function engineFill(lines, meta, fillOptions) {
   const findings = [];
   const { format, servingCount, totalActiveMassMg } = meta;
 
-  if (meta.ocrCorrupted) {
+  if (meta.ocrCorrupted || meta.servingRange) {
     return {
       id: 'fill', spec: 'AP-M02', title: 'Hard-Capsule Fill-Volume Physics', status: 'NOT_APPLICABLE',
       findings: [{
         status: 'NOT_APPLICABLE',
         spec: 'AP-M02',
-        text: 'OCR digit corruption detected: the declared mass cannot be trusted, so the fill-volume window is not scored.',
+        text: meta.ocrCorrupted
+          ? 'OCR digit corruption detected: the declared mass cannot be trusted, so the fill-volume window is not scored.'
+          : 'The serving size is printed as a range: the serving count is ambiguous, so the fill-volume window is not scored.',
       }],
     };
   }
@@ -1133,7 +1204,7 @@ export function analyzeLabel(rawText, options = {}) {
   };
   const rawLines = text
     .split(/\r?\n/)
-    .map((line) => line.replace(/(?<=\d)[\u00a0 ](?=\d{3}\b)/g, '').replace(/\s+/g, ' ').trim())
+    .map((line) => line.replace(/(?<![A-Za-z\d])(\d{1,3})[\u00a0 ](\d{3})(?!\d)/g, '$1$2').replace(/\s+/g, ' ').trim())
     .filter((line) => line.length > 0);
 
   // Continuation lines that start with a parenthesis (common in OCR output and wrapped labels)
@@ -1148,10 +1219,21 @@ export function analyzeLabel(rawText, options = {}) {
     }
   }
 
+  // OCR may cut a number across two lines ("... oxide) 10" / "0mg (providing ...)"): rejoin it.
+  const SPLIT_HEAD_RE = /^\d{1,7}\s*(?:mcg|mg|ug|\u00b5g|\u03bcg|g|iu)(?![\p{L}\p{N}_])/iu;
+  for (let i = lines.length - 1; i > 0; i -= 1) {
+    if (/(?<=\s)\d{1,7}$/.test(lines[i - 1]) && SPLIT_HEAD_RE.test(lines[i])) {
+      lines[i - 1] = `${lines[i - 1]}${lines[i]}`;
+      lines.splice(i, 1);
+    }
+  }
+
   const format = detectFormat(text);
   const serving = countServing(text);
   const servingCount = serving.count;
   const ocrCorrupted = /(?:5OO|2OO|lOO|I00|mcq|rn9)\b|\b\d+[OlI]\b/.test(text);
+  const servingRange = /(?:serving\s*size|portion|verzehrempfehlung)[^0-9]{0,20}\d{1,3}\s*(?:to|a|[-\u2013\u2014])\s*\d{1,3}/i.test(text);
+  const euFlags = euRegulatoryFlags(lines);
 
   const EQUIVALENT_LINE_RE = /\(\s*equiv|equiv(?:alent)?\.?\s+to\b/i;
 
@@ -1209,6 +1291,7 @@ export function analyzeLabel(rawText, options = {}) {
     servingUnit: serving.unit,
     servingCount,
     ocrCorrupted,
+    servingRange,
     totalActiveMassMg,
     mgPerCapsule: format === 'capsule' && servingCount ? totalActiveMassMg / servingCount : null,
     fillAssumptions: capsuleCapacityWindow(fillOptions),
@@ -1222,8 +1305,10 @@ export function analyzeLabel(rawText, options = {}) {
     engineExtracts(lines, meta),
     engineRegulatory(lines),
   ];
-  if (ocrCorrupted) {
-    meta.ocrCorrupted = true;
+  if (euFlags.length > 0) meta.euRegulatoryFlags = euFlags;
+
+  if (ocrCorrupted || servingRange) {
+    meta.ocrCorrupted = ocrCorrupted;
     engines.push({
       id: 'syntax',
       spec: 'AP-M01',
@@ -1233,7 +1318,9 @@ export function analyzeLabel(rawText, options = {}) {
         {
           status: 'MISSING',
           spec: 'AP-M01',
-          text: 'OCR_DIGIT_CORRUPTION: a numeric token carries a letter (O, l or I) or an unreadable unit; the declared mass cannot be trusted and no arithmetic conclusion is drawn.',
+          text: ocrCorrupted
+            ? 'OCR_DIGIT_CORRUPTION: a numeric token carries a letter (O, l or I) or an unreadable unit; the declared mass cannot be trusted and no arithmetic conclusion is drawn.'
+            : 'AMBIGUOUS_SERVING_RANGE: the serving size is printed as a range; the serving count is ambiguous and no arithmetic conclusion is drawn.',
         },
       ],
       citations: [],
