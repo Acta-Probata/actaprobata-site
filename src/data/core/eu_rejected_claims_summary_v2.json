@@ -1,0 +1,208 @@
+{
+ "core_version": "2.0.0",
+ "table": "eu_rejected_health_claims_summary",
+ "licence": "CC BY 4.0",
+ "generated_utc": "2026-12-28T11:01:02Z",
+ "source_url": "https://ec.europa.eu/food/food-feed-portal/backend/api/policy-items?foodDomain=nut&authorisationType=nut_auth",
+ "source_sha256": "8befc2a44b3cb92cb536a4cbf8f8d0d1eb35ec01c84198101587e890ab7ddca6",
+ "fetched_at": "2026-12-28T10:59:40Z",
+ "register_items_total": 2337,
+ "register_status_counts": {
+  "HCCS_NON_AUTHORISED": 2067,
+  "HCCS_REVOKED": 1,
+  "HCCS_AUTHORISED": 269
+ },
+ "total_rejected_claims": 2067,
+ "by_reason": {
+  "HC_RR_132": 1182,
+  "HC_RR_135": 401,
+  "HC_RR_134": 172,
+  "HC_RR_28": 102,
+  "HC_RR_133": 99,
+  "HC_RR_130": 42,
+  "HC_RR_131": 18,
+  "HC_RR_152": 17,
+  "HC_RR_165": 5,
+  "HC_RR_26": 5,
+  "HC_RR_22": 3,
+  "HC_RR_136": 3,
+  "HC_RR_150": 3,
+  "HC_RR_153": 2,
+  "null": 2,
+  "HC_RR_166": 1,
+  "HC_RR_23": 1,
+  "HC_RR_25": 1,
+  "HC_RR_151": 1,
+  "HC_RR_154": 1,
+  "HC_RR _20200": 1,
+  "HC_RR _20120": 1,
+  "HC_RR _20202": 1,
+  "HC_RR _20203": 1,
+  "HC_RR _20201": 1,
+  "HC_RR_167": 1
+ },
+ "top_substances": [
+  {
+   "substance": "Whey Protein",
+   "claims": 17
+  },
+  {
+   "substance": "Glutamine",
+   "claims": 16
+  },
+  {
+   "substance": "PROPOLIS",
+   "claims": 15
+  },
+  {
+   "substance": "Wheat Dextrin",
+   "claims": 14
+  },
+  {
+   "substance": "Vitamin E",
+   "claims": 14
+  },
+  {
+   "substance": "Beta-alanine",
+   "claims": 11
+  },
+  {
+   "substance": "Taurine",
+   "claims": 11
+  },
+  {
+   "substance": "Arginine",
+   "claims": 10
+  },
+  {
+   "substance": "Branched-chain amino acids",
+   "claims": 10
+  },
+  {
+   "substance": "Wheat germ oil",
+   "claims": 10
+  },
+  {
+   "substance": "Acacia gum (gum arabic)",
+   "claims": 9
+  },
+  {
+   "substance": "Emblica officinalis FRUIT RIND",
+   "claims": 9
+  },
+  {
+   "substance": "Carnitine",
+   "claims": 9
+  },
+  {
+   "substance": "Dietary fibre",
+   "claims": 9
+  },
+  {
+   "substance": "Gamma – linolenic acid",
+   "claims": 9
+  },
+  {
+   "substance": "Partially Hydrolysed Guar Gum (PHGG)",
+   "claims": 9
+  },
+  {
+   "substance": "Royal jelly",
+   "claims": 9
+  },
+  {
+   "substance": "Astaxanthin from Haematococcus pluvialis",
+   "claims": 8
+  },
+  {
+   "substance": "Magnesium",
+   "claims": 8
+  },
+  {
+   "substance": "Vitamin A",
+   "claims": 8
+  },
+  {
+   "substance": "Zinc",
+   "claims": 7
+  },
+  {
+   "substance": "I omega kids®/Pufan 3 kids® containing docosahexaenoic acid (DHA) and eicosapentaenoic acid (EPA)",
+   "claims": 7
+  },
+  {
+   "substance": "Calcium",
+   "claims": 7
+  },
+  {
+   "substance": "Lecithin",
+   "claims": 7
+  },
+  {
+   "substance": "Lysine",
+   "claims": 7
+  },
+  {
+   "substance": "Tomato extract containing lycopene",
+   "claims": 7
+  },
+  {
+   "substance": "Glucosamine",
+   "claims": 6
+  },
+  {
+   "substance": "Brewer`s Yeast",
+   "claims": 6
+  },
+  {
+   "substance": "Carbohydrate foods and beverages",
+   "claims": 6
+  },
+  {
+   "substance": "Lutein",
+   "claims": 6
+  },
+  {
+   "substance": "L-Theanine",
+   "claims": 6
+  },
+  {
+   "substance": "Melon extract (containing SOD) /Wheat Gliadin",
+   "claims": 6
+  },
+  {
+   "substance": "Soy Isoflavones",
+   "claims": 6
+  },
+  {
+   "substance": "Vitamin B5",
+   "claims": 6
+  },
+  {
+   "substance": "Vitamin B6",
+   "claims": 6
+  },
+  {
+   "substance": "Sunfiber (enzymatically partially depolymerised guar gum)",
+   "claims": 6
+  },
+  {
+   "substance": "Sunfiber(enzymatically partially depolymerised guar gum).",
+   "claims": 6
+  },
+  {
+   "substance": "Vitamin B1",
+   "claims": 6
+  },
+  {
+   "substance": "Vitamin B12",
+   "claims": 6
+  },
+  {
+   "substance": "cholinestabilized orthosilicic acid (ch-OSA)\r\n(The mineral silicon (Si) is present in water as orthosilicic acid (OSA), ch-OSA is a stabilized and concentrated source of orthosilicic acid)",
+   "claims": 6
+  }
+ ],
+ "distinct_substances": 1178,
+ "detail": "/api/v1/core/eu_rejected_health_claims_v2.json"
+}

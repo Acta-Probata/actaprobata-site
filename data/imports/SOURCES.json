@@ -1,0 +1,41 @@
+{
+ "schema_version": "1.0.0",
+ "retrieved_utc": "2026-12-28T11:01:43Z",
+ "files": {
+  "eu_health_claims_fip_policy_items.json": {
+   "url": "https://ec.europa.eu/food/food-feed-portal/backend/api/policy-items?foodDomain=nut&authorisationType=nut_auth",
+   "note": "EU Register of health claims, FIP backend export (items: 2337; non-authorised 2067)",
+   "bytes": 19885668,
+   "sha256": "8befc2a44b3cb92cb536a4cbf8f8d0d1eb35ec01c84198101587e890ab7ddca6",
+   "retrieved_utc": "2026-12-28T10:59:40Z"
+  },
+  "efsa_drv_finder_data.json": {
+   "url": "https://multimedia.efsa.europa.eu/drvs/assets/data/languages/en/data.json",
+   "note": "EFSA DRV Finder export (578 rows), UL fields",
+   "bytes": 1322403,
+   "sha256": "f67a4e418e361662aca30fa8cd128832a6eaef14dff59b5fcdda1b722e53525e",
+   "retrieved_utc": "2026-12-28T10:57:39Z"
+  },
+  "efsa_drv_finder_nutrients.json": {
+   "url": "https://multimedia.efsa.europa.eu/drvs/assets/data/languages/en/nutrients.json",
+   "note": "EFSA DRV Finder nutrient labels",
+   "bytes": 59659,
+   "sha256": "2eef9a201131f2eb31e34f9beeaa1cf05a65010f6740cfc41119e3146b25fe07",
+   "retrieved_utc": "2026-12-28T10:57:38Z"
+  },
+  "celex_02006R1925-20251126.xhtml": {
+   "url": "https://publications.europa.eu/resource/celex/02006R1925-20251126",
+   "note": "Consolidated Regulation (EC) 1925/2006, Annex III",
+   "bytes": 104175,
+   "sha256": "68bebe9b84cec7bb346a784fe1386147bbedaed4efdecf13e0b637e01c182c88",
+   "retrieved_utc": "2026-12-28T11:00:26Z"
+  },
+  "celex_02017R2470-20260810.xhtml": {
+   "url": "https://publications.europa.eu/resource/celex/02017R2470-20260810",
+   "note": "Consolidated Implementing Regulation (EU) 2017/2470, Union list of novel foods (not yet parsed)",
+   "bytes": 2409332,
+   "sha256": "06727aa9850cb4a531a5a148258b213e460191de5c2033ca4c4a2f7cfb59a2cb",
+   "retrieved_utc": "2026-12-28T11:00:40Z"
+  }
+ }
+}

@@ -6,16 +6,20 @@
    "sha256": "9e09e8065687064ec189e93e1b3d1ec6eecd3fad38b09ffe5ee0a2300388cd3f"
   },
   "efsa_ul_and_national_limits_v2.json": {
-   "bytes": 5877,
-   "sha256": "135d1f7bc9a0b980079509207897867fa2553dc402652a7e2190044c532afdd0"
+   "bytes": 22490,
+   "sha256": "cb26f529c9ba0bb56ecd214ed4ac65e321e6e6846c394220ef43c119b9a46e4c"
   },
   "eu_annex_iii_and_novel_food_v2.json": {
-   "bytes": 5164,
-   "sha256": "a874616e18da2db8a5af737e00f03428431c7cc986667680eeb541eb417306b0"
+   "bytes": 11773,
+   "sha256": "67985fbaec92798a344496575ace710c9a3d060d89feb40cb5e8303e5b22f0e6"
+  },
+  "eu_rejected_claims_summary_v2.json": {
+   "bytes": 3917,
+   "sha256": "cb860d0a6a1c39b1c4ddcc7e90e4cf3c4eb7e60bbb8cab312b6e8b08948e8c13"
   },
   "eu_rejected_health_claims_v2.json": {
-   "bytes": 625,
-   "sha256": "0608e25d839bbf48dc3b9df066b50bda1b255f55de4cecbe819e3be54e888882"
+   "bytes": 1834553,
+   "sha256": "7459977952bebc2e5e36de0fc1e508c14ea613a7c9000b4e2a45a9ff2b1bafb9"
   },
   "mineral_salts_v2.json": {
    "bytes": 41472,

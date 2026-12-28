@@ -2,10 +2,10 @@
  "core_version": "2.0.0",
  "table": "eu_annex_iii_and_novel_food",
  "licence": "CC BY 4.0",
- "generated_utc": "2026-12-28T10:48:17Z",
+ "generated_utc": "2026-12-28T11:01:19Z",
  "generator": "scripts/build_core_limits.py",
  "provenance": "acta-probata-mcp constants v1.2.0 NOVEL_FOODS and the Annex III entries cited by AP-M36",
- "coverage_note": "Novel Food entries are the nine substances already wired into check_eu_regulatory_status. Annex III lists the Part B restrictions cited by AP-M36; the full Annex III (Parts A, B, C) and the complete Union list of 2017/2470 remain to be ingested from EUR-Lex before v2.0.0 is published.",
+ "coverage_note": "Annex III is parsed from the consolidated CELEX text 02006R1925-20251126 (Parts A, B and C, verbatim condition text, amendment marker per entry). Novel Food rows carry the nine substances wired in the MCP; the consolidated Union list 02017R2470-20260810 is downloaded under data/imports/ for the next ingestion.",
  "annex_iii": [
   {
    "id": "red_yeast_rice_monacolins",
@@ -140,5 +140,130 @@
   "ashwagandha": "national vigilance notices (France, Denmark); hepatotoxicity signal; not a Union prohibition",
   "berberine": "national vigilance notices; interaction risk with CYP substrates",
   "curcumin": "curcumin with piperine: national vigilance notices on hepatotoxicity"
- }
+ },
+ "annex_iii_consolidated": {
+  "celex": "02006R1925-20251126",
+  "regulation": "Regulation (EC) No 1925/2006, Annex III, consolidated 26 November 2025",
+  "source_url": "https://publications.europa.eu/resource/celex/02006R1925-20251126",
+  "source_sha256": "68bebe9b84cec7bb346a784fe1386147bbedaed4efdecf13e0b637e01c182c88",
+  "part_a": [
+   {
+    "part": "A",
+    "status": "prohibited",
+    "substance_text": "Aloe-emodin and all preparations in which this substance is present",
+    "amended_by": "M10"
+   },
+   {
+    "part": "A",
+    "status": "prohibited",
+    "substance_text": "Danthron and all preparations in which this substance is present",
+    "amended_by": "M10"
+   },
+   {
+    "part": "A",
+    "status": "prohibited",
+    "substance_text": "Emodin and all preparations in which this substance is present",
+    "amended_by": "M10"
+   },
+   {
+    "part": "A",
+    "status": "prohibited",
+    "substance_text": "Ephedra herb and its preparations originating from Ephedra species",
+    "amended_by": "M6"
+   },
+   {
+    "part": "A",
+    "status": "prohibited",
+    "substance_text": "Preparations from the leaf of Aloe species containing hydroxyanthracene derivatives",
+    "amended_by": "M10"
+   },
+   {
+    "part": "A",
+    "status": "prohibited",
+    "substance_text": "Yohimbe bark and its preparations originating from Yohimbe ( Pausinystalia yohimbe (K. Schum) Pierre ex Beille)",
+    "amended_by": "M9"
+   }
+  ],
+  "part_b": [
+   {
+    "part": "B",
+    "status": "restricted",
+    "substance_text": "Green tea extracts containing (-)- epigallocatechin-3-gallate ( 1 ) Daily portion of food shall contain less than 800 mg of (-)-epigallocatechin-3-gallate The label shall provide the maximum number of portions of the food for daily consumption and a warning not to consume a daily amount of 800 mg of (-)-epigallocatechin-3-gallate or more. The label shall indicate the content of (-)- epigallocatechin-3-gallate per portion of the food. The label shall include the following warnings: ‘Should not be consumed if you are consuming other products containing green tea on the same day’. ‘Should not be consumed by pregnant or lactating women and children below 18 years old’. ‘Should not be consumed on an empty stomach’",
+    "amended_by": "M12"
+   },
+   {
+    "part": "B",
+    "status": "restricted",
+    "substance_text": "Monacolins from red yeast rice Individual portion of the product for daily consumption shall provide less than 3 mg of monacolins from red yeast rice. The label shall provide the number of individual portions of the product for maximum daily consumption and a warning not to consume a daily amount of 3 mg of monacolins from red yeast rice or more. The label shall indicate the content of monacolins per portion of the product. The label shall include the following warnings: ‘Should not be consumed by pregnant or lactating women, children below 18 years old and adults above 70 years old’. ‘Seek advice from a doctor on consumption of this product if you experience any health problems’; ‘Should not be consumed if you are taking cholesterol-lowering medication’; ‘Should not be consumed if you are already consuming other products containing red yeast rice’.",
+    "amended_by": "M11"
+   },
+   {
+    "part": "B",
+    "status": "restricted",
+    "substance_text": "Trans fat other than trans fat naturally occurring in fat of animal origin Maximum 2 grams per 100 grams of fat in food intended for the final consumer and food intended for supply to retail Food business operators supplying other food business operators with food not intended for the final consumer or not intended for supply to retail, shall ensure that supplied food business operators are provided with information on the amount of trans fat, other than trans fat naturally occurring in fat of animal origin, where that amount exceeds 2 grams per 100 grams of fat. ( 1 ) excluding aqueous green tea extracts containing (-)- epigallocatechin-3-gallate which after reconstitution in beverages have a composition comparable to traditional green tea infusions.",
+    "amended_by": "M8"
+   }
+  ],
+  "part_c": [
+   {
+    "part": "C",
+    "status": "under_community_scrutiny",
+    "substance_text": "Green tea extracts containing (-)- epigallocatechin-3-gallate ( 5 )",
+    "amended_by": "M12"
+   },
+   {
+    "part": "C",
+    "status": "under_community_scrutiny",
+    "substance_text": "Monacolins from red yeast rice",
+    "amended_by": "M11"
+   },
+   {
+    "part": "C",
+    "status": "under_community_scrutiny",
+    "substance_text": "Preparations from the bark of Rhamnus frangula L., Rhamnus purshiana DC. containing hydroxyanthracene derivatives",
+    "amended_by": "M10"
+   },
+   {
+    "part": "C",
+    "status": "under_community_scrutiny",
+    "substance_text": "Preparations from the leaf or fruit of Cassia senna L. containing hydroxyanthracene derivatives",
+    "amended_by": "M10"
+   },
+   {
+    "part": "C",
+    "status": "under_community_scrutiny",
+    "substance_text": "Preparations from the root or rhizome of Rheum palmatum L., Rheum officinale Baillon and their hybrids containing hydroxyanthracene derivatives",
+    "amended_by": "M10"
+   }
+  ]
+ },
+ "annex_iii_legacy_rows": [
+  {
+   "id": "red_yeast_rice_monacolins",
+   "part": "B",
+   "substance": "Monacolins from red yeast rice",
+   "restriction": "less than 3 mg monacolins per daily dose",
+   "regulation": "(EU) 2023/1755 amending Annex III of Regulation (EC) No 1925/2006",
+   "mandatory_wording": "should not be consumed by pregnant or lactating women, by children under 18 and by adults over 70",
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2023/1755/oj"
+  },
+  {
+   "id": "green_tea_catechins_egcg",
+   "part": "B",
+   "substance": "Green tea catechins including epigallocatechin-3-gallate (EGCG)",
+   "restriction": "less than 800 mg EGCG per daily dose",
+   "regulation": "(EU) 2022/2340 amending Annex III of Regulation (EC) No 1925/2006",
+   "mandatory_wording": "do not consume with other green tea products on the same day; not for pregnant or lactating women, children under 18 or persons with liver impairment",
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2022/2340/oj"
+  },
+  {
+   "id": "trans_fatty_acids",
+   "part": "B",
+   "substance": "Trans fatty acids other than those naturally occurring in animal fat",
+   "restriction": "restricted in foodstuffs under (EU) 2019/649",
+   "regulation": "Annex III of Regulation (EC) No 1925/2006",
+   "mandatory_wording": null,
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2019/649/oj"
+  }
+ ]
 }
