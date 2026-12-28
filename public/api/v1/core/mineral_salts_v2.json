@@ -91,7 +91,9 @@
     "citrate de magnésium (3:2)",
     "Trimagnesiumdicitrat",
     "magnesium citrate 3 2",
-    "magnesium_citrate_3_2"
+    "magnesium_citrate_3_2",
+    "magnesium citrate",
+    "citrate de magnésium"
    ],
    "formula": "C12H10Mg3O14",
    "cas_number": "3344-18-1",
@@ -172,7 +174,6 @@
    "canonical_name": "magnesium 2-hydroxybutanedioate",
    "query_name": "magnesium malate",
    "aliases": [
-    "di-magnesium malate",
     "magnesium malate",
     "malate de magnésium",
     "Magnesiummalat",
@@ -467,7 +468,8 @@
     "calcium citrate",
     "citrate de calcium",
     "Calciumcitrat",
-    "calcium_citrate"
+    "calcium_citrate",
+    "tricalcium dicitrate"
    ],
    "formula": "C12H10Ca3O14",
    "cas_number": "813-94-5",
@@ -494,7 +496,8 @@
     "calcium citrate tetrahydrate",
     "citrate de calcium tétrahydraté",
     "Calciumcitrat-Tetrahydrat",
-    "calcium_citrate_tetrahydrate"
+    "calcium_citrate_tetrahydrate",
+    "tricalcium dicitrate tetrahydrate"
    ],
    "formula": "C12H18Ca3O18",
    "cas_number": "5785-44-4",
@@ -1655,7 +1658,9 @@
    "aliases": [
     "di-magnesium malate",
     "magnesium dimagnesium malate",
-    "magnesium_dimagnesium_malate"
+    "magnesium_dimagnesium_malate",
+    "dimagnesium malate",
+    "malate de dimagnésium"
    ],
    "formula": "C4H4Mg2O5",
    "cas_number": null,
