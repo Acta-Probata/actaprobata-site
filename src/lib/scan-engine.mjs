@@ -1275,6 +1275,7 @@ export function analyzeLabel(rawText, options = {}) {
   let ingredientCount = 0;
   let columnCounts = null;
   let hasActiveMass = false;
+  const countedEntries = [];
 
   for (let i = 0; i < lines.length; i += 1) {
     const line = lines[i];
@@ -1293,7 +1294,10 @@ export function analyzeLabel(rawText, options = {}) {
     const pair = hit && declared.length >= 2 ? pairSaltTokens(line, hit, declared) : { compound: null, elemental: null };
 
     if (pair.compound) {
-      if (!EQUIVALENT_LINE_RE.test(line)) totalActiveMassMg += pair.compound.mg;
+      if (!EQUIVALENT_LINE_RE.test(line)) {
+        totalActiveMassMg += pair.compound.mg;
+        countedEntries.push({ line, mg: pair.compound.mg });
+      }
       ingredientCount += 1;
       continue;
     }
@@ -1305,6 +1309,7 @@ export function analyzeLabel(rawText, options = {}) {
     const blendHere = BLEND_RE.test(line);
     if (blendHere) {
       totalActiveMassMg += tokens.reduce((sum, token) => sum + token.mg, 0);
+      countedEntries.push({ line, mg: tokens.reduce((sum, token) => sum + token.mg, 0) });
       // Count following name-only lines as ingredients.
       let items = 0;
       for (let j = i + 1; j < lines.length; j += 1) {
@@ -1318,7 +1323,41 @@ export function analyzeLabel(rawText, options = {}) {
     }
 
     totalActiveMassMg += tokens.reduce((sum, token) => sum + token.mg, 0);
+    countedEntries.push({ line, mg: tokens.reduce((sum, token) => sum + token.mg, 0) });
     ingredientCount += 1;
+  }
+
+  // AP-M02: an elemental mineral line is physically inside the salt line of the same mineral (Python parity).
+  {
+    const SALT_MARKERS = ['aspartate', 'bisglycinate', 'glycinate', 'citrate', 'oxide', 'carbonate', 'gluconate', 'malate',
+      'taurate', 'threonate', 'lactate', 'sulfate', 'sulphate', 'phosphate', 'chloride', 'fumarate', 'succinate',
+      'picolinate', 'orotate', 'acetate', 'chelate', 'hydroxide', 'ascorbate', 'pantothenate'];
+    const MINERAL_WORDS = {
+      magnesium: ['magnesium', 'magn\u00e9sium'], calcium: ['calcium'], zinc: ['zinc', 'zink'],
+      iron: ['iron', 'fer', 'eisen'], potassium: ['potassium', 'kalium'],
+      selenium: ['selenium', 's\u00e9l\u00e9nium', 'selen'], copper: ['copper', 'cuivre', 'kupfer'],
+      manganese: ['manganese', 'mangan'],
+    };
+    const groups = new Map();
+    countedEntries.forEach((entry, index) => {
+      const low = entry.line.toLowerCase();
+      const mineral = Object.keys(MINERAL_WORDS).find((name) => MINERAL_WORDS[name].some((word) => low.includes(word)));
+      if (!mineral) return;
+      const isSalt = SALT_MARKERS.some((marker) => low.includes(marker));
+      const bucket = groups.get(mineral) || { elemental: [], salt: [] };
+      bucket[isSalt ? 'salt' : 'elemental'].push(index);
+      groups.set(mineral, bucket);
+    });
+    for (const bucket of groups.values()) {
+      if (bucket.elemental.length === 0 || bucket.salt.length === 0) continue;
+      const saltSum = bucket.salt.reduce((sum, index) => sum + countedEntries[index].mg, 0);
+      for (const index of bucket.elemental) {
+        if (countedEntries[index].mg > 0 && countedEntries[index].mg < saltSum) {
+          totalActiveMassMg -= countedEntries[index].mg;
+          countedEntries[index].dropped = true;
+        }
+      }
+    }
   }
 
   const meta = {

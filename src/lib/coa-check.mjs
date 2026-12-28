@@ -259,9 +259,25 @@ export function coaVerdicts(rawText, dailyServingG = null, referenceDate = null,
         checks.push({ rule: 'moah_within_maximum_level', status: 'PASS' });
       }
     }
-    for (const [metal, pattern] of COA_METAL_RES) {
-      if (metal in heavyMetalVerdicts || !pattern.test(low)) continue;
+    const VERDICT_RANK = { COMPLIANCE_VERIFIABLE: 1, UNVERIFIABLE_LOQ_TOO_HIGH: 2, EXCEEDS_THRESHOLD: 3 };
+  const metalBest = new Map();
+  const recordMetal = (metal, verdict, value) => {
+    const rank = VERDICT_RANK[verdict] || 0;
+    const numeric = typeof value === 'number' && Number.isFinite(value) ? value : 0;
+    const previous = metalBest.get(metal);
+    if (!previous || rank > previous.rank || (rank === previous.rank && numeric > previous.value)) {
+      metalBest.set(metal, { rank, value: numeric });
+      heavyMetalVerdicts[metal] = verdict;
+    }
+  };
+
+  for (const [metal, pattern] of COA_METAL_RES) {
+      if (!pattern.test(low)) continue;
       if (low.includes('prop 65') || low.includes('madl')) continue;
+      const specMatch = /spec(?:ification)?\b[^<\n]{0,24}<\s*[0-9]/.exec(low);
+      if (specMatch && !COA_CENSORED_RE.test(low.slice(0, specMatch.index)) && !COA_VALUE_RE.test(low.slice(0, specMatch.index))) {
+        continue;
+      }
       const valueMatch = COA_VALUE_RE.exec(line);
       const loqMatch = COA_LOQ_RE.exec(line);
       const censored = COA_CENSORED_RE.test(line);
@@ -270,22 +286,22 @@ export function coaVerdicts(rawText, dailyServingG = null, referenceDate = null,
       if (censored) {
         if (loq === null && concentration !== null) loq = concentration;
         if (loq === null || loq > COA_LOQ_ROOM) {
-          heavyMetalVerdicts[metal] = 'UNVERIFIABLE_LOQ_TOO_HIGH';
+          recordMetal(metal, 'UNVERIFIABLE_LOQ_TOO_HIGH', concentration);
           loqVerifiable = false;
           loqUnverifiable.push(metal);
           insufficient = true;
         } else {
-          heavyMetalVerdicts[metal] = 'COMPLIANCE_VERIFIABLE';
+          recordMetal(metal, 'COMPLIANCE_VERIFIABLE', concentration);
         }
       } else if (concentration !== null) {
         const limit = metal === 'arsenic' ? undefined
           : ((metal === 'cadmium' && seaweedContext) ? 3.0 : (COA_EU_CAPS[metal] ?? COA_EU_LIMITS[metal]));
         if (limit !== undefined && concentration > limit) {
-          heavyMetalVerdicts[metal] = 'EXCEEDS_THRESHOLD';
+          recordMetal(metal, 'EXCEEDS_THRESHOLD', concentration);
           proven = true;
           checks.push({ rule: 'eu_2023_915_metal_ml_exceeded', status: 'CRITICAL' });
         } else {
-          heavyMetalVerdicts[metal] = 'COMPLIANCE_VERIFIABLE';
+          recordMetal(metal, 'COMPLIANCE_VERIFIABLE', concentration);
           if (metal === 'cadmium' && seaweedContext && concentration > 1.0) {
             checks.push({ rule: 'eu_2023_915_seaweed_cadmium_3mg_kg_applied', status: 'INFO' });
           }
@@ -306,7 +322,7 @@ export function coaVerdicts(rawText, dailyServingG = null, referenceDate = null,
           const usp = COA_USP[metal] ?? COA_USP_PDE[metal];
           const uspHit = usp !== undefined && exposure > usp;
           if (uspHit) {
-            heavyMetalVerdicts[metal] = 'EXCEEDS_THRESHOLD';
+            recordMetal(metal, 'EXCEEDS_THRESHOLD', exposure);
             proven = true;
             checks.push({ rule: 'usp_2232_exceeded', status: 'CRITICAL' });
           }
