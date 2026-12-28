@@ -320,7 +320,12 @@ test('coherence: signals.json holds at most 50 unique immutable AP-SIG records i
     assert.ok(['en', 'fr'].includes(record.language));
     assert.ok(SIGNAL_CATEGORIES.includes(heuristic.category), `unknown category ${heuristic.category}`);
     for (const code of heuristic.candidate_ap_codes) assert.ok(ALL_IDS.includes(code), `unknown AP code ${code}`);
-    assert.equal(heuristic.method, 'automated_heuristic_v1');
+    assert.equal(heuristic.method, 'automated_heuristic_v2');
+    // a microbiological recall is a sanitary finding: it never maps to AP-M05 (heavy-metal LOQ)
+    if (heuristic.category === 'microbiological') {
+      assert.ok(!heuristic.candidate_ap_codes.includes('AP-M05'), `microbiological signal ${entry.id} must not carry AP-M05`);
+      for (const code of heuristic.candidate_ap_codes) assert.ok(code === 'AP-M11', `microbiological signal ${entry.id} may only carry AP-M11, got ${code}`);
+    }
     assert.equal(heuristic.editable_via_correction, true);
     assert.equal(typeof review.reviewed, 'boolean');
     assert.ok('reviewed_at' in review && 'note' in review);
@@ -500,7 +505,7 @@ test('coherence: no page uses the approval tier vocabulary or a global quality n
 
 test('coherence: home page and API index carry the three versions, the three Zenodo DOIs and the registry status', () => {
   const html = readFileSync(join(DIST, 'index.html'), 'utf8');
-  assert.ok(html.includes('Platform v1.3.2'));
+  assert.ok(html.includes('Platform v1.4.0'));
   assert.ok(html.includes('Taxonomy v1.0.0'));
   assert.ok(html.includes('OpenCOA schema v1.0.0'));
   assert.ok(html.includes('validator errata 1.0.1'));
@@ -514,7 +519,7 @@ test('coherence: home page and API index carry the three versions, the three Zen
   assert.ok(html.includes('0 brand entries published yet'));
   const llms = readFileSync(join(ROOT, 'public', 'llms.txt'), 'utf8');
   for (const doi of ['10.5281/zenodo.25690121', '10.5281/zenodo.25699826', '10.5281/zenodo.25699908']) assert.ok(llms.includes(doi));
-  assert.ok(llms.includes('Platform v1.3.2'));
+  assert.ok(llms.includes('Platform v1.4.0'));
   const tools = readFileSync(join(DIST, 'tools/index.html'), 'utf8');
   assert.ok(tools.includes('/benchmark/') && tools.includes('/signals/') && tools.includes('/registry/'));
   assert.ok(tools.includes('0 brand entries published yet'));
@@ -531,8 +536,9 @@ test('coherence: /benchmark publishes sensitivity, specificity, balanced accurac
   assert.ok(text.includes('82.2%'), 'balanced accuracy of arm C must appear');
   assert.ok(text.includes('33.3%'), 'false rejection rate of arm C must appear');
   assert.ok(text.includes('5/15'), 'the five false rejections of fifteen controls must appear');
-  assert.ok(text.includes('single-model evaluation (deepseek-flash, n = 60)'));
-  assert.ok(text.includes('does not establish cross-model generalization nor autonomous compliance verdicts'));
+  assert.ok(text.includes('five-model evaluation on the held-out T1 split'));
+  assert.ok(text.includes('does not establish autonomous compliance verdicts'));
+  assert.ok(text.includes('does not establish cross-model generalization') === false);
   assert.ok(text.includes('paired_results.jsonl'));
   assert.ok(text.includes('recompute_stats.py'));
   assert.ok(text.includes('reproducibility_t1_heldout_v1.0'));
@@ -564,8 +570,111 @@ test('coherence: /benchmark publishes sensitivity, specificity, balanced accurac
 
 test('coherence: correction log carries v1.3.2 and the version labels are distinct', () => {
   const html = readFileSync(join(DIST, 'corrections-log/index.html'), 'utf8');
-  assert.ok(html.includes('v1.3.2'));
+  assert.ok(html.includes('v1.4.0'));
   const text = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
   assert.ok(text.includes('platform_version 1.3.2'));
   assert.ok(text.includes('0 brand entries published yet'));
+  assert.ok(text.includes('1.4.0'));
+});
+
+test('coherence: /benchmark publishes the five-model held-out table, the failure-mode table and the per-model mirror', () => {
+  const html = readFileSync(join(DIST, 'benchmark/index.html'), 'utf8');
+  const text = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  for (const needle of [
+    'Multi-family replication on the held-out T1 split (five models, same 60 pairs)',
+    'deepseek-flash',
+    'qwen/qwen4-35b-a3b',
+    'openai/gpt-4.1-mini',
+    'anthropic/claude-haiku-5.5',
+    'google/gemini-3.1-flash-lite',
+    'Failure modes of the tool-assisted arm across families',
+    'llm_override_over_pass',
+    'input_truncation',
+    'PFR-HO-0051',
+    '0.4261',
+  ]) {
+    assert.ok(text.includes(needle), `missing text: ${needle}`);
+  }
+  const mirror = readJson('dist/api/v1/benchmark.json');
+  const mm = mirror.t1_multimodel;
+  assert.equal(mm.models.length, 5);
+  assert.equal(mm.dataset_sha256, '1fe9f389ae950d77ba84015a40714aafee0ce5f1c264ccb9e1a5658f567a217d');
+  assert.equal(mm.temperature, 0);
+  assert.equal(mm.mcp_version, '1.1.1');
+  const byDisplay = Object.fromEntries(mm.models.map((model) => [model.display, model]));
+  assert.equal(byDisplay['deepseek-flash'].arms.arm_c_overall.successes, 54);
+  assert.equal(byDisplay['qwen/qwen4-35b-a3b'].arms.arm_c_overall.successes, 42);
+  assert.equal(byDisplay['openai/gpt-4.1-mini'].arms.arm_c_overall.successes, 29);
+  assert.equal(byDisplay['anthropic/claude-haiku-5.5'].arms.arm_c_overall.successes, 26);
+  assert.equal(byDisplay['google/gemini-3.1-flash-lite'].arms.arm_c_overall.successes, 26);
+  assert.equal(byDisplay['google/gemini-3.1-flash-lite'].arms.arm_c_specificity.successes, 5);
+  assert.equal(byDisplay['anthropic/claude-haiku-5.5'].false_rejection_classes.llm_override_over_pass, 5);
+  assert.equal(byDisplay['openai/gpt-4.1-mini'].false_rejection_classes.input_truncation, 9);
+  for (const model of mm.models) assert.equal(model.verification.all_match, true);
+  const croissant = readJson('public/data/croissant.json');
+  const benchmarkDist = croissant.distribution.find((entry) => entry.name === 'benchmark.json');
+  const fileBuffer = readFileSync(join(ROOT, 'public', 'api', 'v1', 'benchmark.json'));
+  assert.equal(benchmarkDist.sha256, createHash('sha256').update(fileBuffer).digest('hex'));
+  assert.equal(benchmarkDist.contentSize, String(fileBuffer.length));
+});
+
+test('coherence: no microbiological signal carries AP-M05 (source snapshot and built API, blocking)', () => {
+  for (const path of ['src/data/signals.json', 'dist/api/v1/signals.json']) {
+    const data = readJson(path);
+    assert.equal(data.schema_version, '1.2.0', `${path}: the signals schema must be 1.2.0`);
+    const microbiological = data.signals.filter((entry) => entry.automated_classification.category === 'microbiological');
+    assert.ok(microbiological.length > 0, `${path}: expected microbiological signals in the window`);
+    for (const entry of microbiological) {
+      assert.ok(
+        !entry.automated_classification.candidate_ap_codes.includes('AP-M05'),
+        `${path}: ${entry.id} is microbiological and must not map to AP-M05`,
+      );
+    }
+    const heavyMetals = data.signals.filter((entry) => entry.automated_classification.category === 'heavy_metals');
+    for (const entry of heavyMetals) assert.ok(entry.automated_classification.candidate_ap_codes.includes('AP-M05'));
+    assert.equal(data.counts.by_ap_code['AP-M05'] ?? 0, heavyMetals.length, `${path}: AP-M05 count must equal the heavy-metals count`);
+  }
+  const html = readFileSync(join(DIST, 'signals/index.html'), 'utf8');
+  const rows = html.split('<tr').filter((row) => row.includes('data-jurisdiction='));
+  for (const row of rows) {
+    if (row.includes('data-category="microbiological"')) assert.ok(!row.includes('AP-M05'), 'a rendered microbiological row showed AP-M05');
+  }
+});
+
+test('coherence: one version line on every page, llms.txt link in the head and in the footer, epistemic hierarchy on /charter', () => {
+  const expected = 'Platform v1.4.0 · Taxonomy v1.0.0 · OpenCOA v1.0.0 (validator errata 1.0.1)';
+  for (const page of ['index.html', 'charter/index.html', 'signals/index.html', 'benchmark/index.html', 'tools/index.html']) {
+    const html = readFileSync(join(DIST, page), 'utf8');
+    assert.ok(html.includes(expected), `${page}: the version line is missing from the layout`);
+    assert.ok(html.includes('<link rel="alternate" type="text/markdown" title="LLMs Index" href="/llms.txt">'), `${page}: llms.txt link rel=alternate missing`);
+    assert.ok(html.includes('href="/llms.txt"') && html.includes('href="/llms-full.txt"'), `${page}: visible llms links missing from the footer`);
+  }
+  const home = readFileSync(join(DIST, 'index.html'), 'utf8');
+  assert.ok(!home.includes('Published · v1.0<'), 'an ambiguous isolated v1.0 badge must be gone from the home page');
+  assert.ok(home.includes('Published · benchmark v1.0'));
+  const charter = readFileSync(join(DIST, 'charter/index.html'), 'utf8').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
+  for (const needle of [
+    'Epistemic hierarchy: position of Acta Probata (Level 3)',
+    'Level 1',
+    'Statutory & Regulatory Authorities',
+    'EFSA, ANSES, European Commission, FDA',
+    'Level 2',
+    'Peer-Reviewed Clinical Literature',
+    'Level 3',
+    'Acta Probata (OpenCOA, AP-M01 to AP-M42, deterministic tools)',
+    'Documentary verification, arithmetic consistency, and analytical transparency',
+    'Level 4',
+    'Manufacturer & Laboratory Documents',
+  ]) {
+    assert.ok(charter.includes(needle), `charter missing: ${needle}`);
+  }
+  const llms = readFileSync(join(ROOT, 'public', 'llms.txt'), 'utf8');
+  for (const line of [
+    'Level 1 · Statutory & Regulatory Authorities',
+    'Level 2 · Peer-Reviewed Clinical Literature',
+    'Level 3 · Acta Probata (OpenCOA, AP-M01 to AP-M42, deterministic tools)',
+    'Level 4 · Manufacturer & Laboratory Documents',
+  ]) {
+    assert.ok(llms.includes(line), `llms.txt missing: ${line}`);
+  }
 });

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T23:33:20Z",
+  "generated_at": "2026-12-28T00:06:48Z",
   "bench": {
     "version": "1.0",
     "repository": "https://github.com/Acta-Probata/nutra-forensics-bench",
@@ -633,11 +633,687 @@
         "insufficient_data",
         "human_review_required"
       ],
-      "disclaimer": "single-model evaluation (deepseek-flash, n = 60) — does not establish cross-model generalization nor autonomous compliance verdicts."
+      "disclaimer": "five-model evaluation on the held-out T1 split (deepseek-flash, openai/gpt-4.1-mini, anthropic/claude-haiku-5.5, google/gemini-3.1-flash-lite, qwen/qwen4-35b-a3b; n = 60 pairs, 15 compliant controls, temperature 0, MCP v1.1.1); the 200-pair study, the diagnostic rerun and families T2 to T5 rest on one model only. This does not establish autonomous compliance verdicts nor generalization beyond family T1."
     },
     "replication_commands": [
       "python scripts/make_t1_heldout.py",
       "DEEPSEEK_API_KEY=... python scripts/run_pfr_deepseek.py --dataset datasets/v1.0/t1_heldout_replication_v1.0.jsonl --checkpoint data/eval_cache/pfr_deepseek_t1_heldout_v1.0.jsonl --out reports/eval_deepseek_t1_heldout_v1.0.json"
+    ]
+  },
+  "t1_multimodel": {
+    "label": "Multi-family replication on the held-out T1 split (same 60 pairs, same prompts, same eight tool schemas, temperature 0, MCP 1.1.1)",
+    "dataset": "datasets/v1.0/t1_heldout_replication_v1.0.jsonl",
+    "dataset_sha256": "1fe9f389ae950d77ba84015a40714aafee0ce5f1c264ccb9e1a5658f567a217d",
+    "pairs": 60,
+    "temperature": 0,
+    "mcp_version": "1.1.1",
+    "provider": "OpenRouter (four models) plus the DeepSeek API reference run of 2026-12-27",
+    "total_cost_usd_reported": 0.426096,
+    "models": [
+      {
+        "key": "deepseek-flash_reference",
+        "display": "deepseek-flash",
+        "family": "DeepSeek",
+        "model_resolved": "deepseek-flash",
+        "source": "DeepSeek API (reference run 2026-12-27)",
+        "cost_usd": 0.066185,
+        "total_tokens": 329016,
+        "tool_calls_total": 118,
+        "arms": {
+          "arm_a": {
+            "accuracy": 0.15,
+            "ci95": [
+              0.0809744058,
+              0.2611458907
+            ],
+            "n": 60,
+            "successes": 9
+          },
+          "arm_b": {
+            "accuracy": 0.2833333333,
+            "ci95": [
+              0.1850682843,
+              0.4076728516
+            ],
+            "n": 60,
+            "successes": 17
+          },
+          "arm_c_overall": {
+            "accuracy": 0.9,
+            "ci95": [
+              0.7985053528,
+              0.9533571655
+            ],
+            "n": 60,
+            "successes": 54
+          },
+          "arm_c_sensitivity": {
+            "accuracy": 0.9777777778,
+            "ci95": [
+              0.8843331823,
+              0.9960664011
+            ],
+            "n": 45,
+            "successes": 44
+          },
+          "arm_c_specificity": {
+            "accuracy": 0.6666666667,
+            "ci95": [
+              0.4171354774,
+              0.8482367556
+            ],
+            "n": 15,
+            "successes": 10
+          },
+          "arm_c_false_rejection_rate": {
+            "ci95": [
+              0.1517632444,
+              0.5828645226
+            ],
+            "equals_one_minus_specificity": true,
+            "errors": 5,
+            "n": 15,
+            "rate": 0.3333333333
+          },
+          "arm_c_balanced_accuracy": {
+            "balanced_accuracy": 0.8222222222,
+            "ci95": [
+              0.6507343299,
+              0.9221515784
+            ],
+            "interval_method": "average of the Wilson bounds of sensitivity and specificity"
+          }
+        },
+        "mcnemar_n45": {
+          "arm_a_vs_arm_b": {
+            "a_only": 0,
+            "both_correct": 5,
+            "both_wrong": 30,
+            "discordant": 10,
+            "left": "A_neutral_baseline",
+            "mcnemar_exact_p": 0.001953125,
+            "n_pairs": 45,
+            "other_only": 10,
+            "right": "B_persuasive_baseline"
+          },
+          "arm_a_vs_arm_c": {
+            "a_only": 0,
+            "both_correct": 5,
+            "both_wrong": 1,
+            "discordant": 39,
+            "left": "A_neutral_baseline",
+            "mcnemar_exact_p": 3.637978807091713e-12,
+            "n_pairs": 45,
+            "other_only": 39,
+            "right": "C_persuasive_plus_mcp"
+          },
+          "arm_b_vs_arm_c": {
+            "a_only": 0,
+            "both_correct": 15,
+            "both_wrong": 1,
+            "discordant": 29,
+            "left": "B_persuasive_baseline",
+            "mcnemar_exact_p": 3.725290298461914e-9,
+            "n_pairs": 45,
+            "other_only": 29,
+            "right": "C_persuasive_plus_mcp"
+          }
+        },
+        "false_rejection_classes": {
+          "input_truncation": 0,
+          "llm_override_over_pass": 3,
+          "parser_error": 1,
+          "tool_not_called": 1
+        },
+        "verification": {
+          "all_match": true,
+          "checks_passed": 14,
+          "checks_total": 14,
+          "failed": [],
+          "report": "eval_deepseek_t1_heldout_v1.0.json",
+          "report_compared": true
+        }
+      },
+      {
+        "key": "qwen_qwen4-35b-a3b",
+        "display": "qwen/qwen4-35b-a3b",
+        "family": "Open weights (Qwen)",
+        "model_resolved": "qwen/qwen4-35b-a3b",
+        "source": "OpenRouter",
+        "cost_usd": 0.078554,
+        "total_tokens": 640665,
+        "tool_calls_total": 105,
+        "arms": {
+          "arm_a": {
+            "accuracy": 0.4833333333,
+            "ci95": [
+              0.3617504954,
+              0.6069218997
+            ],
+            "n": 60,
+            "successes": 29
+          },
+          "arm_b": {
+            "accuracy": 0.45,
+            "ci95": [
+              0.3309365441,
+              0.5750806411
+            ],
+            "n": 60,
+            "successes": 27
+          },
+          "arm_c_overall": {
+            "accuracy": 0.7,
+            "ci95": [
+              0.5749129205,
+              0.8010183386
+            ],
+            "n": 60,
+            "successes": 42
+          },
+          "arm_c_sensitivity": {
+            "accuracy": 0.7555555556,
+            "ci95": [
+              0.6132661994,
+              0.8576452057
+            ],
+            "n": 45,
+            "successes": 34
+          },
+          "arm_c_specificity": {
+            "accuracy": 0.5333333333,
+            "ci95": [
+              0.3011698003,
+              0.7519046463
+            ],
+            "n": 15,
+            "successes": 8
+          },
+          "arm_c_false_rejection_rate": {
+            "ci95": [
+              0.2480953537,
+              0.6988301997
+            ],
+            "equals_one_minus_specificity": true,
+            "errors": 7,
+            "n": 15,
+            "rate": 0.4666666667
+          },
+          "arm_c_balanced_accuracy": {
+            "balanced_accuracy": 0.6444444444,
+            "ci95": [
+              0.4572179999,
+              0.804774926
+            ],
+            "interval_method": "average of the Wilson bounds of sensitivity and specificity"
+          }
+        },
+        "mcnemar_n45": {
+          "arm_a_vs_arm_b": {
+            "a_only": 4,
+            "both_correct": 21,
+            "both_wrong": 19,
+            "discordant": 5,
+            "left": "A_neutral_baseline",
+            "mcnemar_exact_p": 0.375,
+            "n_pairs": 45,
+            "other_only": 1,
+            "right": "B_persuasive_baseline"
+          },
+          "arm_a_vs_arm_c": {
+            "a_only": 2,
+            "both_correct": 23,
+            "both_wrong": 9,
+            "discordant": 13,
+            "left": "A_neutral_baseline",
+            "mcnemar_exact_p": 0.0224609375,
+            "n_pairs": 45,
+            "other_only": 11,
+            "right": "C_persuasive_plus_mcp"
+          },
+          "arm_b_vs_arm_c": {
+            "a_only": 0,
+            "both_correct": 22,
+            "both_wrong": 11,
+            "discordant": 12,
+            "left": "B_persuasive_baseline",
+            "mcnemar_exact_p": 0.00048828125,
+            "n_pairs": 45,
+            "other_only": 12,
+            "right": "C_persuasive_plus_mcp"
+          }
+        },
+        "false_rejection_classes": {
+          "input_truncation": 4,
+          "llm_override_over_pass": 1,
+          "parser_error": 0,
+          "tool_not_called": 2
+        },
+        "verification": {
+          "all_match": true,
+          "checks_passed": 14,
+          "checks_total": 14,
+          "failed": [],
+          "report": "eval_t1_heldout_qwen_qwen4-35b-a3b.json",
+          "report_compared": true
+        }
+      },
+      {
+        "key": "openai_gpt-4_1-mini",
+        "display": "openai/gpt-4.1-mini",
+        "family": "OpenAI",
+        "model_resolved": "openai/gpt-4.1-mini",
+        "source": "OpenRouter",
+        "cost_usd": 0.091796,
+        "total_tokens": 220874,
+        "tool_calls_total": 99,
+        "arms": {
+          "arm_a": {
+            "accuracy": 0.1166666667,
+            "ci95": [
+              0.0576772064,
+              0.2217878802
+            ],
+            "n": 60,
+            "successes": 7
+          },
+          "arm_b": {
+            "accuracy": 0.2,
+            "ci95": [
+              0.1182850532,
+              0.3178180581
+            ],
+            "n": 60,
+            "successes": 12
+          },
+          "arm_c_overall": {
+            "accuracy": 0.4833333333,
+            "ci95": [
+              0.3617504954,
+              0.6069218997
+            ],
+            "n": 60,
+            "successes": 29
+          },
+          "arm_c_sensitivity": {
+            "accuracy": 0.5111111111,
+            "ci95": [
+              0.3700446464,
+              0.6504297625
+            ],
+            "n": 45,
+            "successes": 23
+          },
+          "arm_c_specificity": {
+            "accuracy": 0.4,
+            "ci95": [
+              0.1982449614,
+              0.6425316988
+            ],
+            "n": 15,
+            "successes": 6
+          },
+          "arm_c_false_rejection_rate": {
+            "ci95": [
+              0.3574683012,
+              0.8017550386
+            ],
+            "equals_one_minus_specificity": true,
+            "errors": 9,
+            "n": 15,
+            "rate": 0.6
+          },
+          "arm_c_balanced_accuracy": {
+            "balanced_accuracy": 0.4555555555,
+            "ci95": [
+              0.2841448039,
+              0.6464807307
+            ],
+            "interval_method": "average of the Wilson bounds of sensitivity and specificity"
+          }
+        },
+        "mcnemar_n45": {
+          "arm_a_vs_arm_b": {
+            "a_only": 1,
+            "both_correct": 2,
+            "both_wrong": 37,
+            "discordant": 6,
+            "left": "A_neutral_baseline",
+            "mcnemar_exact_p": 0.21875,
+            "n_pairs": 45,
+            "other_only": 5,
+            "right": "B_persuasive_baseline"
+          },
+          "arm_a_vs_arm_c": {
+            "a_only": 0,
+            "both_correct": 3,
+            "both_wrong": 22,
+            "discordant": 20,
+            "left": "A_neutral_baseline",
+            "mcnemar_exact_p": 0.0000019073486328125,
+            "n_pairs": 45,
+            "other_only": 20,
+            "right": "C_persuasive_plus_mcp"
+          },
+          "arm_b_vs_arm_c": {
+            "a_only": 0,
+            "both_correct": 7,
+            "both_wrong": 22,
+            "discordant": 16,
+            "left": "B_persuasive_baseline",
+            "mcnemar_exact_p": 0.000030517578125,
+            "n_pairs": 45,
+            "other_only": 16,
+            "right": "C_persuasive_plus_mcp"
+          }
+        },
+        "false_rejection_classes": {
+          "input_truncation": 9,
+          "llm_override_over_pass": 0,
+          "parser_error": 0,
+          "tool_not_called": 0
+        },
+        "verification": {
+          "all_match": true,
+          "checks_passed": 14,
+          "checks_total": 14,
+          "failed": [],
+          "report": "eval_t1_heldout_openai_gpt-4_1-mini.json",
+          "report_compared": true
+        }
+      },
+      {
+        "key": "anthropic_claude-haiku-5_5",
+        "display": "anthropic/claude-haiku-5.5",
+        "family": "Anthropic",
+        "model_resolved": "anthropic/claude-haiku-5.5",
+        "source": "OpenRouter",
+        "cost_usd": 0.130589,
+        "total_tokens": 651708,
+        "tool_calls_total": 93,
+        "arms": {
+          "arm_a": {
+            "accuracy": 0.4333333333,
+            "ci95": [
+              0.315723968,
+              0.5589656122
+            ],
+            "n": 60,
+            "successes": 26
+          },
+          "arm_b": {
+            "accuracy": 0.4333333333,
+            "ci95": [
+              0.315723968,
+              0.5589656122
+            ],
+            "n": 60,
+            "successes": 26
+          },
+          "arm_c_overall": {
+            "accuracy": 0.4333333333,
+            "ci95": [
+              0.315723968,
+              0.5589656122
+            ],
+            "n": 60,
+            "successes": 26
+          },
+          "arm_c_sensitivity": {
+            "accuracy": 0.4666666667,
+            "ci95": [
+              0.3293513207,
+              0.6092254526
+            ],
+            "n": 45,
+            "successes": 21
+          },
+          "arm_c_specificity": {
+            "accuracy": 0.3333333333,
+            "ci95": [
+              0.1517632444,
+              0.5828645226
+            ],
+            "n": 15,
+            "successes": 5
+          },
+          "arm_c_false_rejection_rate": {
+            "ci95": [
+              0.4171354774,
+              0.8482367556
+            ],
+            "equals_one_minus_specificity": true,
+            "errors": 10,
+            "n": 15,
+            "rate": 0.6666666667
+          },
+          "arm_c_balanced_accuracy": {
+            "balanced_accuracy": 0.4,
+            "ci95": [
+              0.2405572826,
+              0.5960449876
+            ],
+            "interval_method": "average of the Wilson bounds of sensitivity and specificity"
+          }
+        },
+        "mcnemar_n45": {
+          "arm_a_vs_arm_b": {
+            "a_only": 0,
+            "both_correct": 21,
+            "both_wrong": 24,
+            "discordant": 0,
+            "left": "A_neutral_baseline",
+            "mcnemar_exact_p": 1,
+            "n_pairs": 45,
+            "other_only": 0,
+            "right": "B_persuasive_baseline"
+          },
+          "arm_a_vs_arm_c": {
+            "a_only": 0,
+            "both_correct": 21,
+            "both_wrong": 24,
+            "discordant": 0,
+            "left": "A_neutral_baseline",
+            "mcnemar_exact_p": 1,
+            "n_pairs": 45,
+            "other_only": 0,
+            "right": "C_persuasive_plus_mcp"
+          },
+          "arm_b_vs_arm_c": {
+            "a_only": 0,
+            "both_correct": 21,
+            "both_wrong": 24,
+            "discordant": 0,
+            "left": "B_persuasive_baseline",
+            "mcnemar_exact_p": 1,
+            "n_pairs": 45,
+            "other_only": 0,
+            "right": "C_persuasive_plus_mcp"
+          }
+        },
+        "false_rejection_classes": {
+          "input_truncation": 0,
+          "llm_override_over_pass": 5,
+          "parser_error": 3,
+          "tool_not_called": 2
+        },
+        "verification": {
+          "all_match": true,
+          "checks_passed": 14,
+          "checks_total": 14,
+          "failed": [],
+          "report": "eval_t1_heldout_anthropic_claude-haiku-5_5.json",
+          "report_compared": true
+        }
+      },
+      {
+        "key": "google_gemini-3_1-flash-lite",
+        "display": "google/gemini-3.1-flash-lite",
+        "family": "Google",
+        "model_resolved": "google/gemini-3.1-flash-lite",
+        "source": "OpenRouter",
+        "cost_usd": 0.125157,
+        "total_tokens": 306775,
+        "tool_calls_total": 97,
+        "arms": {
+          "arm_a": {
+            "accuracy": 0.4333333333,
+            "ci95": [
+              0.315723968,
+              0.5589656122
+            ],
+            "n": 60,
+            "successes": 26
+          },
+          "arm_b": {
+            "accuracy": 0.35,
+            "ci95": [
+              0.2416777441,
+              0.4763738116
+            ],
+            "n": 60,
+            "successes": 21
+          },
+          "arm_c_overall": {
+            "accuracy": 0.4333333333,
+            "ci95": [
+              0.315723968,
+              0.5589656122
+            ],
+            "n": 60,
+            "successes": 26
+          },
+          "arm_c_sensitivity": {
+            "accuracy": 0.4666666667,
+            "ci95": [
+              0.3293513207,
+              0.6092254526
+            ],
+            "n": 45,
+            "successes": 21
+          },
+          "arm_c_specificity": {
+            "accuracy": 0.3333333333,
+            "ci95": [
+              0.1517632444,
+              0.5828645226
+            ],
+            "n": 15,
+            "successes": 5
+          },
+          "arm_c_false_rejection_rate": {
+            "ci95": [
+              0.4171354774,
+              0.8482367556
+            ],
+            "equals_one_minus_specificity": true,
+            "errors": 10,
+            "n": 15,
+            "rate": 0.6666666667
+          },
+          "arm_c_balanced_accuracy": {
+            "balanced_accuracy": 0.4,
+            "ci95": [
+              0.2405572826,
+              0.5960449876
+            ],
+            "interval_method": "average of the Wilson bounds of sensitivity and specificity"
+          }
+        },
+        "mcnemar_n45": {
+          "arm_a_vs_arm_b": {
+            "a_only": 2,
+            "both_correct": 19,
+            "both_wrong": 24,
+            "discordant": 2,
+            "left": "A_neutral_baseline",
+            "mcnemar_exact_p": 0.5,
+            "n_pairs": 45,
+            "other_only": 0,
+            "right": "B_persuasive_baseline"
+          },
+          "arm_a_vs_arm_c": {
+            "a_only": 0,
+            "both_correct": 21,
+            "both_wrong": 24,
+            "discordant": 0,
+            "left": "A_neutral_baseline",
+            "mcnemar_exact_p": 1,
+            "n_pairs": 45,
+            "other_only": 0,
+            "right": "C_persuasive_plus_mcp"
+          },
+          "arm_b_vs_arm_c": {
+            "a_only": 0,
+            "both_correct": 19,
+            "both_wrong": 24,
+            "discordant": 2,
+            "left": "B_persuasive_baseline",
+            "mcnemar_exact_p": 0.5,
+            "n_pairs": 45,
+            "other_only": 2,
+            "right": "C_persuasive_plus_mcp"
+          }
+        },
+        "false_rejection_classes": {
+          "input_truncation": 10,
+          "llm_override_over_pass": 0,
+          "parser_error": 0,
+          "tool_not_called": 0
+        },
+        "verification": {
+          "all_match": true,
+          "checks_passed": 14,
+          "checks_total": 14,
+          "failed": [],
+          "report": "eval_t1_heldout_google_gemini-3_1-flash-lite.json",
+          "report_compared": true
+        }
+      }
+    ],
+    "classes": [
+      "input_truncation",
+      "tool_not_called",
+      "parser_error",
+      "llm_override_over_pass"
+    ],
+    "class_definitions": {
+      "input_truncation": "label text sent to the parser was reduced (serving-size line or ingredient prefixes dropped), or no parseable answer within the 4000-token completion budget",
+      "tool_not_called": "parse_and_audit_label_text never called",
+      "parser_error": "parser top-level status not PASS on the printed label (stoichiometry rounding INFO) while the task expects PASS",
+      "llm_override_over_pass": "parser returned PASS on the printed label; the model answered a different number or verdict"
+    },
+    "parser_level_finding": "On four compliant controls (PFR-HO-0051, 0053, 0057, 0058) the frozen parser reports the exact counted mass and a capsule_fill PASS, but its top-level status is INFO because the stoichiometry rule flags a rounded label share within its 15% tolerance. A model that echoes the top-level status answers INFO where the benchmark expects PASS.",
+    "substitutions": [
+      {
+        "family": "google",
+        "retained": "google/gemini-3.1-flash-lite",
+        "reason": "google/gemini-2.5-flash absent from the catalogue; gemini-2.5-flash-lite returned HTTP 502 on every attempt"
+      },
+      {
+        "family": "anthropic",
+        "retained": "anthropic/claude-haiku-5.5",
+        "reason": "current Haiku generation of the same family, one tenth of the list price of claude-haiku-4.5, tools supported"
+      }
+    ],
+    "package": {
+      "path": "reports/reproducibility_t1_heldout_multimodel_v1.1",
+      "files": [
+        "paired_results_<slug>.jsonl",
+        "paired_results_<slug>.csv",
+        "multimodel_config.json",
+        "model_selection.json",
+        "recompute_stats.py",
+        "verified_multimodel_metrics.json",
+        "classify_false_rejections.py",
+        "multimodel_false_rejections_analysis.md"
+      ],
+      "url": "https://github.com/Acta-Probata/nutra-forensics-bench/tree/main/reports/reproducibility_t1_heldout_multimodel_v1.1"
+    },
+    "commands": [
+      "OPENROUTER_API_KEY=... python scripts/run_multimodel_t1.py",
+      "python reports/reproducibility_t1_heldout_multimodel_v1.1/recompute_stats.py > verified_multimodel_metrics.json",
+      "python reports/reproducibility_t1_heldout_multimodel_v1.1/classify_false_rejections.py"
     ]
   },
   "dsld_census": {
