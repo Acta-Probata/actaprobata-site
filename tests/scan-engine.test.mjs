@@ -137,7 +137,7 @@ test('hard capsule overflow: 2,400 mg in 2 HPMC capsules raises WARN AP-M02', ()
 test('softgel 2,400 mg in 2 softgels: no hard-capsule WARN', () => {
   const result = analyzeLabel('Serving size: 2 softgels\nUrolithin A 1200 mg\nFisetin 1200 mg');
   const fill = engine(result, 'fill');
-  assert.equal(fill.status, 'INFO');
+  assert.equal(fill.status, 'NOT_APPLICABLE');
   assert.match(texts(fill), /does not apply/);
   assert.equal(result.meta.format, 'softgel');
 });
@@ -145,7 +145,7 @@ test('softgel 2,400 mg in 2 softgels: no hard-capsule WARN', () => {
 test('powder 2,400 mg in 1 scoop: no hard-capsule WARN', () => {
   const result = analyzeLabel('Serving size: 1 scoop\nUrolithin A 1200 mg\nFisetin 1200 mg');
   const fill = engine(result, 'fill');
-  assert.equal(fill.status, 'INFO');
+  assert.equal(fill.status, 'NOT_APPLICABLE');
   assert.equal(result.meta.format, 'powder');
 });
 

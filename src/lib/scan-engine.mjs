@@ -8,7 +8,7 @@
 
 import { CORE_SALTS, CORE_NOVEL, CORE_MONACOLIN_AMENDMENT } from '../data/core/core-tables.mjs';
 
-export const STATUS_ORDER = { PASS: 0, INFO: 1, MISSING: 2, WARN: 3 };
+export const STATUS_ORDER = { PASS: 0, NOT_APPLICABLE: 1, INFO: 2, MISSING: 3, WARN: 4 };
 
 export const NOVEL_FOOD_REF = 'https://eur-lex.europa.eu/eli/reg/2015/2283/oj';
 export const NOVEL_FOOD_LIMITS_REF = 'https://xix.maison/en/dossiers/eu-novel-food-limits';
@@ -345,7 +345,7 @@ export function calcStoichiometry(saltId, compoundMg, elementalMg) {
 // ---------------------------------------------------------------------------
 
 // Quantity token: a run of digits with optional separators, always ending on a digit.
-const NUM = String.raw`(?:\d[\d.,]*\d|\d)`;
+const NUM = String.raw`(?:\d[\d.,]{0,14}\d|\d)`;
 const MASS_RE = new RegExp(`(${NUM})\\s*(mg|mcg|µg|μg|ug|\\bg\\b|iu)\\b`, 'gi');
 
 /**
@@ -359,10 +359,10 @@ const MASS_RE = new RegExp(`(${NUM})\\s*(mg|mcg|µg|μg|ug|\\bg\\b|iu)\\b`, 'gi'
 export function toNumber(value) {
   const text = String(value ?? '').trim();
   if (!text) return Number.NaN;
-  if (/^0[.,]\d+$/.test(text)) return Number.parseFloat(text.replace(',', '.'));
-  if (/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(text)) return Number.parseFloat(text.replace(/,/g, ''));
-  if (/^\d{1,3}(\.\d{3})+,\d+$/.test(text)) return Number.parseFloat(text.replace(/\./g, '').replace(',', '.'));
-  if (/^\d+,\d{1,2}$/.test(text)) return Number.parseFloat(text.replace(',', '.'));
+  if (/^0[.,]\d{1,6}$/.test(text)) return Number.parseFloat(text.replace(',', '.'));
+  if (/^\d{1,3}(,\d{3}){0,8}(\.\d{1,4})?$/.test(text)) return Number.parseFloat(text.replace(/,/g, ''));
+  if (/^\d{1,3}(\.\d{3}){0,8},\d{1,4}$/.test(text)) return Number.parseFloat(text.replace(/\./g, '').replace(',', '.'));
+  if (/^\d{1,9},\d{1,2}$/.test(text)) return Number.parseFloat(text.replace(',', '.'));
   return Number.parseFloat(text.replace(/,/g, '.'));
 }
 
@@ -403,8 +403,8 @@ const SALT_BEFORE_RE = new RegExp(`(?:bisglycinate|glycinate|citrate|dicitrate|m
 function countServing(text) {
   const lower = text.toLowerCase();
   const patterns = [
-    /serving\s*size[^0-9]{0,20}(\d+)\s*(?:\([^)]*\)\s*)?(?:hpmc\s+|veggie\s+|veg\s+|gelatin\s+|hypromellose\s+)?(capsules?|softgels?|tablets?|caplets?|gummies|scoops?)/i,
-    /(\d+)\s*(?:hpmc\s+|veggie\s+|veg\s+|gelatin\s+|hypromellose\s+)?(capsules?|softgels?|tablets?|caplets?|gummies|scoops?)\b/i,
+    /serving\s*size[^0-9]{0,20}(\d{1,4})\s{0,3}(?:\([^)]*\)\s*)?(?:hpmc\s+|veggie\s+|veg\s+|gelatin\s+|hypromellose\s+)?(capsules?|softgels?|tablets?|caplets?|gummies|scoops?)/i,
+    /(\d{1,4})\s{0,3}(?:hpmc\s+|veggie\s+|veg\s+|gelatin\s+|hypromellose\s+)?(capsules?|softgels?|tablets?|caplets?|gummies|scoops?)\b/i,
   ];
   for (const pattern of patterns) {
     const match = lower.match(pattern);
@@ -635,13 +635,13 @@ function engineFill(lines, meta, fillOptions) {
     }
   } else if (format === 'softgel' || format === 'tablet' || format === 'powder' || format === 'gummy') {
     findings.push({
-      status: 'INFO',
+      status: 'NOT_APPLICABLE',
       spec: 'AP-M02',
       text: `Dosage form detected: ${format}. The volume limit of two-piece dry hard capsules does not apply to this format.`,
     });
   } else {
     findings.push({
-      status: 'INFO',
+      status: 'NOT_APPLICABLE',
       spec: 'AP-M02',
       text: 'Dosage form not declared; two-piece hard-capsule fill-volume check skipped.',
     });
@@ -893,7 +893,7 @@ function markerAdjacentMg(line, marker) {
 
 function percentNear(line, marker) {
   if (!marker) return null;
-  const pattern = /(\d{1,3}(?:[.,]\d+)?)\s*%/g;
+  const pattern = /(\d{1,3}(?:[.,]\d{1,3})?)\s{0,3}%/g;
   const candidates = [];
   const markerRe = new RegExp(marker, 'i');
   for (const match of line.matchAll(pattern)) {
