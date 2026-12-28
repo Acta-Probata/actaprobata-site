@@ -39,7 +39,7 @@ const counts = {
 const report = {
   schema_version: '1.0.0',
   platform_version: '2.0.0',
-  generated_utc: new Date().toISOString().replace(/\.\d+Z$/, 'Z'),
+  generated_utc: salts.generated_utc || '2026-12-28T00:00:00Z',
   generator: 'scripts/gen-verification-report.mjs',
   method_page: 'https://actaprobata.org/methodology/',
   checks: {

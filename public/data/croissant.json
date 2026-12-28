@@ -82,7 +82,7 @@
       "description": "Verification report of the platform 2.0.0: reference audit of the 42 specifications, SHA-256 parity of the canonical core, test suites.",
       "contentUrl": "https://actaprobata.org/api/v1/verification-report.json",
       "encodingFormat": "application/json",
-      "sha256": "6c0b1f3b38c821b66a6c181e9be967884414c9855f2e8481ac44436de640f415",
+      "sha256": "ac65bbc1354a41176507410e3eb94f2e2827fbf96301f985d3e9a4fff7a28aec",
       "contentSize": "4347"
     },
     {

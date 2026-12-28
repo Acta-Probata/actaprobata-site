@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "platform_version": "2.0.0",
-  "generated_utc": "2026-12-28T13:49:24Z",
+  "generated_utc": "2026-12-28T11:17:18Z",
   "generator": "scripts/gen-verification-report.mjs",
   "method_page": "https://actaprobata.org/methodology/",
   "checks": {
