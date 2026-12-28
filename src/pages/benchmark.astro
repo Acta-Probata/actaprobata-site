@@ -4,9 +4,9 @@ import snapshot from '../data/benchmark-snapshot.json';
 import { ZENODO_DOIS } from '../data/api-source.mjs';
 
 const path = '/benchmark/';
-const title = 'Benchmark & Empirical Results — Acta Probata';
+const title = 'Supplement Audit Benchmark: Empirical Results | Acta Probata';
 const description =
-  'Nutra-Forensics-Bench: 600 canonical RLVR tasks and 200 paired Persuasion Flip Rate prompts, a three-arm evaluation on a real model, and a census of the public NIH ODS DSLD database (on-market and full archive) with Wilson 95% intervals.';
+  'Nutra-Forensics-Bench: 600 canonical RLVR tasks and 200 paired Persuasion Flip Rate prompts, a three-arm evaluation on a real model, and a census of the.';
 
 const crumbs = [
   { name: 'Home', href: '/' },
@@ -417,7 +417,7 @@ const nodes = [webPageNode, techArticleNode, datasetNode];
       <a href="/api/v1/benchmark.json">/api/v1/benchmark.json</a>.
     </p>
 
-    <h4>McNemar 2×2 discordance matrices</h4>
+    <h3>McNemar 2×2 discordance matrices</h3>
     <div class="table-wrap">
       <table>
         <thead>
@@ -462,7 +462,7 @@ const nodes = [webPageNode, techArticleNode, datasetNode];
       {heldout.control_pairs} compliant controls: a gain on detection is not a gain on control specificity.
     </p>
 
-    <h4>Autopsy of the five false rejections and reproducibility package</h4>
+    <h3>Autopsy of the five false rejections and reproducibility package</h3>
     <p class="small">
       {heldout.autopsy.summary}
     </p>
@@ -554,7 +554,7 @@ const nodes = [webPageNode, techArticleNode, datasetNode];
       {multimodel.models[0].verification.checks_total} cross-checks per model against the frozen reports, all passing).
     </p>
 
-    <h4>Failure modes of the tool-assisted arm across families</h4>
+    <h3>Failure modes of the tool-assisted arm across families</h3>
     <p class="small">
       Each compliant control rejected in arm C is classified by <code>classify_false_rejections.py</code> into one of four
       causes: <code>input_truncation</code> ({multimodel.class_definitions.input_truncation}); <code>tool_not_called</code>

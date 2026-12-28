@@ -3,9 +3,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import verif from '../../public/api/v1/verification-report.json';
 
 const path = '/methodology/';
-const title = 'Methodology — Acta Probata';
+const title = 'Verification Methodology and Audit Protocol | Acta Probata';
 const description =
-  'Source hierarchy, reproducible verification protocol, automated verification pipeline per release, and versioned evolution rules of the AP-M specifications and the canonical core.';
+  'Source hierarchy, reproducible verification protocol, automated verification pipeline per release, and versioned evolution rules of the AP-M specifications.';
 
 const crumbs = [
   { name: 'Home', href: '/' },
@@ -68,7 +68,7 @@ const fileRows = core.files.map((row) => ({
 }));
 ---
 
-<BaseLayout title={title} description={description} path={path} crumbs={crumbs} jsonLd={[webPageNode]}>
+<BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} crumbs={crumbs} jsonLd={[webPageNode]}>
   <article class="doc">
     <header class="doc-head">
       <p class="kicker">Method</p>
@@ -290,5 +290,6 @@ const fileRows = core.files.map((row) => ({
         <a href="/corrections-log/">/corrections-log/</a>
       </p>
     </section>
+    <p class="small">Last verified <time datetime="2026-12-29">2026-12-29</time>.</p>
   </article>
 </BaseLayout>

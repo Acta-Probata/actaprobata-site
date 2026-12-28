@@ -3,12 +3,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { PILLARS, SPECIFICATIONS, buildTaxonomyMap } from '../data/api-source.mjs';
 
 const path = '/taxonomy/';
-const title = 'Forensic Taxonomy (AP-M Series) | Acta Probata';
+const title = 'Forensic Taxonomy: 42 Supplement Audit Specs | Acta Probata';
 const map = buildTaxonomyMap();
 const publishedCount = SPECIFICATIONS.length;
 const totalIds = map.length;
 const lastId = `AP-M${String(totalIds).padStart(2, '0')}`;
-const description = `The AP-M taxonomy: ${PILLARS.length} structural pillars, ${totalIds} canonical identifiers (AP-M01 to ${lastId}) and ${publishedCount} published specifications for the forensic documentation audit of dietary supplements.`;
+const description = `AP-M taxonomy: ${PILLARS.length} pillars, ${totalIds} canonical identifiers (AP-M01 to ${lastId}) and ${publishedCount} published specifications for the forensic audit of dietary supplements.`;
 
 const crumbs = [
   { name: 'Home', href: '/' },
