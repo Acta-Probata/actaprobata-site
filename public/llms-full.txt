@@ -356,13 +356,13 @@ Capsule fill physics (AP-M02): the fill window is capsule volume (mL) times the 
 | Compound | Formula | Molar mass (g/mol) | Elemental share | Hydration state and notes |
 | --- | --- | --- | --- | --- |
 | Magnesium bisglycinate | C4H8MgN2O4 | 172.42 | 14.10% | Theoretical maximum; commercial grades typically 10 to 14%. |
-| Magnesium oxide | MgO | 40.3 | 60.30% | Anhydrous. |
+| Magnesium oxide | MgO | 40.305 | 60.30% | Anhydrous. |
 | Trimagnesium dicitrate (3:2, anhydrous) | Mg3(C6H5O7)2 | 451.11 | 16.16% | Anhydrous; nonahydrate (613.25 g/mol): 11.89%; 1:1 hydrogen citrate: 11.34%. |
 | Magnesium hydrogen citrate (1:1, anhydrous) | MgC6H6O7 | 214.41 | 11.34% | Anhydrous 1:1 hydrogen citrate. |
 | Monomagnesium malate (1:1, anhydrous) | C4H4MgO5 | 156.38 | 15.54% | Anhydrous; trihydrate (210.42 g/mol): 11.55%. |
 | Zinc bisglycinate | C4H8N2O4Zn | 213.5 | 30.62% | Anhydrous; monohydrate (231.51 g/mol): 28.24%. Commercial grades 20 to 28%. |
-| Zinc gluconate | C12H22O14Zn | 455.67 | 14.35% | Anhydrous; trihydrate (509.72 g/mol): 12.83%. |
-| Zinc picolinate | C12H8N2O4Zn | 309.59 | 21.12% | Anhydrous. |
+| Zinc gluconate | C12H22O14Zn | 455.7 | 14.35% | Anhydrous; trihydrate (509.72 g/mol): 12.83%. |
+| Zinc picolinate | C12H8N2O4Zn | 309.6 | 21.12% | Anhydrous. |
 | Zinc oxide | ZnO | 81.38 | 80.34% | Anhydrous. |
 | Calcium carbonate | CaCO3 | 100.09 | 40.04% | Anhydrous. |
 | Tricalcium dicitrate | Ca3(C6H5O7)2 | — | 24.12% | Anhydrous; USP tetrahydrate (570.49 g/mol): 21.08%. |

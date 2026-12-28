@@ -6,6 +6,8 @@
  * Statuses: PASS, INFO, WARN, MISSING.
  */
 
+import { CORE_SALTS, CORE_NOVEL, CORE_MONACOLIN_AMENDMENT } from '../data/core/core-tables.mjs';
+
 export const STATUS_ORDER = { PASS: 0, INFO: 1, MISSING: 2, WARN: 3 };
 
 export const NOVEL_FOOD_REF = 'https://eur-lex.europa.eu/eli/reg/2015/2283/oj';
@@ -1186,4 +1188,39 @@ export function toScanMarkdownReport(result, labelText = '') {
     rows.push('```');
   }
   return rows.join('\n');
+}
+
+
+// ---------------------------------------------------------------------------
+// Canonical core wiring (v2.0.0). Percentages and molar masses come from
+// src/data/core/mineral_salts_v2.json (via core-tables.mjs); the Novel Food tri-state and the
+// Annex III amendment come from src/data/core/eu_annex_iii_and_novel_food_v2.json.
+for (const salt of MINERAL_SALTS) {
+  const core = CORE_SALTS.find((entry) => entry.formula === salt.formula && entry.hydration === salt.hydration);
+  if (core && core.percent != null) {
+    salt.percent = core.percent;
+    salt.passMax = core.percent;
+    salt.mw = core.mw;
+  }
+}
+
+for (const entry of CORE_NOVEL) {
+  if (entry.status !== 'not_on_union_list_check_catalogue') continue;
+  const words = String(entry.label || entry.id).replace(/_/g, ' ').trim();
+  const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  NOVEL_RULES.push({
+    id: entry.id.replace(/_/g, '-'),
+    match: new RegExp(escape(words).replace(/\\\s+/g, '\\s+'), 'i'),
+    kind: 'novel',
+    alwaysInfo: true,
+    info:
+      'Absent from the EU 2017/2470 Union List; absence does not imply prohibition (may be non-novel pre-1997 or subject to Member State national rules — verify the EU Novel Food Status Catalogue and national lists).',
+  });
+}
+
+const monacolinRule = NOVEL_RULES.find((rule) => rule.id === 'monacolin-k');
+if (monacolinRule && CORE_MONACOLIN_AMENDMENT) {
+  monacolinRule.warn +=
+    ' Existing stock lawfully placed on the market before entry into force may remain until 29 December 2027.';
+  monacolinRule.coreAmendment = CORE_MONACOLIN_AMENDMENT.celex;
 }

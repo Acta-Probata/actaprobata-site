@@ -109,6 +109,8 @@ const PROVENANCE = {
   iron: 'EFSA safe level 40 mg (2024); DGCCRF CA_Internet_RS_Nutriments.pdf; BfR 006/2024; LU (Aug 2026); VNem SR 817.022.14',
 };
 
+import { CORE_LIMITS } from '../data/core/core-tables.mjs';
+
 export const NUTRIENTS = [
   {
     id: 'vitamin-c',
@@ -765,3 +767,22 @@ export const DEMO_STACKS = {
     ],
   },
 };
+
+
+// Canonical core wiring (v2.0.0): the EFSA upper level of every nutrient is read from
+// src/data/core/efsa_ul_and_national_limits_v2.json. A nutrient whose UL is not derived (iron,
+// manganese) keeps null and carries the core status; absent national values stay null.
+for (const nutrient of NUTRIENTS) {
+  const core = CORE_LIMITS.find((row) => row.id === nutrient.id.replace(/-/g, '_'));
+  if (!core) continue;
+  nutrient.coreStatus = core.status;
+  if (core.ul != null) {
+    nutrient.efsaUl = core.ul;
+  } else {
+    // EFSA did not derive a UL: the safe level published in the same summary is used and labelled.
+    const safe = /Safe level of intake of ([\d.]+)/.exec(core.note ?? '');
+    nutrient.efsaUl = safe ? Number(safe[1]) : null;
+    nutrient.efsaUlIsSafeLevel = Boolean(safe);
+    nutrient.notes = `${nutrient.notes} EFSA did not derive an upper level (${core.status})${safe ? `; safe level of intake ${safe[1]} ${core.unit}` : ''}.`.trim();
+  }
+}
