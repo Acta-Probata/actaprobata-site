@@ -200,16 +200,23 @@ test('api openapi: valid OpenAPI 3.1.0 covering every static endpoint', () => {
   assert.deepEqual(paths, [
     '/api/v1/benchmark.json',
     '/api/v1/brands/{slug}.json',
+    '/api/v1/core/efsa_ul_and_national_limits_v2.json',
+    '/api/v1/core/eu_annex_iii_and_novel_food_v2.json',
+    '/api/v1/core/eu_rejected_health_claims_v2.json',
+    '/api/v1/core/mineral_salts_v2.json',
+    '/api/v1/core/sha256sums.json',
     '/api/v1/error-ledger.json',
     '/api/v1/index.json',
     '/api/v1/registry.json',
     '/api/v1/signals.json',
     '/api/v1/standards/opencoa.json',
     '/api/v1/taxonomy.json',
+    '/api/v1/verification-report.json',
     '/audit/',
     '/benchmark/',
     '/corrections-log/',
     '/evidence-check/',
+    '/methodology/',
     '/registry/',
     '/scan/',
     '/signals/',
@@ -220,7 +227,7 @@ test('api openapi: valid OpenAPI 3.1.0 covering every static endpoint', () => {
     assert.ok(operation, `missing get on ${path}`);
     assert.ok(operation.operationId, `missing operationId on ${path}`);
     assert.ok(operation.responses?.['200'], `missing 200 response on ${path}`);
-    if (['/scan/', '/audit/', '/evidence-check/', '/stability-calc/', '/corrections-log/', '/benchmark/', '/signals/', '/registry/'].includes(path)) {
+    if (['/scan/', '/audit/', '/evidence-check/', '/stability-calc/', '/corrections-log/', '/benchmark/', '/signals/', '/methodology/', '/registry/'].includes(path)) {
       assert.ok(operation.responses['200'].content['text/html'], `${path} must declare text/html`);
       continue;
     }

@@ -77,6 +77,26 @@
     },
     {
       "@type": "cr:FileObject",
+      "@id": "https://actaprobata.org/api/v1/verification-report.json",
+      "name": "verification-report.json",
+      "description": "Verification report of the platform 2.0.0: reference audit of the 42 specifications, SHA-256 parity of the canonical core, test suites.",
+      "contentUrl": "https://actaprobata.org/api/v1/verification-report.json",
+      "encodingFormat": "application/json",
+      "sha256": "35d9a6522a205ef620b184fef971ff90e2dd965cef38bbf8844903b9ca82dd67",
+      "contentSize": "3758"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "https://actaprobata.org/api/v1/core/sha256sums.json",
+      "name": "sha256sums.json",
+      "description": "SHA-256 manifest of the canonical core tables, version 2.0.0, licence CC BY 4.0.",
+      "contentUrl": "https://actaprobata.org/api/v1/core/sha256sums.json",
+      "encodingFormat": "application/json",
+      "sha256": "d3661949c75d70f1c20d16b7e177449ced7877777e05890013353cee6f6ead37",
+      "contentSize": "1028"
+    },
+    {
+      "@type": "cr:FileObject",
       "@id": "https://actaprobata.org/api/v1/error-ledger.json",
       "name": "error-ledger.json",
       "description": "Open Failure-Mode Ledger (AP-ERR-*): every observed benchmark failure from MCP v1.1.1 to v1.2.0 with expected and observed answers, root cause class, structural fix applied, re-test result and per-family counts.",

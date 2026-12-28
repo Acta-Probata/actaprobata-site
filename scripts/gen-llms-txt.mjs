@@ -73,6 +73,7 @@ const lines = [
   '',
   `- [Charter & Editorial Governance](${SITE}/charter/): mandate, funding disclosure, four methodological guardrails, evidence hierarchy, corrections policy and pre-publication protocol.`,
   `- [Charter — Origin, Governance & Declared Conflict of Interest](${SITE}/charter/#funding): Acta Probata is initiated and funded by Maison XIX (declared commercial alignment, shared founding direction); strict equality of treatment, publication of unfavourable findings, no funder veto.`,
+  `- [Methodology](${SITE}/methodology/): source hierarchy, reproducible verification protocol, automated verification pipeline per release, versioned evolution and epistemic boundaries.`,
   `- [OpenCOA v${OPENCOA_STANDARD.version} Specification & Validator](${OPENCOA_STANDARD.canonical_url}): schema fields, ${rulesCount} validation rules and a browser-side JSON validator. DOI ${OPENCOA_STANDARD.doi} (concept DOI ${OPENCOA_STANDARD.concept_doi}) · source repository ${OPENCOA_STANDARD.repository_url}`,
   `- [OpenCOA v${OPENCOA_STANDARD.version} JSON Schema](${OPENCOA_STANDARD.schema_url}): JSON Schema Draft 2020-12, CC BY 4.0.`,
   `- [OpenCOA v${OPENCOA_STANDARD.version} example document](${OPENCOA_STANDARD.example_url}): generic example, no commercial brand.`,

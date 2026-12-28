@@ -41,7 +41,7 @@ test('croissant.json: Croissant 1.0 conformsTo, DOI citation, distribution sha25
   assert.match(croissant.citeAs, /10\.5281\/zenodo\.25690121/);
 
   const files = croissant.distribution;
-  assert.equal(files.length, 6);
+  assert.equal(files.length, 8);
   for (const relative of [
     'schemas/opencoa-v1.0.schema.json',
     'data/ap-taxonomy-v1.0.json',
@@ -49,6 +49,8 @@ test('croissant.json: Croissant 1.0 conformsTo, DOI citation, distribution sha25
     'api/v1/benchmark.json',
     'api/v1/error-ledger.json',
     'api/v1/signals.json',
+    'api/v1/verification-report.json',
+    'api/v1/core/sha256sums.json',
   ]) {
     const entry = files.find((item) => item.contentUrl === `https://actaprobata.org/${relative}`);
     assert.ok(entry, `distribution missing ${relative}`);

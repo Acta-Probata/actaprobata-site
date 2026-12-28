@@ -44,6 +44,10 @@
         {
           "href": "https://actaprobata.org/corrections-log/",
           "type": "text/html"
+        },
+        {
+          "href": "https://actaprobata.org/methodology/",
+          "type": "text/html"
         }
       ],
       "service-meta": [
@@ -65,6 +69,14 @@
         },
         {
           "href": "https://actaprobata.org/api/v1/error-ledger.json",
+          "type": "application/json"
+        },
+        {
+          "href": "https://actaprobata.org/api/v1/verification-report.json",
+          "type": "application/json"
+        },
+        {
+          "href": "https://actaprobata.org/api/v1/core/sha256sums.json",
           "type": "application/json"
         },
         {

@@ -100,6 +100,11 @@ const pages = [
     url: 'https://actaprobata.org/charter/',
   },
   {
+    file: 'methodology/index.html',
+    title: 'Methodology',
+    url: 'https://actaprobata.org/methodology/',
+  },
+  {
     file: 'standards/opencoa/index.html',
     title: 'OpenCOA v1.0 Specification & Validator',
     url: 'https://actaprobata.org/standards/opencoa/',

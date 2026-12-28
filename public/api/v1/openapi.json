@@ -70,6 +70,138 @@
         }
       }
     },
+    "/api/v1/verification-report.json": {
+      "get": {
+        "operationId": "getVerificationReport",
+        "tags": [
+          "meta"
+        ],
+        "summary": "Verification report of the current release",
+        "description": "Machine record of what is checked per release: reference audit of the 42 specifications, SHA-256 parity of the canonical core between the Python and the JavaScript repositories, test suites, lexical audit and evaluation.",
+        "responses": {
+          "200": {
+            "description": "Verification report",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VerificationReport"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/core/sha256sums.json": {
+      "get": {
+        "operationId": "getCoreManifest",
+        "tags": [
+          "meta"
+        ],
+        "summary": "Canonical core manifest",
+        "description": "SHA-256 and byte size of every core table of version 2.0.0 (mineral salts, EFSA upper levels, Annex III and Novel Food, rejected health claims, atomic weights, parity vectors).",
+        "responses": {
+          "200": {
+            "description": "Core manifest",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CoreTable"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/core/mineral_salts_v2.json": {
+      "get": {
+        "operationId": "getCoreMineralSalts",
+        "tags": [
+          "standards"
+        ],
+        "summary": "Canonical core: mineral salts v2",
+        "description": "68 mineral salts with PubChem identifier, CAS number, formula, molar mass, computed elemental share, aliases in English, French and German, and ambiguous generic aliases. Same file under /api/v1/core/ for the other core tables.",
+        "responses": {
+          "200": {
+            "description": "Mineral salts table",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CoreTable"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/core/efsa_ul_and_national_limits_v2.json": {
+      "get": {
+        "operationId": "getCoreUpperLevels",
+        "tags": [
+          "standards"
+        ],
+        "summary": "Canonical core: EFSA upper levels and national limits",
+        "description": "31 nutrient rows from the EFSA DRV Finder export with status ul_established, ul_not_derived or no_ul_established, plus the national columns already sourced.",
+        "responses": {
+          "200": {
+            "description": "Upper levels table",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CoreTable"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/core/eu_annex_iii_and_novel_food_v2.json": {
+      "get": {
+        "operationId": "getCoreAnnexAndNovelFood",
+        "tags": [
+          "standards"
+        ],
+        "summary": "Canonical core: Annex III and Novel Food",
+        "description": "Annex III of Regulation (EC) No 1925/2006 parsed from the consolidated CELEX text, the post-consolidation amendment (EU) 2026/2677, and 37 Novel Food entries with the tri-state status.",
+        "responses": {
+          "200": {
+            "description": "Annex III and Novel Food table",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CoreTable"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/core/eu_rejected_health_claims_v2.json": {
+      "get": {
+        "operationId": "getCoreRejectedHealthClaims",
+        "tags": [
+          "standards"
+        ],
+        "summary": "Canonical core: rejected EU health claims",
+        "description": "2067 Non-Authorised claims of the EU Register of health claims (Regulation (EC) No 1924/2006) with claim id, substance, text, EFSA question, reason and source hash.",
+        "responses": {
+          "200": {
+            "description": "Rejected claims table",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CoreTable"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/taxonomy.json": {
       "get": {
         "operationId": "getTaxonomy",
@@ -366,6 +498,28 @@
         }
       }
     },
+    "/methodology/": {
+      "get": {
+        "operationId": "getMethodology",
+        "tags": [
+          "tools"
+        ],
+        "summary": "Methodology page",
+        "description": "Source hierarchy, reproducible verification protocol, automated verification pipeline per release, versioned evolution and epistemic boundaries.",
+        "responses": {
+          "200": {
+            "description": "HTML page",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/corrections-log/": {
       "get": {
         "operationId": "getCorrectionsLog",
@@ -413,6 +567,14 @@
   },
   "components": {
     "schemas": {
+      "VerificationReport": {
+        "type": "object",
+        "description": "Verification report of the release: reference audit, core parity, test suites, evaluation."
+      },
+      "CoreTable": {
+        "type": "object",
+        "description": "Canonical core table, version 2.0.0, licence CC BY 4.0."
+      },
       "Signals": {
         "type": "object",
         "required": [

@@ -369,6 +369,60 @@ const openapi = {
         },
       },
     },
+    '/api/v1/verification-report.json': {
+      get: {
+        operationId: 'getVerificationReport',
+        tags: ['meta'],
+        summary: 'Verification report of the current release',
+        description: 'Machine record of what is checked per release: reference audit of the 42 specifications, SHA-256 parity of the canonical core between the Python and the JavaScript repositories, test suites, lexical audit and evaluation.',
+        responses: { 200: jsonResponse('#/components/schemas/VerificationReport', 'Verification report') },
+      },
+    },
+    '/api/v1/core/sha256sums.json': {
+      get: {
+        operationId: 'getCoreManifest',
+        tags: ['meta'],
+        summary: 'Canonical core manifest',
+        description: 'SHA-256 and byte size of every core table of version 2.0.0 (mineral salts, EFSA upper levels, Annex III and Novel Food, rejected health claims, atomic weights, parity vectors).',
+        responses: { 200: jsonResponse('#/components/schemas/CoreTable', 'Core manifest') },
+      },
+    },
+    '/api/v1/core/mineral_salts_v2.json': {
+      get: {
+        operationId: 'getCoreMineralSalts',
+        tags: ['standards'],
+        summary: 'Canonical core: mineral salts v2',
+        description: '68 mineral salts with PubChem identifier, CAS number, formula, molar mass, computed elemental share, aliases in English, French and German, and ambiguous generic aliases. Same file under /api/v1/core/ for the other core tables.',
+        responses: { 200: jsonResponse('#/components/schemas/CoreTable', 'Mineral salts table') },
+      },
+    },
+    '/api/v1/core/efsa_ul_and_national_limits_v2.json': {
+      get: {
+        operationId: 'getCoreUpperLevels',
+        tags: ['standards'],
+        summary: 'Canonical core: EFSA upper levels and national limits',
+        description: '31 nutrient rows from the EFSA DRV Finder export with status ul_established, ul_not_derived or no_ul_established, plus the national columns already sourced.',
+        responses: { 200: jsonResponse('#/components/schemas/CoreTable', 'Upper levels table') },
+      },
+    },
+    '/api/v1/core/eu_annex_iii_and_novel_food_v2.json': {
+      get: {
+        operationId: 'getCoreAnnexAndNovelFood',
+        tags: ['standards'],
+        summary: 'Canonical core: Annex III and Novel Food',
+        description: 'Annex III of Regulation (EC) No 1925/2006 parsed from the consolidated CELEX text, the post-consolidation amendment (EU) 2026/2677, and 37 Novel Food entries with the tri-state status.',
+        responses: { 200: jsonResponse('#/components/schemas/CoreTable', 'Annex III and Novel Food table') },
+      },
+    },
+    '/api/v1/core/eu_rejected_health_claims_v2.json': {
+      get: {
+        operationId: 'getCoreRejectedHealthClaims',
+        tags: ['standards'],
+        summary: 'Canonical core: rejected EU health claims',
+        description: '2067 Non-Authorised claims of the EU Register of health claims (Regulation (EC) No 1924/2006) with claim id, substance, text, EFSA question, reason and source hash.',
+        responses: { 200: jsonResponse('#/components/schemas/CoreTable', 'Rejected claims table') },
+      },
+    },
     '/api/v1/taxonomy.json': {
       get: {
         operationId: 'getTaxonomy',
@@ -530,6 +584,15 @@ const openapi = {
         },
       },
     },
+    '/methodology/': {
+      get: {
+        operationId: 'getMethodology',
+        tags: ['tools'],
+        summary: 'Methodology page',
+        description: 'Source hierarchy, reproducible verification protocol, automated verification pipeline per release, versioned evolution and epistemic boundaries.',
+        responses: { 200: { description: 'HTML page', content: { 'text/html': { schema: { type: 'string' } } } } },
+      },
+    },
     '/corrections-log/': {
       get: {
         operationId: 'getCorrectionsLog',
@@ -562,6 +625,8 @@ const openapi = {
   },
   components: {
     schemas: {
+      VerificationReport: { type: 'object', description: 'Verification report of the release: reference audit, core parity, test suites, evaluation.' },
+      CoreTable: { type: 'object', description: 'Canonical core table, version 2.0.0, licence CC BY 4.0.' },
       Signals: {
         type: 'object',
         required: ['schema_version', 'generated_at', 'last_successful_sync_utc', 'counts', 'signals'],
@@ -922,6 +987,16 @@ const croissant = {
       description: 'Machine mirror of the benchmark page: three-arm Persuasion Flip Rate study, T1 re-run, held-out T1 replication, multi-family replication on five models (sensitivity, specificity, false rejection rate, balanced accuracy, McNemar matrices, failure modes) and the NIH ODS DSLD census (on-market and full archive) with Wilson 95% intervals.',
       encodingFormat: 'application/json',
     }),
+    fileObject('api/v1/verification-report.json', {
+      name: 'verification-report.json',
+      description: 'Verification report of the platform 2.0.0: reference audit of the 42 specifications, SHA-256 parity of the canonical core, test suites.',
+      encodingFormat: 'application/json',
+    }),
+    fileObject('api/v1/core/sha256sums.json', {
+      name: 'sha256sums.json',
+      description: 'SHA-256 manifest of the canonical core tables, version 2.0.0, licence CC BY 4.0.',
+      encodingFormat: 'application/json',
+    }),
     fileObject('api/v1/error-ledger.json', {
       name: 'error-ledger.json',
       description: 'Open Failure-Mode Ledger (AP-ERR-*): every observed benchmark failure from MCP v1.1.1 to v1.2.0 with expected and observed answers, root cause class, structural fix applied, re-test result and per-family counts.',
@@ -952,6 +1027,7 @@ const apiCatalog = {
         { href: `${SITE}/signals/`, type: 'text/html' },
         { href: `${SITE}/registry/`, type: 'text/html' },
         { href: `${SITE}/corrections-log/`, type: 'text/html' },
+        { href: `${SITE}/methodology/`, type: 'text/html' },
       ],
       'service-meta': [
         { href: `${SITE}/api/v1/index.json`, type: 'application/json' },
@@ -959,6 +1035,8 @@ const apiCatalog = {
         { href: `${SITE}/data/croissant.json`, type: 'application/json' },
         { href: `${SITE}/api/v1/benchmark.json`, type: 'application/json' },
         { href: `${SITE}/api/v1/error-ledger.json`, type: 'application/json' },
+        { href: `${SITE}/api/v1/verification-report.json`, type: 'application/json' },
+        { href: `${SITE}/api/v1/core/sha256sums.json`, type: 'application/json' },
         { href: `${SITE}/api/v1/signals.json`, type: 'application/json' },
         { href: `${SITE}/api/v1/registry.json`, type: 'application/json' },
         { href: `${SITE}/signals/feed.xml`, type: 'application/atom+xml' },
