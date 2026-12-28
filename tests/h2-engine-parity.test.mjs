@@ -23,7 +23,8 @@ const ADVERSARIAL = [
   `${'9'.repeat(20000)} mg`,
 ];
 
-const rows = readFileSync(DEV, 'utf8').split('\n').filter(Boolean).map((line) => JSON.parse(line));
+const HAS_DEV = existsSync(DEV);
+const rows = HAS_DEV ? readFileSync(DEV, 'utf8').split('\n').filter(Boolean).map((line) => JSON.parse(line)) : [];
 const vectors = [
   ...rows.filter((r) => r.stratum.startsWith('S4')).sort((a, b) => a.id.localeCompare(b.id)),
   ...rows.filter((r) => r.stratum.startsWith('S1')).sort((a, b) => a.id.localeCompare(b.id)).slice(0, 30),
@@ -66,7 +67,7 @@ function pythonResults(labels, coa, claims) {
   return JSON.parse(stdout.toString('utf8'));
 }
 
-test('H2-DEV 50 dirty vectors: JS and Python publish the same statuses, masses and COA verdicts', () => {
+test('H2-DEV 50 dirty vectors: JS and Python publish the same statuses, masses and COA verdicts', { skip: !HAS_DEV }, () => {
   assert.equal(vectors.length, 50);
   const labels = vectors.filter((r) => !r.stratum.startsWith('S4'));
   const coa = vectors.filter((r) => r.stratum.startsWith('S4'));
@@ -108,7 +109,7 @@ test('anti-ReDoS: five 20 kB strings finish under 50 ms in the JS engines', () =
   }
 });
 
-test('the MCP payload stays under 2000 chars on the whole H2-DEV split and the claim tool', () => {
+test('the MCP payload stays under 2000 chars on the whole H2-DEV split and the claim tool', { skip: !HAS_DEV }, () => {
   // The contract applies to the MCP tool payloads (the LLM-facing surface). The /coa-check UI report
   // is a browser document and is not budgeted; only the added parity fields must stay compact.
   const labels = rows.filter((r) => !r.stratum.startsWith('S4')).map((r) => ({ id: r.id, text: r.label_text }));
