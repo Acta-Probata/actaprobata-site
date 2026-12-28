@@ -2,7 +2,7 @@
  "core_version": "2.0.0",
  "table": "mineral_salts",
  "licence": "CC BY 4.0",
- "generated_utc": "2026-12-28T10:40:44Z",
+ "generated_utc": "2026-12-28T11:17:18Z",
  "generator": "scripts/build_core_tables.py",
  "source": "PubChem PUG REST (MolecularFormula, MolecularWeight, IUPACName, synonyms)",
  "atomic_weights_source": "IUPAC standard atomic weights",
@@ -1379,6 +1379,71 @@
    "ambiguous_generic_aliases": [],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/16211214",
    "verified_at": "2026-12-28"
+  },
+  {
+   "id": "magnesium_hydrogen_citrate",
+   "element": "magnesium",
+   "canonical_name": "magnesium 3-carboxy-3-hydroxypentanedioate",
+   "query_name": "magnesium hydrogen citrate",
+   "aliases": [
+    "magnesium hydrogen citrate",
+    "citrate acide de magnésium",
+    "Magnesiumhydrogencitrat"
+   ],
+   "formula": "C6H6MgO7",
+   "cas_number": "144-23-0",
+   "pubchem_cid": 8949,
+   "molar_mass_g_mol": 214.41,
+   "element_atoms": 1.0,
+   "element_atomic_mass_g_mol": 24.305,
+   "theoretical_elemental_pct": 11.34,
+   "hydration_state": "anhydrous",
+   "ambiguous_generic_aliases": [],
+   "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/8949",
+   "verified_at": "2026-12-28"
+  },
+  {
+   "id": "magnesium_malate_1_1",
+   "element": "magnesium",
+   "canonical_name": "magnesium 2-hydroxybutanedioate",
+   "query_name": "magnesium malate",
+   "aliases": [
+    "magnesium malate 1:1",
+    "malate de magnésium 1:1"
+   ],
+   "formula": "C4H4MgO5",
+   "cas_number": "869-06-7",
+   "pubchem_cid": 164748,
+   "molar_mass_g_mol": 156.38,
+   "element_atoms": 1.0,
+   "element_atomic_mass_g_mol": 24.305,
+   "theoretical_elemental_pct": 15.54,
+   "hydration_state": "anhydrous",
+   "ambiguous_generic_aliases": [],
+   "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/164748",
+   "verified_at": "2026-12-28"
+  },
+  {
+   "id": "zinc_gluconate_trihydrate",
+   "element": "zinc",
+   "canonical_name": "zinc;bis((2R,3S,4R,5R)-2,3,4,5,6-pentahydroxyhexanoate);trihydrate",
+   "query_name": "zinc gluconate trihydrate",
+   "aliases": [
+    "zinc gluconate trihydrate",
+    "gluconate de zinc trihydraté",
+    "Zinkgluconat-Trihydrat"
+   ],
+   "formula": "C12H28O17Zn",
+   "cas_number": "12389-19-4",
+   "pubchem_cid": 71586951,
+   "molar_mass_g_mol": 509.7,
+   "element_atoms": 1.0,
+   "element_atomic_mass_g_mol": 65.38,
+   "theoretical_elemental_pct": 12.83,
+   "hydration_state": "trihydrate",
+   "ambiguous_generic_aliases": [],
+   "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/71586951",
+   "verified_at": "2026-12-28"
   }
  ],
  "diagnostics": [
@@ -1409,6 +1474,24 @@
    "expected_formula": "O11SZn",
    "pubchem_formula": "H14O11SZn",
    "cid": 62640
+  },
+  {
+   "id": "magnesium_dimagnesium_malate",
+   "query": "di-magnesium malate",
+   "status": 404,
+   "reason": "not found on PubChem"
+  },
+  {
+   "id": "magnesium_malate_1_1_trihydrate",
+   "query": "magnesium malate trihydrate",
+   "status": 404,
+   "reason": "not found on PubChem"
+  },
+  {
+   "id": "zinc_bisglycinate_monohydrate",
+   "query": "zinc bisglycinate monohydrate",
+   "status": 404,
+   "reason": "not found on PubChem"
   }
  ]
 }
