@@ -26,6 +26,21 @@ const webPageNode = {
 
 const ENTRIES = [
   {
+    version: 'v2.1.0',
+    date: '2026-12-29',
+    scope: 'MCP server v2.1.0 (10 tools), canonical core v2.1.0 manifest, H2 real-world Round 1 archive and Round 2 blind run, transparent known limits targeted for v2.1.1',
+    changes: [
+      'MCP server v2.1.0 exposes ten tools: the two additions are check_eu_health_claim(query, max_results), a search over the register of rejected health claims under Regulation (EC) No 1924/2006 (2 067 entries, the 1.6 MB table loaded lazily on the first call), and parse_and_audit_coa_text(coa_text, daily_serving_g), a text audit of a certificate of analysis (mixed mass units, censored results, three strict heavy-metal verdicts, MOAH maximum levels, the three-level By Input rule, UV-Vis on beta-NMN, ISO/IEC 17025 scope and Ph. Eur. 5.1.4 microbiology).',
+      'Shared parser_rules_v2.json extended with the serving vocabulary (English, French, German, including mass servings such as "Serving Size: 500 mg"), the multilingual heavy-metal names and symbols, the full analytical names for MOAH, the raw-material designations, the Proposition 65 and USP reference exposures, the pharmacopoeial microbiology thresholds and the di-magnesium malate ceiling. The file is mirrored byte for byte in the three published locations and its SHA-256 is in sha256sums.json.',
+      'Round 1 of the real-world H2 benchmark (n = 68, sealed SHA-256 dc0054e56a841d825af9802ebf7439621426b6a3ba394dc39a3f489a23c5fa4c) was blocked by our own gates: S1 35/40 (87.5 %) Python and 36/40 (90 %) JavaScript, S2 10/12 (83.3 %), S3 7/8 (87.5 %) Python and 6/8 (75 %) JavaScript, S4 certificates 4/8, four divergences. Gates G2 to G6 were red and the release was frozen; the report of that run is archived and was not rewritten.',
+      'Round 2 (n = 100, sealed SHA-256 3875b253fcf6ca5eec5403114e39817dc1e8d9dc6f4cb1d7e06aea95f127ee0c) was read once after class-level generalisation: S1 48/50 (96 %, Wilson 95 % [0.865, 0.989]) Python and 49/50 (98 %, [0.895, 0.997]) JavaScript, S2 20/20 (100 %, [0.839, 1.000]), S3 14/14 (100 %, [0.785, 1.000]), S4 16/16 (100 %, [0.806, 1.000]), zero crash, zero verdict divergence between the engines, largest payload 1 875 characters, adversarial strings at 13.8 ms Python and 6.2 ms JavaScript against 44.6 s and 6.8 s before the bounded quantifiers.',
+      'Known limits of v2.1.0, targeted for v2.1.1: four sub-field divergences between the Python and JavaScript engines on the sealed Round 2 split with no verdict difference (an abstained label keeps a blend or stoichiometry sub-finding on the JavaScript side, and a French two-column header can be read as the serving size); a serving-size adjective before the form ("Serving Size: 1 White Caplets") is not yet in the shared vocabulary.',
+      'Platform version 2.1.0 and canonical core manifest version 2.1.0; the verification report publishes both rounds, their SHA-256 seals and the known limits; Croissant SHA-256 and contentSize recomputed on every regenerated distribution file.',
+    ],
+    review: 'Sealed splits read once and never edited; engines frozen on the evaluated commits; parity tests between the Python and JavaScript repositories; lexical audit at zero finding; blocking test suites and static build on the site.',
+    sources: ['https://actaprobata.org/methodology/', 'https://actaprobata.org/api/v1/verification-report.json', 'https://eur-lex.europa.eu/eli/reg/1924/2006/oj', 'https://eur-lex.europa.eu/eli/reg/2023/915/oj', 'https://pypi.org/project/acta-probata-mcp/'],
+  },
+  {
     version: 'v2.0.0',
     date: '2026-12-28',
     scope: 'Canonical core v2.0.0 (62 mineral salts from PubChem, EFSA UL and national limits, Annex III and Novel Food entries, EU health claims register probe), reference audit of the 42 specifications, /methodology/ page and /api/v1/verification-report.json',

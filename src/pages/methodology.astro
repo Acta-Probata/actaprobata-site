@@ -241,5 +241,54 @@ const fileRows = core.files.map((row) => ({
         <a href="/benchmark/">/benchmark/</a> · Ledger: <a href="/api/v1/error-ledger.json">/api/v1/error-ledger.json</a>
       </p>
     </section>
+
+    <section>
+      <h2>05 · Real-World H2 Rounds: Round 1 Blocked by Our Own Gates, Round 2 Run Blind</h2>
+      <p>
+        Two rounds of real-world material are published side by side. Neither split was edited after its seal,
+        and no engine line was retuned on a sealed split after the fact.
+      </p>
+      <h3>Round 1 (n = 68, sealed SHA-256 dc0054e5…): blocked</h3>
+      <p>
+        Round 1 was read once and failed our own gates: S1 35/40 (87.5 %) Python and 36/40 (90 %) JavaScript,
+        S2 10/12 (83.3 %), S3 7/8 (87.5 %) Python and 6/8 (75 %) JavaScript, and the analytical certificates
+        S4 at 4/8. Four divergences separated the two engines. Gates G2 to G6 were red, the release was frozen,
+        and the report of that run stays archived as the permanent record of the failure.
+      </p>
+      <h3>Round 2 (n = 100, sealed SHA-256 3875b253…): single blind run after class-level generalisation</h3>
+      <p>
+        The engines were generalised by class rather than by case: a shared serving vocabulary and mass-unit
+        servings, multilingual heavy-metal names and symbols, full analytical names for MOAH without matching
+        MOSH, raw-material designations in English, French and German, speciation, pharmacopoeial microbiology
+        thresholds, default Proposition 65 and USP exposures, botanical blend declarations and a di-magnesium
+        malate ceiling. The new split was then read once:
+      </p>
+      <table>
+        <thead>
+          <tr><th>Stratum</th><th>n</th><th>Python</th><th>JavaScript</th><th>Wilson 95 %</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>S1 real NIH DSLD labels</td><td>50</td><td>48/50 (96 %)</td><td>49/50 (98 %)</td><td>[0.865, 0.989] Python · [0.895, 0.997] JavaScript</td></tr>
+          <tr><td>S2 European multilingual</td><td>20</td><td>20/20 (100 %)</td><td>20/20 (100 %)</td><td>[0.839, 1.000]</td></tr>
+          <tr><td>S3 OCR noise</td><td>14</td><td>14/14 (100 %)</td><td>14/14 (100 %)</td><td>[0.785, 1.000]</td></tr>
+          <tr><td>S4 certificates of analysis</td><td>16</td><td>16/16 (100 %)</td><td>16/16 (100 %)</td><td>[0.806, 1.000]</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li>Zero crash on both engines; zero verdict divergence between the Python and JavaScript engines.</li>
+        <li>Largest payload 1 875 characters, under the 2 000-character contract.</li>
+        <li>Adversarial 20 kB strings: 44.6 s before the bounded quantifiers, 13.8 ms in Python and 6.2 ms in JavaScript after them.</li>
+        <li>Four sub-field divergences remain with no verdict difference (an abstained label keeps a blend or stoichiometry sub-finding on the JavaScript side, and a French two-column header can be read as the serving size).</li>
+      </ul>
+      <h3>Known limits of v2.1.0, targeted for v2.1.1</h3>
+      <ul>
+        <li>The four sub-field divergences above: the two engines agree on every verdict, not on every sub-field of an abstained label.</li>
+        <li>A serving-size adjective before the form is not yet in the shared vocabulary ("Serving Size: 1 White Caplets"), so such a label returns INSUFFICIENT_DATA.</li>
+      </ul>
+      <p class="small">
+        Artifacts: <a href="/api/v1/verification-report.json">/api/v1/verification-report.json</a> ·
+        <a href="/corrections-log/">/corrections-log/</a>
+      </p>
+    </section>
   </article>
 </BaseLayout>
