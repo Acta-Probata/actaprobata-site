@@ -1,4 +1,4 @@
-// Open Evidence Readiness Protocol: 40 canonical vectors, Python parity, ReDoS.
+// Open Evidence Readiness Protocol: 44 canonical vectors, Python parity, ReDoS.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
@@ -20,9 +20,9 @@ const run = (vector) => evaluateEvidenceReadiness({
   referenceDate: vector.reference_date,
 });
 
-test('the fixture holds forty vectors with balanced classes', () => {
-  assert.equal(VECTORS.length, 40);
-  const expected = { E0_ANOMALY_FLAGGED: 12, E1_INSUFFICIENT_EVIDENCE: 8, E2_PARTIALLY_DOCUMENTED: 8, E3_DOCUMENTARY_VERIFIED: 12 };
+test('the fixture holds forty-four vectors with balanced classes', () => {
+  assert.equal(VECTORS.length, 44);
+  const expected = { E0_ANOMALY_FLAGGED: 12, E1_INSUFFICIENT_EVIDENCE: 8, E2_PARTIALLY_DOCUMENTED: 9, E3_DOCUMENTARY_VERIFIED: 15 };
   for (const [level, count] of Object.entries(expected)) {
     assert.equal(VECTORS.filter((vector) => vector.expected === level).length, count, level);
   }
@@ -51,6 +51,19 @@ test('cross-check, synonym match, French wording and factual booleans', () => {
   assert.equal(raw.summary.daily_serving_g_used, 1.2);
   assert.equal(raw.summary.certificate_basis, 'opencoa_v1_structured_iso17025_coa');
   assert.ok(raw.ai_guidance.includes('structured ISO/IEC 17025 certificate of analysis'));
+  const partial = run(byId['E2-09']);
+  assert.equal(partial.evidence_level, 'E2_PARTIALLY_DOCUMENTED');
+  assert.ok(partial.missing_artifacts.includes('complete_declared_actives_potency_assay'));
+  assert.ok(partial.advisory_notes.includes('uncovered_declared_actives:selenium'));
+  assert.equal(partial.anomaly_detected, false);
+  assert.equal(run(byId['E3-13']).evidence_level, 'E3_DOCUMENTARY_VERIFIED');
+  const stub = run(byId['E3-14']);
+  assert.equal(stub.evidence_level, 'E3_DOCUMENTARY_VERIFIED');
+  assert.equal(stub.summary.certificate_basis, 'opencoa_v1_structured_iso17025_coa');
+  const cleanGuard = run(byId['E3-15']);
+  assert.equal(cleanGuard.evidence_level, 'E3_DOCUMENTARY_VERIFIED');
+  assert.deepEqual(cleanGuard.missing_artifacts, []);
+  assert.ok(!cleanGuard.advisory_notes.some((note) => note.startsWith('uncovered_declared_actives')));
   for (const vector of VECTORS) {
     const res = run(vector);
     assert.equal(res.anomaly_detected, res.evidence_level === 'E0_ANOMALY_FLAGGED', vector.id);
@@ -59,7 +72,7 @@ test('cross-check, synonym match, French wording and factual booleans', () => {
   }
 });
 
-test('all forty vectors reach their expected state in JavaScript', () => {
+test('all forty-four vectors reach their expected state in JavaScript', () => {
   const failures = [];
   for (const vector of VECTORS) {
     const result = run(vector);
@@ -87,7 +100,7 @@ test('invariants: informative signals never degrade, By Input splits E2 and E0, 
   assert.deepEqual(run(byId['E1-08']).missing_artifacts, ['finished_product_iso17025_coa', 'product_label_facts']);
 });
 
-test('payloads stay under 1 900 characters across the forty vectors', () => {
+test('payloads stay under 1 900 characters across the forty-four vectors', () => {
   const sizes = VECTORS.map((vector) => JSON.stringify(run(vector)).length);
   assert.ok(Math.max(...sizes) < 1900, `max payload ${Math.max(...sizes)}`);
 });
@@ -102,7 +115,7 @@ test('ReDoS: a twenty kilobyte adversarial COA finishes under 30 ms', () => {
   assert.ok(ms < 30, `${ms.toFixed(1)} ms`);
 });
 
-test('Python parity: 40/40 identical states, guidance, specs and missing artifacts', (t) => {
+test('Python parity: 44/44 identical states, guidance, specs and missing artifacts', (t) => {
   if (!existsSync(MCP_SRC)) {
     t.skip('acta-probata-mcp sibling checkout absent');
     return;

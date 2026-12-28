@@ -206,6 +206,43 @@ function efsaUlNotes(labelText) {
   return notes;
 }
 
+
+const QUANTITY_RE = /(?<!\d)\d{1,5}(?:[.,]\d+)?\s*(?:mg|\u00b5g|\u03bcg|ug|mcg|\bg\b|iu|ui)\b/i;
+const INACTIVE_SECTION_RE = /^\s*(?:other ingredients?|excipients?|inactive ingredients?|ingr[\u00e9e]dients? inactifs?|sonstige bestandteile|hilfsstoffe|capsule shell|enveloppe|allergens?|allerg[\u00e8e]nes?|free from|contains no|ne contient pas|does not contain|sans gluten)/i;
+const PLACEHOLDER_TEXTS = new Set(['', 'none', 'null', 'n/a', 'na', 'not provided', 'not available', 'absent', 'see opencoa', 'provided in opencoa', '-', '\u2014']);
+const COA_ANALYTICAL_RE = /(?<!\d)\d{1,5}(?:[.,]\d+)?\s*(?:%|mg|\u00b5g|\u03bcg|ug|mcg|\bg\b)\b|cfu|ufc|kbe|\bpass\b|conform|<\s*\d|loq|hplc|icp|chromatograph/i;
+const COA_BLOCKING_RE = /raw\s*material|mati[\u00e8e]re\s*premi[\u00e8e]re|rohstoff|by[\s-]*input|uv[\s/-]*vis|aoac\s*995\.16/i;
+
+function extractQuantifiedLabelFamilies(labelText) {
+  const families = new Set();
+  let inactive = false;
+  for (const raw of String(labelText || '').split('\n')) {
+    const line = raw.trim();
+    if (!line) { inactive = false; continue; }
+    if (INACTIVE_SECTION_RE.test(line)) { inactive = true; continue; }
+    if (inactive) {
+      if (QUANTITY_RE.test(line)) inactive = false;
+      else continue;
+    }
+    if (!QUANTITY_RE.test(line)) continue;
+    for (const family of analyteFamilies(line)) families.add(family);
+  }
+  return families;
+}
+
+function isPlaceholderText(value) {
+  if (value === null || value === undefined) return true;
+  const compact = String(value).trim().replace(/[.,;:]+$/, '').replace(/\s+/g, ' ').toLowerCase();
+  return PLACEHOLDER_TEXTS.has(compact);
+}
+
+function sanitizeCoaText(coaText, hasValidOpencoa) {
+  if (coaText === null || coaText === undefined) return null;
+  if (isPlaceholderText(coaText)) return null;
+  if (hasValidOpencoa && !COA_ANALYTICAL_RE.test(coaText) && !COA_BLOCKING_RE.test(coaText)) return null;
+  return coaText;
+}
+
 export function evaluateEvidenceReadiness({
   rawSubmission = null,
   labelText = null,
@@ -259,7 +296,10 @@ export function evaluateEvidenceReadiness({
   const reference = referenceDate ? String(referenceDate) : new Date().toISOString().slice(0, 10);
   const cleanLabel = typeof labelText === 'string' && labelText.trim() ? labelText.trim() : null;
   const cleanCoa = typeof coaText === 'string' && coaText.trim() ? coaText.trim() : null;
-  const cleanOpencoa = typeof opencoaJson === 'string' && opencoaJson.trim() ? opencoaJson.trim() : null;
+  let cleanOpencoa = typeof opencoaJson === 'string' && opencoaJson.trim() ? opencoaJson.trim() : null;
+  if (cleanOpencoa !== null && ['', 'null', 'none', 'n/a', 'na'].includes(cleanOpencoa.replace(/^[{]+|}+$/g, '').trim().toLowerCase())) {
+    cleanOpencoa = null;
+  }
 
   let label = null;
   if (cleanLabel) {
@@ -284,10 +324,11 @@ export function evaluateEvidenceReadiness({
     serving = Number(((label.mgPerCapsule * label.servingCount) / 1000).toFixed(3));
   }
 
-  const coa = cleanCoa ? coaVerdicts(cleanCoa, serving, reference) : null;
+  let coa = cleanCoa ? coaVerdicts(cleanCoa, serving, reference) : null;
   let opencoa = null;
   let opencoaDoc = null;
   let opencoaUnparseable = false;
+  let coaSource = cleanCoa;
   if (cleanOpencoa !== null) {
     try {
       opencoaDoc = JSON.parse(cleanOpencoa);
@@ -302,6 +343,13 @@ export function evaluateEvidenceReadiness({
       }
     }
     if (opencoaDoc === null && opencoa === null) opencoaUnparseable = true;
+  }
+  {
+    const sanitized = sanitizeCoaText(cleanCoa, opencoa !== null);
+    if (sanitized !== cleanCoa) {
+      coaSource = sanitized;
+      coa = sanitized ? coaVerdicts(sanitized, serving, reference) : null;
+    }
   }
 
   const e0 = [];
@@ -376,13 +424,15 @@ export function evaluateEvidenceReadiness({
         e2.push('by_input_botanical_exception');
         notes.push('botanical_by_input_documented_exception');
         missing.add('separative_potency_assay_hplc');
+      } else if (opencoa !== null && coa.scope !== 'raw_material') {
+        notes.push('coa_text_insufficient_covered_by_opencoa');
       } else {
         e1.push('coa_insufficient');
         specs.add('AP-M04');
       }
     }
     if (coa.scope === 'raw_material') specs.add('AP-M04');
-    const signals = evidenceSignals(cleanCoa, coa);
+    const signals = evidenceSignals(coaSource, coa);
     if (!signals.iso17025) {
       e2.push('missing_iso_17025_scope');
       missing.add('iso_17025_scope');
@@ -494,13 +544,23 @@ export function evaluateEvidenceReadiness({
     }
   }
 
-  if (label !== null && (cleanCoa || opencoaDoc !== null)) {
-    const certFamilies = certificateAnalyteFamilies(cleanCoa, opencoaDoc);
+  let certFamilies = new Set();
+  if (label !== null && (coaSource || opencoaDoc !== null)) {
+    certFamilies = certificateAnalyteFamilies(coaSource, opencoaDoc);
     const labelFamilies = analyteFamilies(cleanLabel || '');
     const shared = [...certFamilies].some((family) => labelFamilies.has(family));
     if (certFamilies.size > 0 && !shared) {
       e0.push('coa_label_analyte_mismatch');
       specs.add('AP-M04');
+    }
+  }
+  if (label !== null && (coa !== null || opencoaDoc !== null)) {
+    const declared = extractQuantifiedLabelFamilies(cleanLabel);
+    const uncovered = [...declared].filter((family) => !certFamilies.has(family)).sort();
+    if (declared.size >= 2 && certFamilies.size > 0 && uncovered.length > 0) {
+      e2.push('declared_actives_partial_assay');
+      missing.add('complete_declared_actives_potency_assay');
+      notes.push(`uncovered_declared_actives:${uncovered.join(',')}`);
     }
   }
 

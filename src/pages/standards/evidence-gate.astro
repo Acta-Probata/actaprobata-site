@@ -46,8 +46,8 @@ const states = [
   {
     id: 'E2_PARTIALLY_DOCUMENTED',
     label: 'E2 partially documented',
-    conditions: 'No certificate of analysis, certificate without ISO/IEC 17025 scope, without finished lot or analysis date, without a separative potency assay, without heavy metal results, By Input on an assayable molecule or on a documented botanical matrix, metals in mg/kg without a daily serving mass.',
-    missing: 'finished_product_iso17025_coa, iso_17025_scope, finished_lot_identifier, analysis_date, separative_potency_assay_hplc, heavy_metal_results, daily_serving_mass_for_ug_day_exposure',
+    conditions: 'No certificate of analysis, certificate without ISO/IEC 17025 scope, without finished lot or analysis date, without a separative potency assay, without heavy metal results, By Input on an assayable molecule or on a documented botanical matrix, metals in mg/kg without a daily serving mass, or a certificate that assays only part of the declared actives (complete_declared_actives_potency_assay, advisory note uncovered_declared_actives:<families>).',
+    missing: 'finished_product_iso17025_coa, iso_17025_scope, finished_lot_identifier, analysis_date, separative_potency_assay_hplc, heavy_metal_results, daily_serving_mass_for_ug_day_exposure, complete_declared_actives_potency_assay',
     guidance: 'require_missing_evidence_caveats',
     scope: 'Absence of proof: never qualified as an anomaly.',
   },
