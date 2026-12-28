@@ -282,75 +282,108 @@
  "novel_food_entries_v2": [
   {
    "id": "nr_cl",
-   "label": "nicotinamide riboside chloride",
+   "label": "Nicotinamide riboside chloride",
    "status": "authorized_novel_food",
    "snippet": "as defined in Directive 2002/46/EC 2,5 ml per day dose ▼M92 Nicotinamide riboside chloride Specified food category Maximum levels The designation of the novel food on the labelling of the foodstuffs containing it shall be ‘nicotinamide riboside chloride’. Authorised on 20 February 2020. This inclusion is based on propr",
    "source_basis": "consolidated_2026-08-10",
    "source_url": "https://publications.europa.eu/resource/celex/02017R2470-20260810",
-   "source_sha256": "06727aa9850cb4a531a5a148258b213e460191de5c2033ca4c4a2f7cfb59a2cb"
+   "source_sha256": "06727aa9850cb4a531a5a148258b213e460191de5c2033ca4c4a2f7cfb59a2cb",
+   "max_per_day": 300.0,
+   "unit": "mg",
+   "authorising": "(EU) 2021/1283",
+   "pregnancy_max_per_day": 230.0,
+   "authorising_regulation": "(EU) 2021/1283"
   },
   {
    "id": "astaxanthin",
-   "label": "astaxanthin",
+   "label": "Astaxanthin",
    "status": "authorized_novel_food",
    "snippet": "/46/EC In line with normal food use of vegetable oils ▼M122 Astaxanthin-rich oleoresin from Haematococcus pluvialis algae Specified food category Maximum levels of astaxanthin The designation of the novel food on the labelling of the foodstuffs containing it shall be ‘Astaxanthin rich oleoresin from Haematococcus pluvi",
    "source_basis": "consolidated_2026-08-10",
    "source_url": "https://publications.europa.eu/resource/celex/02017R2470-20260810",
-   "source_sha256": "06727aa9850cb4a531a5a148258b213e460191de5c2033ca4c4a2f7cfb59a2cb"
+   "source_sha256": "06727aa9850cb4a531a5a148258b213e460191de5c2033ca4c4a2f7cfb59a2cb",
+   "max_per_day": 8.0,
+   "unit": "mg",
+   "authorising": "(EU) 2023/1581",
+   "authorising_regulation": "(EU) 2023/1581"
   },
   {
    "id": "l_ergothioneine",
-   "label": "ergothioneine",
+   "label": "L-ergothioneine (synthetic)",
    "status": "authorized_novel_food",
    "snippet": "of extract in one portion of food or food supplement ▼M52 L-ergothioneine Specified food category Maximum levels The designation of the novel food on the labelling of the foodstuffs containing it shall be ‘L-ergothioneine’ Alcohol-free beverages 0,025 g/kg Milk-based drinks 0,025 g/kg ‘Fresh’ milk products(*) 0,040 g/k",
    "source_basis": "consolidated_2026-08-10",
    "source_url": "https://publications.europa.eu/resource/celex/02017R2470-20260810",
-   "source_sha256": "06727aa9850cb4a531a5a148258b213e460191de5c2033ca4c4a2f7cfb59a2cb"
+   "source_sha256": "06727aa9850cb4a531a5a148258b213e460191de5c2033ca4c4a2f7cfb59a2cb",
+   "max_per_day": 30.0,
+   "unit": "mg",
+   "authorising": "(EU) 2017/1281",
+   "authorising_regulation": "(EU) 2017/1281"
   },
   {
    "id": "pqq",
-   "label": "pyrroloquinoline quinone",
+   "label": "Pyrroloquinoline quinone disodium salt",
    "status": "authorized_novel_food",
    "snippet": "extract from pig kidney/day containing 0,9 mg/day DAO ▼M10 Pyrroloquinoline quinone disodium salt Specified food category Maximum levels The designation of the novel food on the labelling of the foodstuffs containing it shall be ‘Pyrroloquinoline quinone disodium salt’. Food supplements containing Pyrroloquinoline qui",
    "source_basis": "consolidated_2026-08-10",
    "source_url": "https://publications.europa.eu/resource/celex/02017R2470-20260810",
-   "source_sha256": "06727aa9850cb4a531a5a148258b213e460191de5c2033ca4c4a2f7cfb59a2cb"
+   "source_sha256": "06727aa9850cb4a531a5a148258b213e460191de5c2033ca4c4a2f7cfb59a2cb",
+   "max_per_day": 20.0,
+   "unit": "mg",
+   "authorising": "(EU) 2018/1122",
+   "authorising_regulation": "(EU) 2018/1122"
   },
   {
    "id": "citicoline",
-   "label": "citicoline",
+   "label": "Citicoline",
    "status": "authorized_novel_food",
    "snippet": "infusions Intended daily intake: 3 g herbs/day (2 cups/day) Citicoline Specified food category Maximum levels 1. The designation of the novel food on the labelling of the foodstuffs containing it shall be ‘Citicoline’ 2. The labelling of foods containing citicoline shall bear a statement that the product is not intende",
    "source_basis": "consolidated_2026-08-10",
    "source_url": "https://publications.europa.eu/resource/celex/02017R2470-20260810",
-   "source_sha256": "06727aa9850cb4a531a5a148258b213e460191de5c2033ca4c4a2f7cfb59a2cb"
+   "source_sha256": "06727aa9850cb4a531a5a148258b213e460191de5c2033ca4c4a2f7cfb59a2cb",
+   "max_per_day": 500.0,
+   "unit": "mg",
+   "authorising": "(EU) 2023/2634",
+   "authorising_regulation": "(EU) 2023/2634"
   },
   {
    "id": "spermidine",
-   "label": "spermidine",
+   "label": "Spermidine",
    "status": "authorized_novel_food",
    "snippet": "pulation, excluding pregnant and lactating women 100 mg/day Spermidine-rich wheat germ extract ( Triticum aestivum ) Specified food category Maximum levels The designation of the novel food on the labelling of the food supplements containing it shall be ‘spermidine-rich wheat germ extract’ Food Supplements as defined i",
    "source_basis": "consolidated_2026-08-10",
    "source_url": "https://publications.europa.eu/resource/celex/02017R2470-20260810",
-   "source_sha256": "06727aa9850cb4a531a5a148258b213e460191de5c2033ca4c4a2f7cfb59a2cb"
+   "source_sha256": "06727aa9850cb4a531a5a148258b213e460191de5c2033ca4c4a2f7cfb59a2cb",
+   "max_per_day": 6.0,
+   "unit": "mg",
+   "authorising": "(EU) 2024/2623",
+   "authorising_regulation": "(EU) 2024/2623"
   },
   {
    "id": "trans_resveratrol",
-   "label": "trans-resveratrol",
+   "label": "Trans-resveratrol",
    "status": "authorized_novel_food",
    "snippet": "irective 2002/46/EC for the adult population 150 mg/day ▼M9 Trans-resveratrol (microbial source) Specified food category Maximum levels 1. The designation of the novel food on the labelling of the food supplements containing it shall be ‘ Trans -resveratrol’. 2. The labelling of food supplements containing trans-resver",
    "source_basis": "consolidated_2026-08-10",
    "source_url": "https://publications.europa.eu/resource/celex/02017R2470-20260810",
-   "source_sha256": "06727aa9850cb4a531a5a148258b213e460191de5c2033ca4c4a2f7cfb59a2cb"
+   "source_sha256": "06727aa9850cb4a531a5a148258b213e460191de5c2033ca4c4a2f7cfb59a2cb",
+   "max_per_day": 150.0,
+   "unit": "mg",
+   "authorising": "(EU) 2023/2608",
+   "authorising_regulation": "(EU) 2023/2608"
   },
   {
    "id": "mg_l_threonate",
-   "label": "magnesium l-threonate",
+   "label": "Magnesium L-threonate",
    "status": "authorized_novel_food",
    "snippet": "’ Food Supplements as defined in Directive 2002/46/EC ▼M154 Magnesium L-threonate Specified food category ►C1 Maximum levels of Mg ◄ 1. The designation of the novel food on the labelling of the foodstuffs containing it shall be ‘Magnesium L-threonate’. 2. The labelling of food supplements containing magnesium L-threona",
    "source_basis": "consolidated_2026-08-10",
    "source_url": "https://publications.europa.eu/resource/celex/02017R2470-20260810",
-   "source_sha256": "06727aa9850cb4a531a5a148258b213e460191de5c2033ca4c4a2f7cfb59a2cb"
+   "source_sha256": "06727aa9850cb4a531a5a148258b213e460191de5c2033ca4c4a2f7cfb59a2cb",
+   "max_per_day": 250.0,
+   "unit": "mg elemental magnesium",
+   "authorising": "(EU) 2024/2630",
+   "authorising_regulation": "(EU) 2024/2630"
   },
   {
    "id": "urolithin_a",
@@ -611,11 +644,12 @@
    "status": "authorized_novel_food",
    "max_per_day": 300.0,
    "unit": "mg",
-   "authorising_regulation": null,
+   "authorising_regulation": "(EU) 2026/2732",
    "effective": "2027-01-04",
    "data_protection_until": "2032-01-04",
    "source_basis": "post_consolidation_amendment",
-   "source_url": "https://eur-lex.europa.eu/eli/reg_impl/2026/2732/oj"
+   "source_url": "https://eur-lex.europa.eu/eli/reg_impl/2026/2732/oj",
+   "authorising": "(EU) 2026/2732"
   }
  ],
  "novel_food_source": {
@@ -624,5 +658,6 @@
   "source_sha256": "06727aa9850cb4a531a5a148258b213e460191de5c2033ca4c4a2f7cfb59a2cb",
   "consolidated_date": "2026-08-10",
   "note": "presence and verbatim snippet per molecule; beta-NMN from the post-consolidation act (EU) 2026/2732"
- }
+ },
+ "pregnancy_field_note": "pregnancy_max_per_day carries the regulatory pregnancy/lactation ceiling where the authorising act sets one (NR-Cl 230 mg/day); absent when the act sets none."
 }

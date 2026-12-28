@@ -16,7 +16,8 @@
    "aliases": [
     "magnesium oxide",
     "oxyde de magnésium",
-    "Magnesiumoxid"
+    "Magnesiumoxid",
+    "magnesium_oxide"
    ],
    "formula": "MgO",
    "cas_number": "1309-48-4",
@@ -28,7 +29,9 @@
    "hydration_state": "anhydrous",
    "ambiguous_generic_aliases": [],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/14792",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "legacy_id": "magnesium_oxide",
+   "display_name": "Magnesium oxide"
   },
   {
    "id": "magnesium_hydroxide",
@@ -38,7 +41,8 @@
    "aliases": [
     "magnesium hydroxide",
     "hydroxyde de magnésium",
-    "Magnesiumhydroxid"
+    "Magnesiumhydroxid",
+    "magnesium_hydroxide"
    ],
    "formula": "H2MgO2",
    "cas_number": "1309-42-8",
@@ -50,7 +54,8 @@
    "hydration_state": "anhydrous",
    "ambiguous_generic_aliases": [],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/73981",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "display_name": "Magnesium hydroxide"
   },
   {
    "id": "magnesium_carbonate",
@@ -60,7 +65,8 @@
    "aliases": [
     "magnesium carbonate",
     "carbonate de magnésium",
-    "Magnesiumcarbonat"
+    "Magnesiumcarbonat",
+    "magnesium_carbonate"
    ],
    "formula": "CMgO3",
    "cas_number": "546-93-0",
@@ -72,7 +78,8 @@
    "hydration_state": "anhydrous",
    "ambiguous_generic_aliases": [],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/11029",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "display_name": "Magnesium carbonate"
   },
   {
    "id": "magnesium_citrate_3_2",
@@ -82,7 +89,9 @@
    "aliases": [
     "trimagnesium dicitrate",
     "citrate de magnésium (3:2)",
-    "Trimagnesiumdicitrat"
+    "Trimagnesiumdicitrat",
+    "magnesium citrate 3 2",
+    "magnesium_citrate_3_2"
    ],
    "formula": "C12H10Mg3O14",
    "cas_number": "3344-18-1",
@@ -93,11 +102,12 @@
    "theoretical_elemental_pct": 16.16,
    "hydration_state": "anhydrous",
    "ambiguous_generic_aliases": [
-    "magnesium citrate",
-    "citrate de magnésium"
+    "magnesium citrate"
    ],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/6099959",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "legacy_id": "magnesium_citrate_3_2",
+   "display_name": "Trimagnesium dicitrate (3:2)"
   },
   {
    "id": "magnesium_citrate_3_2_nonahydrate",
@@ -107,7 +117,9 @@
    "aliases": [
     "trimagnesium dicitrate nonahydrate",
     "citrate de magnésium nonahydraté",
-    "Trimagnesiumdicitrat-Nonahydrat"
+    "Trimagnesiumdicitrat-Nonahydrat",
+    "magnesium citrate 3 2 nonahydrate",
+    "magnesium_citrate_3_2_nonahydrate"
    ],
    "formula": "C12H28Mg3O23",
    "cas_number": "153531-96-5",
@@ -117,9 +129,13 @@
    "element_atomic_mass_g_mol": 24.305,
    "theoretical_elemental_pct": 11.89,
    "hydration_state": "nonahydrate",
-   "ambiguous_generic_aliases": [],
+   "ambiguous_generic_aliases": [
+    "magnesium citrate"
+   ],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/53249332",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "legacy_id": "magnesium_citrate_3_2_nonahydrate",
+   "display_name": "Trimagnesium dicitrate nonahydrate"
   },
   {
    "id": "magnesium_bisglycinate",
@@ -129,7 +145,12 @@
    "aliases": [
     "magnesium bisglycinate",
     "bisglycinate de magnésium",
-    "Magnesiumbisglycinat"
+    "Magnesiumbisglycinat",
+    "magnesium_bisglycinate",
+    "magnesium glycinate",
+    "magnesium diglycinate",
+    "glycinate de magnésium",
+    "Magnesiumglycinat"
    ],
    "formula": "C4H8MgN2O4",
    "cas_number": "14783-68-7",
@@ -141,7 +162,9 @@
    "hydration_state": "anhydrous",
    "ambiguous_generic_aliases": [],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/84645",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "legacy_id": "magnesium_bisglycinate",
+   "display_name": "Magnesium bisglycinate"
   },
   {
    "id": "magnesium_malate",
@@ -152,7 +175,8 @@
     "di-magnesium malate",
     "magnesium malate",
     "malate de magnésium",
-    "Magnesiummalat"
+    "Magnesiummalat",
+    "magnesium_malate"
    ],
    "formula": "C4H4MgO5",
    "cas_number": "869-06-7",
@@ -162,13 +186,10 @@
    "element_atomic_mass_g_mol": 24.305,
    "theoretical_elemental_pct": 15.54,
    "hydration_state": "anhydrous",
-   "ambiguous_generic_aliases": [
-    "magnesium malate",
-    "malate de magnésium",
-    "Magnesiummalat"
-   ],
+   "ambiguous_generic_aliases": [],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/164748",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "display_name": "Magnesium malate"
   },
   {
    "id": "magnesium_l_threonate",
@@ -178,7 +199,9 @@
    "aliases": [
     "magnesium L-threonate",
     "L-thréonate de magnésium",
-    "Magnesium-L-threonat"
+    "Magnesium-L-threonat",
+    "magnesium l threonate",
+    "magnesium_l_threonate"
    ],
    "formula": "C8H14MgO10",
    "cas_number": "778571-57-6",
@@ -190,7 +213,8 @@
    "hydration_state": "anhydrous",
    "ambiguous_generic_aliases": [],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/45489777",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "display_name": "Magnesium l-threonate"
   },
   {
    "id": "magnesium_taurate",
@@ -200,7 +224,9 @@
    "aliases": [
     "magnesium taurate",
     "taurate de magnésium",
-    "Magnesiumtaurat"
+    "Magnesiumtaurat",
+    "magnesium taurinate",
+    "magnesium_taurate"
    ],
    "formula": "C4H10MgN2O6S2-2",
    "cas_number": "92785-94-9",
@@ -212,7 +238,8 @@
    "hydration_state": "anhydrous",
    "ambiguous_generic_aliases": [],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/71677805",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "display_name": "Magnesium taurinate"
   },
   {
    "id": "magnesium_gluconate",
@@ -222,7 +249,8 @@
    "aliases": [
     "magnesium gluconate",
     "gluconate de magnésium",
-    "Magnesiumgluconat"
+    "Magnesiumgluconat",
+    "magnesium_gluconate"
    ],
    "formula": "C12H26MgO16",
    "cas_number": "59625-89-7",
@@ -234,7 +262,8 @@
    "hydration_state": "anhydrous",
    "ambiguous_generic_aliases": [],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/71587201",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "display_name": "Magnesium gluconate"
   },
   {
    "id": "magnesium_chloride",
@@ -244,7 +273,8 @@
    "aliases": [
     "magnesium chloride",
     "chlorure de magnésium",
-    "Magnesiumchlorid"
+    "Magnesiumchlorid",
+    "magnesium_chloride"
    ],
    "formula": "Cl2Mg",
    "cas_number": "7786-30-3",
@@ -256,7 +286,8 @@
    "hydration_state": "anhydrous",
    "ambiguous_generic_aliases": [],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/5360315",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "display_name": "Magnesium chloride"
   },
   {
    "id": "magnesium_sulfate",
@@ -266,7 +297,8 @@
    "aliases": [
     "magnesium sulfate",
     "sulfate de magnésium",
-    "Magnesiumsulfat"
+    "Magnesiumsulfat",
+    "magnesium_sulfate"
    ],
    "formula": "MgO4S",
    "cas_number": "7487-88-9",
@@ -278,7 +310,8 @@
    "hydration_state": "anhydrous",
    "ambiguous_generic_aliases": [],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/24083",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "display_name": "Magnesium sulfate"
   },
   {
    "id": "magnesium_lactate",
@@ -288,7 +321,8 @@
    "aliases": [
     "magnesium lactate",
     "lactate de magnésium",
-    "Magnesiumlactat"
+    "Magnesiumlactat",
+    "magnesium_lactate"
    ],
    "formula": "C6H10MgO6",
    "cas_number": "18917-93-6",
@@ -300,7 +334,8 @@
    "hydration_state": "anhydrous",
    "ambiguous_generic_aliases": [],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/6536825",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "display_name": "Magnesium lactate"
   },
   {
    "id": "magnesium_orotate",
@@ -310,7 +345,8 @@
    "aliases": [
     "magnesium orotate",
     "orotate de magnésium",
-    "Magnesiumorotat"
+    "Magnesiumorotat",
+    "magnesium_orotate"
    ],
    "formula": "C10H6MgN4O8",
    "cas_number": "34717-03-8",
@@ -322,7 +358,8 @@
    "hydration_state": "anhydrous",
    "ambiguous_generic_aliases": [],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/3036905",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "display_name": "Magnesium orotate"
   },
   {
    "id": "magnesium_pidolate",
@@ -332,7 +369,8 @@
    "aliases": [
     "magnesium pidolate",
     "pidolate de magnésium",
-    "Magnesiumpidolat"
+    "Magnesiumpidolat",
+    "magnesium_pidolate"
    ],
    "formula": "C10H12MgN2O6",
    "cas_number": "62003-27-4",
@@ -344,7 +382,8 @@
    "hydration_state": "anhydrous",
    "ambiguous_generic_aliases": [],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/18601084",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "display_name": "Magnesium pidolate"
   },
   {
    "id": "magnesium_aspartate",
@@ -354,7 +393,8 @@
    "aliases": [
     "magnesium aspartate",
     "aspartate de magnésium",
-    "Magnesiumaspartat"
+    "Magnesiumaspartat",
+    "magnesium_aspartate"
    ],
    "formula": "C8H20MgN2O12",
    "cas_number": null,
@@ -366,7 +406,8 @@
    "hydration_state": "anhydrous",
    "ambiguous_generic_aliases": [],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/56841975",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "display_name": "Magnesium aspartate"
   },
   {
    "id": "magnesium_oxide_heavy",
@@ -375,7 +416,9 @@
    "query_name": "magnesium oxide",
    "aliases": [
     "magnesia",
-    "magnésie"
+    "magnésie",
+    "magnesium oxide heavy",
+    "magnesium_oxide_heavy"
    ],
    "formula": "MgO",
    "cas_number": "1309-48-4",
@@ -387,7 +430,8 @@
    "hydration_state": "anhydrous",
    "ambiguous_generic_aliases": [],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/14792",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "display_name": "Magnesium oxide"
   },
   {
    "id": "calcium_carbonate",
@@ -397,7 +441,8 @@
    "aliases": [
     "calcium carbonate",
     "carbonate de calcium",
-    "Calciumcarbonat"
+    "Calciumcarbonat",
+    "calcium_carbonate"
    ],
    "formula": "CCaO3",
    "cas_number": "471-34-1",
@@ -409,7 +454,9 @@
    "hydration_state": "anhydrous",
    "ambiguous_generic_aliases": [],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/10112",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "legacy_id": "calcium_carbonate",
+   "display_name": "Calcium carbonate"
   },
   {
    "id": "calcium_citrate",
@@ -419,7 +466,8 @@
    "aliases": [
     "calcium citrate",
     "citrate de calcium",
-    "Calciumcitrat"
+    "Calciumcitrat",
+    "calcium_citrate"
    ],
    "formula": "C12H10Ca3O14",
    "cas_number": "813-94-5",
@@ -429,9 +477,13 @@
    "element_atomic_mass_g_mol": 40.078,
    "theoretical_elemental_pct": 24.12,
    "hydration_state": "anhydrous",
-   "ambiguous_generic_aliases": [],
+   "ambiguous_generic_aliases": [
+    "calcium citrate"
+   ],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/13136",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "legacy_id": "calcium_citrate",
+   "display_name": "Tricalcium dicitrate"
   },
   {
    "id": "calcium_citrate_tetrahydrate",
@@ -441,7 +493,8 @@
    "aliases": [
     "calcium citrate tetrahydrate",
     "citrate de calcium tétrahydraté",
-    "Calciumcitrat-Tetrahydrat"
+    "Calciumcitrat-Tetrahydrat",
+    "calcium_citrate_tetrahydrate"
    ],
    "formula": "C12H18Ca3O18",
    "cas_number": "5785-44-4",
@@ -451,9 +504,13 @@
    "element_atomic_mass_g_mol": 40.078,
    "theoretical_elemental_pct": 21.08,
    "hydration_state": "tetrahydrate",
-   "ambiguous_generic_aliases": [],
+   "ambiguous_generic_aliases": [
+    "calcium citrate"
+   ],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/5282392",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "legacy_id": "calcium_citrate_tetrahydrate",
+   "display_name": "Tricalcium dicitrate tetrahydrate"
   },
   {
    "id": "calcium_bisglycinate",
@@ -463,7 +520,8 @@
    "aliases": [
     "calcium bisglycinate",
     "bisglycinate de calcium",
-    "Calciumbisglycinat"
+    "Calciumbisglycinat",
+    "calcium_bisglycinate"
    ],
    "formula": "C4H8CaN2O4",
    "cas_number": "35947-07-0",
@@ -475,7 +533,8 @@
    "hydration_state": "anhydrous",
    "ambiguous_generic_aliases": [],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/10130287",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "display_name": "Calcium bisglycinate"
   },
   {
    "id": "calcium_gluconate",
@@ -485,7 +544,8 @@
    "aliases": [
     "calcium gluconate",
     "gluconate de calcium",
-    "Calciumgluconat"
+    "Calciumgluconat",
+    "calcium_gluconate"
    ],
    "formula": "C12H22CaO14",
    "cas_number": "299-28-5",
@@ -497,7 +557,8 @@
    "hydration_state": "anhydrous",
    "ambiguous_generic_aliases": [],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/9290",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "display_name": "Calcium gluconate"
   },
   {
    "id": "calcium_lactate",
@@ -507,7 +568,8 @@
    "aliases": [
     "calcium lactate",
     "lactate de calcium",
-    "Calciumlactat"
+    "Calciumlactat",
+    "calcium_lactate"
    ],
    "formula": "C6H10CaO6",
    "cas_number": "814-80-2",
@@ -519,7 +581,8 @@
    "hydration_state": "anhydrous",
    "ambiguous_generic_aliases": [],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/13144",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "display_name": "Calcium lactate"
   },
   {
    "id": "calcium_phosphate",
@@ -529,7 +592,9 @@
    "aliases": [
     "tricalcium phosphate",
     "phosphate de calcium",
-    "Calciumphosphat"
+    "Calciumphosphat",
+    "calcium phosphate",
+    "calcium_phosphate"
    ],
    "formula": "Ca3O8P2",
    "cas_number": "7758-87-4",
@@ -541,7 +606,8 @@
    "hydration_state": "anhydrous",
    "ambiguous_generic_aliases": [],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/24456",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "display_name": "Calcium phosphate"
   },
   {
    "id": "calcium_hydroxide",
@@ -551,7 +617,8 @@
    "aliases": [
     "calcium hydroxide",
     "hydroxyde de calcium",
-    "Calciumhydroxid"
+    "Calciumhydroxid",
+    "calcium_hydroxide"
    ],
    "formula": "CaH2O2",
    "cas_number": "1305-62-0",
@@ -563,7 +630,8 @@
    "hydration_state": "anhydrous",
    "ambiguous_generic_aliases": [],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/6093208",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "display_name": "Calcium hydroxide"
   },
   {
    "id": "calcium_malate",
@@ -573,7 +641,8 @@
    "aliases": [
     "calcium malate",
     "malate de calcium",
-    "Calciummalat"
+    "Calciummalat",
+    "calcium_malate"
    ],
    "formula": "C4H4CaO5",
    "cas_number": "17482-42-7",
@@ -585,7 +654,8 @@
    "hydration_state": "anhydrous",
    "ambiguous_generic_aliases": [],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/167659",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "display_name": "Calcium malate"
   },
   {
    "id": "calcium_l_ascorbate",
@@ -595,7 +665,9 @@
    "aliases": [
     "calcium ascorbate",
     "ascorbate de calcium",
-    "Calciumascorbat"
+    "Calciumascorbat",
+    "calcium l ascorbate",
+    "calcium_l_ascorbate"
    ],
    "formula": "C12H14CaO12",
    "cas_number": "5743-27-1",
@@ -607,7 +679,8 @@
    "hydration_state": "anhydrous",
    "ambiguous_generic_aliases": [],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/54740489",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "display_name": "Calcium ascorbate"
   },
   {
    "id": "zinc_oxide",
@@ -617,7 +690,8 @@
    "aliases": [
     "zinc oxide",
     "oxyde de zinc",
-    "Zinkoxid"
+    "Zinkoxid",
+    "zinc_oxide"
    ],
    "formula": "OZn",
    "cas_number": "1314-13-2",
@@ -629,7 +703,8 @@
    "hydration_state": "anhydrous",
    "ambiguous_generic_aliases": [],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/3007857",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "display_name": "Zinc oxide"
   },
   {
    "id": "zinc_sulfate",
@@ -639,7 +714,8 @@
    "aliases": [
     "zinc sulfate",
     "sulfate de zinc",
-    "Zinksulfat"
+    "Zinksulfat",
+    "zinc_sulfate"
    ],
    "formula": "O4SZn",
    "cas_number": "7733-02-0",
@@ -651,7 +727,8 @@
    "hydration_state": "anhydrous",
    "ambiguous_generic_aliases": [],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/24424",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "display_name": "Zinc sulfate"
   },
   {
    "id": "zinc_sulfate_heptahydrate",
@@ -661,7 +738,8 @@
    "aliases": [
     "zinc sulfate heptahydrate",
     "sulfate de zinc heptahydraté",
-    "Zinksulfat-Heptahydrat"
+    "Zinksulfat-Heptahydrat",
+    "zinc_sulfate_heptahydrate"
    ],
    "formula": "H14O11SZn",
    "cas_number": "7446-20-0",
@@ -673,7 +751,8 @@
    "hydration_state": "heptahydrate",
    "ambiguous_generic_aliases": [],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/62640",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "display_name": "Zinc sulfate heptahydrate"
   },
   {
    "id": "zinc_gluconate",
@@ -683,7 +762,8 @@
    "aliases": [
     "zinc gluconate",
     "gluconate de zinc",
-    "Zinkgluconat"
+    "Zinkgluconat",
+    "zinc_gluconate"
    ],
    "formula": "C12H22O14Zn",
    "cas_number": "4468-02-4",
@@ -693,9 +773,13 @@
    "element_atomic_mass_g_mol": 65.38,
    "theoretical_elemental_pct": 14.35,
    "hydration_state": "anhydrous",
-   "ambiguous_generic_aliases": [],
+   "ambiguous_generic_aliases": [
+    "zinc gluconate"
+   ],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/443445",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "legacy_id": "zinc_gluconate",
+   "display_name": "Zinc gluconate"
   },
   {
    "id": "zinc_bisglycinate",
@@ -705,7 +789,8 @@
    "aliases": [
     "zinc bisglycinate",
     "bisglycinate de zinc",
-    "Zinkbisglycinat"
+    "Zinkbisglycinat",
+    "zinc_bisglycinate"
    ],
    "formula": "C4H8N2O4Zn",
    "cas_number": "14281-83-5",
@@ -715,9 +800,13 @@
    "element_atomic_mass_g_mol": 65.38,
    "theoretical_elemental_pct": 30.62,
    "hydration_state": "anhydrous",
-   "ambiguous_generic_aliases": [],
+   "ambiguous_generic_aliases": [
+    "zinc bisglycinate"
+   ],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/151910",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "legacy_id": "zinc_bisglycinate",
+   "display_name": "Zinc bisglycinate"
   },
   {
    "id": "zinc_picolinate",
@@ -727,7 +816,8 @@
    "aliases": [
     "zinc picolinate",
     "picolinate de zinc",
-    "Zinkpicolinat"
+    "Zinkpicolinat",
+    "zinc_picolinate"
    ],
    "formula": "C12H8N2O4Zn",
    "cas_number": "17949-65-4",
@@ -739,7 +829,9 @@
    "hydration_state": "anhydrous",
    "ambiguous_generic_aliases": [],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/9904746",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "legacy_id": "zinc_picolinate",
+   "display_name": "Zinc picolinate"
   },
   {
    "id": "zinc_citrate",
@@ -749,7 +841,8 @@
    "aliases": [
     "zinc citrate",
     "citrate de zinc",
-    "Zinkcitrat"
+    "Zinkcitrat",
+    "zinc_citrate"
    ],
    "formula": "C12H10O14Zn3",
    "cas_number": "546-46-3",
@@ -761,7 +854,8 @@
    "hydration_state": "anhydrous",
    "ambiguous_generic_aliases": [],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/11023",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "display_name": "Zinc citrate"
   },
   {
    "id": "zinc_acetate",
@@ -771,7 +865,8 @@
    "aliases": [
     "zinc acetate",
     "acétate de zinc",
-    "Zinkacetat"
+    "Zinkacetat",
+    "zinc_acetate"
    ],
    "formula": "C4H6O4Zn",
    "cas_number": "557-34-6",
@@ -783,7 +878,8 @@
    "hydration_state": "anhydrous",
    "ambiguous_generic_aliases": [],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/11192",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "display_name": "Zinc acetate"
   },
   {
    "id": "zinc_lactate",
@@ -793,7 +889,8 @@
    "aliases": [
     "zinc lactate",
     "lactate de zinc",
-    "Zinklactat"
+    "Zinklactat",
+    "zinc_lactate"
    ],
    "formula": "C6H10O6Zn",
    "cas_number": "16039-53-5",
@@ -805,7 +902,8 @@
    "hydration_state": "anhydrous",
    "ambiguous_generic_aliases": [],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/3007856",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "display_name": "Zinc lactate"
   },
   {
    "id": "zinc_histidinate",
@@ -814,7 +912,9 @@
    "query_name": "zinc histidinate",
    "aliases": [
     "zinc L-histidinate",
-    "histidinate de zinc"
+    "histidinate de zinc",
+    "zinc histidinate",
+    "zinc_histidinate"
    ],
    "formula": "C12H16N6O4Zn",
    "cas_number": null,
@@ -826,7 +926,8 @@
    "hydration_state": "anhydrous",
    "ambiguous_generic_aliases": [],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/3081869",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "display_name": "Zinc histidinate"
   },
   {
    "id": "iron_bisglycinate",
@@ -837,7 +938,8 @@
     "ferrous bisglycinate",
     "iron bisglycinate",
     "bisglycinate de fer",
-    "Eisenbisglycinat"
+    "Eisenbisglycinat",
+    "iron_bisglycinate"
    ],
    "formula": "C4H8FeN2O4",
    "cas_number": "20150-34-9",
@@ -849,7 +951,8 @@
    "hydration_state": "anhydrous",
    "ambiguous_generic_aliases": [],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/9837124",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "display_name": "Ferrous bisglycinate"
   },
   {
    "id": "iron_fumarate",
@@ -859,7 +962,9 @@
    "aliases": [
     "ferrous fumarate",
     "fumarate de fer",
-    "Eisenfumarat"
+    "Eisenfumarat",
+    "iron fumarate",
+    "iron_fumarate"
    ],
    "formula": "C4H2FeO4",
    "cas_number": "141-01-5",
@@ -871,7 +976,8 @@
    "hydration_state": "anhydrous",
    "ambiguous_generic_aliases": [],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/6433164",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "display_name": "Ferrous fumarate"
   },
   {
    "id": "iron_sulfate",
@@ -881,7 +987,9 @@
    "aliases": [
     "ferrous sulfate",
     "sulfate de fer",
-    "Eisensulfat"
+    "Eisensulfat",
+    "iron sulfate",
+    "iron_sulfate"
    ],
    "formula": "FeO4S",
    "cas_number": "7720-78-7",
@@ -893,7 +1001,8 @@
    "hydration_state": "anhydrous",
    "ambiguous_generic_aliases": [],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/24393",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "display_name": "Ferrous sulfate"
   },
   {
    "id": "iron_gluconate",
@@ -903,7 +1012,9 @@
    "aliases": [
     "ferrous gluconate",
     "gluconate de fer",
-    "Eisengluconat"
+    "Eisengluconat",
+    "iron gluconate",
+    "iron_gluconate"
    ],
    "formula": "C12H22FeO14",
    "cas_number": "299-29-6",
@@ -915,7 +1026,8 @@
    "hydration_state": "anhydrous",
    "ambiguous_generic_aliases": [],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/23616740",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "display_name": "Ferrous gluconate"
   },
   {
    "id": "iron_citrate",
@@ -925,7 +1037,9 @@
    "aliases": [
     "ferrous citrate",
     "citrate de fer",
-    "Eisencitrat"
+    "Eisencitrat",
+    "iron citrate",
+    "iron_citrate"
    ],
    "formula": "C6H6FeO7",
    "cas_number": "23383-11-1",
@@ -937,7 +1051,8 @@
    "hydration_state": "anhydrous",
    "ambiguous_generic_aliases": [],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/11064683",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "display_name": "Ferrous citrate"
   },
   {
    "id": "iron_pyrophosphate",
@@ -947,7 +1062,9 @@
    "aliases": [
     "ferric pyrophosphate",
     "pyrophosphate de fer",
-    "Eisenpyrophosphat"
+    "Eisenpyrophosphat",
+    "iron pyrophosphate",
+    "iron_pyrophosphate"
    ],
    "formula": "Fe4O21P6",
    "cas_number": "10058-44-3",
@@ -959,7 +1076,8 @@
    "hydration_state": "anhydrous",
    "ambiguous_generic_aliases": [],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/24877",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "display_name": "Ferric pyrophosphate"
   },
   {
    "id": "copper_gluconate",
@@ -969,7 +1087,8 @@
    "aliases": [
     "copper gluconate",
     "gluconate de cuivre",
-    "Kupfergluconat"
+    "Kupfergluconat",
+    "copper_gluconate"
    ],
    "formula": "C12H22CuO14",
    "cas_number": "527-09-3",
@@ -981,7 +1100,8 @@
    "hydration_state": "anhydrous",
    "ambiguous_generic_aliases": [],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/10692",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "display_name": "Copper gluconate"
   },
   {
    "id": "copper_sulfate",
@@ -991,7 +1111,8 @@
    "aliases": [
     "copper sulfate",
     "sulfate de cuivre",
-    "Kupfersulfat"
+    "Kupfersulfat",
+    "copper_sulfate"
    ],
    "formula": "CuO4S",
    "cas_number": "7758-98-7",
@@ -1003,7 +1124,8 @@
    "hydration_state": "anhydrous",
    "ambiguous_generic_aliases": [],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/24462",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "display_name": "Copper sulfate"
   },
   {
    "id": "copper_bisglycinate",
@@ -1013,7 +1135,8 @@
    "aliases": [
     "copper bisglycinate",
     "bisglycinate de cuivre",
-    "Kupferbisglycinat"
+    "Kupferbisglycinat",
+    "copper_bisglycinate"
    ],
    "formula": "C4H8CuN2O4",
    "cas_number": "13479-54-4",
@@ -1025,7 +1148,8 @@
    "hydration_state": "anhydrous",
    "ambiguous_generic_aliases": [],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/3032611",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "display_name": "Copper bisglycinate"
   },
   {
    "id": "copper_citrate",
@@ -1035,7 +1159,8 @@
    "aliases": [
     "copper citrate",
     "citrate de cuivre",
-    "Kupfercitrat"
+    "Kupfercitrat",
+    "copper_citrate"
    ],
    "formula": "C6H8Cu2O7+4",
    "cas_number": "866-82-0",
@@ -1047,7 +1172,8 @@
    "hydration_state": "anhydrous",
    "ambiguous_generic_aliases": [],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/120942",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "display_name": "Copper citrate"
   },
   {
    "id": "manganese_sulfate",
@@ -1057,7 +1183,8 @@
    "aliases": [
     "manganese sulfate",
     "sulfate de manganèse",
-    "Mangansulfat"
+    "Mangansulfat",
+    "manganese_sulfate"
    ],
    "formula": "MnO4S",
    "cas_number": "7785-87-7",
@@ -1069,7 +1196,8 @@
    "hydration_state": "anhydrous",
    "ambiguous_generic_aliases": [],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/24580",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "display_name": "Manganese sulfate"
   },
   {
    "id": "manganese_gluconate",
@@ -1079,7 +1207,8 @@
    "aliases": [
     "manganese gluconate",
     "gluconate de manganèse",
-    "Mangangluconat"
+    "Mangangluconat",
+    "manganese_gluconate"
    ],
    "formula": "C12H22MnO14",
    "cas_number": "6485-39-8",
@@ -1091,7 +1220,8 @@
    "hydration_state": "anhydrous",
    "ambiguous_generic_aliases": [],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/22988",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "display_name": "Manganese gluconate"
   },
   {
    "id": "manganese_citrate",
@@ -1101,7 +1231,8 @@
    "aliases": [
     "manganese citrate",
     "citrate de manganèse",
-    "Mangancitrat"
+    "Mangancitrat",
+    "manganese_citrate"
    ],
    "formula": "C12H10Mn3O14",
    "cas_number": "10060-26-1",
@@ -1113,7 +1244,8 @@
    "hydration_state": "anhydrous",
    "ambiguous_generic_aliases": [],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/9937209",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "display_name": "Manganese citrate"
   },
   {
    "id": "manganese_bisglycinate",
@@ -1123,7 +1255,8 @@
    "aliases": [
     "manganese bisglycinate",
     "bisglycinate de manganèse",
-    "Manganbisglycinat"
+    "Manganbisglycinat",
+    "manganese_bisglycinate"
    ],
    "formula": "C4H8MnN2O4",
    "cas_number": "14281-77-7",
@@ -1135,7 +1268,8 @@
    "hydration_state": "anhydrous",
    "ambiguous_generic_aliases": [],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/416729",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "display_name": "Manganese bisglycinate"
   },
   {
    "id": "selenomethionine",
@@ -1157,7 +1291,8 @@
    "hydration_state": "anhydrous",
    "ambiguous_generic_aliases": [],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/15103",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "display_name": "Selenomethionine"
   },
   {
    "id": "sodium_selenite",
@@ -1167,7 +1302,8 @@
    "aliases": [
     "sodium selenite",
     "sélénite de sodium",
-    "Natriumselenit"
+    "Natriumselenit",
+    "sodium_selenite"
    ],
    "formula": "Na2O3Se",
    "cas_number": "10102-18-8",
@@ -1179,7 +1315,8 @@
    "hydration_state": "anhydrous",
    "ambiguous_generic_aliases": [],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/24934",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "display_name": "Sodium selenite"
   },
   {
    "id": "sodium_selenate",
@@ -1189,7 +1326,8 @@
    "aliases": [
     "sodium selenate",
     "sélénate de sodium",
-    "Natriumselenat"
+    "Natriumselenat",
+    "sodium_selenate"
    ],
    "formula": "Na2O4Se",
    "cas_number": "13410-01-0",
@@ -1201,7 +1339,8 @@
    "hydration_state": "anhydrous",
    "ambiguous_generic_aliases": [],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/25960",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "display_name": "Sodium selenate"
   },
   {
    "id": "chromium_picolinate",
@@ -1211,7 +1350,8 @@
    "aliases": [
     "chromium picolinate",
     "picolinate de chrome",
-    "Chrompicolinat"
+    "Chrompicolinat",
+    "chromium_picolinate"
    ],
    "formula": "C18H12CrN3O6",
    "cas_number": "14639-25-9",
@@ -1223,7 +1363,8 @@
    "hydration_state": "anhydrous",
    "ambiguous_generic_aliases": [],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/151932",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "display_name": "Chromium picolinate"
   },
   {
    "id": "chromium_chloride",
@@ -1233,7 +1374,9 @@
    "aliases": [
     "chromium chloride",
     "chlorure de chrome",
-    "Chromchlorid"
+    "Chromchlorid",
+    "chromium(iii) chloride",
+    "chromium_chloride"
    ],
    "formula": "Cl3Cr",
    "cas_number": "10025-73-7",
@@ -1245,7 +1388,8 @@
    "hydration_state": "anhydrous",
    "ambiguous_generic_aliases": [],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/24808",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "display_name": "Chromium(iii) chloride"
   },
   {
    "id": "chromium_nicotinate",
@@ -1255,7 +1399,9 @@
    "aliases": [
     "chromium polynicotinate",
     "nicotinate de chrome",
-    "Chromnicotinat"
+    "Chromnicotinat",
+    "chromium nicotinate",
+    "chromium_nicotinate"
    ],
    "formula": "C18H12CrN3O6",
    "cas_number": "64452-96-6",
@@ -1267,7 +1413,8 @@
    "hydration_state": "anhydrous",
    "ambiguous_generic_aliases": [],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/9909912",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "display_name": "Chromium nicotinate"
   },
   {
    "id": "potassium_chloride",
@@ -1277,7 +1424,8 @@
    "aliases": [
     "potassium chloride",
     "chlorure de potassium",
-    "Kaliumchlorid"
+    "Kaliumchlorid",
+    "potassium_chloride"
    ],
    "formula": "ClK",
    "cas_number": "7447-40-7",
@@ -1289,7 +1437,8 @@
    "hydration_state": "anhydrous",
    "ambiguous_generic_aliases": [],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/4873",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "display_name": "Potassium chloride"
   },
   {
    "id": "potassium_citrate",
@@ -1299,7 +1448,8 @@
    "aliases": [
     "potassium citrate",
     "citrate de potassium",
-    "Kaliumcitrat"
+    "Kaliumcitrat",
+    "potassium_citrate"
    ],
    "formula": "C6H7K3O8",
    "cas_number": "6100-05-6",
@@ -1311,7 +1461,8 @@
    "hydration_state": "anhydrous",
    "ambiguous_generic_aliases": [],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/2735208",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "display_name": "Potassium citrate"
   },
   {
    "id": "potassium_iodide",
@@ -1321,7 +1472,8 @@
    "aliases": [
     "potassium iodide",
     "iodure de potassium",
-    "Kaliumiodid"
+    "Kaliumiodid",
+    "potassium_iodide"
    ],
    "formula": "IK",
    "cas_number": "7681-11-0",
@@ -1333,7 +1485,8 @@
    "hydration_state": "anhydrous",
    "ambiguous_generic_aliases": [],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/4875",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "display_name": "Potassium iodide"
   },
   {
    "id": "boric_acid",
@@ -1343,7 +1496,8 @@
    "aliases": [
     "boric acid",
     "acide borique",
-    "Borsäure"
+    "Borsäure",
+    "boric_acid"
    ],
    "formula": "BH3O3",
    "cas_number": "10043-35-3",
@@ -1355,7 +1509,8 @@
    "hydration_state": "anhydrous",
    "ambiguous_generic_aliases": [],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/7628",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "display_name": "Boric acid"
   },
   {
    "id": "sodium_borate",
@@ -1366,7 +1521,8 @@
     "sodium borate",
     "borax",
     "borate de sodium",
-    "Natriumborat"
+    "Natriumborat",
+    "sodium_borate"
    ],
    "formula": "B4H20Na2O17",
    "cas_number": "1303-96-4",
@@ -1378,7 +1534,8 @@
    "hydration_state": "anhydrous",
    "ambiguous_generic_aliases": [],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/16211214",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "display_name": "Sodium borate"
   },
   {
    "id": "magnesium_hydrogen_citrate",
@@ -1388,7 +1545,8 @@
    "aliases": [
     "magnesium hydrogen citrate",
     "citrate acide de magnésium",
-    "Magnesiumhydrogencitrat"
+    "Magnesiumhydrogencitrat",
+    "magnesium_hydrogen_citrate"
    ],
    "formula": "C6H6MgO7",
    "cas_number": "144-23-0",
@@ -1398,9 +1556,13 @@
    "element_atomic_mass_g_mol": 24.305,
    "theoretical_elemental_pct": 11.34,
    "hydration_state": "anhydrous",
-   "ambiguous_generic_aliases": [],
+   "ambiguous_generic_aliases": [
+    "magnesium citrate"
+   ],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/8949",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "legacy_id": "magnesium_hydrogen_citrate",
+   "display_name": "Magnesium hydrogen citrate"
   },
   {
    "id": "magnesium_malate_1_1",
@@ -1409,7 +1571,9 @@
    "query_name": "magnesium malate",
    "aliases": [
     "magnesium malate 1:1",
-    "malate de magnésium 1:1"
+    "malate de magnésium 1:1",
+    "magnesium malate 1 1",
+    "magnesium_malate_1_1"
    ],
    "formula": "C4H4MgO5",
    "cas_number": "869-06-7",
@@ -1419,9 +1583,13 @@
    "element_atomic_mass_g_mol": 24.305,
    "theoretical_elemental_pct": 15.54,
    "hydration_state": "anhydrous",
-   "ambiguous_generic_aliases": [],
+   "ambiguous_generic_aliases": [
+    "magnesium malate"
+   ],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/164748",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "legacy_id": "magnesium_malate_1_1",
+   "display_name": "Monomagnesium malate (1:1)"
   },
   {
    "id": "zinc_gluconate_trihydrate",
@@ -1431,7 +1599,8 @@
    "aliases": [
     "zinc gluconate trihydrate",
     "gluconate de zinc trihydraté",
-    "Zinkgluconat-Trihydrat"
+    "Zinkgluconat-Trihydrat",
+    "zinc_gluconate_trihydrate"
    ],
    "formula": "C12H28O17Zn",
    "cas_number": "12389-19-4",
@@ -1441,9 +1610,93 @@
    "element_atomic_mass_g_mol": 65.38,
    "theoretical_elemental_pct": 12.83,
    "hydration_state": "trihydrate",
-   "ambiguous_generic_aliases": [],
+   "ambiguous_generic_aliases": [
+    "zinc gluconate"
+   ],
    "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/71586951",
-   "verified_at": "2026-12-28"
+   "verified_at": "2026-12-28",
+   "legacy_id": "zinc_gluconate_trihydrate",
+   "display_name": "Zinc gluconate trihydrate"
+  },
+  {
+   "id": "magnesium_malate_1_1_trihydrate",
+   "legacy_id": "magnesium_malate_1_1_trihydrate",
+   "display_name": "Monomagnesium malate trihydrate",
+   "element": "magnesium",
+   "canonical_name": "Monomagnesium malate trihydrate",
+   "query_name": "Monomagnesium malate trihydrate",
+   "aliases": [
+    "monomagnesium malate trihydrate",
+    "magnesium malate 1 1 trihydrate",
+    "magnesium_malate_1_1_trihydrate"
+   ],
+   "formula": "C4H4MgO5*3H2O",
+   "cas_number": null,
+   "pubchem_cid": null,
+   "molar_mass_g_mol": 210.42,
+   "element_atoms": 1,
+   "element_atomic_mass_g_mol": 24.305,
+   "theoretical_elemental_pct": 11.55,
+   "hydration_state": "trihydrate",
+   "ambiguous_generic_aliases": [
+    "magnesium malate"
+   ],
+   "source_url": "https://actaprobata.org/specs/ap-m08/",
+   "verified_at": "2026-12-28",
+   "provenance": "legacy specification AP-M08 (EFSA specification), not re-indexed on PubChem"
+  },
+  {
+   "id": "magnesium_dimagnesium_malate",
+   "legacy_id": "magnesium_dimagnesium_malate",
+   "display_name": "Di-magnesium malate",
+   "element": "magnesium",
+   "canonical_name": "Di-magnesium malate",
+   "query_name": "Di-magnesium malate",
+   "aliases": [
+    "di-magnesium malate",
+    "magnesium dimagnesium malate",
+    "magnesium_dimagnesium_malate"
+   ],
+   "formula": "C4H4Mg2O5",
+   "cas_number": null,
+   "pubchem_cid": null,
+   "molar_mass_g_mol": 180.68,
+   "element_atoms": 2,
+   "element_atomic_mass_g_mol": 24.305,
+   "theoretical_elemental_pct": 22.05,
+   "hydration_state": "anhydrous",
+   "ambiguous_generic_aliases": [
+    "magnesium malate"
+   ],
+   "source_url": "https://actaprobata.org/specs/ap-m08/",
+   "verified_at": "2026-12-28",
+   "provenance": "legacy specification AP-M08 (EFSA specification), not re-indexed on PubChem"
+  },
+  {
+   "id": "zinc_bisglycinate_monohydrate",
+   "legacy_id": "zinc_bisglycinate_monohydrate",
+   "display_name": "Zinc bisglycinate monohydrate",
+   "element": "zinc",
+   "canonical_name": "Zinc bisglycinate monohydrate",
+   "query_name": "Zinc bisglycinate monohydrate",
+   "aliases": [
+    "zinc bisglycinate monohydrate",
+    "zinc_bisglycinate_monohydrate"
+   ],
+   "formula": "C4H8N2O4Zn*H2O",
+   "cas_number": null,
+   "pubchem_cid": null,
+   "molar_mass_g_mol": 231.51,
+   "element_atoms": 1,
+   "element_atomic_mass_g_mol": 65.38,
+   "theoretical_elemental_pct": 28.24,
+   "hydration_state": "monohydrate",
+   "ambiguous_generic_aliases": [
+    "zinc bisglycinate"
+   ],
+   "source_url": "https://actaprobata.org/specs/ap-m08/",
+   "verified_at": "2026-12-28",
+   "provenance": "legacy specification AP-M08 (EFSA specification), not re-indexed on PubChem"
   }
  ],
  "diagnostics": [
