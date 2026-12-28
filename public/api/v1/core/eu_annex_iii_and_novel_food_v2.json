@@ -1,0 +1,144 @@
+{
+ "core_version": "2.0.0",
+ "table": "eu_annex_iii_and_novel_food",
+ "licence": "CC BY 4.0",
+ "generated_utc": "2026-12-28T10:41:50Z",
+ "generator": "scripts/build_core_limits.py",
+ "provenance": "acta-probata-mcp constants v1.2.0 NOVEL_FOODS and the Annex III entries cited by AP-M36",
+ "coverage_note": "Novel Food entries are the nine substances already wired into check_eu_regulatory_status. Annex III lists the Part B restrictions cited by AP-M36; the full Annex III (Parts A, B, C) and the complete Union list of 2017/2470 remain to be ingested from EUR-Lex before v2.0.0 is published.",
+ "annex_iii": [
+  {
+   "id": "red_yeast_rice_monacolins",
+   "part": "B",
+   "substance": "Monacolins from red yeast rice",
+   "restriction": "less than 3 mg monacolins per daily dose",
+   "regulation": "(EU) 2023/1755 amending Annex III of Regulation (EC) No 1925/2006",
+   "mandatory_wording": "should not be consumed by pregnant or lactating women, by children under 18 and by adults over 70",
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2023/1755/oj"
+  },
+  {
+   "id": "green_tea_catechins_egcg",
+   "part": "B",
+   "substance": "Green tea catechins including epigallocatechin-3-gallate (EGCG)",
+   "restriction": "less than 800 mg EGCG per daily dose",
+   "regulation": "(EU) 2022/2340 amending Annex III of Regulation (EC) No 1925/2006",
+   "mandatory_wording": "do not consume with other green tea products on the same day; not for pregnant or lactating women, children under 18 or persons with liver impairment",
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2022/2340/oj"
+  },
+  {
+   "id": "trans_fatty_acids",
+   "part": "B",
+   "substance": "Trans fatty acids other than those naturally occurring in animal fat",
+   "restriction": "restricted in foodstuffs under (EU) 2019/649",
+   "regulation": "Annex III of Regulation (EC) No 1925/2006",
+   "mandatory_wording": null,
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2019/649/oj"
+  }
+ ],
+ "novel_foods": [
+  {
+   "id": "beta_nmn",
+   "label": "beta-Nicotinamide mononucleotide",
+   "max_per_day": 300.0,
+   "unit": "mg",
+   "authorising_regulation": "(EU) 2026/2732",
+   "effective": "2027-01-04",
+   "data_protection_until": "2032-01-04",
+   "pregnancy_max_per_day": null,
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2017/2470/oj"
+  },
+  {
+   "id": "nr_cl",
+   "label": "Nicotinamide riboside chloride",
+   "max_per_day": 300.0,
+   "unit": "mg",
+   "authorising_regulation": "(EU) 2021/1283",
+   "effective": null,
+   "data_protection_until": null,
+   "pregnancy_max_per_day": 230.0,
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2017/2470/oj"
+  },
+  {
+   "id": "pqq",
+   "label": "Pyrroloquinoline quinone disodium salt",
+   "max_per_day": 20.0,
+   "unit": "mg",
+   "authorising_regulation": "(EU) 2018/1122",
+   "effective": null,
+   "data_protection_until": null,
+   "pregnancy_max_per_day": null,
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2017/2470/oj"
+  },
+  {
+   "id": "l_ergothioneine",
+   "label": "L-ergothioneine (synthetic)",
+   "max_per_day": 30.0,
+   "unit": "mg",
+   "authorising_regulation": "(EU) 2017/1281",
+   "effective": null,
+   "data_protection_until": null,
+   "pregnancy_max_per_day": null,
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2017/2470/oj"
+  },
+  {
+   "id": "astaxanthin",
+   "label": "Astaxanthin",
+   "max_per_day": 8.0,
+   "unit": "mg",
+   "authorising_regulation": "(EU) 2023/1581",
+   "effective": null,
+   "data_protection_until": null,
+   "pregnancy_max_per_day": null,
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2017/2470/oj"
+  },
+  {
+   "id": "trans_resveratrol",
+   "label": "Trans-resveratrol",
+   "max_per_day": 150.0,
+   "unit": "mg",
+   "authorising_regulation": "(EU) 2023/2608",
+   "effective": null,
+   "data_protection_until": null,
+   "pregnancy_max_per_day": null,
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2017/2470/oj"
+  },
+  {
+   "id": "citicoline",
+   "label": "Citicoline",
+   "max_per_day": 500.0,
+   "unit": "mg",
+   "authorising_regulation": "(EU) 2023/2634",
+   "effective": null,
+   "data_protection_until": null,
+   "pregnancy_max_per_day": null,
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2017/2470/oj"
+  },
+  {
+   "id": "spermidine",
+   "label": "Spermidine",
+   "max_per_day": 6.0,
+   "unit": "mg",
+   "authorising_regulation": "(EU) 2024/2623",
+   "effective": null,
+   "data_protection_until": null,
+   "pregnancy_max_per_day": null,
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2017/2470/oj"
+  },
+  {
+   "id": "mg_l_threonate",
+   "label": "Magnesium L-threonate",
+   "max_per_day": 250.0,
+   "unit": "mg elemental magnesium",
+   "authorising_regulation": "(EU) 2024/2630",
+   "effective": null,
+   "data_protection_until": null,
+   "pregnancy_max_per_day": null,
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2017/2470/oj"
+  }
+ ],
+ "national_vigilances": {
+  "ashwagandha": "national vigilance notices (France, Denmark); hepatotoxicity signal; not a Union prohibition",
+  "berberine": "national vigilance notices; interaction risk with CYP substrates",
+  "curcumin": "curcumin with piperine: national vigilance notices on hepatotoxicity"
+ }
+}

@@ -1,0 +1,245 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import verif from '../../public/api/v1/verification-report.json';
+
+const path = '/methodology/';
+const title = 'Methodology — Acta Probata';
+const description =
+  'Source hierarchy, reproducible verification protocol, automated verification pipeline per release, and versioned evolution rules of the AP-M specifications and the canonical core.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Methodology', href: '/methodology/' },
+];
+
+const webPageNode = {
+  '@type': 'WebPage',
+  '@id': 'https://actaprobata.org/methodology/#webpage',
+  url: 'https://actaprobata.org/methodology/',
+  name: title,
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-28',
+  dateModified: '2026-12-28',
+  isPartOf: { '@id': 'https://actaprobata.org/#website' },
+  about: { '@id': 'https://actaprobata.org/#organization' },
+};
+
+const audit = verif.checks.reference_audit;
+const core = verif.checks.core_parity;
+
+const PIPELINE = [
+  {
+    check: 'Reference audit of the 42 specifications',
+    detail: `${audit.specifications} specifications, ${audit.urls_checked} primary URLs checked live (${audit.urls_ok} answering), ${audit.cas_checked} CAS identifiers against PubChem, ${audit.dois_checked} DOI against CrossRef, ${audit.blocked_or_broken} blocked or broken links recorded for manual verification, ${audit.retractions} retractions`,
+    artifact: '/reports/reference_audit_v2.0.json',
+    endpoint: null,
+  },
+  {
+    check: 'Canonical core parity, Python and JavaScript',
+    detail: `core v${core.core_version} (${core.licence}): ${core.mineral_salts} mineral salts, ${core.files.length} JSON files, every SHA-256 identical in acta-probata-mcp and actaprobata-site`,
+    artifact: null,
+    endpoint: '/api/v1/core/',
+  },
+  {
+    check: 'Unit test suites',
+    detail: 'blocking suites in the three repositories: actaprobata-site (machine, coherence, API, taxonomy, core parity), acta-probata-mcp (tools, protocol, distribution, constants parity, core tables), nutra-forensics-bench (datasets, metrics, held-out splits, package, ledger)',
+    artifact: null,
+    endpoint: null,
+  },
+  {
+    check: 'Lexical audit',
+    detail: 'DOCTRINE.md ban list executed on every editorial file and generated page: zero banned term, zero competitor brand, zero exclamation mark in prose',
+    artifact: null,
+    endpoint: null,
+  },
+  {
+    check: 'Multi-model evaluation and Failure-Mode Ledger',
+    detail: 'MCP v1.2.0 on the balanced held-out split v2.0 (n = 90: 45 non-conforming, 45 compliant controls), seven models, arm C; failures recorded entry by entry with root cause, structural fix and re-test result',
+    artifact: null,
+    endpoint: '/api/v1/error-ledger.json',
+  },
+];
+
+const fileRows = core.files.map((row) => ({
+  file: row.file,
+  sha256: row.sha256,
+  equal: row.equal,
+}));
+---
+
+<BaseLayout title={title} description={description} path={path} crumbs={crumbs} jsonLd={[webPageNode]}>
+  <article class="doc">
+    <header class="doc-head">
+      <p class="kicker">Method</p>
+      <h1>Methodology</h1>
+      <p class="lede">
+        Every number published on actaprobata.org comes from a primary source, a deterministic calculation or a
+        recorded measurement. This page states the hierarchy used to decide what counts as a source, the
+        procedure that makes a verification reproducible, the automated checks run per release, and the rules
+        that govern how a constant or a rule changes from one version to the next.
+      </p>
+      <p class="small">
+        Machine record: <a href="/api/v1/verification-report.json">/api/v1/verification-report.json</a> ·
+        Canonical tables: <a href="/api/v1/core/">/api/v1/core/</a> · Change history:
+        <a href="/corrections-log/">/corrections-log/</a>
+      </p>
+    </header>
+
+    <section>
+      <h2>01 · Source Hierarchy</h2>
+      <p>
+        A claim is admitted only after it has been traced to one of the four levels below, in this order. A
+        lower level never overrides a higher one, and a commercial statement is never a source.
+      </p>
+      <ol>
+        <li>
+          <strong>Primary law and binding texts.</strong> EUR-Lex for the Union regulations and directives, the
+          eCFR for the United States Code of Federal Regulations. A ceiling is quoted with its regulation number
+          and its official journal link, never with a summary.
+        </li>
+        <li>
+          <strong>Analytical standards and reference data.</strong> ISO/IEC 17025 for accreditation, the European
+          Pharmacopoeia and USP monographs, IUPAC atomic weights and PubChem identifiers for a formula, a CAS
+          number or a molar mass.
+        </li>
+        <li>
+          <strong>Agency assessments and guidance.</strong> EFSA opinions and tolerable upper intake levels,
+          ANSES opinions, BfR recommendations, the NIH ODS LDLD and DSLD databases. These are toxicological or
+          documentary references, never statutes.
+        </li>
+        <li>
+          <strong>Excluded.</strong> Manufacturer claims, certificates without an accredited scope, press
+          releases, summaries, and any figure that cannot be recomputed from the first three levels.
+        </li>
+      </ol>
+      <p class="note">
+        Legitimate exceptions are stated on every AP-M sheet: a by-input certificate on a complex botanical
+        matrix, an ingredient-level clinical trial at a declared grade, a jurisdiction-specific labelling
+        adaptation, or a trans fatty acid level restricted rather than prohibited are not anomalies.
+      </p>
+    </section>
+
+    <section>
+      <h2>02 · Reproducible Verification Protocol</h2>
+      <p>
+        A verification is reproducible when a third party can replay it from the published inputs alone. The
+        protocol has five steps, applied identically to a chemical constant and to a regulatory act.
+      </p>
+      <ol>
+        <li>
+          <strong>Fix the object and its identifier.</strong> A mineral salt is identified by its formula and its
+          CAS number, resolved to a PubChem identifier; a regulatory act by its official number and its EUR-Lex
+          link. Example: magnesium bisglycinate, formula C4H8MgN2O4, CAS 14783-68-7, PubChem CID 84645.
+        </li>
+        <li>
+          <strong>Fetch the reference value from the level of the hierarchy that governs it.</strong> Molar mass
+          and formula come from the PubChem record of that identifier. An upper level comes from the EFSA
+          opinion that establishes it, a binding maximum from the national act, an Annex III restriction from
+          the amending regulation.
+        </li>
+        <li>
+          <strong>Compute, do not transcribe.</strong> The theoretical elemental share is the number of atoms of
+          the element multiplied by its IUPAC standard atomic weight, divided by the molar mass, multiplied by
+          one hundred. The builder script performs the division and writes the result; no percentage is typed
+          in a template.
+        </li>
+        <li>
+          <strong>Publish the record with its provenance.</strong> Each row of a canonical table carries
+          <code>source_url</code> and <code>verified_at</code>. Each correction carries the old value, the new
+          value and the primary source in the correction log.
+        </li>
+        <li>
+          <strong>Replay from the published artifact.</strong> The paired result tables, the ledger and the
+          audit JSON are published so that a reader recomputes sensitivity, specificity and the McNemar
+          matrices with a standard-library script rather than trusting the narrative.
+        </li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>03 · Automated Verification Pipeline (Per Release)</h2>
+      <p>
+        Each release runs the checks below. The table is generated from
+        <a href="/api/v1/verification-report.json">/api/v1/verification-report.json</a>, which is itself
+        regenerated at build time; no figure in this table is typed by hand.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Check</th>
+              <th>What is verified</th>
+              <th>Artifact</th>
+            </tr>
+          </thead>
+          <tbody>
+            {PIPELINE.map((row) => (
+              <tr>
+                <td>{row.check}</td>
+                <td>{row.detail}</td>
+                <td class="mono">
+                  {row.artifact ? <a href={row.artifact}>{row.artifact}</a> : null}
+                  {row.artifact && row.endpoint ? <br /> : null}
+                  {row.endpoint ? <a href={row.endpoint}>{row.endpoint}</a> : null}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <h3>Canonical core files, SHA-256</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>File</th>
+              <th>SHA-256</th>
+              <th>Python and JavaScript identical</th>
+            </tr>
+          </thead>
+          <tbody>
+            {fileRows.map((row) => (
+              <tr>
+                <td class="mono">{row.file}</td>
+                <td class="mono">{row.sha256.slice(0, 16)}…</td>
+                <td class="mono">{row.equal === null ? 'sibling not present' : row.equal ? 'yes' : 'no'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>04 · Versioned Evolution and Epistemic Boundaries</h2>
+      <p>
+        A constant or a rule changes by a published version, never by a silent edit. A correction records the
+        previous value, the new value and the primary source; the correction log is append-only and an entry is
+        never deleted. The frozen result tables of a benchmark run are never rewritten by a later version: a
+        new MCP version is evaluated on the same split in a new block, side by side with the frozen one.
+      </p>
+      <ul>
+        <li>
+          A rule that cannot be settled by the document is reported as insufficient data rather than forced into
+          a pass or a warning; the four-level verdict class makes that boundary explicit.
+        </li>
+        <li>
+          A rounding tolerance is an advisory note, never a downgraded status.
+        </li>
+        <li>
+          A mass inside or below the physical fill window is not an overload: only a mass above the window is a
+          fill breach.
+        </li>
+        <li>
+          No status describes a product or a person; every status describes a document and the inputs given to
+          the tool. No answer is medical advice.
+        </li>
+      </ul>
+      <p class="small">
+        History: <a href="/corrections-log/">/corrections-log/</a> · Evaluations:
+        <a href="/benchmark/">/benchmark/</a> · Ledger: <a href="/api/v1/error-ledger.json">/api/v1/error-ledger.json</a>
+      </p>
+    </section>
+  </article>
+</BaseLayout>

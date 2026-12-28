@@ -1,0 +1,183 @@
+{
+ "core_version": "2.0.0",
+ "table": "efsa_ul_and_national_limits",
+ "licence": "CC BY 4.0",
+ "generated_utc": "2026-12-28T10:41:50Z",
+ "generator": "scripts/build_core_limits.py",
+ "provenance": "acta-probata-mcp constants v1.2.0 (EFSA_UL, US_NAM_UL, NATIONAL_LIMITS), parity-tested against the site",
+ "coverage_note": "The table carries the eleven nutrients currently used by the engine (vitamin A preformed, beta-carotene, D, C, B6, B12, folate, magnesium, zinc, selenium, iron). The full EFSA UL v11 report covers further nutrients (E, K, B1, B2, B3 nicotinic acid versus nicotinamide, B5, biotin, choline, calcium, copper, manganese, iodine, chromium, molybdenum, boron, potassium, sodium, fluoride, phosphorus) and is the next ingestion step; absent values are null with status no_ul_established and are never approximated.",
+ "national_frameworks": {
+  "lu": {
+   "label": "Luxembourg binding statutory maximum (August 2026)",
+   "binding": true
+  },
+  "ch": {
+   "label": "Switzerland binding statutory maximum (VNem RS 817.022.14); provitamin A cap 1 360 ug RE = 8.16 mg beta-carotene with the European factor 1 ug RE = 6 ug (Directive 2008/100/EC)",
+   "binding": true
+  },
+  "de": {
+   "label": "Germany BfR 006/2024 recommendation (non-binding)",
+   "binding": false
+  },
+  "fr": {
+   "label": "France DGCCRF sanitary recommendations CA_Internet_RS_Nutriments.pdf (non-binding; the Arrêté du 9 mai 2006 is partially annulled by Conseil d'État n° 295235 of 27 April 2011; ANSES saisine 2023-SA-0165 is consultative)",
+   "binding": false
+  }
+ },
+ "nutrients": [
+  {
+   "id": "beta_carotene",
+   "label": "Beta-carotene (provitamin A)",
+   "unit": "mg",
+   "efsa_ul_adult": null,
+   "efsa_status": "no_ul_established",
+   "us_nam_ul_adult": null,
+   "france_dgccrf_max": 7.0,
+   "germany_bfr_reco": null,
+   "switzerland_osav_max": 8.16,
+   "luxembourg_binding_max": null,
+   "source_url": "https://actaprobata.org/specs/ap-m35/",
+   "verified_at": "2026-12-28"
+  },
+  {
+   "id": "folate",
+   "label": "Folate (added folic acid)",
+   "unit": "ug",
+   "efsa_ul_adult": 1000.0,
+   "efsa_status": "ul_established",
+   "us_nam_ul_adult": 1000.0,
+   "france_dgccrf_max": 500.0,
+   "germany_bfr_reco": 200.0,
+   "switzerland_osav_max": 750.0,
+   "luxembourg_binding_max": 400.0,
+   "source_url": "https://actaprobata.org/specs/ap-m35/",
+   "verified_at": "2026-12-28"
+  },
+  {
+   "id": "iron",
+   "label": "Iron",
+   "unit": "mg",
+   "efsa_ul_adult": 40.0,
+   "efsa_status": "ul_established",
+   "us_nam_ul_adult": 45.0,
+   "france_dgccrf_max": 14.0,
+   "germany_bfr_reco": 6.0,
+   "switzerland_osav_max": 21.0,
+   "luxembourg_binding_max": 28.0,
+   "source_url": "https://actaprobata.org/specs/ap-m35/",
+   "verified_at": "2026-12-28"
+  },
+  {
+   "id": "magnesium",
+   "label": "Magnesium (supplemental)",
+   "unit": "mg",
+   "efsa_ul_adult": 250.0,
+   "efsa_status": "ul_established",
+   "us_nam_ul_adult": 350.0,
+   "france_dgccrf_max": 360.0,
+   "germany_bfr_reco": 250.0,
+   "switzerland_osav_max": 375.0,
+   "luxembourg_binding_max": 562.5,
+   "source_url": "https://actaprobata.org/specs/ap-m35/",
+   "verified_at": "2026-12-28"
+  },
+  {
+   "id": "selenium",
+   "label": "Selenium",
+   "unit": "ug",
+   "efsa_ul_adult": 255.0,
+   "efsa_status": "ul_established",
+   "us_nam_ul_adult": 400.0,
+   "france_dgccrf_max": 150.0,
+   "germany_bfr_reco": 40.0,
+   "switzerland_osav_max": 165.0,
+   "luxembourg_binding_max": 82.5,
+   "source_url": "https://actaprobata.org/specs/ap-m35/",
+   "verified_at": "2026-12-28"
+  },
+  {
+   "id": "vitamin_a",
+   "label": "Vitamin A (preformed retinol)",
+   "unit": "ug",
+   "efsa_ul_adult": 3000.0,
+   "efsa_status": "ul_established",
+   "us_nam_ul_adult": null,
+   "france_dgccrf_max": 1000.0,
+   "germany_bfr_reco": 200.0,
+   "switzerland_osav_max": 0.0,
+   "luxembourg_binding_max": 1200.0,
+   "source_url": "https://actaprobata.org/specs/ap-m35/",
+   "verified_at": "2026-12-28"
+  },
+  {
+   "id": "vitamin_b12",
+   "label": "Vitamin B12",
+   "unit": "ug",
+   "efsa_ul_adult": null,
+   "efsa_status": "no_ul_established",
+   "us_nam_ul_adult": null,
+   "france_dgccrf_max": null,
+   "germany_bfr_reco": null,
+   "switzerland_osav_max": null,
+   "luxembourg_binding_max": null,
+   "source_url": "https://actaprobata.org/specs/ap-m35/",
+   "verified_at": "2026-12-28"
+  },
+  {
+   "id": "vitamin_b6",
+   "label": "Vitamin B6",
+   "unit": "mg",
+   "efsa_ul_adult": 12.0,
+   "efsa_status": "ul_established",
+   "us_nam_ul_adult": 100.0,
+   "france_dgccrf_max": 12.5,
+   "germany_bfr_reco": 0.9,
+   "switzerland_osav_max": 15.0,
+   "luxembourg_binding_max": 4.2,
+   "source_url": "https://actaprobata.org/specs/ap-m35/",
+   "verified_at": "2026-12-28"
+  },
+  {
+   "id": "vitamin_c",
+   "label": "Vitamin C",
+   "unit": "mg",
+   "efsa_ul_adult": null,
+   "efsa_status": "no_ul_established",
+   "us_nam_ul_adult": null,
+   "france_dgccrf_max": null,
+   "germany_bfr_reco": null,
+   "switzerland_osav_max": null,
+   "luxembourg_binding_max": null,
+   "source_url": "https://actaprobata.org/specs/ap-m35/",
+   "verified_at": "2026-12-28"
+  },
+  {
+   "id": "vitamin_d",
+   "label": "Vitamin D3",
+   "unit": "ug",
+   "efsa_ul_adult": 100.0,
+   "efsa_status": "ul_established",
+   "us_nam_ul_adult": 100.0,
+   "france_dgccrf_max": 50.0,
+   "germany_bfr_reco": 20.0,
+   "switzerland_osav_max": 70.0,
+   "luxembourg_binding_max": 50.0,
+   "source_url": "https://actaprobata.org/specs/ap-m35/",
+   "verified_at": "2026-12-28"
+  },
+  {
+   "id": "zinc",
+   "label": "Zinc",
+   "unit": "mg",
+   "efsa_ul_adult": 25.0,
+   "efsa_status": "ul_established",
+   "us_nam_ul_adult": 40.0,
+   "france_dgccrf_max": 15.0,
+   "germany_bfr_reco": 6.5,
+   "switzerland_osav_max": 5.3,
+   "luxembourg_binding_max": 15.0,
+   "source_url": "https://actaprobata.org/specs/ap-m35/",
+   "verified_at": "2026-12-28"
+  }
+ ]
+}

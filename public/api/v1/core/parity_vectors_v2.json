@@ -1,0 +1,208 @@
+{
+ "core_version": "2.0.0",
+ "table": "parity_vectors",
+ "licence": "CC BY 4.0",
+ "note": "25 salts used to compare the Python and the JavaScript arithmetic on the same inputs",
+ "vectors": [
+  {
+   "id": "magnesium_oxide",
+   "formula": "MgO",
+   "element": "magnesium",
+   "element_atoms": 1.0,
+   "molar_mass_g_mol": 40.305,
+   "theoretical_elemental_pct": 60.3
+  },
+  {
+   "id": "magnesium_hydroxide",
+   "formula": "H2MgO2",
+   "element": "magnesium",
+   "element_atoms": 1.0,
+   "molar_mass_g_mol": 58.32,
+   "theoretical_elemental_pct": 41.68
+  },
+  {
+   "id": "magnesium_carbonate",
+   "formula": "CMgO3",
+   "element": "magnesium",
+   "element_atoms": 1.0,
+   "molar_mass_g_mol": 84.31,
+   "theoretical_elemental_pct": 28.83
+  },
+  {
+   "id": "magnesium_citrate_3_2",
+   "formula": "C12H10Mg3O14",
+   "element": "magnesium",
+   "element_atoms": 3.0,
+   "molar_mass_g_mol": 451.12,
+   "theoretical_elemental_pct": 16.16
+  },
+  {
+   "id": "magnesium_citrate_3_2_nonahydrate",
+   "formula": "C12H28Mg3O23",
+   "element": "magnesium",
+   "element_atoms": 3.0,
+   "molar_mass_g_mol": 613.25,
+   "theoretical_elemental_pct": 11.89
+  },
+  {
+   "id": "magnesium_bisglycinate",
+   "formula": "C4H8MgN2O4",
+   "element": "magnesium",
+   "element_atoms": 1.0,
+   "molar_mass_g_mol": 172.42,
+   "theoretical_elemental_pct": 14.1
+  },
+  {
+   "id": "magnesium_malate",
+   "formula": "C4H4MgO5",
+   "element": "magnesium",
+   "element_atoms": 1.0,
+   "molar_mass_g_mol": 156.38,
+   "theoretical_elemental_pct": 15.54
+  },
+  {
+   "id": "magnesium_l_threonate",
+   "formula": "C8H14MgO10",
+   "element": "magnesium",
+   "element_atoms": 1.0,
+   "molar_mass_g_mol": 294.5,
+   "theoretical_elemental_pct": 8.25
+  },
+  {
+   "id": "magnesium_taurate",
+   "formula": "C4H10MgN2O6S2-2",
+   "element": "magnesium",
+   "element_atoms": 1.0,
+   "molar_mass_g_mol": 270.6,
+   "theoretical_elemental_pct": 8.98
+  },
+  {
+   "id": "magnesium_gluconate",
+   "formula": "C12H26MgO16",
+   "element": "magnesium",
+   "element_atoms": 1.0,
+   "molar_mass_g_mol": 450.63,
+   "theoretical_elemental_pct": 5.39
+  },
+  {
+   "id": "magnesium_chloride",
+   "formula": "Cl2Mg",
+   "element": "magnesium",
+   "element_atoms": 1.0,
+   "molar_mass_g_mol": 95.21,
+   "theoretical_elemental_pct": 25.53
+  },
+  {
+   "id": "magnesium_sulfate",
+   "formula": "MgO4S",
+   "element": "magnesium",
+   "element_atoms": 1.0,
+   "molar_mass_g_mol": 120.37,
+   "theoretical_elemental_pct": 20.19
+  },
+  {
+   "id": "magnesium_lactate",
+   "formula": "C6H10MgO6",
+   "element": "magnesium",
+   "element_atoms": 1.0,
+   "molar_mass_g_mol": 202.45,
+   "theoretical_elemental_pct": 12.01
+  },
+  {
+   "id": "magnesium_orotate",
+   "formula": "C10H6MgN4O8",
+   "element": "magnesium",
+   "element_atoms": 1.0,
+   "molar_mass_g_mol": 334.48,
+   "theoretical_elemental_pct": 7.27
+  },
+  {
+   "id": "magnesium_pidolate",
+   "formula": "C10H12MgN2O6",
+   "element": "magnesium",
+   "element_atoms": 1.0,
+   "molar_mass_g_mol": 280.52,
+   "theoretical_elemental_pct": 8.66
+  },
+  {
+   "id": "magnesium_aspartate",
+   "formula": "C8H20MgN2O12",
+   "element": "magnesium",
+   "element_atoms": 1.0,
+   "molar_mass_g_mol": 360.56,
+   "theoretical_elemental_pct": 6.74
+  },
+  {
+   "id": "magnesium_oxide_heavy",
+   "formula": "MgO",
+   "element": "magnesium",
+   "element_atoms": 1.0,
+   "molar_mass_g_mol": 40.305,
+   "theoretical_elemental_pct": 60.3
+  },
+  {
+   "id": "calcium_carbonate",
+   "formula": "CCaO3",
+   "element": "calcium",
+   "element_atoms": 1.0,
+   "molar_mass_g_mol": 100.09,
+   "theoretical_elemental_pct": 40.04
+  },
+  {
+   "id": "calcium_citrate",
+   "formula": "C12H10Ca3O14",
+   "element": "calcium",
+   "element_atoms": 3.0,
+   "molar_mass_g_mol": 498.4,
+   "theoretical_elemental_pct": 24.12
+  },
+  {
+   "id": "calcium_citrate_tetrahydrate",
+   "formula": "C12H18Ca3O18",
+   "element": "calcium",
+   "element_atoms": 3.0,
+   "molar_mass_g_mol": 570.5,
+   "theoretical_elemental_pct": 21.08
+  },
+  {
+   "id": "calcium_bisglycinate",
+   "formula": "C4H8CaN2O4",
+   "element": "calcium",
+   "element_atoms": 1.0,
+   "molar_mass_g_mol": 188.2,
+   "theoretical_elemental_pct": 21.3
+  },
+  {
+   "id": "calcium_gluconate",
+   "formula": "C12H22CaO14",
+   "element": "calcium",
+   "element_atoms": 1.0,
+   "molar_mass_g_mol": 430.37,
+   "theoretical_elemental_pct": 9.31
+  },
+  {
+   "id": "calcium_lactate",
+   "formula": "C6H10CaO6",
+   "element": "calcium",
+   "element_atoms": 1.0,
+   "molar_mass_g_mol": 218.22,
+   "theoretical_elemental_pct": 18.37
+  },
+  {
+   "id": "calcium_phosphate",
+   "formula": "Ca3O8P2",
+   "element": "calcium",
+   "element_atoms": 3.0,
+   "molar_mass_g_mol": 310.18,
+   "theoretical_elemental_pct": 38.76
+  },
+  {
+   "id": "calcium_hydroxide",
+   "formula": "CaH2O2",
+   "element": "calcium",
+   "element_atoms": 1.0,
+   "molar_mass_g_mol": 74.09,
+   "theoretical_elemental_pct": 54.09
+  }
+ ]
+}

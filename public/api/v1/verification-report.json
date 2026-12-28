@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0.0",
+  "platform_version": "2.0.0",
+  "generated_utc": "2026-12-28T10:42:22Z",
+  "generator": "scripts/gen-verification-report.mjs",
+  "method_page": "https://actaprobata.org/methodology/",
+  "checks": {
+    "reference_audit": {
+      "artifact": "/reports/reference_audit_v2.0.json",
+      "specifications": 42,
+      "urls_checked": 85,
+      "urls_ok": 68,
+      "cas_checked": 1,
+      "cas_ok": 0,
+      "dois_checked": 2,
+      "dois_ok": 2,
+      "pubmed_checked": 0,
+      "blocked_or_broken": 16,
+      "retractions": 0
+    },
+    "core_parity": {
+      "core_version": "2.0.0",
+      "licence": "CC BY 4.0",
+      "mineral_salts": 62,
+      "files": [
+        {
+          "file": "atomic_weights_v2.json",
+          "sha256": "9e09e8065687064ec189e93e1b3d1ec6eecd3fad38b09ffe5ee0a2300388cd3f",
+          "python_sha256": "9e09e8065687064ec189e93e1b3d1ec6eecd3fad38b09ffe5ee0a2300388cd3f",
+          "equal": true
+        },
+        {
+          "file": "efsa_ul_and_national_limits_v2.json",
+          "sha256": "c41e4676ade8e902e343b35999613f5646b2c2e5d91b1807b1b91ad237b67b7b",
+          "python_sha256": "c41e4676ade8e902e343b35999613f5646b2c2e5d91b1807b1b91ad237b67b7b",
+          "equal": true
+        },
+        {
+          "file": "eu_annex_iii_and_novel_food_v2.json",
+          "sha256": "d78c81ae037bfb1e0997ae3d400194db7b8b0434bd19edf58b72e7f27cb6c857",
+          "python_sha256": "d78c81ae037bfb1e0997ae3d400194db7b8b0434bd19edf58b72e7f27cb6c857",
+          "equal": true
+        },
+        {
+          "file": "eu_rejected_health_claims_v2.json",
+          "sha256": "79ca5e94df8f08182823a6529b925c40e520025a6aa304dbc1055ff83c53153f",
+          "python_sha256": "79ca5e94df8f08182823a6529b925c40e520025a6aa304dbc1055ff83c53153f",
+          "equal": true
+        },
+        {
+          "file": "mineral_salts_v2.json",
+          "sha256": "5a886e77a38b63526b981474cb6373f2d72b13d8b604da3f2fd1a34b6c33ea22",
+          "python_sha256": "5a886e77a38b63526b981474cb6373f2d72b13d8b604da3f2fd1a34b6c33ea22",
+          "equal": true
+        },
+        {
+          "file": "parity_vectors_v2.json",
+          "sha256": "e6b1d53b0863756b03527365478c3cd3380800880da5333706957f1319c070e3",
+          "python_sha256": "e6b1d53b0863756b03527365478c3cd3380800880da5333706957f1319c070e3",
+          "equal": true
+        },
+        {
+          "file": "sha256sums.json",
+          "sha256": "ff8869fad92d0a6c97f3ee4311b40c5a5659de582bd8faa959fe2b7c91787cfd",
+          "python_sha256": "ff8869fad92d0a6c97f3ee4311b40c5a5659de582bd8faa959fe2b7c91787cfd",
+          "equal": true
+        }
+      ],
+      "all_equal": true
+    },
+    "lexical_audit": {
+      "command": "npm run audit:lexical",
+      "expected_findings": 0
+    },
+    "test_suites": [
+      {
+        "name": "actaprobata-site",
+        "command": "npm test",
+        "suites": "machine, coherence, api, taxonomy, v1.5.0, core parity"
+      },
+      {
+        "name": "acta-probata-mcp",
+        "command": "pytest",
+        "suites": "tools, protocol, distribution, constants parity, core tables"
+      },
+      {
+        "name": "nutra-forensics-bench",
+        "command": "pytest",
+        "suites": "datasets, metrics, heldout, v1.2.0 package, ledger"
+      }
+    ],
+    "evaluation": {
+      "mcp_version": "1.2.0",
+      "balanced_heldout": "https://actaprobata.org/benchmark/",
+      "failure_mode_ledger": "https://actaprobata.org/api/v1/error-ledger.json"
+    }
+  }
+}

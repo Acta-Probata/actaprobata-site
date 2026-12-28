@@ -26,6 +26,21 @@ const webPageNode = {
 
 const ENTRIES = [
   {
+    version: 'v2.0.0',
+    date: '2026-12-28',
+    scope: 'Canonical core v2.0.0 (62 mineral salts from PubChem, EFSA UL and national limits, Annex III and Novel Food entries, EU health claims register probe), reference audit of the 42 specifications, /methodology/ page and /api/v1/verification-report.json',
+    changes: [
+      'Reference audit of the 42 published specifications (scripts/audit-references.mjs, report in reports/reference_audit_v2.0.json): 85 primary URLs checked live, 68 answering, 12 blocked by a bot wall (ISO, EDQM, DOAJ, COPE, medRxiv, EPO, FAO, Legifrance, EFSA topic page once) recorded with their exact URL and HTTP status for manual verification, 1 DOI pair resolved on CrossRef with no retraction, 1 CAS identifier not indexed by PubChem (CAS 671197-50-5, di-magnesium malate) recorded for manual verification. No PubMed identifier is cited by the 42 sheets: the PubMed links point to the journal landing page, which carries no identifier to verify. Corrected: the EFSA tolerable upper intake levels link (HTTP 404) now points to https://www.efsa.europa.eu/en/topics/topic/dietary-reference-values (HTTP 200 at audit time).',
+      'Canonical core v2.0.0, licence CC BY 4.0, published under /api/v1/core/ and mirrored byte for byte in the Python and JavaScript repositories: mineral_salts_v2.json (62 salts, PubChem CID, CAS, formula, molar mass, elemental share computed from the formula and the IUPAC atomic weights, aliases in English, French and German, ambiguous generic aliases), efsa_ul_and_national_limits_v2.json (11 nutrients currently wired, with EFSA UL, US NAM UL, France DGCCRF, Germany BfR, Switzerland and Luxembourg values; an absent UL is null with status no_ul_established), eu_annex_iii_and_novel_food_v2.json (3 Annex III restrictions, 9 Novel Food entries), eu_rejected_health_claims_v2.json (official register URL probed, HTTP 200 on an application shell that exposes no flat list, no claim ingested and none invented), atomic_weights_v2.json, parity_vectors_v2.json and sha256sums.json.',
+      'Blocking parity tests: tests/test_core_tables.py (Python) and tests/core-parity.test.mjs (Node) compare the SHA-256 of every core file between the two repositories and recompute 25 elemental shares on both sides with the same result.',
+      'New page /methodology/ (four sections: source hierarchy, reproducible verification protocol, automated verification pipeline per release, versioned evolution and epistemic boundaries) and new endpoint /api/v1/verification-report.json generated from the audit report and the parity check.',
+      'Correction of the ledger counts published in v1.5.0: after the Piste A replay on the four remaining families, the Failure-Mode Ledger reads 95 resolved_in_v1_2, 22 mitigated and 6 open_model_limitation over its 123 entries, with no entry left without an observed result after the fix (the v1.5.0 entry reported 15, 82 and 26 before that replay).',
+      'Platform version 2.0.0; Croissant 1.0 SHA-256 and contentSize recomputed on every regenerated distribution file; the frozen v1.1.1 results, the taxonomy and the OpenCOA schema are unchanged.',
+    ],
+    review: 'Audit script executed live against PubChem, CrossRef, Europe PMC and the cited primary URLs; parity tests blocking in both repositories; lexical audit at zero finding; blocking test suite and static build on the site.',
+    sources: ['https://actaprobata.org/methodology/', 'https://actaprobata.org/api/v1/verification-report.json', 'https://actaprobata.org/api/v1/core/', 'https://pubchem.ncbi.nlm.nih.gov/', 'https://www.efsa.europa.eu/en/topics/topic/dietary-reference-values', 'https://eur-lex.europa.eu/eli/reg/2017/2470/oj'],
+  },
+  {
     version: 'v1.5.0',
     date: '2026-12-28',
     scope: 'Open Failure-Mode Ledger (AP-ERR-*), v1.2.0 benchmark results (post-autopsy regression check, balanced held-out split v2.0 on five models), SEO and GEO hygiene (robots.txt, Organization sameAs, IndexNow)',
