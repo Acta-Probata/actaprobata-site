@@ -138,3 +138,56 @@ test('ReDoS: four 20 kB adversarial payloads stay under 20 ms of CPU in JavaScri
     }
   }
 });
+
+test('the six editorial pages keep clean JSON-LD, bounded links and the llms priority order', () => {
+  const pages = [
+    ['/about/', 'about/index.html'],
+    ['/guides/', 'guides/index.html'],
+    ['/guides/how-to-read-a-supplement-coa/', 'guides/how-to-read-a-supplement-coa/index.html'],
+    ['/guides/heavy-metals-eu-2023-915-vs-usp-2232-prop-65/', 'guides/heavy-metals-eu-2023-915-vs-usp-2232-prop-65/index.html'],
+    ['/guides/mineral-stoichiometry-and-capsule-fill-math/', 'guides/mineral-stoichiometry-and-capsule-fill-math/index.html'],
+    ['/guides/eu-novel-food-efsa-ul-and-prohibited-claims/', 'guides/eu-novel-food-efsa-ul-and-prohibited-claims/index.html'],
+  ];
+  const guides = pages.slice(2);
+  for (const [route, rel] of pages) {
+    const html = readFileSync(join(DIST, rel), 'utf8');
+    const blocks = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+    assert.equal(blocks.length, 1, `${route} must carry exactly one JSON-LD block`);
+    const graph = JSON.parse(blocks[0])['@graph'];
+    assert.ok(Array.isArray(graph), `${route} JSON-LD has no @graph`);
+    const types = graph.map((node) => node['@type']);
+    for (const banned of ['MedicalOrganization', 'GovernmentOrganization', 'Certification', 'MedicalWebPage', 'AggregateRating']) {
+      assert.ok(!types.includes(banned), `${route} declares ${banned}`);
+    }
+    assert.equal(types.filter((type) => type === 'Organization').length, 1, `${route} must declare one Organization`);
+    assert.equal((html.match(/<h1[\s>]/g) || []).length, 1, `${route} must carry one h1`);
+    for (const href of [...html.matchAll(/<a [^>]*href="(\/[^"#]*)/g)].map((m) => m[1])) {
+      if (href === '/') continue;
+      const target = href.endsWith('/') ? join(DIST, href, 'index.html') : join(DIST, href);
+      assert.ok(existsSync(target), `${route} links to missing internal target ${href}`);
+    }
+  }
+  const about = readFileSync(join(DIST, 'about/index.html'), 'utf8');
+  const aboutGraph = JSON.parse([...about.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)][0][1])['@graph'];
+  const faq = aboutGraph.find((node) => node['@type'] === 'FAQPage');
+  assert.ok(faq, '/about/ must carry a FAQPage');
+  assert.equal(faq.mainEntity.length, 7, 'FAQPage must hold seven questions');
+  const h2s = [...about.matchAll(/<h2>([\s\S]*?)<\/h2>/g)].map((m) => m[1].replace(/<[^>]+>/g, '').trim());
+  for (const item of faq.mainEntity) {
+    assert.equal(item['@type'], 'Question');
+    assert.ok(!item.acceptedAnswer.text.includes('<'), 'FAQ answer must be plain text');
+    assert.ok(h2s.some((heading) => heading.includes(item.name)), `FAQ question is not visible as an h2: ${item.name}`);
+  }
+  for (const [route, rel] of guides) {
+    const graph = JSON.parse([...readFileSync(join(DIST, rel), 'utf8').matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)][0][1])['@graph'];
+    const types = graph.map((node) => node['@type']);
+    assert.ok(types.includes('TechArticle'), `${route} lacks a TechArticle`);
+    assert.ok(types.includes('BreadcrumbList'), `${route} lacks a BreadcrumbList`);
+  }
+  const llms = readFileSync(join(DIST, 'llms.txt'), 'utf8');
+  assert.ok(llms.includes('/about/'), 'llms.txt must list /about/');
+  for (const [route] of guides) assert.ok(llms.includes(route), `llms.txt must list ${route}`);
+  const coreLink = llms.indexOf('](https://actaprobata.org/llms-core.txt)');
+  const fullLink = llms.indexOf('](https://actaprobata.org/llms-full.txt)');
+  assert.ok(coreLink > 0 && fullLink > coreLink, 'llms-core.txt link must be advertised before the llms-full.txt link');
+});

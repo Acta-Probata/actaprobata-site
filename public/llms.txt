@@ -19,6 +19,10 @@
 - [Open Evidence Readiness Protocol (E0-E3)](https://actaprobata.org/standards/evidence-gate/): four documentary states, strict priority E0 over E1 over E2 over E3, deterministic conditions, missing artifacts and the epistemic limits.
 - [About Acta Probata](https://actaprobata.org/about/): what the platform is and is not (open, deterministic documentary verification; MIT code; funded by Maison XIX; not a laboratory, not a certification body).
 - [Forensic guides](https://actaprobata.org/guides/): four long-form guides (reading a supplement COA, heavy metals 2023/915 vs USP 2232 vs Prop 65, mineral stoichiometry and capsule fill, EU novel food, EFSA ULs and prohibited claims).
+- [Guide: how to read and verify a supplement COA](https://actaprobata.org/guides/how-to-read-a-supplement-coa/): ISO/IEC 17025 scope, LOQ traps, By Input, multi-active coverage, CAS RN checks, potency arithmetic.
+- [Guide: heavy metals, (EU) 2023/915 vs USP 2232 vs Prop 65](https://actaprobata.org/guides/heavy-metals-eu-2023-915-vs-usp-2232-prop-65/): three authority tiers, exposure formula, arsenic speciation, worst-case merging.
+- [Guide: mineral stoichiometry and capsule fill math](https://actaprobata.org/guides/mineral-stoichiometry-and-capsule-fill-math/): elemental shares, fill windows for size 0, 00 and 000, elemental-in-salt reading trap.
+- [Guide: EU novel food, EFSA upper limits and prohibited claims](https://actaprobata.org/guides/eu-novel-food-efsa-ul-and-prohibited-claims/): four authority tiers, Article 12(c), authority halo, Novel Food dates.
 - [OpenCOA v1.0.0 JSON Schema](https://actaprobata.org/schemas/opencoa-v1.0.schema.json): JSON Schema Draft 2020-12, CC BY 4.0.
 - [OpenCOA v1.0.0 example document](https://actaprobata.org/schemas/opencoa-v1.0.example.json): generic example, no commercial brand.
 - [Forensic Taxonomy — AP-M series](https://actaprobata.org/taxonomy/): 6 structural pillars, 42 canonical identifiers (AP-M01 to AP-M42), 42 published specifications, 0 scheduled.

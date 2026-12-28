@@ -1569,7 +1569,7 @@ An exceedance of an EFSA tolerable upper intake level produces the advisory note
 
 Under Regulation (EU) 2015/2283 a food not consumed to a significant degree before 15 May 1997 needs an authorisation on the Union list before it may be placed on the market. The registry currently tracked by the platform holds 37 entries. Two dates matter and they are not the date of the regulation: the date the authorisation becomes applicable and the end of any transitional period.
 
-Examples tracked in the core table: beta-nicotinamide mononucleotide (beta-NMN) is authorised by a 2026 implementing regulation whose application starts on 2027-01-04, so a product sold before that date is not yet covered. Magnesium L-threonate has its own authorisation with a specified daily ceiling. Monacolin K from red yeast rice remains under the Annex III transitional regime until 2027-12-29. The engine evaluates the status against the reference date of the audit, which defaults to the system date, so a document is judged against the law in force on the day it is assessed and not against a frozen snapshot.
+Examples tracked in the core table: beta-nicotinamide mononucleotide (beta-NMN) is authorised by Commission Implementing Regulation (EU) 2026/2732, with a maximum of 300 mg/day and an application date of 2027-01-04, so a product sold before that date is not yet covered. Magnesium L-threonate is authorised by Commission Implementing Regulation (EU) 2024/2630, with a maximum of 250 mg of elemental magnesium per day. Monacolin K from red yeast rice remains under the Annex III transitional regime of Regulation (EU) 2015/2283 until 2027-12-29. The maximum levels for mineral oil aromatic hydrocarbons in Regulation (EU) 2026/2695 apply from 2027-01-01. The engine evaluates the status against the reference date of the audit, which defaults to the system date, so a document is judged against the law in force on the day it is assessed and not against a frozen snapshot.
 
 ## 04 · Prohibited claims: Article 12(c) and the authority halo
 
@@ -1587,7 +1587,7 @@ Standard medical precautions are not endorsements. A line such as Consult your d
 | Doctor-formulated with Harvard and MIT researchers | authority_halo_unverified | unchanged, E3 if the rest is verified | none added |
 | Vitamin B6 15 mg per serving | efsa_ul_exceedance_advisory against 12 mg/day | unchanged | scientific_efsa_ul |
 | beta-NMN sold before 2027-01-04 | authorised novel food not yet applicable at the reference date | E0 | binding_eu_law |
-| Magnesium L-threonate above its listed ceiling | novel food ceiling exceeded | E0 | binding_eu_law |
+| Magnesium L-threonate above 250 mg elemental magnesium per day | novel food ceiling exceeded, (EU) 2024/2630 | E0 | binding_eu_law |
 
 ## 06 · Scope and limits
 
