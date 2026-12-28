@@ -291,7 +291,65 @@
    "speciation missing",
    "total arsenic only"
   ],
-  "by_input_blend_min_percentages": 2
+  "by_input_blend_min_percentages": 2,
+  "contaminant_labels": [
+   "lead",
+   "plomb",
+   "blei",
+   "cadmium",
+   "kadmium",
+   "arsenic",
+   "arsen",
+   "mercury",
+   "mercure",
+   "quecksilber",
+   "heavy metals",
+   "heavy metal",
+   "métaux lourds",
+   "metaux lourds",
+   "schwermetalle",
+   "metal",
+   "metals",
+   "contaminant",
+   "contaminants",
+   "moah",
+   "mosh",
+   "pah",
+   "pesticide",
+   "pesticides",
+   "dioxin"
+  ],
+  "microbiology_labels": {
+   "total_aerobic": [
+    "total aerobic count",
+    "total aerobic microbial",
+    "total aerobic",
+    "total plate count",
+    "tvc",
+    "tamc",
+    "aerobic plate",
+    "aérobic",
+    "aerobe",
+    "flore aérobie totale",
+    "flore mésophile aérobie totale",
+    "dénombrement aérobie total",
+    "flore totale",
+    "gesamtkeimzahl"
+   ],
+   "yeast_mould": [
+    "yeast and mould",
+    "yeast and mold",
+    "yeast",
+    "mould",
+    "mold",
+    "levures et moisissures",
+    "levure",
+    "moisissure",
+    "hefen und schimmel",
+    "hefe",
+    "schimmel"
+   ]
+  }
  },
  "source": "Acta Probata core, shared by the Python and JavaScript parsers",
  "serving": {
@@ -424,5 +482,304 @@
   "hydration_spread_max": 0.12,
   "hydration_ceiling": "lowest_grade_not_applied",
   "note": "A generic salt name keeps the anhydrous ceiling of its resolved grade: the frozen v1.0 bench answers (mineral_ratio) score 30.62% for zinc bisglycinate, so the hydration-ceiling variant is documented here but not enforced. Magnesium malate is accepted up to 23% (di-magnesium grade), never a breach."
+ },
+ "analyte_label_aliases": {
+  "coq10": [
+   "coenzyme q10",
+   "coenzyme q-10",
+   "coq10",
+   "ubiquinone",
+   "ubiquinol",
+   "coenzym q10",
+   "coenzym q-10"
+  ],
+  "beta_nmn": [
+   "beta-nmn",
+   "β-nmn",
+   "nmn",
+   "nicotinamide mononucleotide",
+   "nicotinamide mononucléotide"
+  ],
+  "nr_cl": [
+   "nicotinamide riboside",
+   "nicotinamide riboside chloride"
+  ],
+  "magnesium": [
+   "magnesium",
+   "magnésium",
+   "bisglycinate",
+   "magnesium citrate",
+   "magnesium malate",
+   "magnesium taurate",
+   "magnesium l-threonate",
+   "magnesiumbisglycinat",
+   "magnesiumcitrat"
+  ],
+  "zinc": [
+   "zinc",
+   "zink",
+   "zinc citrate",
+   "zinc bisglycinate",
+   "zinkbisglycinat"
+  ],
+  "iron": [
+   "iron",
+   "fer",
+   "eisen",
+   "iron bisglycinate",
+   "eisenbisglycinat",
+   "fer bisglycinate"
+  ],
+  "selenium": [
+   "selenium",
+   "sélénium",
+   "selen",
+   "selenomethionine"
+  ],
+  "calcium": [
+   "calcium",
+   "calzium",
+   "calcium citrate"
+  ],
+  "vitamin_d3": [
+   "vitamin d3",
+   "vitamin d",
+   "cholecalciferol",
+   "cholécalciférol",
+   "vitamine d3",
+   "vitamine d",
+   "colecalciferol"
+  ],
+  "vitamin_c": [
+   "vitamin c",
+   "ascorbic acid",
+   "acide ascorbique",
+   "camu camu",
+   "acerola",
+   "acérola",
+   "l-ascorbic acid"
+  ],
+  "vitamin_b6": [
+   "vitamin b6",
+   "pyridoxine",
+   "pyridoxal",
+   "p5p",
+   "vitamine b6",
+   "pyridoxin",
+   "pyridoxine hcl"
+  ],
+  "vitamin_b12": [
+   "vitamin b12",
+   "cobalamin",
+   "methylcobalamin",
+   "cyanocobalamin",
+   "vitamine b12",
+   "cobalamine"
+  ],
+  "folate": [
+   "folate",
+   "folic acid",
+   "5-mthf",
+   "methylfolate",
+   "vitamine b9",
+   "acide folique",
+   "folsäure"
+  ],
+  "vitamin_k2": [
+   "vitamin k2",
+   "menaquinone",
+   "mk-7",
+   "mk7",
+   "vitamine k2",
+   "menaquinone-7"
+  ],
+  "omega_3": [
+   "omega-3",
+   "omega 3",
+   "epa",
+   "dha",
+   "fish oil",
+   "huile de poisson",
+   "algae oil",
+   "huile d'algue",
+   "epa and dha"
+  ],
+  "green_tea": [
+   "green tea",
+   "egcg",
+   "catechins",
+   "camellia sinensis",
+   "thé vert",
+   "grüner tee",
+   "green tea extract"
+  ],
+  "curcumin": [
+   "curcumin",
+   "curcuminoids",
+   "turmeric",
+   "curcuma",
+   "curcuma longa",
+   "curcuminoide"
+  ],
+  "ashwagandha": [
+   "ashwagandha",
+   "withanolides",
+   "withania somnifera",
+   "withanolide"
+  ],
+  "astaxanthin": [
+   "astaxanthin",
+   "astaxanthine",
+   "haematococcus"
+  ],
+  "resveratrol": [
+   "resveratrol",
+   "trans-resveratrol"
+  ],
+  "pqq": [
+   "pqq",
+   "pyrroloquinoline quinone",
+   "pyrroloquinoline"
+  ],
+  "ergothioneine": [
+   "ergothioneine",
+   "l-ergothioneine"
+  ],
+  "spirulina": [
+   "spirulina",
+   "phycocyanin",
+   "spiruline",
+   "spirulina platensis"
+  ],
+  "valerian": [
+   "valerian",
+   "valerenic acid",
+   "valériane",
+   "baldrian"
+  ],
+  "tart_cherry": [
+   "tart cherry",
+   "anthocyanins",
+   "griotte",
+   "montmorency",
+   "tart cherry extract"
+  ],
+  "berberine": [
+   "berberine",
+   "berbérine",
+   "berberine hcl"
+  ],
+  "creatine": [
+   "creatine",
+   "créatine",
+   "creatine monohydrate"
+  ],
+  "glycine": [
+   "glycine"
+  ],
+  "l_theanine": [
+   "l-theanine",
+   "theanine",
+   "théanine",
+   "l-theanin",
+   "theanin"
+  ],
+  "melatonin": [
+   "melatonin",
+   "mélatonine",
+   "melatonine"
+  ],
+  "caffeine": [
+   "caffeine",
+   "caféine",
+   "cafeine"
+  ],
+  "mushroom_beta_glucan": [
+   "beta-glucan",
+   "beta glucans",
+   "β-glucan",
+   "reishi",
+   "lion's mane",
+   "cordyceps",
+   "chaga",
+   "hericium",
+   "ganoderma"
+  ]
+ },
+ "known_cas_to_family": {
+  "303-98-0": "coq10",
+  "1094-61-7": "beta_nmn",
+  "1341-23-7": "nr_cl",
+  "67-97-0": "vitamin_d3",
+  "50-81-7": "vitamin_c",
+  "65-23-6": "vitamin_b6",
+  "58-56-0": "vitamin_b6",
+  "54-47-7": "vitamin_b6",
+  "68-19-9": "vitamin_b12",
+  "13422-55-4": "vitamin_b12",
+  "59-30-3": "folate",
+  "2124-57-4": "vitamin_k2",
+  "458-37-7": "curcumin",
+  "7439-95-4": "magnesium",
+  "14783-68-7": "magnesium",
+  "7440-66-6": "zinc",
+  "546-46-3": "zinc",
+  "7439-89-6": "iron",
+  "7782-49-2": "selenium",
+  "1464-42-2": "selenium",
+  "989-51-5": "green_tea",
+  "472-61-7": "astaxanthin",
+  "501-36-0": "resveratrol",
+  "72909-34-3": "pqq",
+  "497-30-3": "ergothioneine",
+  "57-00-1": "creatine",
+  "6020-87-7": "creatine",
+  "3081-61-6": "l_theanine",
+  "73-31-4": "melatonin",
+  "58-08-2": "caffeine",
+  "2086-83-1": "berberine",
+  "633-65-8": "berberine"
+ },
+ "claim_detectors": {
+  "practitioner_endorsement": [
+   "(?:doctor|physician|cardiologist|neurologist|dermatologist|pediatrician|nutritionist)[\\s-]recommended",
+   "(?<![\\w])#?1\\s+doctor[\\s-]recommended",
+   "recommended\\s+by\\s+(?:doctors?|physicians?|cardiologists?|neurologists?|dermatologists?|dr\\.?\\s+[A-Z])",
+   "endorsed\\s+by\\s+(?:doctors?|physicians?|dr\\.?\\s+[A-Z])",
+   "trusted\\s+by\\s+doctors",
+   "recommand[ée]s?\\s+par\\s+(?:des\\s+|les\\s+)?(?:m[ée]decins?|docteurs?|cardiologues?|praticiens?|le\\s+dr\\.?)",
+   "valid[ée]\\s+par\\s+(?:des\\s+|les\\s+)?m[ée]decins?",
+   "von\\s+[äa]rzten\\s+empfohlen",
+   "[äa]rztlich\\s+empfohlen"
+  ],
+  "authority_halo": [
+   "doctor[\\s-]formulated",
+   "physician[\\s-]formulated",
+   "clinician[\\s-]formulated",
+   "phd[\\s-]formulated",
+   "formulated\\s+by\\s+(?:doctors?|physicians?|mds?|phds?|dr\\.?)",
+   "formul[ée]\\s+par\\s+(?:des\\s+)?(?:m[ée]decins?|docteurs?)",
+   "developed\\s+by\\s+(?:harvard|mit|stanford|oxford|cambridge|yale|johns hopkins|mayo clinic|nobel)",
+   "(?:harvard|mit|stanford|oxford|cambridge|yale|johns hopkins|mayo clinic)[\\s&-]+(?:researchers?|scientists?|doctors?|professors?|phds?|formulated|backed|developed)",
+   "nobel[\\s-]prize[\\s-]+(?:winning|backed|science|research|winner)",
+   "(?:scientific|medical|clinical)\\s+advisory\\s+board"
+  ],
+  "disclaimer_exempt": [
+   "consult\\s+(?:your|a)\\s+(?:doctor|physician|healthcare\\s+provider|health\\s+care\\s+provider)",
+   "ask\\s+a\\s+doctor",
+   "as\\s+directed\\s+by\\s+(?:your|a)\\s+(?:doctor|physician|healthcare)",
+   "talk\\s+to\\s+your\\s+doctor",
+   "under\\s+medical\\s+supervision",
+   "consultez\\s+votre\\s+m[ée]decin",
+   "demandez\\s+conseil\\s+[àa]\\s+votre\\s+m[ée]decin",
+   "avis\\s+m[ée]dical",
+   "fragen\\s+sie\\s+ihren\\s+arzt",
+   "not\\s+intended\\s+to\\s+diagnose[^.]{0,80}"
+  ],
+  "health_claim_words": "(?:lower(?:s|ing)?|reduc(?:e|es|ing)|treat(?:s|ing|ment)?|cur(?:e|es|ing)|prevent(?:s|ing)?|heal(?:s|ing)?|reliev(?:e|es|ing)|protect(?:s|ing)?|boost(?:s|ing)?|improv(?:e|es|ing)|fight(?:s|ing)?|combat(?:s|ing)?|strengthen(?:s|ing)?|support(?:s|ing)?)\\b",
+  "authority_refs": {
+   "practitioner_endorsement": "Regulation (EC) No 1924/2006, Article 12(c)",
+   "authority_halo": "FTC 16 CFR Part 255 (255.3 to 255.5) and Regulation (EC) No 1924/2006, Article 12(c)"
+  }
  }
 }

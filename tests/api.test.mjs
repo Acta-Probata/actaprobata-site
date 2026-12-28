@@ -29,7 +29,7 @@ test('api index manifest: version, license, openapi link and endpoint list', () 
   assert.equal(index.openapi_url, 'https://actaprobata.org/api/v1/openapi.json');
   assert.equal(index.updated_at, '2026-12-28');
   // version labels are dissociated: platform, taxonomy and the OpenCOA schema are three different things
-  assert.equal(index.platform_version, '2.1.1');
+  assert.equal(index.platform_version, '2.2.0');
   assert.equal(index.taxonomy_version, '1.0.0');
   assert.equal(index.opencoa_schema_version, '1.0.0');
   assert.equal(index.validator_errata, '1.0.1');
@@ -138,10 +138,10 @@ test('api OpenCOA standard metadata: schema links and normative rules', () => {
   assert.equal(standard.schema_url, 'https://actaprobata.org/schemas/opencoa-v1.0.schema.json');
   assert.equal(standard.example_url, 'https://actaprobata.org/schemas/opencoa-v1.0.example.json');
   assert.equal(standard.schema_dialect, 'https://json-schema.org/draft/2020-12/schema');
-  assert.equal(standard.validation_rules.length, 9);
+  assert.equal(standard.validation_rules.length, 10);
   assert.deepEqual(
     standard.validation_rules.map((rule) => rule.id),
-    ['syntax', 'required', 'scope', 'assay', 'loq', 'censored', 'exposure', 'accreditation', 'sha256'],
+    ['syntax', 'required', 'scope', 'assay', 'loq', 'censored', 'exposure', 'accreditation', 'sha256', 'cas_rn'],
   );
 });
 

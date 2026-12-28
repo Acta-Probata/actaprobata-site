@@ -251,14 +251,14 @@ test('evidence: a randomised trial without a human population or a placebo arm c
 // 5. OpenCOA validator — bounds and the nine-rule count
 // ---------------------------------------------------------------------------
 
-test('OpenCOA: nine rules are executed (syntax + eight document checks)', () => {
+test('OpenCOA: ten rules are executed (syntax + nine document checks)', () => {
   const result = validateOpenCoaText(JSON.stringify(example));
-  assert.equal(result.checks.length, 9);
+  assert.equal(result.checks.length, 10);
   assert.deepEqual(
     result.checks.map((check) => check.id),
-    ['syntax', 'required', 'scope', 'assay', 'loq', 'censored', 'exposure', 'accreditation', 'sha256'],
+    ['syntax', 'required', 'scope', 'assay', 'loq', 'censored', 'exposure', 'accreditation', 'sha256', 'cas_rn'],
   );
-  assert.equal(validateOpenCoa(example).checks.length, 8);
+  assert.equal(validateOpenCoa(example).checks.length, 9);
 });
 
 test('OpenCOA: a non-object payload (null, array, string) fails without an exception', () => {

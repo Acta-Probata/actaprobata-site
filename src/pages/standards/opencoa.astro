@@ -83,6 +83,10 @@ const datasetNode = {
     the fields that make a measurement checkable: the accredited laboratory and its ISO/IEC 17025 certificate number,
     the analytical method with its limit of quantification, the declared scope, and a digest of the source PDF.
   </p>
+  <p class="small">
+    Related standard: <a href="/standards/evidence-gate/">Open Evidence Readiness Protocol (E0 to E3)</a> places a product in a
+    documentary state from a label, a certificate of analysis or an OpenCOA document.
+  </p>
 
   <div class="cta-row">
     <a class="button button-solid" href="#validator">Open the validator</a>
@@ -396,7 +400,7 @@ const datasetNode = {
 
   <h2>Validation rules</h2>
   <p>
-    Nine deterministic rules are applied by the validator below: one JSON syntax check and eight document checks. Each
+    Ten deterministic rules are applied by the validator below: one JSON syntax check and nine document checks (the ninth is the CAS RN control: check digit, duplicate CAS across distinct analytes, known CAS to analyte family). Each
     returns one of three factual statuses. The six document checks of the v1.0.0 release are completed by two checks
     added by the v1.0.1 patch (left-censored encoding and exposure at the LOQ).
   </p>
@@ -424,6 +428,9 @@ const datasetNode = {
       prove that the matrix and the method fall inside the accreditation scope of the laboratory.</li>
     <li><strong><code>sha256</code> — SHA-256 format.</strong> FAIL when <code>source_integrity.pdf_sha256</code> is
       provided and is not 64 hexadecimal characters.</li>
+    <li><strong><code>cas_rn</code> — CAS RN controls.</strong> FAIL when a CAS RN fails the modulo 10 check digit or
+      when two distinct analytes share the same CAS RN; the evidence gate also reports a known CAS RN that belongs to
+      another analyte family (AP-M04).</li>
   </ol>
   <p class="note">
     A WARN or a FAIL describes the document, not a product outcome. Statuses are defined in the <a href="/charter/">Charter</a>.
@@ -530,7 +537,7 @@ const datasetNode = {
     </div>
     <p class="note">
       The discovery manifest is an index, not a certificate: the document it points to is validated by the
-      <code>validate_opencoa_document</code> tool of the MCP server under the same nine deterministic rules of v1.0.1, and
+      <code>validate_opencoa_document</code> tool of the MCP server under the same ten deterministic rules of v1.0.1 (the CAS RN control was added for v2.2), and
       the sha256 of the manifest entry must equal the sha256 of the bytes served at <code>opencoa_url</code>. The registry
       field <code>opencoa_well_known_manifest</code> records whether the manifest is present and valid at the verification
       date. The discovery convention adds no rule to the validator core and leaves the count of nine unchanged.

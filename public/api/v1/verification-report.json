@@ -16,6 +16,9 @@
       "dois_ok": 2,
       "pubmed_checked": 0,
       "blocked_or_broken": 12,
+      "urls_waf_blocked": 12,
+      "urls_broken": 0,
+      "waf_label": "WAF / automated access blocked - verified in browser",
       "retractions": 0
     },
     "core_parity": {
@@ -86,14 +89,14 @@
         },
         {
           "file": "parser_rules_v2.json",
-          "sha256": "765aea94b26574afc0613003c78d261e41a3cc3f138563b44f30ea603c586727",
-          "python_sha256": "765aea94b26574afc0613003c78d261e41a3cc3f138563b44f30ea603c586727",
+          "sha256": "78e468764f467f9ee21abb41d30ca38a57c329a9924711515e1a414952fb5a70",
+          "python_sha256": "78e468764f467f9ee21abb41d30ca38a57c329a9924711515e1a414952fb5a70",
           "equal": true
         },
         {
           "file": "sha256sums.json",
-          "sha256": "2bb23d05feb53358c601e13eff7a23f52fb547620d60804d2eb4c181617893fd",
-          "python_sha256": "2bb23d05feb53358c601e13eff7a23f52fb547620d60804d2eb4c181617893fd",
+          "sha256": "f7463f0bdda6f92c27f7fd8c80252da808efa792bba763a5e5a1e1f412db2896",
+          "python_sha256": "f7463f0bdda6f92c27f7fd8c80252da808efa792bba763a5e5a1e1f412db2896",
           "equal": true
         }
       ],

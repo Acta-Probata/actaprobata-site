@@ -4,7 +4,7 @@
 
 ## Compact digests (flat text, under 25 000 bytes each)
 
-- [llms-core.txt](https://actaprobata.org/llms-core.txt) (4208 bytes): compact summary of the audit rules, thresholds and master table URLs
+- [llms-core.txt](https://actaprobata.org/llms-core.txt) (4451 bytes): compact summary of the audit rules, thresholds and master table URLs
 - [llms-specs.txt](https://actaprobata.org/llms-specs.txt) (10983 bytes): one line per specification, AP-M01 to AP-M42, with its central rule and canonical URL
 - [llms-coa.txt](https://actaprobata.org/llms-coa.txt) (2130 bytes): OpenCOA v1.0 contract, discovery document and certificate-of-analysis audit rules
 
@@ -15,7 +15,8 @@
 - [Charter & Editorial Governance](https://actaprobata.org/charter/): mandate, funding disclosure, four methodological guardrails, evidence hierarchy, corrections policy and pre-publication protocol.
 - [Charter — Origin, Governance & Declared Conflict of Interest](https://actaprobata.org/charter/#funding): Acta Probata is initiated and funded by Maison XIX (declared commercial alignment, shared founding direction); strict equality of treatment, publication of unfavourable findings, no funder veto.
 - [Methodology](https://actaprobata.org/methodology/): source hierarchy, reproducible verification protocol, automated verification pipeline per release, versioned evolution and epistemic boundaries.
-- [OpenCOA v1.0.0 Specification & Validator](https://actaprobata.org/standards/opencoa/): schema fields, 9 validation rules and a browser-side JSON validator. DOI 10.5281/zenodo.25690121 (concept DOI 10.5281/zenodo.25690120) · source repository https://github.com/Acta-Probata/opencoa
+- [OpenCOA v1.0.0 Specification & Validator](https://actaprobata.org/standards/opencoa/): schema fields, 10 validation rules and a browser-side JSON validator. DOI 10.5281/zenodo.25690121 (concept DOI 10.5281/zenodo.25690120) · source repository https://github.com/Acta-Probata/opencoa
+- [Open Evidence Readiness Protocol (E0-E3)](https://actaprobata.org/standards/evidence-gate/): four documentary states, strict priority E0 over E1 over E2 over E3, deterministic conditions, missing artifacts and the epistemic limits.
 - [OpenCOA v1.0.0 JSON Schema](https://actaprobata.org/schemas/opencoa-v1.0.schema.json): JSON Schema Draft 2020-12, CC BY 4.0.
 - [OpenCOA v1.0.0 example document](https://actaprobata.org/schemas/opencoa-v1.0.example.json): generic example, no commercial brand.
 - [Forensic Taxonomy — AP-M series](https://actaprobata.org/taxonomy/): 6 structural pillars, 42 canonical identifiers (AP-M01 to AP-M42), 42 published specifications, 0 scheduled.
@@ -40,8 +41,8 @@ Five standalone forensic tools (/coa-check, /scan, /audit, /evidence-check, /sta
 - [Multi-Bottle Stack Auditor](https://actaprobata.org/audit/): cumulative micronutrient totals across up to 12 products against EU NRV, EFSA UL v11 (August 2025), France, Germany BfR 006/2024, Luxembourg (binding) and Switzerland VNem (binding), with duplicate detector, interaction screen and 90-day cost.
 - [Bibliography & Citation Integrity Auditor](https://actaprobata.org/evidence-check/): classifies citations into seven evidence tiers (meta-analysis, human RCT, human non-RCT, animal, in vitro, preprint, unclassified), extracts sample size, trial registry, preprint, retraction and funding signals, and states the portfolio proportions. Offline paste mode runs with zero external requests; Live Lookup queries public Europe PMC and CrossRef APIs directly from the browser only when the user initiates it. Supports `?embed=1`.
 - [Stability Screening Calculator](https://actaprobata.org/stability-calc/): client-side physical screening of water vapour ingress from the WVTR of the container scaled to ICH Zone II, IVb or the accelerated condition, desiccant saturation against the dated period, and the Arrhenius acceleration factor with the equivalent duration at the reference temperature. Screening only; never replaces real-time ICH Q1A(R2) testing. Supports `?embed=1`.
-- [OpenCOA v1.0.0 JSON Validator](https://actaprobata.org/standards/opencoa/#validator): validates an OpenCOA JSON certificate against 9 deterministic rules.
-Platform v2.1.1 · taxonomy v1.0.0 · OpenCOA schema v1.0.0 (validator errata 1.0.1). Zenodo archives with DOIs: opencoa v1.0.0 https://doi.org/10.5281/zenodo.25690121 (concept https://doi.org/10.5281/zenodo.25690120); acta-probata-mcp v1.1.0 https://doi.org/10.5281/zenodo.25699826 (concept https://doi.org/10.5281/zenodo.25698763); nutra-forensics-bench v1.1.1 https://doi.org/10.5281/zenodo.25699908 (concept https://doi.org/10.5281/zenodo.25699907); nutra-forensics-bench v1.2.0 https://doi.org/10.5281/zenodo.25701383 (concept https://doi.org/10.5281/zenodo.25699907).
+- [OpenCOA v1.0.0 JSON Validator](https://actaprobata.org/standards/opencoa/#validator): validates an OpenCOA JSON certificate against 10 deterministic rules.
+Platform v2.2.0 · taxonomy v1.0.0 · OpenCOA schema v1.0.0 (validator errata 1.0.1). Zenodo archives with DOIs: opencoa v1.0.0 https://doi.org/10.5281/zenodo.25690121 (concept https://doi.org/10.5281/zenodo.25690120); acta-probata-mcp v1.1.0 https://doi.org/10.5281/zenodo.25699826 (concept https://doi.org/10.5281/zenodo.25698763); nutra-forensics-bench v1.1.1 https://doi.org/10.5281/zenodo.25699908 (concept https://doi.org/10.5281/zenodo.25699907); nutra-forensics-bench v1.2.0 https://doi.org/10.5281/zenodo.25701383 (concept https://doi.org/10.5281/zenodo.25699907).
 Preprint submitted to MetaArXiv (h8tbq_v1): https://osf.io/preprints/metaarxiv/h8tbq_v1 (pending moderation, no OSF DOI assigned yet). Benchmark Zenodo archive v1.2.0: https://doi.org/10.5281/zenodo.25701383 (concept DOI 10.5281/zenodo.25699907).
 Client-side forensic tools mirror (Hugging Face Space): https://huggingface.co/spaces/Acta-Probata/forensic-tools. MCP server listing on Glama: https://glama.ai/mcp/servers/oqdsw7ye6d.
 

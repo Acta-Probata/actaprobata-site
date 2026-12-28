@@ -54,6 +54,9 @@ const report = {
       dois_ok: audit.totals.dois_ok,
       pubmed_checked: audit.totals.pubmed_checked,
       blocked_or_broken: audit.totals.blocked_or_broken,
+      urls_waf_blocked: (audit.blocked_by_waf_manual_check || []).filter((row) => [403, 429].includes(Number(row.status))).length,
+      urls_broken: (audit.blocked_by_waf_manual_check || []).filter((row) => ![403, 429].includes(Number(row.status))).length,
+      waf_label: 'WAF / automated access blocked - verified in browser',
       retractions: audit.totals.retractions,
     },
     core_parity: {

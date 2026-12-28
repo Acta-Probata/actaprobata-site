@@ -242,14 +242,14 @@ test('coherence: tool count and network statement are identical on /tools, / and
   assert.ok(!/Every Acta Probata tool runs in the browser: the document stays on the device, no request is sent/i.test(tools));
 });
 
-test('coherence: OpenCOA rule count is nine on the page, in the API and in llms.txt', () => {
+test('coherence: OpenCOA rule count is ten on the page, in the API and in llms.txt', () => {
   const standards = readFileSync(join(DIST, 'standards/opencoa/index.html'), 'utf8');
-  assert.ok(standards.includes('Nine deterministic rules are applied by the validator below'));
+  assert.ok(standards.includes('Ten deterministic rules are applied by the validator below'));
   const api = readJson('public/api/v1/standards/opencoa.json');
-  assert.equal(api.validation_rule_count, 9);
-  assert.equal(api.validation_rules.length, 9);
+  assert.equal(api.validation_rule_count, 10);
+  assert.equal(api.validation_rules.length, 10);
   const llms = readFileSync(join(DIST, 'llms.txt'), 'utf8');
-  assert.match(llms, /9 deterministic rules|nine deterministic rules/i);
+  assert.match(llms, /10 deterministic rules|ten deterministic rules/i);
 });
 
 test('coherence: the charter mailto link is not glued to the preceding word', () => {
@@ -276,14 +276,14 @@ test('coherence: the OpenCOA validation-rules list has exactly the number of rul
   const listHtml = html.slice(listStart, listEnd);
   const items = listHtml.split('<li>').slice(1);
   const itemCount = items.length;
-  const ids = items.map((chunk) => (/<code>([a-z0-9]+)<\/code>/.exec(chunk) ?? [])[1]);
+  const ids = items.map((chunk) => (/<code>([a-z0-9_]+)<\/code>/.exec(chunk) ?? [])[1]);
   const example = readJson('public/schemas/opencoa-v1.0.example.json');
   const executed = validateOpenCoaText(JSON.stringify(example)).checks.map((check) => check.id);
   const api = readJson('public/api/v1/standards/opencoa.json');
-  assert.equal(itemCount, 9, 'the page must list nine rules');
-  assert.equal(executed.length, 9, 'the validator must execute nine rules');
-  assert.equal(api.validation_rule_count, 9);
-  assert.equal(api.validation_rules.length, 9);
+  assert.equal(itemCount, 10, 'the page must list ten rules');
+  assert.equal(executed.length, 10, 'the validator must execute ten rules');
+  assert.equal(api.validation_rule_count, 10);
+  assert.equal(api.validation_rules.length, 10);
   assert.deepEqual(ids, executed, 'the page list must name the rules in the order the validator runs them');
   assert.deepEqual(api.validation_rules.map((rule) => rule.id), executed);
 });
@@ -505,7 +505,7 @@ test('coherence: no page uses the approval tier vocabulary or a global quality n
 
 test('coherence: home page and API index carry the three versions, the three Zenodo DOIs and the registry status', () => {
   const html = readFileSync(join(DIST, 'index.html'), 'utf8');
-  assert.ok(html.includes('Platform v2.1.1'));
+  assert.ok(html.includes('Platform v2.2.0'));
   assert.ok(html.includes('Taxonomy v1.0.0'));
   assert.ok(html.includes('OpenCOA schema v1.0.0'));
   assert.ok(html.includes('validator errata 1.0.1'));
@@ -519,7 +519,7 @@ test('coherence: home page and API index carry the three versions, the three Zen
   assert.ok(html.includes('0 brand entries published yet'));
   const llms = readFileSync(join(ROOT, 'public', 'llms.txt'), 'utf8');
   for (const doi of ['10.5281/zenodo.25690121', '10.5281/zenodo.25699826', '10.5281/zenodo.25699908']) assert.ok(llms.includes(doi));
-  assert.ok(llms.includes('Platform v2.1.1'));
+  assert.ok(llms.includes('Platform v2.2.0'));
   const tools = readFileSync(join(DIST, 'tools/index.html'), 'utf8');
   assert.ok(tools.includes('/benchmark/') && tools.includes('/signals/') && tools.includes('/registry/'));
   assert.ok(tools.includes('0 brand entries published yet'));
@@ -642,7 +642,7 @@ test('coherence: no microbiological signal carries AP-M05 (source snapshot and b
 });
 
 test('coherence: one version line on every page, llms.txt link in the head and in the footer, epistemic hierarchy on /charter', () => {
-  const expected = 'Platform v2.1.1 · Taxonomy v1.0.0 · OpenCOA v1.0.0 (validator errata 1.0.1)';
+  const expected = 'Platform v2.2.0 · Taxonomy v1.0.0 · OpenCOA v1.0.0 (validator errata 1.0.1)';
   for (const page of ['index.html', 'charter/index.html', 'signals/index.html', 'benchmark/index.html', 'tools/index.html']) {
     const html = readFileSync(join(DIST, page), 'utf8');
     assert.ok(html.includes(expected), `${page}: the version line is missing from the layout`);

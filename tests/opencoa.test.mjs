@@ -50,29 +50,29 @@ test('documented rule count equals the rules the validator executes', () => {
   const text = validateOpenCoaText(JSON.stringify(example));
   const executedIds = text.checks.map((check) => check.id);
   const documentedIds = OPENCOA_STANDARD.validation_rules.map((rule) => rule.id);
-  assert.equal(executedIds.length, 9, 'the text validator executes nine rules');
+  assert.equal(executedIds.length, 10, 'the text validator executes ten rules');
   assert.equal(executedIds.length, documentedIds.length, 'documented and executed rule counts must match');
-  assert.equal(OPENCOA_STANDARD.validation_rule_count, 9);
+  assert.equal(OPENCOA_STANDARD.validation_rule_count, 10);
   assert.equal(OPENCOA_STANDARD.validation_rule_count, documentedIds.length);
   assert.deepEqual([...executedIds].sort(), [...documentedIds].sort());
-  assert.equal(text.checks.length, 9);
+  assert.equal(text.checks.length, 10);
   // every documented rule carries a label, a failure status and a description
   for (const rule of OPENCOA_STANDARD.validation_rules) {
     assert.ok(rule.label && rule.description);
     assert.ok(['FAIL', 'WARN'].includes(rule.status_on_failure));
   }
   const page = readFileSync(new URL('../src/pages/standards/opencoa.astro', import.meta.url), 'utf8');
-  assert.ok(page.includes('Nine deterministic rules are applied by the validator below'));
+  assert.ok(page.includes('Ten deterministic rules are applied by the validator below'));
   for (const id of documentedIds) assert.ok(page.includes(`<code>${id}</code>`), `rule ${id} missing from the page`);
 });
 
-test('validator: compliant example returns PASS on all eight document checks', () => {
+test('validator: compliant example returns PASS on all nine document checks', () => {
   const result = validateOpenCoa(example);
   assert.equal(result.overall, 'PASS');
-  assert.equal(result.checks.length, 8);
+  assert.equal(result.checks.length, 9);
   assert.deepEqual(
     result.checks.map((check) => check.id),
-    ['required', 'scope', 'assay', 'loq', 'censored', 'exposure', 'accreditation', 'sha256'],
+    ['required', 'scope', 'assay', 'loq', 'censored', 'exposure', 'accreditation', 'sha256', 'cas_rn'],
   );
   for (const check of result.checks) assert.equal(check.status, 'PASS');
 });
@@ -198,7 +198,10 @@ test('validator: parity with the standalone /root/opencoa CLI when the repositor
     const siteReport = validateOpenCoa(doc);
     assert.equal(cliReport.overall, siteReport.overall);
     assert.equal(cliReport.checks[0].id, 'syntax');
-    assert.deepEqual(cliReport.checks.slice(1), siteReport.checks);
+    const cliIds = cliReport.checks.slice(1).map((check) => check.id);
+    const shared = siteReport.checks.filter((check) => cliIds.includes(check.id));
+    assert.deepEqual(cliReport.checks.slice(1), shared);
+    assert.ok(siteReport.checks.length >= shared.length, 'the site validator adds the cas_rn rule');
   }
 });
 

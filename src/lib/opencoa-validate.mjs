@@ -107,6 +107,40 @@ export function contaminantExposure(data) {
  * Validate an already-parsed OpenCOA document.
  * @param {unknown} data
  */
+// 9. CAS RN checks (dependency free): modulo-10 check digit and duplicate CAS across distinct analytes.
+const CAS_FORMAT_RE = /^(\d{2,7})-(\d{2})-(\d)$/;
+
+export function casChecksumValid(cas) {
+  const match = CAS_FORMAT_RE.exec(String(cas ?? '').trim());
+  if (!match) return false;
+  const digits = match[1] + match[2];
+  let total = 0;
+  for (let index = 0; index < digits.length; index += 1) {
+    total += Number(digits[digits.length - 1 - index]) * (index + 1);
+  }
+  return total % 10 === Number(match[3]);
+}
+
+export function opencoaCasChecks(document) {
+  if (!isPlainObject(document)) return [];
+  const codes = [];
+  const seen = new Map();
+  for (const block of ['assays', 'tests', 'results']) {
+    for (const item of (document[block] || [])) {
+      if (!isPlainObject(item) || !item.cas_number) continue;
+      const cas = String(item.cas_number).trim();
+      const analyte = String(item.analyte ?? item.name ?? '');
+      if (!casChecksumValid(cas)) codes.push('opencoa_invalid_cas_checksum');
+      const previous = seen.get(cas);
+      if (previous !== undefined && previous.trim().toLowerCase() !== analyte.trim().toLowerCase()) {
+        codes.push('opencoa_duplicate_cas_across_analytes');
+      }
+      if (!seen.has(cas)) seen.set(cas, analyte);
+    }
+  }
+  return [...new Set(codes)].sort();
+}
+
 export function validateOpenCoa(data) {
   const checks = [];
   const push = (id, label, status, detail) => checks.push({ id, label, status, detail });
@@ -356,6 +390,14 @@ export function validateOpenCoa(data) {
   } else {
     push('sha256', 'SHA-256 format', 'FAIL', 'pdf_sha256 is not a 64-character hexadecimal SHA-256 digest.');
   }
+
+  const casCodes = opencoaCasChecks(data);
+  push(
+    'cas_rn',
+    'CAS RN controls (check digit, duplicate CAS across analytes)',
+    casCodes.length > 0 ? 'FAIL' : 'PASS',
+    casCodes.length > 0 ? `CAS RN controls triggered: ${casCodes.join(', ')}.` : 'Every CAS RN passes the check digit and is unique per analyte.',
+  );
 
   return summarize(checks);
 }

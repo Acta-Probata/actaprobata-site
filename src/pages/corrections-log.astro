@@ -19,15 +19,31 @@ const webPageNode = {
   description,
   inLanguage: 'en',
   datePublished: '2026-12-27',
-  dateModified: '2026-12-27',
+  dateModified: '2026-12-28',
   isPartOf: { '@id': 'https://actaprobata.org/#website' },
   about: { '@id': 'https://actaprobata.org/#organization' },
 };
 
 const ENTRIES = [
   {
+    version: 'v2.2.0',
+    date: '2026-12-28',
+    scope: 'Open Evidence Readiness Protocol E0 to E3: eleventh MCP tool evaluate_evidence_readiness, four-authority hierarchy, label to certificate cross-check with CAS RN controls, Article 12(c) practitioner endorsement detector, worst-case heavy metals, elemental-in-salt capsule deduplication, ReDoS hardening, 56 canonical vectors.',
+    changes: [
+      'The eleventh deterministic tool evaluate_evidence_readiness takes the label text, the certificate text and an OpenCOA document verbatim (raw_submission) and returns epistemic states E0 to E3 with an explicit ai_guidance line.',
+      'Label to certificate cross-check: analyte families, quantitative potency against the label claim, complete declared-active coverage, and CAS RN format, checksum, duplicate and family controls (AP-M04).',
+      'Regulation (EC) No 1924/2006 Article 12(c): a practitioner endorsement coupled with a health claim raises E0 under binding_eu_law (AP-M24); an institutional or medical authority halo only adds the non-blocking authority_halo_unverified advisory; standard medical disclaimers are stripped before matching.',
+      'Elemental mineral lines no longer double-count inside a salt line of the same mineral (AP-M02); repeated heavy-metal results merge worst-case-wins (AP-M05); seaweed cadmium 3.0 mg/kg and inorganic arsenic speciation; California Prop 65 stays a state-level warning threshold that never raises E0.',
+      'ReDoS hardening: bounded linear scientific-notation patterns, a compiled pattern cache and literal keyword prefilters keep every adversarial 20 kB payload below 13 ms of CPU on both engines.',
+      'The H3-R4 protocol is published as a pre-registered protocol with a deterministic double oracle (88/88 structured and 176/176 verbatim raw_submission, 0 divergence Python to JavaScript); no language-model run is claimed for H3-R4.',
+    ],
+    review: 'Blocking suites on both repositories (Python and JavaScript parity on 56 canonical vectors, ReDoS, torture invariants, site coherence, lexical audit at zero finding), static build and headless checks at 1440 and 390 pixels.',
+    sources: ['https://actaprobata.org/standards/evidence-gate/', 'https://actaprobata.org/standards/opencoa/', 'https://eur-lex.europa.eu/eli/reg/2006/1924/oj'],
+  },
+
+  {
     version: 'v2.1.1',
-    date: '2026-12-29',
+    date: '2026-12-28',
     scope: 'Regulatory clock on the system date (MOAH 2027-01-01, beta-NMN 2027-01-04, monacolin transition 2027-12-29), three parity fixes identified on v2.1.0, publication of the four master tables /tables/* and three flat-text digests under 25 kB',
     changes: [
       'The regulatory reference date is no longer fixed in the production code: the Python and JavaScript engines read the system date, so a milestone takes effect on its day. The three milestones are the MOAH maximum levels of (EU) 2026/2695 applicable from 1 January 2027 (10.0 mg/kg, then 5.0 mg/kg from 1 January 2030), the beta-NMN authorisation of (EU) 2026/2732 applicable from 4 January 2027 (300 mg/day for adults, five years of data protection), and the end of the monacolin transitional period on 29 December 2027 under (EU) 2026/2677. Every tool keeps an optional reference_date (Python) or referenceDate (JavaScript) parameter so tests and reproducible runs can pin an exact date.',
@@ -40,7 +56,7 @@ const ENTRIES = [
   },
   {
     version: 'v2.1.0',
-    date: '2026-12-29',
+    date: '2026-12-28',
     scope: 'MCP server v2.1.0 (10 tools), canonical core v2.1.0 manifest, H2 real-world Round 1 archive and Round 2 blind run, transparent known limits targeted for v2.1.1',
     changes: [
       'MCP server v2.1.0 exposes ten tools: the two additions are check_eu_health_claim(query, max_results), a search over the register of rejected health claims under Regulation (EC) No 1924/2006 (2 067 entries, the 1.6 MB table loaded lazily on the first call), and parse_and_audit_coa_text(coa_text, daily_serving_g), a text audit of a certificate of analysis (mixed mass units, censored results, three strict heavy-metal verdicts, MOAH maximum levels, the three-level By Input rule, UV-Vis on beta-NMN, ISO/IEC 17025 scope and Ph. Eur. 5.1.4 microbiology).',

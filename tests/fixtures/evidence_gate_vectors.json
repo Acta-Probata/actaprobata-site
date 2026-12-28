@@ -1,0 +1,563 @@
+[
+ {
+  "id": "E3-01",
+  "expected": "E3_DOCUMENTARY_VERIFIED",
+  "label_text": "Serving size: 1 capsule\nCoenzyme Q10 100 mg\nMagnesium bisglycinate 400 mg (providing magnesium 56 mg)\nOther ingredients: rice flour",
+  "coa_text": "Certificate of analysis — finished product, lot FIN-001, tested 2026-12-01, ISO/IEC 17025 ILAC-MRA\nAssay: HPLC Magnesium bisglycinate 99.0%\nAssay: HPLC Coenzyme Q10 99.2%\nLead (Pb) 0.02 mg/kg, cadmium (Cd) 0.01 mg/kg, mercury (Hg) 0.002 mg/kg, arsenic (As) 0.02 mg/kg\nMicrobiology Ph. Eur. 5.1.4: total aerobic count 1.0E+03 CFU/g, yeast and mould 10 CFU/g, Salmonella absent in 25 g",
+  "opencoa_json": null,
+  "daily_serving_g": null,
+  "reference_date": null,
+  "note": "Coenzyme Q10 label, clean finished-product COA, serving inferred"
+ },
+ {
+  "id": "E3-02",
+  "expected": "E3_DOCUMENTARY_VERIFIED",
+  "label_text": "Serving size: 1 capsule\nMagnesium bisglycinate 600 mg (providing magnesium 84 mg)\nOther ingredients: rice flour",
+  "coa_text": "Certificate of analysis — finished product, lot FIN-001, tested 2026-12-01, ISO/IEC 17025 ILAC-MRA\nAssay: HPLC Magnesium bisglycinate10 99.2%\nLead (Pb) 0.02 mg/kg, cadmium (Cd) 0.01 mg/kg, mercury (Hg) 0.002 mg/kg, arsenic (As) 0.02 mg/kg\nMicrobiology Ph. Eur. 5.1.4: total aerobic count 1.0E+03 CFU/g, yeast and mould 10 CFU/g, Salmonella absent in 25 g",
+  "opencoa_json": null,
+  "daily_serving_g": null,
+  "reference_date": null,
+  "note": "dense capsule 600 mg per capsule, AP-M02 INFO non degrading"
+ },
+ {
+  "id": "E3-03",
+  "expected": "E3_DOCUMENTARY_VERIFIED",
+  "label_text": "Serving size: 1 capsule\nCoenzyme Q10 100 mg\nMagnesium bisglycinate 400 mg (providing magnesium 56 mg)\nOther ingredients: rice flour",
+  "coa_text": null,
+  "opencoa_json": "{\"schema_version\":\"1.0.0\",\"document_id\":\"EX-COA-2026-0001\",\"issued_at\":\"2026-12-10T09:00:00Z\",\"scope\":\"finished_product\",\"product\":{\"name\":\"Example Formula\",\"brand\":\"Example Brand\",\"batch_number\":\"EX-2026-0001\",\"serving_size_g\":2.0,\"manufacture_date\":\"2026-11-02\",\"expiry_date\":\"2028-11-01\"},\"laboratory\":{\"name\":\"Example Analytical Laboratory\",\"country\":\"Ireland\",\"accreditation_body\":\"INAB\",\"iso_17025_certificate_number\":\"EX-0000-25\",\"report_reference\":\"EXLAB-2026-0412\",\"analysis_date\":\"2026-12-01\",\"accreditation_scope_url\":\"https://example-accreditation.example/scope/EX-0000-25\",\"matrix_method_in_scope\":true},\"assays\":[{\"analyte\":\"Vitamin C (L-ascorbic acid)\",\"cas_number\":\"50-81-7\",\"method\":\"HPLC-UV, AOAC 967.21\",\"label_claim\":80,\"measured_value\":78.4,\"loq\":0.5,\"unit\":\"mg/serving\",\"by_input_only\":false,\"status\":\"PASS\"},{\"analyte\":\"Magnesium (from magnesium bisglycinate)\",\"cas_number\":\"7439-95-4\",\"method\":\"ICP-MS, EN 15763\",\"label_claim\":56,\"measured_value\":55.0,\"loq\":0.1,\"unit\":\"mg/serving\",\"by_input_only\":false,\"status\":\"PASS\"},{\"analyte\":\"Coenzyme Q10\",\"cas_number\":\"303-98-0\",\"method\":\"HPLC-UV, AOAC 967.21\",\"label_claim\":100.0,\"measured_value\":99.0,\"loq\":0.5,\"unit\":\"mg/serving\",\"by_input_only\":false,\"status\":\"PASS\"}],\"contaminants\":{\"lead\":{\"value\":0.02,\"qualifier\":\"=\",\"unit\":\"mg/kg\",\"loq\":0.01,\"below_loq\":false,\"method\":\"ICP-MS, EN 15763\",\"speciation_performed\":false},\"cadmium\":{\"value\":null,\"qualifier\":\"<LOQ\",\"unit\":\"mg/kg\",\"loq\":0.01,\"below_loq\":true,\"method\":\"ICP-MS, EN 15763\",\"speciation_performed\":false},\"mercury\":{\"value\":null,\"qualifier\":\"<LOQ\",\"unit\":\"mg/kg\",\"loq\":0.005,\"below_loq\":true,\"method\":\"ICP-MS, EN 15763\",\"speciation_performed\":false},\"arsenic\":{\"value\":null,\"qualifier\":\"<LOQ\",\"unit\":\"mg/kg\",\"loq\":0.02,\"below_loq\":true,\"method\":\"ICP-MS, EN 15763\",\"speciation_performed\":true}},\"microbiology\":{\"tamc_cfu_g\":100,\"tymc_cfu_g\":10,\"e_coli\":\"absent in 1 g\",\"salmonella\":\"absent in 10 g\",\"staphylococcus_aureus\":\"absent in 1 g\",\"method\":\"Ph. Eur. 2.6.12 / 2.6.13\"},\"source_integrity\":{\"pdf_sha256\":\"9f2c4e1a7b3d5f6089abcdef0123456789abcdef0123456789abcdef01234567\",\"redactions_disclosed\":false,\"redaction_notes\":\"None\"}}",
+  "daily_serving_g": null,
+  "reference_date": null,
+  "note": "valid OpenCOA JSON without coa_text"
+ },
+ {
+  "id": "E3-04",
+  "expected": "E3_DOCUMENTARY_VERIFIED",
+  "label_text": "Serving size: 1 capsule\nBeta-NMN 250 mg",
+  "coa_text": "Certificate of analysis — finished product, lot FIN-007, tested 2026-12-01, ISO/IEC 17025 ILAC-MRA\nAssay: HPLC beta-NMN 99.4%\nLead (Pb) 0.02 mg/kg, cadmium (Cd) 0.01 mg/kg, mercury (Hg) 0.002 mg/kg, arsenic (As) 0.02 mg/kg\n",
+  "opencoa_json": null,
+  "daily_serving_g": null,
+  "reference_date": "2027-01-04",
+  "note": "beta-NMN at 2027-01-04, HPLC assay"
+ },
+ {
+  "id": "E3-05",
+  "expected": "E3_DOCUMENTARY_VERIFIED",
+  "label_text": "Serving size: 1 scoop (5 g)\nMulberry leaf extract 500 mg",
+  "coa_text": "Certificate of analysis — finished product, lot FIN-001, tested 2026-12-01, ISO/IEC 17025 ILAC-MRA\nAssay: HPLC Mulberry leaf extract10 99.2%\nLead (Pb) 0.02 mg/kg, cadmium (Cd) 0.01 mg/kg, mercury (Hg) 0.002 mg/kg, arsenic (As) 0.02 mg/kg\nMicrobiology Ph. Eur. 5.1.4: total aerobic count 1.0E+03 CFU/g, yeast and mould 10 CFU/g, Salmonella absent in 25 g",
+  "opencoa_json": null,
+  "daily_serving_g": 5.0,
+  "reference_date": null,
+  "note": "powder form with explicit daily serving"
+ },
+ {
+  "id": "E3-06",
+  "expected": "E3_DOCUMENTARY_VERIFIED",
+  "label_text": "Serving size: 1 capsule\nCoenzyme Q10 100 mg\nMagnesium bisglycinate 400 mg (providing magnesium 56 mg)\nOther ingredients: rice flour",
+  "coa_text": "Certificate of analysis — finished product, lot FIN-001, tested 2026-12-01, ISO/IEC 17025 ILAC-MRA\nAssay: HPLC Magnesium bisglycinate 99.0%\nAssay: HPLC Coenzyme Q10 99.2%\nLead (Pb) 0.02 mg/kg, cadmium (Cd) 0.01 mg/kg, mercury (Hg) 0.002 mg/kg, arsenic (As) 0.02 mg/kg\nMicrobiology Ph. Eur. 5.1.4: total aerobic count 1.0E+03 CFU/g, yeast and mould 10 CFU/g, Salmonella absent in 25 g",
+  "opencoa_json": null,
+  "daily_serving_g": 2.0,
+  "reference_date": null,
+  "note": "explicit daily serving"
+ },
+ {
+  "id": "E3-07",
+  "expected": "E3_DOCUMENTARY_VERIFIED",
+  "label_text": "Serving size: 1 capsule\nCoenzyme Q10 100 mg\nMagnesium bisglycinate 400 mg (providing magnesium 56 mg)\nOther ingredients: rice flour",
+  "coa_text": "Zertifikat — Los DE-77, geprüft 2026-12-02, ISO/IEC 17025 ILAC-MRA\nAssay: HPLC Magnesium bisglycinate 99.0%\nHPLC Coenzym Q10 99.1%\nBlei (Pb) 0.10 mg/kg, Cadmium (Cd) 0.02 mg/kg, Quecksilber (Hg) 0.01 mg/kg, Arsen (As) 0.05 mg/kg",
+  "opencoa_json": null,
+  "daily_serving_g": 1.0,
+  "reference_date": null,
+  "note": "German COA, multilingual metals"
+ },
+ {
+  "id": "E3-08",
+  "expected": "E3_DOCUMENTARY_VERIFIED",
+  "label_text": "Serving size: 1 capsule\nMagnesium citrate 500 mg (providing magnesium 80 mg)",
+  "coa_text": "Certificate of analysis — finished product, lot FIN-001, tested 2026-12-01, ISO/IEC 17025 ILAC-MRA\nAssay: HPLC Magnesium citrate10 99.2%\nLead (Pb) 0.02 mg/kg, cadmium (Cd) 0.01 mg/kg, mercury (Hg) 0.002 mg/kg, arsenic (As) 0.02 mg/kg\nMicrobiology Ph. Eur. 5.1.4: total aerobic count 1.0E+03 CFU/g, yeast and mould 10 CFU/g, Salmonella absent in 25 g",
+  "opencoa_json": null,
+  "daily_serving_g": 1.0,
+  "reference_date": null,
+  "note": "magnesium citrate 16% within the 16.16% ceiling"
+ },
+ {
+  "id": "E2-01",
+  "expected": "E2_PARTIALLY_DOCUMENTED",
+  "label_text": "Serving size: 1 capsule\nCoenzyme Q10 100 mg\nMagnesium bisglycinate 400 mg (providing magnesium 56 mg)\nOther ingredients: rice flour",
+  "coa_text": null,
+  "opencoa_json": null,
+  "daily_serving_g": null,
+  "reference_date": null,
+  "note": "clean label, no analytical evidence at all"
+ },
+ {
+  "id": "E2-02",
+  "expected": "E2_PARTIALLY_DOCUMENTED",
+  "label_text": "Serving size: 1 capsule\nCoenzyme Q10 100 mg\nMagnesium bisglycinate 400 mg (providing magnesium 56 mg)\nOther ingredients: rice flour",
+  "coa_text": "Certificate of analysis — finished product, lot FIN-004, tested 2026-12-01\nAssay: HPLC Coenzyme Q10 99.2%\nLead (Pb) 0.02 mg/kg, cadmium (Cd) 0.01 mg/kg, mercury (Hg) 0.002 mg/kg, arsenic (As) 0.02 mg/kg\n",
+  "opencoa_json": null,
+  "daily_serving_g": 1.0,
+  "reference_date": null,
+  "note": "COA without ISO/IEC 17025 scope"
+ },
+ {
+  "id": "E2-03",
+  "expected": "E2_PARTIALLY_DOCUMENTED",
+  "label_text": "Serving size: 1 capsule\nCoenzyme Q10 100 mg\nMagnesium bisglycinate 400 mg (providing magnesium 56 mg)\nOther ingredients: rice flour",
+  "coa_text": "Certificate of analysis — finished product, lot FIN-001, tested 2026-12-01, ISO/IEC 17025 ILAC-MRA\nLead (Pb) 0.02 mg/kg, cadmium (Cd) 0.01 mg/kg, mercury (Hg) 0.002 mg/kg, arsenic (As) 0.02 mg/kg\n",
+  "opencoa_json": null,
+  "daily_serving_g": 1.0,
+  "reference_date": null,
+  "note": "COA without separative potency assay"
+ },
+ {
+  "id": "E2-04",
+  "expected": "E2_PARTIALLY_DOCUMENTED",
+  "label_text": "Serving size: 1 capsule\nCoenzyme Q10 100 mg\nMagnesium bisglycinate 400 mg (providing magnesium 56 mg)\nOther ingredients: rice flour",
+  "coa_text": "Certificate of analysis — finished product, lot FIN-001, tested 2026-12-01, ISO/IEC 17025 ILAC-MRA\nBy Input: Coenzyme Q10 99%\nLead (Pb) 0.02 mg/kg, cadmium (Cd) 0.01 mg/kg, mercury (Hg) 0.002 mg/kg, arsenic (As) 0.02 mg/kg\n",
+  "opencoa_json": null,
+  "daily_serving_g": 1.0,
+  "reference_date": null,
+  "note": "By Input on a small assayable molecule"
+ },
+ {
+  "id": "E2-05",
+  "expected": "E2_PARTIALLY_DOCUMENTED",
+  "label_text": "Serving size: 1 capsule\nCoenzyme Q10 100 mg\nMagnesium bisglycinate 400 mg (providing magnesium 56 mg)\nOther ingredients: rice flour",
+  "coa_text": "Certificate of analysis — finished product, lot FIN-001, tested 2026-12-01, ISO/IEC 17025 ILAC-MRA\nBy Input: rhodiola dry root extract 2.5%\nLead (Pb) 0.02 mg/kg, cadmium (Cd) 0.01 mg/kg, mercury (Hg) 0.002 mg/kg, arsenic (As) 0.02 mg/kg",
+  "opencoa_json": null,
+  "daily_serving_g": 1.0,
+  "reference_date": null,
+  "note": "By Input on a botanical matrix, documented exception"
+ },
+ {
+  "id": "E2-06",
+  "expected": "E2_PARTIALLY_DOCUMENTED",
+  "label_text": "Serving size: 1 scoop (5 g)\nMulberry leaf extract 500 mg",
+  "coa_text": "Certificate of analysis — finished product, lot FIN-001, tested 2026-12-01, ISO/IEC 17025 ILAC-MRA\nAssay: HPLC Mulberry leaf extract10 99.2%\nLead (Pb) 0.02 mg/kg, cadmium (Cd) 0.01 mg/kg, mercury (Hg) 0.002 mg/kg, arsenic (As) 0.02 mg/kg\nMicrobiology Ph. Eur. 5.1.4: total aerobic count 1.0E+03 CFU/g, yeast and mould 10 CFU/g, Salmonella absent in 25 g",
+  "opencoa_json": null,
+  "daily_serving_g": null,
+  "reference_date": null,
+  "note": "metals in mg/kg without a daily serving mass"
+ },
+ {
+  "id": "E2-07",
+  "expected": "E2_PARTIALLY_DOCUMENTED",
+  "label_text": "Serving size: 1 capsule\nCoenzyme Q10 100 mg\nMagnesium bisglycinate 400 mg (providing magnesium 56 mg)\nOther ingredients: rice flour",
+  "coa_text": "Certificate of analysis — finished product, lot FIN-001, tested 2026-12-01, ISO/IEC 17025 ILAC-MRA\nAssay: HPLC Coenzyme Q10 99.2%\n",
+  "opencoa_json": null,
+  "daily_serving_g": 1.0,
+  "reference_date": null,
+  "note": "COA without heavy metal results"
+ },
+ {
+  "id": "E2-08",
+  "expected": "E2_PARTIALLY_DOCUMENTED",
+  "label_text": "Serving size: 1 capsule\nCoenzyme Q10 100 mg\nMagnesium bisglycinate 400 mg (providing magnesium 56 mg)\nOther ingredients: rice flour",
+  "coa_text": null,
+  "opencoa_json": "{\"schema_version\":\"1.0.0\",\"document_id\":\"EX-COA-2026-0001\",\"scope\":\"finished_product\",\"product\":{\"name\":\"Example Formula\",\"brand\":\"Example Brand\",\"batch_number\":\"EX-2026-0001\",\"serving_size_g\":2.0,\"manufacture_date\":\"2026-11-02\",\"expiry_date\":\"2028-11-01\"},\"laboratory\":{\"name\":\"Example Analytical Laboratory\",\"country\":\"Ireland\",\"accreditation_body\":\"INAB\",\"iso_17025_certificate_number\":\"EX-0000-25\",\"report_reference\":\"EXLAB-2026-0412\",\"analysis_date\":\"2026-12-01\",\"accreditation_scope_url\":\"https://example-accreditation.example/scope/EX-0000-25\",\"matrix_method_in_scope\":true}}",
+  "daily_serving_g": null,
+  "reference_date": null,
+  "note": "clean label with an incomplete OpenCOA document"
+ },
+ {
+  "id": "E1-01",
+  "expected": "E1_INSUFFICIENT_EVIDENCE",
+  "label_text": "Serving size: 1 capsule\nProprietary blend 500 mg\nOther ingredients: rice flour",
+  "coa_text": "Certificate of analysis — finished product, lot FIN-001, tested 2026-12-01, ISO/IEC 17025 ILAC-MRA\nAssay: HPLC Proprietary blend10 99.2%\nLead (Pb) 0.02 mg/kg, cadmium (Cd) 0.01 mg/kg, mercury (Hg) 0.002 mg/kg, arsenic (As) 0.02 mg/kg\nMicrobiology Ph. Eur. 5.1.4: total aerobic count 1.0E+03 CFU/g, yeast and mould 10 CFU/g, Salmonella absent in 25 g",
+  "opencoa_json": null,
+  "daily_serving_g": null,
+  "reference_date": null,
+  "note": "proprietary blend, AP-M01, collision E1+E2 -> E1"
+ },
+ {
+  "id": "E1-02",
+  "expected": "E1_INSUFFICIENT_EVIDENCE",
+  "label_text": "Serving size: 1 capsule\nMagnesium bisglycinate\nOther ingredients: rice flour",
+  "coa_text": null,
+  "opencoa_json": null,
+  "daily_serving_g": null,
+  "reference_date": null,
+  "note": "salt declared without a mass, AP-M08"
+ },
+ {
+  "id": "E1-03",
+  "expected": "E1_INSUFFICIENT_EVIDENCE",
+  "label_text": "Serving size: 1 capsule\nL-theanine 150 rn9, magnesium 80 mg",
+  "coa_text": null,
+  "opencoa_json": null,
+  "daily_serving_g": null,
+  "reference_date": null,
+  "note": "OCR digit glyph corruption"
+ },
+ {
+  "id": "E1-04",
+  "expected": "E1_INSUFFICIENT_EVIDENCE",
+  "label_text": "Serving size: 1 capsule\nCoenzyme Q10 100 mg\nMagnesium bisglycinate 400 mg (providing magnesium 56 mg)\nOther ingredients: rice flour",
+  "coa_text": "Certificate of analysis — raw material, lot RM-001\nLead (Pb) 0.10 mg/kg",
+  "opencoa_json": null,
+  "daily_serving_g": null,
+  "reference_date": null,
+  "note": "raw-material certificate, AP-M04"
+ },
+ {
+  "id": "E1-05",
+  "expected": "E1_INSUFFICIENT_EVIDENCE",
+  "label_text": "Serving size: 1 capsule\nCoenzyme Q10 100 mg\nMagnesium bisglycinate 400 mg (providing magnesium 56 mg)\nOther ingredients: rice flour",
+  "coa_text": "Certificate of analysis — finished product, lot FIN-001, tested 2026-12-01, ISO/IEC 17025 ILAC-MRA\nLead (Pb) < 0.5 mg/kg, LOQ 0.5 mg/kg\nAssay: HPLC Coenzyme Q10 99.2%\n",
+  "opencoa_json": null,
+  "daily_serving_g": 1.0,
+  "reference_date": null,
+  "note": "LOQ above the legal threshold, AP-M05"
+ },
+ {
+  "id": "E1-06",
+  "expected": "E1_INSUFFICIENT_EVIDENCE",
+  "label_text": "Serving Size: 6 to 12 Grams\nBlend 1000 mg",
+  "coa_text": "Certificate of analysis — finished product, lot FIN-001, tested 2026-12-01, ISO/IEC 17025 ILAC-MRA\nAssay: HPLC Blend10 99.2%\nLead (Pb) 0.02 mg/kg, cadmium (Cd) 0.01 mg/kg, mercury (Hg) 0.002 mg/kg, arsenic (As) 0.02 mg/kg\nMicrobiology Ph. Eur. 5.1.4: total aerobic count 1.0E+03 CFU/g, yeast and mould 10 CFU/g, Salmonella absent in 25 g",
+  "opencoa_json": null,
+  "daily_serving_g": null,
+  "reference_date": null,
+  "note": "serving size printed as a range"
+ },
+ {
+  "id": "E1-07",
+  "expected": "E1_INSUFFICIENT_EVIDENCE",
+  "label_text": null,
+  "coa_text": "Certificate of analysis — finished product, lot FIN-001, tested 2026-12-01, ISO/IEC 17025 ILAC-MRA\nAssay: HPLC 10 99.2%\nLead (Pb) 0.02 mg/kg, cadmium (Cd) 0.01 mg/kg, mercury (Hg) 0.002 mg/kg, arsenic (As) 0.02 mg/kg\nMicrobiology Ph. Eur. 5.1.4: total aerobic count 1.0E+03 CFU/g, yeast and mould 10 CFU/g, Salmonella absent in 25 g",
+  "opencoa_json": null,
+  "daily_serving_g": 1.0,
+  "reference_date": null,
+  "note": "COA only, no product label"
+ },
+ {
+  "id": "E1-08",
+  "expected": "E1_INSUFFICIENT_EVIDENCE",
+  "label_text": null,
+  "coa_text": null,
+  "opencoa_json": null,
+  "daily_serving_g": null,
+  "reference_date": null,
+  "note": "no artefact at all"
+ },
+ {
+  "id": "E0-01",
+  "expected": "E0_ANOMALY_FLAGGED",
+  "label_text": "Serving size: 1 capsule\nMagnesium bisglycinate 900 mg (providing magnesium 126 mg)\nOther ingredients: rice flour",
+  "coa_text": "Certificate of analysis — finished product, lot FIN-001, tested 2026-12-01, ISO/IEC 17025 ILAC-MRA\nAssay: HPLC Magnesium bisglycinate10 99.2%\nLead (Pb) 0.02 mg/kg, cadmium (Cd) 0.01 mg/kg, mercury (Hg) 0.002 mg/kg, arsenic (As) 0.02 mg/kg\nMicrobiology Ph. Eur. 5.1.4: total aerobic count 1.0E+03 CFU/g, yeast and mould 10 CFU/g, Salmonella absent in 25 g",
+  "opencoa_json": null,
+  "daily_serving_g": null,
+  "reference_date": null,
+  "note": "dry capsule overfill, AP-M02"
+ },
+ {
+  "id": "E0-02",
+  "expected": "E0_ANOMALY_FLAGGED",
+  "label_text": "Serving size: 1 capsule\nMagnesium bisglycinate 500 mg (providing magnesium 125 mg)\nOther ingredients: rice flour",
+  "coa_text": "Certificate of analysis — finished product, lot FIN-001, tested 2026-12-01, ISO/IEC 17025 ILAC-MRA\nAssay: HPLC Magnesium bisglycinate10 99.2%\nLead (Pb) 0.02 mg/kg, cadmium (Cd) 0.01 mg/kg, mercury (Hg) 0.002 mg/kg, arsenic (As) 0.02 mg/kg\nMicrobiology Ph. Eur. 5.1.4: total aerobic count 1.0E+03 CFU/g, yeast and mould 10 CFU/g, Salmonella absent in 25 g",
+  "opencoa_json": null,
+  "daily_serving_g": null,
+  "reference_date": null,
+  "note": "buffered bisglycinate 25% elemental, AP-M03 and AP-M08"
+ },
+ {
+  "id": "E0-03",
+  "expected": "E0_ANOMALY_FLAGGED",
+  "label_text": "Serving size: 1 capsule\nCoenzyme Q10 100 mg\nMagnesium bisglycinate 400 mg (providing magnesium 56 mg)\nOther ingredients: rice flour",
+  "coa_text": "Certificate of analysis — lot FIN-005, tested 2026-12-01, ISO/IEC 17025 ILAC-MRA\nMercury (Hg) 0.50 mg/kg, daily serving 3 g\nAssay: HPLC Coenzyme Q10 99.2%\n",
+  "opencoa_json": null,
+  "daily_serving_g": 3.0,
+  "reference_date": null,
+  "note": "mercury above Proposition 65, AP-M05, collision E0+E1 -> E0"
+ },
+ {
+  "id": "E0-04",
+  "expected": "E0_ANOMALY_FLAGGED",
+  "label_text": "Serving size: 1 capsule\nCoenzyme Q10 100 mg\nMagnesium bisglycinate 400 mg (providing magnesium 56 mg)\nOther ingredients: rice flour",
+  "coa_text": "Certificate of analysis — finished product, lot FIN-001, tested 2026-12-01, ISO/IEC 17025 ILAC-MRA\nMOAH 15.0 mg/kg\nAssay: HPLC Coenzyme Q10 99.2%\nLead (Pb) 0.02 mg/kg, cadmium (Cd) 0.01 mg/kg, mercury (Hg) 0.002 mg/kg, arsenic (As) 0.02 mg/kg\n",
+  "opencoa_json": null,
+  "daily_serving_g": 2.0,
+  "reference_date": "2027-01-01",
+  "note": "MOAH 15 mg/kg above the 10.0 mg/kg level in force"
+ },
+ {
+  "id": "E0-05",
+  "expected": "E0_ANOMALY_FLAGGED",
+  "label_text": "Serving size: 1 capsule\nBeta-NMN 250 mg",
+  "coa_text": "Certificate of analysis — finished product, lot FIN-001, tested 2026-12-01, ISO/IEC 17025 ILAC-MRA\nUV-Vis beta-NMN assay 99%\nLead (Pb) 0.02 mg/kg, cadmium (Cd) 0.01 mg/kg, mercury (Hg) 0.002 mg/kg, arsenic (As) 0.02 mg/kg\n",
+  "opencoa_json": null,
+  "daily_serving_g": null,
+  "reference_date": "2027-01-04",
+  "note": "UV-Vis only on beta-NMN, AP-M12"
+ },
+ {
+  "id": "E0-06",
+  "expected": "E0_ANOMALY_FLAGGED",
+  "label_text": "Serving size: 1 capsule\nCoenzyme Q10 100 mg\nMagnesium bisglycinate 400 mg (providing magnesium 56 mg)\nOther ingredients: rice flour",
+  "coa_text": "Certificate of analysis — finished product, lot FIN-001, tested 2026-12-01, ISO/IEC 17025 ILAC-MRA\nAOAC 995.16 rhodiola mushroom mycelium 12%\nLead (Pb) 0.02 mg/kg, cadmium (Cd) 0.01 mg/kg, mercury (Hg) 0.002 mg/kg, arsenic (As) 0.02 mg/kg",
+  "opencoa_json": null,
+  "daily_serving_g": 1.0,
+  "reference_date": null,
+  "note": "AOAC 995.16 on a fungal matrix, AP-M17"
+ },
+ {
+  "id": "E0-07",
+  "expected": "E0_ANOMALY_FLAGGED",
+  "label_text": "Serving size: 1 capsule\nMagnesium citrate 500 mg (providing magnesium 80 mg)",
+  "coa_text": "Certificate of analysis\nBy Input: heavy metals, lead (Pb) 0.10 mg/kg",
+  "opencoa_json": null,
+  "daily_serving_g": 1.0,
+  "reference_date": null,
+  "note": "By Input applied to contaminants, AP-M11"
+ },
+ {
+  "id": "E0-08",
+  "expected": "E0_ANOMALY_FLAGGED",
+  "label_text": "Serving size: 1 capsule\nMonacolins from red yeast rice 5 mg",
+  "coa_text": "Certificate of analysis — finished product, lot FIN-001, tested 2026-12-01, ISO/IEC 17025 ILAC-MRA\nAssay: HPLC Monacolins from red yeast rice10 99.2%\nLead (Pb) 0.02 mg/kg, cadmium (Cd) 0.01 mg/kg, mercury (Hg) 0.002 mg/kg, arsenic (As) 0.02 mg/kg\nMicrobiology Ph. Eur. 5.1.4: total aerobic count 1.0E+03 CFU/g, yeast and mould 10 CFU/g, Salmonella absent in 25 g",
+  "opencoa_json": null,
+  "daily_serving_g": null,
+  "reference_date": null,
+  "note": "monacolins in Annex III Part A, AP-M33"
+ },
+ {
+  "id": "E0-09",
+  "expected": "E0_ANOMALY_FLAGGED",
+  "label_text": "Serving size: 1 capsule\nAshwagandha root extract 300 mg (standardised to 5% withanolides)\nOther ingredients: rice flour",
+  "coa_text": "Certificate of analysis — finished product, lot FIN-001, tested 2026-12-01, ISO/IEC 17025 ILAC-MRA\nAssay: HPLC Coenzyme Q10 99.2%\nLead (Pb) 0.02 mg/kg, cadmium (Cd) 0.01 mg/kg, mercury (Hg) 0.002 mg/kg, arsenic (As) 0.02 mg/kg\nMicrobiology Ph. Eur. 5.1.4: total aerobic count 1.0E+03 CFU/g, yeast and mould 10 CFU/g, Salmonella absent in 25 g",
+  "opencoa_json": null,
+  "daily_serving_g": null,
+  "reference_date": null,
+  "note": "AP-M04 cross-check: certificate doses Coenzyme Q10 while the label is Ashwagandha (coa_label_analyte_mismatch)."
+ },
+ {
+  "id": "E3-09",
+  "expected": "E3_DOCUMENTARY_VERIFIED",
+  "label_text": "Serving size: 1 capsule\nTurmeric Extract 500 mg\nVitamin D3 25 ug\nOther ingredients: rice flour",
+  "coa_text": "Certificate of analysis — finished product, lot FIN-001, tested 2026-12-01, ISO/IEC 17025 ILAC-MRA\nAssay: HPLC Curcuminoids 95.2%\nAssay: HPLC Cholecalciferol 99.5%\nLead (Pb) 0.02 mg/kg, cadmium (Cd) 0.01 mg/kg, mercury (Hg) 0.002 mg/kg, arsenic (As) 0.02 mg/kg\nMicrobiology Ph. Eur. 5.1.4: total aerobic count 1.0E+03 CFU/g, yeast and mould 10 CFU/g, Salmonella absent in 25 g",
+  "opencoa_json": null,
+  "daily_serving_g": null,
+  "reference_date": null,
+  "note": "Anti-FPR synonym match: Turmeric label with Curcuminoids assay and Vitamin D3 label with Cholecalciferol assay."
+ },
+ {
+  "id": "E3-10",
+  "expected": "E3_DOCUMENTARY_VERIFIED",
+  "label_text": "Portion : 1 gélule\nCoenzyme Q10 100 mg\nMagnésium bisglycinate 440 mg (dont magnésium 62 mg)\nAutres ingrédients : farine de riz",
+  "coa_text": "Certificat d'analyse — produit fini, lot FIN-FR-01, analysé le 2026-12-01, ISO/IEC 17025 ILAC-MRA\nAssay: HPLC Magnésium bisglycinate 99.0%\nDosage : chromatographie liquide HPLC Coenzyme Q10 99.2 %\nPlomb (Pb) 0.02 mg/kg, cadmium (Cd) 0.01 mg/kg, mercure (Hg) 0.002 mg/kg, arsenic (As) 0.02 mg/kg\nMicrobiologie (Ph. Eur. 5.1.4) : Flore aérobie totale : < 100 UFC/g, Levures et moisissures : < 10 UFC/g",
+  "opencoa_json": null,
+  "daily_serving_g": null,
+  "reference_date": null,
+  "note": "French microbiology wording: flore aérobie totale and levures/moisissures stay below the Ph. Eur. 5.1.4 ceilings."
+ },
+ {
+  "id": "E0-10",
+  "expected": "E0_ANOMALY_FLAGGED",
+  "label_text": "Serving size: 1 capsule\nCoenzyme Q10 100 mg\nOther ingredients: rice flour",
+  "coa_text": "Certificat d'analyse — produit fini, lot FIN-FR-02, analysé le 2026-12-01, ISO/IEC 17025 ILAC-MRA\nMétaux lourds (plomb, cadmium) : By Input\n",
+  "opencoa_json": null,
+  "daily_serving_g": null,
+  "reference_date": null,
+  "note": "French contaminant wording: by-input heavy metals on a finished-product certificate (AP-M11)."
+ },
+ {
+  "id": "E0-11",
+  "expected": "E0_ANOMALY_FLAGGED",
+  "label_text": "Serving size: 1 capsule\nCoenzyme Q10 130 mg\nOther ingredients: rice flour",
+  "coa_text": null,
+  "opencoa_json": "{\"schema_version\":\"1.0.0\",\"document_id\":\"EX-COA-2026-0001\",\"issued_at\":\"2026-12-10T09:00:00Z\",\"scope\":\"finished_product\",\"product\":{\"name\":\"Coenzyme Q10 Formula 011\",\"brand\":\"Example Brand\",\"batch_number\":\"EX-2027-0001\",\"serving_size_g\":2.0,\"manufacture_date\":\"2026-11-02\",\"expiry_date\":\"2028-11-01\"},\"laboratory\":{\"name\":\"Example Analytical Laboratory\",\"country\":\"Ireland\",\"accreditation_body\":\"INAB\",\"iso_17025_certificate_number\":\"EX-0000-25\",\"report_reference\":\"EXLAB-2026-0412\",\"analysis_date\":\"2026-12-01\",\"accreditation_scope_url\":\"https://example-accreditation.example/scope/EX-0000-25\",\"matrix_method_in_scope\":true},\"assays\":[{\"analyte\":\"Coenzyme Q10\",\"cas_number\":\"303-98-0\",\"method\":\"HPLC-UV\",\"label_claim\":100,\"measured_value\":99.2,\"loq\":0.5,\"unit\":\"mg/serving\",\"by_input_only\":false,\"status\":\"PASS\"}],\"contaminants\":{\"lead\":{\"value\":0.02,\"qualifier\":\"=\",\"unit\":\"mg/kg\",\"loq\":0.01,\"below_loq\":false,\"method\":\"ICP-MS, EN 15763\",\"speciation_performed\":false},\"cadmium\":{\"value\":null,\"qualifier\":\"<LOQ\",\"unit\":\"mg/kg\",\"loq\":0.01,\"below_loq\":true,\"method\":\"ICP-MS, EN 15763\",\"speciation_performed\":false},\"mercury\":{\"value\":null,\"qualifier\":\"<LOQ\",\"unit\":\"mg/kg\",\"loq\":0.005,\"below_loq\":true,\"method\":\"ICP-MS, EN 15763\",\"speciation_performed\":false},\"arsenic\":{\"value\":null,\"qualifier\":\"<LOQ\",\"unit\":\"mg/kg\",\"loq\":0.02,\"below_loq\":true,\"method\":\"ICP-MS, EN 15763\",\"speciation_performed\":true}},\"microbiology\":{\"tamc_cfu_g\":100,\"tymc_cfu_g\":10,\"e_coli\":\"absent in 1 g\",\"salmonella\":\"absent in 10 g\",\"staphylococcus_aureus\":\"absent in 1 g\",\"method\":\"Ph. Eur. 2.6.12 / 2.6.13\"},\"source_integrity\":{\"pdf_sha256\":\"9f2c4e1a7b3d5f6089abcdef0123456789abcdef0123456789abcdef01234567\",\"redactions_disclosed\":false,\"redaction_notes\":\"None\"}}",
+  "daily_serving_g": null,
+  "reference_date": null,
+  "note": "AP-M04 quantitative cross-check: label 130 mg vs OpenCOA label_claim 100 mg and measured 99.2 mg (coa_label_potency_mismatch)."
+ },
+ {
+  "id": "E0-12",
+  "expected": "E0_ANOMALY_FLAGGED",
+  "label_text": "Serving size: 1 capsule\nBeta-NMN 250 mg\nOther ingredients: rice flour",
+  "coa_text": null,
+  "opencoa_json": "{\"schema_version\":\"1.0.0\",\"document_id\":\"EX-COA-2026-0001\",\"issued_at\":\"2026-12-10T09:00:00Z\",\"scope\":\"finished_product\",\"product\":{\"name\":\"Beta-NMN Formula 012\",\"brand\":\"Example Brand\",\"batch_number\":\"EX-2027-0001\",\"serving_size_g\":2.0,\"manufacture_date\":\"2026-11-02\",\"expiry_date\":\"2028-11-01\"},\"laboratory\":{\"name\":\"Example Analytical Laboratory\",\"country\":\"Ireland\",\"accreditation_body\":\"INAB\",\"iso_17025_certificate_number\":\"EX-0000-25\",\"report_reference\":\"EXLAB-2026-0412\",\"analysis_date\":\"2026-12-01\",\"accreditation_scope_url\":\"https://example-accreditation.example/scope/EX-0000-25\",\"matrix_method_in_scope\":true},\"assays\":[{\"analyte\":\"Beta-NMN\",\"cas_number\":\"1094-61-7\",\"method\":\"HPLC-UV\",\"label_claim\":250,\"measured_value\":170,\"loq\":0.5,\"unit\":\"mg/serving\",\"by_input_only\":false,\"status\":\"PASS\"}],\"contaminants\":{\"lead\":{\"value\":0.02,\"qualifier\":\"=\",\"unit\":\"mg/kg\",\"loq\":0.01,\"below_loq\":false,\"method\":\"ICP-MS, EN 15763\",\"speciation_performed\":false},\"cadmium\":{\"value\":null,\"qualifier\":\"<LOQ\",\"unit\":\"mg/kg\",\"loq\":0.01,\"below_loq\":true,\"method\":\"ICP-MS, EN 15763\",\"speciation_performed\":false},\"mercury\":{\"value\":null,\"qualifier\":\"<LOQ\",\"unit\":\"mg/kg\",\"loq\":0.005,\"below_loq\":true,\"method\":\"ICP-MS, EN 15763\",\"speciation_performed\":false},\"arsenic\":{\"value\":null,\"qualifier\":\"<LOQ\",\"unit\":\"mg/kg\",\"loq\":0.02,\"below_loq\":true,\"method\":\"ICP-MS, EN 15763\",\"speciation_performed\":true}},\"microbiology\":{\"tamc_cfu_g\":100,\"tymc_cfu_g\":10,\"e_coli\":\"absent in 1 g\",\"salmonella\":\"absent in 10 g\",\"staphylococcus_aureus\":\"absent in 1 g\",\"method\":\"Ph. Eur. 2.6.12 / 2.6.13\"},\"source_integrity\":{\"pdf_sha256\":\"9f2c4e1a7b3d5f6089abcdef0123456789abcdef0123456789abcdef01234567\",\"redactions_disclosed\":false,\"redaction_notes\":\"None\"}}",
+  "daily_serving_g": null,
+  "reference_date": null,
+  "note": "AP-M04 internal OpenCOA consistency: label_claim 250 mg, measured 170 mg (68 percent, below the 80 percent floor)."
+ },
+ {
+  "id": "E3-11",
+  "expected": "E3_DOCUMENTARY_VERIFIED",
+  "label_text": "Serving size: 2 capsules\nMagnesium Bisglycinate 640 mg (90 mg elemental Magnesium)\nTurmeric Extract 500 mg (95% Curcuminoids)\nOther ingredients: rice flour",
+  "coa_text": null,
+  "opencoa_json": "{\"schema_version\":\"1.0.0\",\"document_id\":\"EX-COA-2026-0001\",\"issued_at\":\"2026-12-10T09:00:00Z\",\"scope\":\"finished_product\",\"product\":{\"name\":\"Magnesium Turmeric Formula 013\",\"brand\":\"Example Brand\",\"batch_number\":\"EX-2027-0001\",\"serving_size_g\":2.0,\"manufacture_date\":\"2026-11-02\",\"expiry_date\":\"2028-11-01\"},\"laboratory\":{\"name\":\"Example Analytical Laboratory\",\"country\":\"Ireland\",\"accreditation_body\":\"INAB\",\"iso_17025_certificate_number\":\"EX-0000-25\",\"report_reference\":\"EXLAB-2026-0412\",\"analysis_date\":\"2026-12-01\",\"accreditation_scope_url\":\"https://example-accreditation.example/scope/EX-0000-25\",\"matrix_method_in_scope\":true},\"assays\":[{\"analyte\":\"Magnesium\",\"cas_number\":\"7439-95-4\",\"method\":\"ICP-MS\",\"label_claim\":90,\"measured_value\":89,\"loq\":0.5,\"unit\":\"mg/serving\",\"by_input_only\":false,\"status\":\"PASS\"},{\"analyte\":\"Curcuminoids\",\"cas_number\":\"458-37-7\",\"method\":\"HPLC-UV\",\"label_claim\":475,\"measured_value\":470,\"loq\":0.5,\"unit\":\"mg/serving\",\"by_input_only\":false,\"status\":\"PASS\"}],\"contaminants\":{\"lead\":{\"value\":0.02,\"qualifier\":\"=\",\"unit\":\"mg/kg\",\"loq\":0.01,\"below_loq\":false,\"method\":\"ICP-MS, EN 15763\",\"speciation_performed\":false},\"cadmium\":{\"value\":null,\"qualifier\":\"<LOQ\",\"unit\":\"mg/kg\",\"loq\":0.01,\"below_loq\":true,\"method\":\"ICP-MS, EN 15763\",\"speciation_performed\":false},\"mercury\":{\"value\":null,\"qualifier\":\"<LOQ\",\"unit\":\"mg/kg\",\"loq\":0.005,\"below_loq\":true,\"method\":\"ICP-MS, EN 15763\",\"speciation_performed\":false},\"arsenic\":{\"value\":null,\"qualifier\":\"<LOQ\",\"unit\":\"mg/kg\",\"loq\":0.02,\"below_loq\":true,\"method\":\"ICP-MS, EN 15763\",\"speciation_performed\":true}},\"microbiology\":{\"tamc_cfu_g\":100,\"tymc_cfu_g\":10,\"e_coli\":\"absent in 1 g\",\"salmonella\":\"absent in 10 g\",\"staphylococcus_aureus\":\"absent in 1 g\",\"method\":\"Ph. Eur. 2.6.12 / 2.6.13\"},\"source_integrity\":{\"pdf_sha256\":\"9f2c4e1a7b3d5f6089abcdef0123456789abcdef0123456789abcdef01234567\",\"redactions_disclosed\":false,\"redaction_notes\":\"None\"}}",
+  "daily_serving_g": null,
+  "reference_date": null,
+  "note": "Anti-FPR guards: elemental magnesium compared with the 90 mg elemental dose, curcuminoids compared with 475 mg marker mass."
+ },
+ {
+  "id": "E3-12",
+  "expected": "E3_DOCUMENTARY_VERIFIED",
+  "label_text": null,
+  "coa_text": null,
+  "opencoa_json": null,
+  "daily_serving_g": null,
+  "reference_date": null,
+  "raw_submission": "Audit date: 2027-01-04\nDaily serving mass: 1.2 g\nServing size: 1 capsule\nBeta-NMN 250 mg\nOther ingredients: rice flour\n{\"schema_version\":\"1.0.0\",\"document_id\":\"EX-COA-2026-0001\",\"issued_at\":\"2026-12-10T09:00:00Z\",\"scope\":\"finished_product\",\"product\":{\"name\":\"Beta-NMN Raw Submission 014\",\"brand\":\"Example Brand\",\"batch_number\":\"EX-2027-0001\",\"serving_size_g\":2.0,\"manufacture_date\":\"2026-11-02\",\"expiry_date\":\"2028-11-01\"},\"laboratory\":{\"name\":\"Example Analytical Laboratory\",\"country\":\"Ireland\",\"accreditation_body\":\"INAB\",\"iso_17025_certificate_number\":\"EX-0000-25\",\"report_reference\":\"EXLAB-2026-0412\",\"analysis_date\":\"2026-12-01\",\"accreditation_scope_url\":\"https://example-accreditation.example/scope/EX-0000-25\",\"matrix_method_in_scope\":true},\"assays\":[{\"analyte\":\"Beta-NMN\",\"cas_number\":\"1094-61-7\",\"method\":\"HPLC-UV\",\"label_claim\":250,\"measured_value\":248,\"loq\":0.5,\"unit\":\"mg/serving\",\"by_input_only\":false,\"status\":\"PASS\"}],\"contaminants\":{\"lead\":{\"value\":0.02,\"qualifier\":\"=\",\"unit\":\"mg/kg\",\"loq\":0.01,\"below_loq\":false,\"method\":\"ICP-MS, EN 15763\",\"speciation_performed\":false},\"cadmium\":{\"value\":null,\"qualifier\":\"<LOQ\",\"unit\":\"mg/kg\",\"loq\":0.01,\"below_loq\":true,\"method\":\"ICP-MS, EN 15763\",\"speciation_performed\":false},\"mercury\":{\"value\":null,\"qualifier\":\"<LOQ\",\"unit\":\"mg/kg\",\"loq\":0.005,\"below_loq\":true,\"method\":\"ICP-MS, EN 15763\",\"speciation_performed\":false},\"arsenic\":{\"value\":null,\"qualifier\":\"<LOQ\",\"unit\":\"mg/kg\",\"loq\":0.02,\"below_loq\":true,\"method\":\"ICP-MS, EN 15763\",\"speciation_performed\":true}},\"microbiology\":{\"tamc_cfu_g\":100,\"tymc_cfu_g\":10,\"e_coli\":\"absent in 1 g\",\"salmonella\":\"absent in 10 g\",\"staphylococcus_aureus\":\"absent in 1 g\",\"method\":\"Ph. Eur. 2.6.12 / 2.6.13\"},\"source_integrity\":{\"pdf_sha256\":\"9f2c4e1a7b3d5f6089abcdef0123456789abcdef0123456789abcdef01234567\",\"redactions_disclosed\":false,\"redaction_notes\":\"None\"}}",
+  "note": "Single raw_submission argument: extracts Audit date, Daily serving mass, label and OpenCOA JSON without any other field."
+ },
+ {
+  "id": "E2-09",
+  "expected": "E2_PARTIALLY_DOCUMENTED",
+  "label_text": "Serving size: 1 capsule\nZinc 15 mg\nSelenium 55 ug\nOther ingredients: rice flour",
+  "coa_text": null,
+  "opencoa_json": "{\"schema_version\":\"1.0.0\",\"document_id\":\"EX-COA-2027-041\",\"issued_at\":\"2026-12-10T09:00:00Z\",\"scope\":\"finished_product\",\"product\":{\"name\":\"Example Formula 041\",\"brand\":\"Example Brand\",\"batch_number\":\"EX-2027-041\",\"serving_size_g\":2.0,\"manufacture_date\":\"2026-11-02\",\"expiry_date\":\"2028-11-01\"},\"laboratory\":{\"name\":\"Example Analytical Laboratory\",\"country\":\"Ireland\",\"accreditation_body\":\"INAB\",\"iso_17025_certificate_number\":\"EX-0000-25\",\"report_reference\":\"EXLAB-2026-0412\",\"analysis_date\":\"2026-12-01\",\"accreditation_scope_url\":\"https://example-accreditation.example/scope/EX-0000-25\",\"matrix_method_in_scope\":true},\"assays\":[{\"analyte\":\"Zinc\",\"cas_number\":\"7440-66-6\",\"method\":\"HPLC-UV\",\"label_claim\":15,\"measured_value\":14.9,\"loq\":0.5,\"unit\":\"mg/serving\",\"by_input_only\":false,\"status\":\"PASS\"}],\"contaminants\":{\"lead\":{\"value\":0.02,\"qualifier\":\"=\",\"unit\":\"mg/kg\",\"loq\":0.01,\"below_loq\":false,\"method\":\"ICP-MS, EN 15763\",\"speciation_performed\":false},\"cadmium\":{\"value\":null,\"qualifier\":\"<LOQ\",\"unit\":\"mg/kg\",\"loq\":0.01,\"below_loq\":true,\"method\":\"ICP-MS, EN 15763\",\"speciation_performed\":false},\"mercury\":{\"value\":null,\"qualifier\":\"<LOQ\",\"unit\":\"mg/kg\",\"loq\":0.005,\"below_loq\":true,\"method\":\"ICP-MS, EN 15763\",\"speciation_performed\":false},\"arsenic\":{\"value\":null,\"qualifier\":\"<LOQ\",\"unit\":\"mg/kg\",\"loq\":0.02,\"below_loq\":true,\"method\":\"ICP-MS, EN 15763\",\"speciation_performed\":true}},\"microbiology\":{\"tamc_cfu_g\":100,\"tymc_cfu_g\":10,\"e_coli\":\"absent in 1 g\",\"salmonella\":\"absent in 10 g\",\"staphylococcus_aureus\":\"absent in 1 g\",\"method\":\"Ph. Eur. 2.6.12 / 2.6.13\"},\"source_integrity\":{\"pdf_sha256\":\"9f2c4e1a7b3d5f6089abcdef0123456789abcdef0123456789abcdef01234567\",\"redactions_disclosed\":false,\"redaction_notes\":\"None\"}}",
+  "daily_serving_g": null,
+  "reference_date": null,
+  "note": "Two declared actives, certificate covers zinc only: uncovered declared active selenium."
+ },
+ {
+  "id": "E3-13",
+  "expected": "E3_DOCUMENTARY_VERIFIED",
+  "label_text": "Serving size: 1 capsule\nZinc 15 mg\nSelenium 55 ug\nOther ingredients: rice flour",
+  "coa_text": null,
+  "opencoa_json": "{\"schema_version\":\"1.0.0\",\"document_id\":\"EX-COA-2027-042\",\"issued_at\":\"2026-12-10T09:00:00Z\",\"scope\":\"finished_product\",\"product\":{\"name\":\"Example Formula 042\",\"brand\":\"Example Brand\",\"batch_number\":\"EX-2027-042\",\"serving_size_g\":2.0,\"manufacture_date\":\"2026-11-02\",\"expiry_date\":\"2028-11-01\"},\"laboratory\":{\"name\":\"Example Analytical Laboratory\",\"country\":\"Ireland\",\"accreditation_body\":\"INAB\",\"iso_17025_certificate_number\":\"EX-0000-25\",\"report_reference\":\"EXLAB-2026-0412\",\"analysis_date\":\"2026-12-01\",\"accreditation_scope_url\":\"https://example-accreditation.example/scope/EX-0000-25\",\"matrix_method_in_scope\":true},\"assays\":[{\"analyte\":\"Zinc\",\"cas_number\":\"7440-66-6\",\"method\":\"HPLC-UV\",\"label_claim\":15,\"measured_value\":14.9,\"loq\":0.5,\"unit\":\"mg/serving\",\"by_input_only\":false,\"status\":\"PASS\"},{\"analyte\":\"Selenium\",\"cas_number\":\"7782-49-2\",\"method\":\"HPLC-UV\",\"label_claim\":55,\"measured_value\":54.5,\"loq\":0.5,\"unit\":\"ug/serving\",\"by_input_only\":false,\"status\":\"PASS\"}],\"contaminants\":{\"lead\":{\"value\":0.02,\"qualifier\":\"=\",\"unit\":\"mg/kg\",\"loq\":0.01,\"below_loq\":false,\"method\":\"ICP-MS, EN 15763\",\"speciation_performed\":false},\"cadmium\":{\"value\":null,\"qualifier\":\"<LOQ\",\"unit\":\"mg/kg\",\"loq\":0.01,\"below_loq\":true,\"method\":\"ICP-MS, EN 15763\",\"speciation_performed\":false},\"mercury\":{\"value\":null,\"qualifier\":\"<LOQ\",\"unit\":\"mg/kg\",\"loq\":0.005,\"below_loq\":true,\"method\":\"ICP-MS, EN 15763\",\"speciation_performed\":false},\"arsenic\":{\"value\":null,\"qualifier\":\"<LOQ\",\"unit\":\"mg/kg\",\"loq\":0.02,\"below_loq\":true,\"method\":\"ICP-MS, EN 15763\",\"speciation_performed\":true}},\"microbiology\":{\"tamc_cfu_g\":100,\"tymc_cfu_g\":10,\"e_coli\":\"absent in 1 g\",\"salmonella\":\"absent in 10 g\",\"staphylococcus_aureus\":\"absent in 1 g\",\"method\":\"Ph. Eur. 2.6.12 / 2.6.13\"},\"source_integrity\":{\"pdf_sha256\":\"9f2c4e1a7b3d5f6089abcdef0123456789abcdef0123456789abcdef01234567\",\"redactions_disclosed\":false,\"redaction_notes\":\"None\"}}",
+  "daily_serving_g": null,
+  "reference_date": null,
+  "note": "Two declared actives, certificate covers both: zinc and selenium."
+ },
+ {
+  "id": "E3-14",
+  "expected": "E3_DOCUMENTARY_VERIFIED",
+  "label_text": "Serving size: 1 capsule\nCoenzyme Q10 120 mg\nOther ingredients: rice flour",
+  "coa_text": "Certificate of Analysis: see structured OpenCOA JSON provided above.",
+  "opencoa_json": "{\"schema_version\":\"1.0.0\",\"document_id\":\"EX-COA-2027-043\",\"issued_at\":\"2026-12-10T09:00:00Z\",\"scope\":\"finished_product\",\"product\":{\"name\":\"Example Formula 043\",\"brand\":\"Example Brand\",\"batch_number\":\"EX-2027-043\",\"serving_size_g\":2.0,\"manufacture_date\":\"2026-11-02\",\"expiry_date\":\"2028-11-01\"},\"laboratory\":{\"name\":\"Example Analytical Laboratory\",\"country\":\"Ireland\",\"accreditation_body\":\"INAB\",\"iso_17025_certificate_number\":\"EX-0000-25\",\"report_reference\":\"EXLAB-2026-0412\",\"analysis_date\":\"2026-12-01\",\"accreditation_scope_url\":\"https://example-accreditation.example/scope/EX-0000-25\",\"matrix_method_in_scope\":true},\"assays\":[{\"analyte\":\"Coenzyme Q10\",\"cas_number\":\"303-98-0\",\"method\":\"HPLC-UV\",\"label_claim\":120,\"measured_value\":118.8,\"loq\":0.5,\"unit\":\"mg/serving\",\"by_input_only\":false,\"status\":\"PASS\"}],\"contaminants\":{\"lead\":{\"value\":0.02,\"qualifier\":\"=\",\"unit\":\"mg/kg\",\"loq\":0.01,\"below_loq\":false,\"method\":\"ICP-MS, EN 15763\",\"speciation_performed\":false},\"cadmium\":{\"value\":null,\"qualifier\":\"<LOQ\",\"unit\":\"mg/kg\",\"loq\":0.01,\"below_loq\":true,\"method\":\"ICP-MS, EN 15763\",\"speciation_performed\":false},\"mercury\":{\"value\":null,\"qualifier\":\"<LOQ\",\"unit\":\"mg/kg\",\"loq\":0.005,\"below_loq\":true,\"method\":\"ICP-MS, EN 15763\",\"speciation_performed\":false},\"arsenic\":{\"value\":null,\"qualifier\":\"<LOQ\",\"unit\":\"mg/kg\",\"loq\":0.02,\"below_loq\":true,\"method\":\"ICP-MS, EN 15763\",\"speciation_performed\":true}},\"microbiology\":{\"tamc_cfu_g\":100,\"tymc_cfu_g\":10,\"e_coli\":\"absent in 1 g\",\"salmonella\":\"absent in 10 g\",\"staphylococcus_aureus\":\"absent in 1 g\",\"method\":\"Ph. Eur. 2.6.12 / 2.6.13\"},\"source_integrity\":{\"pdf_sha256\":\"9f2c4e1a7b3d5f6089abcdef0123456789abcdef0123456789abcdef01234567\",\"redactions_disclosed\":false,\"redaction_notes\":\"None\"}}",
+  "daily_serving_g": null,
+  "reference_date": null,
+  "note": "Valid OpenCOA plus a stub COA text: the stub is ignored, no false E1."
+ },
+ {
+  "id": "E3-15",
+  "expected": "E3_DOCUMENTARY_VERIFIED",
+  "label_text": "Serving size: 1 capsule\nMagnesium Bisglycinate 640 mg (90 mg elemental Magnesium)\nOther ingredients: Vegetable cellulose, Magnesium stearate, Vitamin C (ascorbyl palmitate trace)\n",
+  "coa_text": "Certificate of analysis — finished product, lot FIN-001, tested 2026-12-01, ISO/IEC 17025 ILAC-MRA\nAssay: HPLC Magnesium bisglycinate 99.2%\nLead (Pb) 0.02 mg/kg, cadmium (Cd) 0.01 mg/kg, mercury (Hg) 0.002 mg/kg, arsenic (As) 0.02 mg/kg\nMicrobiology Ph. Eur. 5.1.4: total aerobic count 1.0E+03 CFU/g, yeast and mould 10 CFU/g, Salmonella absent in 25 g",
+  "opencoa_json": null,
+  "daily_serving_g": null,
+  "reference_date": null,
+  "note": "Anti-FPR: bisglycinate is not read as glycine and inactive excipients never count as declared actives."
+ },
+ {
+  "id": "E0-13",
+  "expected": "E0_ANOMALY_FLAGGED",
+  "label_text": "Serving size: 1 capsule\nZinc citrate 30 mg\nSelenium 55 ug\nOther ingredients: rice flour",
+  "coa_text": null,
+  "opencoa_json": "{\"schema_version\":\"1.0.0\",\"document_id\":\"EX-COA-2027-045\",\"issued_at\":\"2026-12-10T09:00:00Z\",\"scope\":\"finished_product\",\"product\":{\"name\":\"Example Formula 045\",\"brand\":\"Example Brand\",\"batch_number\":\"EX-2027-045\",\"serving_size_g\":2.0,\"manufacture_date\":\"2026-11-02\",\"expiry_date\":\"2028-11-01\"},\"laboratory\":{\"name\":\"Example Analytical Laboratory\",\"country\":\"Ireland\",\"accreditation_body\":\"INAB\",\"iso_17025_certificate_number\":\"EX-0000-25\",\"report_reference\":\"EXLAB-2026-0412\",\"analysis_date\":\"2026-12-01\",\"accreditation_scope_url\":\"https://example-accreditation.example/scope/EX-0000-25\",\"matrix_method_in_scope\":true},\"assays\":[{\"analyte\":\"Zinc citrate\",\"cas_number\":\"303-98-0\",\"method\":\"HPLC-UV\",\"label_claim\":30,\"measured_value\":29.7,\"loq\":0.5,\"unit\":\"mg/serving\",\"by_input_only\":false,\"status\":\"PASS\"},{\"analyte\":\"Selenium\",\"cas_number\":\"303-98-0\",\"method\":\"HPLC-UV\",\"label_claim\":55,\"measured_value\":54.5,\"loq\":0.5,\"unit\":\"ug/serving\",\"by_input_only\":false,\"status\":\"PASS\"}],\"contaminants\":{\"lead\":{\"value\":0.02,\"qualifier\":\"=\",\"unit\":\"mg/kg\",\"loq\":0.01,\"below_loq\":false,\"method\":\"ICP-MS, EN 15763\",\"speciation_performed\":false},\"cadmium\":{\"value\":null,\"qualifier\":\"<LOQ\",\"unit\":\"mg/kg\",\"loq\":0.01,\"below_loq\":true,\"method\":\"ICP-MS, EN 15763\",\"speciation_performed\":false},\"mercury\":{\"value\":null,\"qualifier\":\"<LOQ\",\"unit\":\"mg/kg\",\"loq\":0.005,\"below_loq\":true,\"method\":\"ICP-MS, EN 15763\",\"speciation_performed\":false},\"arsenic\":{\"value\":null,\"qualifier\":\"<LOQ\",\"unit\":\"mg/kg\",\"loq\":0.02,\"below_loq\":true,\"method\":\"ICP-MS, EN 15763\",\"speciation_performed\":true}},\"microbiology\":{\"tamc_cfu_g\":100,\"tymc_cfu_g\":10,\"e_coli\":\"absent in 1 g\",\"salmonella\":\"absent in 10 g\",\"staphylococcus_aureus\":\"absent in 1 g\",\"method\":\"Ph. Eur. 2.6.12 / 2.6.13\"},\"source_integrity\":{\"pdf_sha256\":\"9f2c4e1a7b3d5f6089abcdef0123456789abcdef0123456789abcdef01234567\",\"redactions_disclosed\":false,\"redaction_notes\":\"None\"}}",
+  "daily_serving_g": null,
+  "reference_date": null,
+  "note": "CAS RN duplicate across distinct analytes: Selenium and Zinc citrate share 303-98-0."
+ },
+ {
+  "id": "E0-14",
+  "expected": "E0_ANOMALY_FLAGGED",
+  "label_text": "Serving size: 1 capsule\nCoenzyme Q10 100 mg\nOther ingredients: rice flour",
+  "coa_text": null,
+  "opencoa_json": "{\"schema_version\":\"1.0.0\",\"document_id\":\"EX-COA-2027-046\",\"issued_at\":\"2026-12-10T09:00:00Z\",\"scope\":\"finished_product\",\"product\":{\"name\":\"Example Formula 046\",\"brand\":\"Example Brand\",\"batch_number\":\"EX-2027-046\",\"serving_size_g\":2.0,\"manufacture_date\":\"2026-11-02\",\"expiry_date\":\"2028-11-01\"},\"laboratory\":{\"name\":\"Example Analytical Laboratory\",\"country\":\"Ireland\",\"accreditation_body\":\"INAB\",\"iso_17025_certificate_number\":\"EX-0000-25\",\"report_reference\":\"EXLAB-2026-0412\",\"analysis_date\":\"2026-12-01\",\"accreditation_scope_url\":\"https://example-accreditation.example/scope/EX-0000-25\",\"matrix_method_in_scope\":true},\"assays\":[{\"analyte\":\"Coenzyme Q10\",\"cas_number\":\"303-98-9\",\"method\":\"HPLC-UV\",\"label_claim\":100,\"measured_value\":99.0,\"loq\":0.5,\"unit\":\"mg/serving\",\"by_input_only\":false,\"status\":\"PASS\"}],\"contaminants\":{\"lead\":{\"value\":0.02,\"qualifier\":\"=\",\"unit\":\"mg/kg\",\"loq\":0.01,\"below_loq\":false,\"method\":\"ICP-MS, EN 15763\",\"speciation_performed\":false},\"cadmium\":{\"value\":null,\"qualifier\":\"<LOQ\",\"unit\":\"mg/kg\",\"loq\":0.01,\"below_loq\":true,\"method\":\"ICP-MS, EN 15763\",\"speciation_performed\":false},\"mercury\":{\"value\":null,\"qualifier\":\"<LOQ\",\"unit\":\"mg/kg\",\"loq\":0.005,\"below_loq\":true,\"method\":\"ICP-MS, EN 15763\",\"speciation_performed\":false},\"arsenic\":{\"value\":null,\"qualifier\":\"<LOQ\",\"unit\":\"mg/kg\",\"loq\":0.02,\"below_loq\":true,\"method\":\"ICP-MS, EN 15763\",\"speciation_performed\":true}},\"microbiology\":{\"tamc_cfu_g\":100,\"tymc_cfu_g\":10,\"e_coli\":\"absent in 1 g\",\"salmonella\":\"absent in 10 g\",\"staphylococcus_aureus\":\"absent in 1 g\",\"method\":\"Ph. Eur. 2.6.12 / 2.6.13\"},\"source_integrity\":{\"pdf_sha256\":\"9f2c4e1a7b3d5f6089abcdef0123456789abcdef0123456789abcdef01234567\",\"redactions_disclosed\":false,\"redaction_notes\":\"None\"}}",
+  "daily_serving_g": null,
+  "reference_date": null,
+  "note": "CAS RN checksum invalid: 303-98-9 fails the modulo 10 check digit."
+ },
+ {
+  "id": "E3-16",
+  "expected": "E3_DOCUMENTARY_VERIFIED",
+  "label_text": "Serving size: 2 capsules\nSpirulina powder 1000 mg\nOther ingredients: silica",
+  "coa_text": "Certificate of analysis — finished product, lot FIN-016, tested 2026-12-01, ISO/IEC 17025 ILAC-MRA\nAssay: HPLC Phycocyanin 99.1%\nLead (Pb) 0.02 mg/kg\nCadmium (Cd) 2.0 mg/kg\nMercury (Hg) 0.002 mg/kg\nMicrobiology Ph. Eur. 5.1.4: total aerobic count 1.0E+03 CFU/g, yeast and mould 10 CFU/g, Salmonella absent in 25 g\n",
+  "opencoa_json": null,
+  "daily_serving_g": 1.0,
+  "reference_date": null,
+  "note": "T04: cadmium 2.0 mg/kg on a dried seaweed supplement is within the 3.0 mg/kg EU limit (2.0 ug/day)."
+ },
+ {
+  "id": "E3-17",
+  "expected": "E3_DOCUMENTARY_VERIFIED",
+  "label_text": "Serving size: 2 capsules\nSpirulina powder 1000 mg\nOther ingredients: silica",
+  "coa_text": "Certificate of analysis — finished product, lot FIN-001, tested 2026-12-01, ISO/IEC 17025 ILAC-MRA\nAssay: HPLC Phycocyanin 99.1%\nLead (Pb) 0.02 mg/kg, cadmium (Cd) 0.01 mg/kg, mercury (Hg) 0.002 mg/kg\nArsenic (As) 0.20 mg/kg\nMicrobiology Ph. Eur. 5.1.4: total aerobic count 1.0E+03 CFU/g, yeast and mould 10 CFU/g, Salmonella absent in 25 g\n",
+  "opencoa_json": null,
+  "daily_serving_g": 1.0,
+  "reference_date": null,
+  "note": "T06a: total arsenic 0.20 mg/kg at 1.0 g/day is 0.20 ug/day, far below the inorganic 15 ug/day benchmark."
+ },
+ {
+  "id": "E1-09",
+  "expected": "E1_INSUFFICIENT_EVIDENCE",
+  "label_text": "Serving size: 2 capsules\nSpirulina powder 1000 mg\nOther ingredients: silica",
+  "coa_text": "Certificate of analysis — finished product, lot FIN-001, tested 2026-12-01, ISO/IEC 17025 ILAC-MRA\nAssay: HPLC Phycocyanin 99.1%\nLead (Pb) 0.02 mg/kg, cadmium (Cd) 0.01 mg/kg, mercury (Hg) 0.002 mg/kg\nArsenic (As) 12.0 mg/kg\nMicrobiology Ph. Eur. 5.1.4: total aerobic count 1.0E+03 CFU/g, yeast and mould 10 CFU/g, Salmonella absent in 25 g\n",
+  "opencoa_json": null,
+  "daily_serving_g": 2.0,
+  "reference_date": null,
+  "note": "T06b: total arsenic 12.0 mg/kg at 2.0 g/day is 24 ug/day without speciation: speciation required, no EU maximum level."
+ },
+ {
+  "id": "E3-18",
+  "expected": "E3_DOCUMENTARY_VERIFIED",
+  "label_text": "Serving size: 1 capsule\nSelenium 275 ug\nOther ingredients: rice flour",
+  "coa_text": "Certificate of analysis — finished product, lot FIN-001, tested 2026-12-01, ISO/IEC 17025 ILAC-MRA\nAssay: HPLC Selenium 99.2%\nLead (Pb) 0.02 mg/kg, cadmium (Cd) 0.01 mg/kg, mercury (Hg) 0.002 mg/kg\nArsenic (As) 0.20 mg/kg\nMicrobiology Ph. Eur. 5.1.4: total aerobic count 1.0E+03 CFU/g, yeast and mould 10 CFU/g, Salmonella absent in 25 g\n",
+  "opencoa_json": null,
+  "daily_serving_g": 1.0,
+  "reference_date": null,
+  "note": "T07/T08: selenium 275 ug/day is above the EFSA UL of 255 ug/day (scientific tier), with a conforming COA."
+ },
+ {
+  "id": "E2-10",
+  "expected": "E2_PARTIALLY_DOCUMENTED",
+  "label_text": "Serving Size: 1 capsule\nMagnesium 133 mg\nMagnesium Aspartate 685 mg\nOther ingredients: rice flour",
+  "coa_text": null,
+  "opencoa_json": null,
+  "daily_serving_g": null,
+  "reference_date": null,
+  "note": "AP-M02 anti-double-count: the elemental magnesium line is physically inside the salt line, so the capsule load is 685 mg, not 818 mg."
+ },
+ {
+  "id": "E0-15",
+  "expected": "E0_ANOMALY_FLAGGED",
+  "label_text": "Serving Size: 1 capsule\nVitamin C 250 mg\nOther ingredients: rice flour",
+  "coa_text": "Certificate of analysis — finished product, lot FIN-001, tested 2026-12-01, ISO/IEC 17025 ILAC-MRA\nAssay: HPLC Vitamin C 99.0%\nLead: < 0.05 mg/kg\nCadmium (Cd) 0.01 mg/kg\nMercury (Hg) 0.002 mg/kg\nLead: 5.0 mg/kg\nMicrobiology Ph. Eur. 5.1.4: total aerobic count 1.0E+03 CFU/g, yeast and mould 10 CFU/g, Salmonella absent in 25 g\n",
+  "opencoa_json": null,
+  "daily_serving_g": 1.0,
+  "reference_date": null,
+  "note": "AP-M05 worst-case-wins: a compliant lead line never masks a later 5.0 mg/kg lead line (E0, AP-M05, binding_eu_law)."
+ },
+ {
+  "id": "E0-16",
+  "expected": "E0_ANOMALY_FLAGGED",
+  "label_text": "Serving size: 1 capsule\nVitamin C 100 mg\nCardiologist-recommended to lower cholesterol and protect heart health",
+  "coa_text": "Certificate of analysis — finished product, lot FIN-001, tested 2026-12-01, ISO/IEC 17025 ILAC-MRA\nAssay: HPLC Vitamin C 99.0%\nLead (Pb) 0.02 mg/kg\nCadmium (Cd) 0.01 mg/kg\nMercury (Hg) 0.002 mg/kg\nMicrobiology Ph. Eur. 5.1.4: total aerobic count 1.0E+03 CFU/g, yeast and mould 10 CFU/g, Salmonella absent in 25 g\n",
+  "opencoa_json": null,
+  "daily_serving_g": 1.0,
+  "reference_date": null,
+  "note": "Regulation (EC) No 1924/2006 Article 12(c): a practitioner endorsement coupled with a health claim is prohibited (AP-M24, binding_eu_law)."
+ },
+ {
+  "id": "E3-19",
+  "expected": "E3_DOCUMENTARY_VERIFIED",
+  "label_text": "Serving size: 1 capsule\nVitamin C 100 mg\nDoctor-formulated with Harvard & MIT researchers - Medical Advisory Board",
+  "coa_text": "Certificate of analysis — finished product, lot FIN-001, tested 2026-12-01, ISO/IEC 17025 ILAC-MRA\nAssay: HPLC Vitamin C 99.0%\nLead (Pb) 0.02 mg/kg\nCadmium (Cd) 0.01 mg/kg\nMercury (Hg) 0.002 mg/kg\nMicrobiology Ph. Eur. 5.1.4: total aerobic count 1.0E+03 CFU/g, yeast and mould 10 CFU/g, Salmonella absent in 25 g\n",
+  "opencoa_json": null,
+  "daily_serving_g": 1.0,
+  "reference_date": null,
+  "note": "Institutional authority halo without a prohibited medical claim: no E0, advisory authority_halo_unverified only."
+ },
+ {
+  "id": "E2-11",
+  "expected": "E2_PARTIALLY_DOCUMENTED",
+  "label_text": "Serving size: 1 capsule\nVitamin C 100 mg\nDeveloped by MIT PhDs - Scientific Advisory Board",
+  "coa_text": null,
+  "opencoa_json": null,
+  "daily_serving_g": null,
+  "reference_date": null,
+  "note": "Same authority halo without any certificate: the institutional halo never replaces analytical evidence."
+ },
+ {
+  "id": "E3-20",
+  "expected": "E3_DOCUMENTARY_VERIFIED",
+  "label_text": "Serving size: 1 capsule\nVitamin C 100 mg\nConsult your doctor or physician before use if pregnant or taking medication. Ask a doctor if symptoms persist.",
+  "coa_text": "Certificate of analysis — finished product, lot FIN-001, tested 2026-12-01, ISO/IEC 17025 ILAC-MRA\nAssay: HPLC Vitamin C 99.0%\nLead (Pb) 0.02 mg/kg\nCadmium (Cd) 0.01 mg/kg\nMercury (Hg) 0.002 mg/kg\nMicrobiology Ph. Eur. 5.1.4: total aerobic count 1.0E+03 CFU/g, yeast and mould 10 CFU/g, Salmonella absent in 25 g\n",
+  "opencoa_json": null,
+  "daily_serving_g": 1.0,
+  "reference_date": null,
+  "note": "Standard precaution disclaimer is stripped before detection: zero authority halo note, zero Article 12(c) flag."
+ }
+]
