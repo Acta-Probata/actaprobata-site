@@ -1,0 +1,214 @@
+{
+  "schema_version": "2.0.0",
+  "name": "parser_rules_v2",
+  "language_scope": [
+    "en",
+    "fr",
+    "de"
+  ],
+  "dosage_forms": {
+    "hard_capsule": {
+      "en": [
+        "capsule",
+        "veggie cap",
+        "veg cap",
+        "vcap",
+        "gelcap",
+        "hpmc",
+        "hypromellose"
+      ],
+      "fr": [
+        "gélule",
+        "gelule"
+      ],
+      "de": [
+        "Kapsel",
+        "Kapseln"
+      ]
+    },
+    "tablet": {
+      "en": [
+        "tablet",
+        "caplet"
+      ],
+      "fr": [
+        "comprimé",
+        "comprime"
+      ],
+      "de": [
+        "Tablette",
+        "Tabletten"
+      ]
+    },
+    "softgel": {
+      "en": [
+        "softgel",
+        "soft gel",
+        "liquid cap"
+      ],
+      "fr": [
+        "capsule molle"
+      ],
+      "de": [
+        "Weichkapsel"
+      ]
+    },
+    "gummy": {
+      "en": [
+        "gummy",
+        "gummies"
+      ],
+      "fr": [
+        "gomme"
+      ],
+      "de": [
+        "Fruchtgummi"
+      ]
+    },
+    "powder_scoop": {
+      "en": [
+        "scoop",
+        "powder"
+      ],
+      "fr": [
+        "poudre",
+        "cuillère doseuse"
+      ],
+      "de": [
+        "Messlöffel",
+        "Pulver"
+      ]
+    },
+    "liquid_drop": {
+      "en": [
+        "drop",
+        "ml",
+        "liquid",
+        "teaspoon"
+      ],
+      "fr": [
+        "goutte"
+      ],
+      "de": [
+        "Tropfen"
+      ]
+    },
+    "sachet": {
+      "en": [
+        "sachet",
+        "stick"
+      ],
+      "fr": [
+        "sachet"
+      ],
+      "de": [
+        "Beutel"
+      ]
+    }
+  },
+  "serving_headers": {
+    "en": [
+      "Serving Size",
+      "% DV",
+      "% NRV"
+    ],
+    "fr": [
+      "Portion journalière",
+      "Pour N gélule(s)",
+      "Par gélule",
+      "% AR"
+    ],
+    "de": [
+      "Verzehrempfehlung",
+      "Tagesdosis",
+      "Pro Kapsel",
+      "Pro Tagesdosis (N Kapseln)",
+      "% NRV"
+    ]
+  },
+  "sub_declaration_cues": [
+    "equiv. to",
+    "equivalent to",
+    "équivalent à",
+    "équivalent plante sèche",
+    "entspricht",
+    "DEV",
+    "of which",
+    "yielding",
+    "providing",
+    "dont",
+    "davon",
+    "élémentaire",
+    "elementares"
+  ],
+  "units": {
+    "mass": [
+      "g",
+      "mg",
+      "µg",
+      "μg",
+      "ug",
+      "mcg"
+    ],
+    "iu": [
+      "iu"
+    ]
+  },
+  "conversions": {
+    "vitamin_d3_iu_to_ug": {
+      "factor": 0.025,
+      "form_required": [
+        "cholecalciferol",
+        "d3"
+      ]
+    },
+    "vitamin_a_iu_to_ug_retinol": {
+      "factor": 0.3,
+      "form_required": [
+        "retinol",
+        "retinyl"
+      ],
+      "forbidden_forms": [
+        "beta-carotene",
+        "bêta-carotène"
+      ],
+      "absent_form_status": "source_form_ambiguous",
+      "ul_retinol_ug": 3000
+    },
+    "vitamin_e_iu_to_mg": {
+      "d-alpha": 0.67,
+      "dl-alpha": 0.45,
+      "form_required": [
+        "d-alpha",
+        "dl-alpha"
+      ]
+    }
+  },
+  "coa_markers": {
+    "mass_equivalents": {
+      "mg/kg": "ppm",
+      "ppm": "µg/g",
+      "µg/kg": "ppb",
+      "ng/g": "ppb"
+    },
+    "censored": [
+      "<",
+      "ND",
+      "BRL",
+      "<RL",
+      "<LOQ"
+    ],
+    "microbiology": {
+      "units": [
+        "CFU/g",
+        "UFC/g",
+        "KBE/g"
+      ],
+      "scientific": [
+        "1.0E+03",
+        "10^3"
+      ]
+    }
+  },
+  "source": "Acta Probata core, shared by the Python and JavaScript parsers"
+}

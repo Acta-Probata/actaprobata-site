@@ -1,33 +1,37 @@
 {
- "core_version": "2.0.0",
- "files": {
-  "atomic_weights_v2.json": {
-   "bytes": 506,
-   "sha256": "9e09e8065687064ec189e93e1b3d1ec6eecd3fad38b09ffe5ee0a2300388cd3f"
-  },
-  "efsa_ul_and_national_limits_v2.json": {
-   "bytes": 22490,
-   "sha256": "cb26f529c9ba0bb56ecd214ed4ac65e321e6e6846c394220ef43c119b9a46e4c"
-  },
-  "eu_annex_iii_and_novel_food_v2.json": {
-   "bytes": 37221,
-   "sha256": "6afdf6bd3352408086c4a7071016d5862a32524832facac63410dfee5db511f0"
-  },
-  "eu_rejected_claims_summary_v2.json": {
-   "bytes": 3917,
-   "sha256": "1bca6c6d7807fefee465b916a81d886c613c5a348743c2fc077f696f3c5adeaa"
-  },
-  "eu_rejected_health_claims_v2.json": {
-   "bytes": 1597451,
-   "sha256": "39b35e32a79eb289670e1f25743d4f1e9cc662a17aa2fee3ed183c6f34c676e4"
-  },
-  "mineral_salts_v2.json": {
-   "bytes": 52214,
-   "sha256": "3ed77c60fe6e73384920487e72c0adfc07918d5a0b058271dd453f0b076c1836"
-  },
-  "parity_vectors_v2.json": {
-   "bytes": 4881,
-   "sha256": "e6b1d53b0863756b03527365478c3cd3380800880da5333706957f1319c070e3"
+  "core_version": "2.0.0",
+  "files": {
+    "atomic_weights_v2.json": {
+      "bytes": 506,
+      "sha256": "9e09e8065687064ec189e93e1b3d1ec6eecd3fad38b09ffe5ee0a2300388cd3f"
+    },
+    "efsa_ul_and_national_limits_v2.json": {
+      "bytes": 22490,
+      "sha256": "cb26f529c9ba0bb56ecd214ed4ac65e321e6e6846c394220ef43c119b9a46e4c"
+    },
+    "eu_annex_iii_and_novel_food_v2.json": {
+      "bytes": 37221,
+      "sha256": "6afdf6bd3352408086c4a7071016d5862a32524832facac63410dfee5db511f0"
+    },
+    "eu_rejected_claims_summary_v2.json": {
+      "bytes": 3917,
+      "sha256": "1bca6c6d7807fefee465b916a81d886c613c5a348743c2fc077f696f3c5adeaa"
+    },
+    "eu_rejected_health_claims_v2.json": {
+      "bytes": 1597451,
+      "sha256": "39b35e32a79eb289670e1f25743d4f1e9cc662a17aa2fee3ed183c6f34c676e4"
+    },
+    "mineral_salts_v2.json": {
+      "bytes": 52214,
+      "sha256": "3ed77c60fe6e73384920487e72c0adfc07918d5a0b058271dd453f0b076c1836"
+    },
+    "parity_vectors_v2.json": {
+      "bytes": 4881,
+      "sha256": "e6b1d53b0863756b03527365478c3cd3380800880da5333706957f1319c070e3"
+    },
+    "parser_rules_v2.json": {
+      "sha256": "258290fb3ddff6df907ce8e2f7f8a0bc2aa882551f5b86439267065bd5114f70",
+      "bytes": 3423
+    }
   }
- }
 }

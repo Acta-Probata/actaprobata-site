@@ -85,9 +85,15 @@
           "equal": true
         },
         {
+          "file": "parser_rules_v2.json",
+          "sha256": "258290fb3ddff6df907ce8e2f7f8a0bc2aa882551f5b86439267065bd5114f70",
+          "python_sha256": "258290fb3ddff6df907ce8e2f7f8a0bc2aa882551f5b86439267065bd5114f70",
+          "equal": true
+        },
+        {
           "file": "sha256sums.json",
-          "sha256": "d3661949c75d70f1c20d16b7e177449ced7877777e05890013353cee6f6ead37",
-          "python_sha256": "d3661949c75d70f1c20d16b7e177449ced7877777e05890013353cee6f6ead37",
+          "sha256": "5e3c88986ba5b3f0bca7fb7d3f1ed567bb972e74396b20449388d2052e8bf504",
+          "python_sha256": "5e3c88986ba5b3f0bca7fb7d3f1ed567bb972e74396b20449388d2052e8bf504",
           "equal": true
         }
       ],

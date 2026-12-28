@@ -199,7 +199,7 @@ Each release runs the checks below. The table is generated from[/api/v1/verifica
 | Check | What is verified | Artifact |
 | --- | --- | --- |
 | Reference audit of the 42 specifications | 42 specifications, 84 primary URLs checked live (69 answering), 0 CAS identifiers against PubChem, 2 DOI against CrossRef, 12 blocked or broken links recorded for manual verification, 0 retractions | [/reports/reference_audit_v2.0.json](https://actaprobata.org/reports/reference_audit_v2.0.json) |
-| Canonical core parity, Python and JavaScript | core v2.0.0 (CC BY 4.0): 68 mineral salts, 8 JSON files, every SHA-256 identical in acta-probata-mcp and actaprobata-site | [/api/v1/core/](https://actaprobata.org/api/v1/core/) |
+| Canonical core parity, Python and JavaScript | core v2.0.0 (CC BY 4.0): 68 mineral salts, 9 JSON files, every SHA-256 identical in acta-probata-mcp and actaprobata-site | [/api/v1/core/](https://actaprobata.org/api/v1/core/) |
 | Unit test suites | blocking suites in the three repositories: actaprobata-site (machine, coherence, API, taxonomy, core parity), acta-probata-mcp (tools, protocol, distribution, constants parity, core tables), nutra-forensics-bench (datasets, metrics, held-out splits, package, ledger) |  |
 | Lexical audit | DOCTRINE.md ban list executed on every editorial file and generated page: zero banned term, zero competitor brand, zero exclamation mark in prose |  |
 | Multi-model evaluation and Failure-Mode Ledger | MCP v1.2.0 on the balanced held-out split v2.0 (n = 90: 45 non-conforming, 45 compliant controls), seven models, arm C; failures recorded entry by entry with root cause, structural fix and re-test result | [/api/v1/error-ledger.json](https://actaprobata.org/api/v1/error-ledger.json) |
@@ -215,7 +215,8 @@ Each release runs the checks below. The table is generated from[/api/v1/verifica
 | eu_rejected_health_claims_v2.json | 39b35e32a79eb289… | yes |
 | mineral_salts_v2.json | 3ed77c60fe6e7338… | yes |
 | parity_vectors_v2.json | e6b1d53b0863756b… | yes |
-| sha256sums.json | d3661949c75d70f1… | yes |
+| parser_rules_v2.json | 258290fb3ddff6df… | yes |
+| sha256sums.json | 5e3c88986ba5b3f0… | yes |
 
 ## 04 · Versioned Evolution and Epistemic Boundaries
 

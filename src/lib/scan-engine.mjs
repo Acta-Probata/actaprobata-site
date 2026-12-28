@@ -280,7 +280,26 @@ const SALT_PATTERNS = [
   [/tricalcium\s+dicitrate|calcium\s+citrate/, 'ca-citrate'],
 ];
 
+
+const SALT_ALIASES = [
+  [/bisglycinate?\s+de\s+magn[e\u00e9]sium|magn[e\u00e9]sium\s+bisglycinate?|magnesiumbisglycinat|magn[e\u00e9]siumbisglycinat/gi, 'magnesium bisglycinate'],
+  [/citrate\s+de\s+magn[e\u00e9]sium|magnesiumcitrat|magn[e\u00e9]siumcitrat/gi, 'magnesium citrate'],
+  [/oxyde\s+de\s+magn[e\u00e9]sium|magnesiumoxid|magn[e\u00e9]siumoxid/gi, 'magnesium oxide'],
+  [/malate\s+de\s+magn[e\u00e9]sium|magnesiummalat/gi, 'magnesium malate'],
+  [/glycinate?\s+de\s+zinc|zinkbisglycinat|zincbisglycinat/gi, 'zinc glycinate'],
+  [/citrate\s+de\s+zinc|zinkcitrat/gi, 'zinc citrate'],
+  [/carbonate\s+de\s+calcium|calciumcarbonat/gi, 'calcium carbonate'],
+  [/citrate\s+de\s+calcium|calciumcitrat/gi, 'calcium citrate'],
+];
+
+function normalizeSaltWords(line) {
+  let out = String(line ?? '');
+  for (const [pattern, replacement] of SALT_ALIASES) out = out.replace(pattern, replacement);
+  return out;
+}
+
 function findSaltInLine(line) {
+  line = normalizeSaltWords(line);
   const lower = line.toLowerCase();
   for (const [pattern, id] of SALT_PATTERNS) {
     if (pattern.test(lower)) return MINERAL_SALTS.find((salt) => salt.id === id);
