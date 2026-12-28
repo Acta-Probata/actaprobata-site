@@ -215,8 +215,8 @@ Each release runs the checks below. The table is generated from[/api/v1/verifica
 | eu_rejected_health_claims_v2.json | 39b35e32a79eb289… | yes |
 | mineral_salts_v2.json | 3ed77c60fe6e7338… | yes |
 | parity_vectors_v2.json | e6b1d53b0863756b… | yes |
-| parser_rules_v2.json | 7bae6017b11e74f4… | yes |
-| sha256sums.json | 128ebd6bc336e3b1… | yes |
+| parser_rules_v2.json | 78e468764f467f9e… | yes |
+| sha256sums.json | 7a6e0650208b5aab… | yes |
 
 ## 04 · Versioned Evolution and Epistemic Boundaries
 

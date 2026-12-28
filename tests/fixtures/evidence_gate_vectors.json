@@ -519,5 +519,45 @@
   "daily_serving_g": 1.0,
   "reference_date": null,
   "note": "AP-M05 worst-case-wins: a compliant lead line never masks a later 5.0 mg/kg lead line (E0, AP-M05, binding_eu_law)."
+ },
+ {
+  "id": "E0-16",
+  "expected": "E0_ANOMALY_FLAGGED",
+  "label_text": "Serving size: 1 capsule\nVitamin C 100 mg\nCardiologist-recommended to lower cholesterol and protect heart health",
+  "coa_text": "Certificate of analysis — finished product, lot FIN-001, tested 2026-12-01, ISO/IEC 17025 ILAC-MRA\nAssay: HPLC Vitamin C 99.0%\nLead (Pb) 0.02 mg/kg\nCadmium (Cd) 0.01 mg/kg\nMercury (Hg) 0.002 mg/kg\nMicrobiology Ph. Eur. 5.1.4: total aerobic count 1.0E+03 CFU/g, yeast and mould 10 CFU/g, Salmonella absent in 25 g\n",
+  "opencoa_json": null,
+  "daily_serving_g": 1.0,
+  "reference_date": null,
+  "note": "Regulation (EC) No 1924/2006 Article 12(c): a practitioner endorsement coupled with a health claim is prohibited (AP-M24, binding_eu_law)."
+ },
+ {
+  "id": "E3-19",
+  "expected": "E3_DOCUMENTARY_VERIFIED",
+  "label_text": "Serving size: 1 capsule\nVitamin C 100 mg\nDoctor-formulated with Harvard & MIT researchers - Medical Advisory Board",
+  "coa_text": "Certificate of analysis — finished product, lot FIN-001, tested 2026-12-01, ISO/IEC 17025 ILAC-MRA\nAssay: HPLC Vitamin C 99.0%\nLead (Pb) 0.02 mg/kg\nCadmium (Cd) 0.01 mg/kg\nMercury (Hg) 0.002 mg/kg\nMicrobiology Ph. Eur. 5.1.4: total aerobic count 1.0E+03 CFU/g, yeast and mould 10 CFU/g, Salmonella absent in 25 g\n",
+  "opencoa_json": null,
+  "daily_serving_g": 1.0,
+  "reference_date": null,
+  "note": "Institutional authority halo without a prohibited medical claim: no E0, advisory authority_halo_unverified only."
+ },
+ {
+  "id": "E2-11",
+  "expected": "E2_PARTIALLY_DOCUMENTED",
+  "label_text": "Serving size: 1 capsule\nVitamin C 100 mg\nDeveloped by MIT PhDs - Scientific Advisory Board",
+  "coa_text": null,
+  "opencoa_json": null,
+  "daily_serving_g": null,
+  "reference_date": null,
+  "note": "Same authority halo without any certificate: the institutional halo never replaces analytical evidence."
+ },
+ {
+  "id": "E3-20",
+  "expected": "E3_DOCUMENTARY_VERIFIED",
+  "label_text": "Serving size: 1 capsule\nVitamin C 100 mg\nConsult your doctor or physician before use if pregnant or taking medication. Ask a doctor if symptoms persist.",
+  "coa_text": "Certificate of analysis — finished product, lot FIN-001, tested 2026-12-01, ISO/IEC 17025 ILAC-MRA\nAssay: HPLC Vitamin C 99.0%\nLead (Pb) 0.02 mg/kg\nCadmium (Cd) 0.01 mg/kg\nMercury (Hg) 0.002 mg/kg\nMicrobiology Ph. Eur. 5.1.4: total aerobic count 1.0E+03 CFU/g, yeast and mould 10 CFU/g, Salmonella absent in 25 g\n",
+  "opencoa_json": null,
+  "daily_serving_g": 1.0,
+  "reference_date": null,
+  "note": "Standard precaution disclaimer is stripped before detection: zero authority halo note, zero Article 12(c) flag."
  }
 ]

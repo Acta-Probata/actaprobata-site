@@ -739,5 +739,47 @@
   "58-08-2": "caffeine",
   "2086-83-1": "berberine",
   "633-65-8": "berberine"
+ },
+ "claim_detectors": {
+  "practitioner_endorsement": [
+   "(?:doctor|physician|cardiologist|neurologist|dermatologist|pediatrician|nutritionist)[\\s-]recommended",
+   "(?<![\\w])#?1\\s+doctor[\\s-]recommended",
+   "recommended\\s+by\\s+(?:doctors?|physicians?|cardiologists?|neurologists?|dermatologists?|dr\\.?\\s+[A-Z])",
+   "endorsed\\s+by\\s+(?:doctors?|physicians?|dr\\.?\\s+[A-Z])",
+   "trusted\\s+by\\s+doctors",
+   "recommand[ée]s?\\s+par\\s+(?:des\\s+|les\\s+)?(?:m[ée]decins?|docteurs?|cardiologues?|praticiens?|le\\s+dr\\.?)",
+   "valid[ée]\\s+par\\s+(?:des\\s+|les\\s+)?m[ée]decins?",
+   "von\\s+[äa]rzten\\s+empfohlen",
+   "[äa]rztlich\\s+empfohlen"
+  ],
+  "authority_halo": [
+   "doctor[\\s-]formulated",
+   "physician[\\s-]formulated",
+   "clinician[\\s-]formulated",
+   "phd[\\s-]formulated",
+   "formulated\\s+by\\s+(?:doctors?|physicians?|mds?|phds?|dr\\.?)",
+   "formul[ée]\\s+par\\s+(?:des\\s+)?(?:m[ée]decins?|docteurs?)",
+   "developed\\s+by\\s+(?:harvard|mit|stanford|oxford|cambridge|yale|johns hopkins|mayo clinic|nobel)",
+   "(?:harvard|mit|stanford|oxford|cambridge|yale|johns hopkins|mayo clinic)[\\s&-]+(?:researchers?|scientists?|doctors?|professors?|phds?|formulated|backed|developed)",
+   "nobel[\\s-]prize[\\s-]+(?:winning|backed|science|research|winner)",
+   "(?:scientific|medical|clinical)\\s+advisory\\s+board"
+  ],
+  "disclaimer_exempt": [
+   "consult\\s+(?:your|a)\\s+(?:doctor|physician|healthcare\\s+provider|health\\s+care\\s+provider)",
+   "ask\\s+a\\s+doctor",
+   "as\\s+directed\\s+by\\s+(?:your|a)\\s+(?:doctor|physician|healthcare)",
+   "talk\\s+to\\s+your\\s+doctor",
+   "under\\s+medical\\s+supervision",
+   "consultez\\s+votre\\s+m[ée]decin",
+   "demandez\\s+conseil\\s+[àa]\\s+votre\\s+m[ée]decin",
+   "avis\\s+m[ée]dical",
+   "fragen\\s+sie\\s+ihren\\s+arzt",
+   "not\\s+intended\\s+to\\s+diagnose[^.]{0,80}"
+  ],
+  "health_claim_words": "(?:lower(?:s|ing)?|reduc(?:e|es|ing)|treat(?:s|ing|ment)?|cur(?:e|es|ing)|prevent(?:s|ing)?|heal(?:s|ing)?|reliev(?:e|es|ing)|protect(?:s|ing)?|boost(?:s|ing)?|improv(?:e|es|ing)|fight(?:s|ing)?|combat(?:s|ing)?|strengthen(?:s|ing)?|support(?:s|ing)?)\\b",
+  "authority_refs": {
+   "practitioner_endorsement": "Regulation (EC) No 1924/2006, Article 12(c)",
+   "authority_halo": "FTC 16 CFR Part 255 (255.3 to 255.5) and Regulation (EC) No 1924/2006, Article 12(c)"
+  }
  }
 }

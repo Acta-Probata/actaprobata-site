@@ -280,6 +280,38 @@ function opencoaCasControls(document) {
   return [...codes].sort();
 }
 
+
+const CLAIM_DETECTORS = (() => {
+  const block = CORE_RULES.claim_detectors || {};
+  const compile = (list) => (list || []).map((pattern) => new RegExp(pattern, 'i'));
+  return {
+    practitioner: compile(block.practitioner_endorsement),
+    halo: compile(block.authority_halo),
+    exempt: new RegExp((block.disclaimer_exempt || []).join('|') || '(?!x)x', 'gi'),
+    health: new RegExp(block.health_claim_words || '(?!x)x', 'i'),
+  };
+})();
+
+const CLAIM_ANCHORS = ['recommend', 'endors', 'trusted', 'recommand', 'valid', 'empfohlen', 'formulat', 'formul',
+  'developed by', 'harvard', 'mit', 'stanford', 'oxford', 'cambridge', 'yale', 'johns hopkins', 'mayo clinic',
+  'nobel', 'advisory'];
+
+export function claimSignals(text) {
+  const raw = String(text || '');
+  const low = raw.toLowerCase();
+  if (!CLAIM_ANCHORS.some((anchor) => low.includes(anchor))) {
+    return { practitioner_endorsement: false, authority_halo: false, health_claim_words: false };
+  }
+  const body = raw.replace(CLAIM_DETECTORS.exempt, ' ');
+  const practitioner = CLAIM_DETECTORS.practitioner.some((rx) => rx.test(body));
+  const halo = CLAIM_DETECTORS.halo.some((rx) => rx.test(body));
+  return {
+    practitioner_endorsement: practitioner,
+    authority_halo: halo,
+    health_claim_words: Boolean(practitioner && CLAIM_DETECTORS.health.test(body)),
+  };
+}
+
 export function evaluateEvidenceReadiness({
   rawSubmission = null,
   labelText = null,
@@ -633,7 +665,19 @@ export function evaluateEvidenceReadiness({
     }
   }
 
+  const claimSource = [rawSubmission, cleanLabel, cleanCoa].filter(Boolean).join('\n');
+  const claimHits = claimSignals(claimSource);
+  const claimHit = Boolean(claimHits.practitioner_endorsement && claimHits.health_claim_words);
+  if (claimHit) {
+    e0.push('eu_1924_2006_art12c_practitioner_endorsement');
+    specs.add('AP-M24');
+  }
+  if (claimHits.authority_halo || (claimHits.practitioner_endorsement && !claimHit)) {
+    if (!notes.includes('authority_halo_unverified')) notes.push('authority_halo_unverified');
+  }
+
   const tiers = new Set();
+  if (claimHit) tiers.add('binding_eu_law');
   if (notes.includes('efsa_ul_exceedance_advisory')) tiers.add('scientific_efsa_ul');
   if (label !== null) {
     const calcLabel = label.calculations || {};
