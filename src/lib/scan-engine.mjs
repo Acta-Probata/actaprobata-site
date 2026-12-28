@@ -464,8 +464,9 @@ const SALT_WORDS = '(?:magnesium|zinc|calcium)\\s+(?:bisglycinate|glycinate|citr
 const SALT_AFTER_RE = new RegExp(`^\\s*(?:of\\s+)?${SALT_WORDS}`);
 const SALT_BEFORE_RE = new RegExp(`(?:bisglycinate|glycinate|citrate|dicitrate|malate|oxide|gluconate|picolinate|carbonate)\\s*$`);
 
-const SERVING_PREFIX = '(?:hpmc\\s+|veggie\\s+|veg\\s+|vegetarian\\s+|plant\\s+|gelatin\\s+|hypromellose\\s+|soft\\s+)?';
 const escapeRegExp = (value) => String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const SERVING_ADJECTIVES = (((CORE_RULES ?? {}).serving ?? {}).adjectives ?? ['vegetarian', 'plant', 'veggie', 'veg', 'hpmc', 'gelatin', 'hypromellose', 'soft']).map((word) => escapeRegExp(String(word).trim().toLowerCase())).join('|');
+const SERVING_PREFIX = `(?:(?:${SERVING_ADJECTIVES})\\s+){0,2}`;
 const SERVING_RULE_FORMS = (((CORE_RULES ?? {}).serving ?? {}).forms ?? []).map((form) => escapeRegExp(String(form).trim().toLowerCase())).filter(Boolean);
 const SERVING_EXTRA_FORMS = ['capsules?', 'softgels?', 'tablets?', 'caplets?', 'gumm(?:yies|ies|y)', 'scoops?', 'grams?', 'veg(?:gie)?\\s*caps?', 'vcaps?', 'g[\\u00e9e]lules?', 'kapseln?', 'tabletten?', 'weichkapseln?', 'fruchtgummis?', 'gommes?', 'comprim[\\u00e9e]s?'];
 const SERVING_FORMS = [...new Set([...SERVING_RULE_FORMS, ...SERVING_EXTRA_FORMS])].sort((a, b) => b.length - a.length).join('|');
@@ -486,6 +487,8 @@ function countServing(text) {
     /\bpro\s+(kapsel|tablette)\b/i,
     /\bpar\s+(g[\u00e9e]lule|comprim[\u00e9e])\b/i,
   ];
+  const explicit = lower.match(patterns[0]);
+  if (explicit) return { count: Number(explicit[1]), unit: explicit[2].replace(/s$/, '') };
   for (const pattern of patterns.slice(2)) {
     const match = lower.match(pattern);
     if (match) {
@@ -559,7 +562,7 @@ function selectColumnTokens(line, tokens, counts, servingCount) {
   return chosen === null ? tokens : perCell[chosen];
 }
 
-const EU_REFERENCE_DATE = '2026-12-28';
+const euReferenceDate = (referenceDate) => (referenceDate ? String(referenceDate) : new Date().toISOString().slice(0, 10));
 const EU_ALIASES = {
   beta_nmn: ['beta-nmn', 'beta nmn', 'nicotinamide mononucleotide', 'nmn'],
   coenzyme_q10: ['coenzyme q10', 'coenzym q10', 'coenzyme q-10', 'q10', 'ubiquinone'],
@@ -589,7 +592,8 @@ function egcgMass(line, tokens) {
 }
 
 /** Compact EU screening: PROBABLE elevates the verdict, INFO never degrades a PASS. */
-function euRegulatoryFlags(lines) {
+function euRegulatoryFlags(lines, referenceDate = null) {
+  const reference = euReferenceDate(referenceDate);
   const flags = [];
   const seen = new Set();
   const add = (code, status, id) => {
@@ -618,7 +622,7 @@ function euRegulatoryFlags(lines) {
       if (entry.status === 'unauthorized_novel_food') add('unauthorized_novel_food', 'PROBABLE', entry.id);
       else if (entry.status === 'authorized_novel_food') {
         if (entry.max_per_day && dose > entry.max_per_day) add('novel_food_ceiling_exceeded', 'PROBABLE', entry.id);
-        else if (entry.effective && String(entry.effective) > EU_REFERENCE_DATE) add('authorized_novel_food_not_yet_applicable', 'PROBABLE', entry.id);
+        else if (entry.effective && String(entry.effective) > reference) add('authorized_novel_food_not_yet_applicable', 'PROBABLE', entry.id);
         else add('authorized_novel_food_within_ceiling', 'INFO', entry.id);
       } else if (entry.status === 'not_on_union_list_check_catalogue') {
         add('not_on_union_list_check_catalogue', 'INFO', entry.id);
@@ -1230,6 +1234,7 @@ export function analyzeLabel(rawText, options = {}) {
     capsuleSize: options.capsuleSize ?? DEFAULT_FILL_ASSUMPTIONS.capsuleSize,
     density: options.density ?? DEFAULT_FILL_ASSUMPTIONS.density,
   };
+  const referenceDate = options.referenceDate ?? null;
   const rawLines = text
     .split(/\r?\n/)
     .map((line) => line.replace(/(?<![A-Za-z\d\-])(\d{1,3})[\u00a0 ](\d{3})(?!\d)/g, '$1$2').replace(/\s+/g, ' ').trim())
@@ -1261,7 +1266,7 @@ export function analyzeLabel(rawText, options = {}) {
   const servingCount = serving.count;
   const ocrCorrupted = /(?:5OO|2OO|lOO|I00|mcq|rn9)\b|\b\d+[OlI]\b/.test(text);
   const servingRange = /(?:serving\s*size|portion|verzehrempfehlung)[^0-9]{0,20}\d{1,3}\s*(?:to|a|[-\u2013\u2014])\s*\d{1,3}/i.test(text);
-  const euFlags = euRegulatoryFlags(lines);
+  const euFlags = euRegulatoryFlags(lines, referenceDate);
 
   const EQUIVALENT_LINE_RE = /\(\s*equiv|equiv(?:alent)?\.?\s+to\b/i;
 
@@ -1358,6 +1363,13 @@ export function analyzeLabel(rawText, options = {}) {
       ],
       citations: [],
     });
+  }
+
+  if ((ocrCorrupted || servingRange || !hasActiveMass) && text.trim().length > 0) {
+    // an unscoreable label publishes no residual blend or stoichiometry sub-verdict (parity with Python)
+    const keep = engines.filter((engine) => engine.id !== 'blend' && engine.id !== 'stoichiometry');
+    engines.length = 0;
+    engines.push(...keep);
   }
 
   const summary = { PASS: 0, INFO: 0, WARN: 0, MISSING: 0 };

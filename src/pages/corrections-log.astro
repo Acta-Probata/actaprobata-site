@@ -26,6 +26,19 @@ const webPageNode = {
 
 const ENTRIES = [
   {
+    version: 'v2.1.1',
+    date: '2026-12-29',
+    scope: 'Regulatory clock on the system date (MOAH 2027-01-01, beta-NMN 2027-01-04, monacolin transition 2027-12-29), three parity fixes identified on v2.1.0, publication of the four master tables /tables/* and three flat-text digests under 25 kB',
+    changes: [
+      'The regulatory reference date is no longer fixed in the production code: the Python and JavaScript engines read the system date, so a milestone takes effect on its day. The three milestones are the MOAH maximum levels of (EU) 2026/2695 applicable from 1 January 2027 (10.0 mg/kg, then 5.0 mg/kg from 1 January 2030), the beta-NMN authorisation of (EU) 2026/2732 applicable from 4 January 2027 (300 mg/day for adults, five years of data protection), and the end of the monacolin transitional period on 29 December 2027 under (EU) 2026/2677. Every tool keeps an optional reference_date (Python) or referenceDate (JavaScript) parameter so tests and reproducible runs can pin an exact date.',
+      'Three parity fixes identified on v2.1.0: serving-size adjectives before the dosage form are accepted (1 White Caplets, 2 Enteric-Coated Tablets, 1 Gastro-Resistante Gelule); a label whose serving size is a range or whose digits carry an OCR glyph no longer publishes a residual blend or stoichiometry sub-verdict; an explicit Serving size: line takes precedence over a two-column header such as Pour 2 gelules.',
+      'Publication of the four master forensic tables at /tables/ (mineral salt stoichiometry with 68 salts, upper limits by jurisdiction with 31 nutrients, certificate of analysis thresholds, EU regulatory traps and rejected claims) built from the canonical JSON core with no client JavaScript, plus three flat-text digests for machine readers: /llms-core.txt, /llms-specs.txt and /llms-coa.txt, each under 25 000 bytes.',
+      'The archived blind scores of H2-R2 (single blind run, n = 100) correspond to the frozen code of v2.1.0 and were not re-run: the sealed split was read once and no engine line was retuned against it afterwards.',
+    ],
+    review: 'Blocking test suites on both repositories, lexical audit at zero finding, static build and headless checks at 1440 and 390 pixels, byte-for-byte shared parser_rules_v2.json with its SHA-256 in sha256sums.json.',
+    sources: ['https://actaprobata.org/tables/', 'https://actaprobata.org/methodology/', 'https://eur-lex.europa.eu/eli/reg/2026/2695/oj', 'https://eur-lex.europa.eu/eli/reg/2026/2732/oj', 'https://pypi.org/project/acta-probata-mcp/'],
+  },
+  {
     version: 'v2.1.0',
     date: '2026-12-29',
     scope: 'MCP server v2.1.0 (10 tools), canonical core v2.1.0 manifest, H2 real-world Round 1 archive and Round 2 blind run, transparent known limits targeted for v2.1.1',

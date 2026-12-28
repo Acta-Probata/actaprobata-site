@@ -86,14 +86,14 @@
         },
         {
           "file": "parser_rules_v2.json",
-          "sha256": "98986c52304e54457b13f73526705cde8184d31cb7629936c48f036217e94187",
-          "python_sha256": "98986c52304e54457b13f73526705cde8184d31cb7629936c48f036217e94187",
+          "sha256": "765aea94b26574afc0613003c78d261e41a3cc3f138563b44f30ea603c586727",
+          "python_sha256": "765aea94b26574afc0613003c78d261e41a3cc3f138563b44f30ea603c586727",
           "equal": true
         },
         {
           "file": "sha256sums.json",
-          "sha256": "9cf2382ee7e63754c862df7364333bed4c37fb0eb114cbd4d7ed55846d7877ab",
-          "python_sha256": "9cf2382ee7e63754c862df7364333bed4c37fb0eb114cbd4d7ed55846d7877ab",
+          "sha256": "2bb23d05feb53358c601e13eff7a23f52fb547620d60804d2eb4c181617893fd",
+          "python_sha256": "2bb23d05feb53358c601e13eff7a23f52fb547620d60804d2eb4c181617893fd",
           "equal": true
         }
       ],

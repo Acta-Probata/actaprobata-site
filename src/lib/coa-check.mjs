@@ -141,7 +141,8 @@ const coaSci = (match) => {
  * Certificate-of-analysis verdicts shared with the Python parser (AP-M04, AP-M05, AP-M12, AP-M13, AP-M17).
  * Three strict heavy-metal verdicts: COMPLIANCE_VERIFIABLE, UNVERIFIABLE_LOQ_TOO_HIGH, EXCEEDS_THRESHOLD.
  */
-export function coaVerdicts(rawText, dailyServingG = null) {
+export function coaVerdicts(rawText, dailyServingG = null, referenceDate = null) {
+  const reference = referenceDate ? String(referenceDate) : new Date().toISOString().slice(0, 10);
   const text = String(rawText ?? '');
   const checks = [];
   const heavyMetalVerdicts = {};
@@ -230,7 +231,13 @@ export function coaVerdicts(rawText, dailyServingG = null) {
       const valueMatch = COA_VALUE_RE.exec(line);
       const stated = COA_MOAH_LIMIT_RE.exec(line);
       const statedValue = stated ? coaNum(stated[1]) : null;
-      const moahLegal = Number(COA_MOAH_CAPS['2027-01-01'] ?? 10.0);
+      const moahDates = Object.keys(COA_MOAH_CAPS).sort();
+      const moahApplicable = moahDates.filter((date) => date <= reference);
+      const moahLegal = moahApplicable.length > 0 ? Number(COA_MOAH_CAPS[moahApplicable[moahApplicable.length - 1]]) : null;
+      if (moahLegal === null) {
+        checks.push({ rule: 'moah_limit_not_yet_applicable', status: 'INFO' });
+        continue;
+      }
       const valueMg = valueMatch ? coaNum(valueMatch[1]) * coaUnitFactor(valueMatch[2]) : null;
       if (statedValue !== null && Math.abs(statedValue - moahLegal) > 0.05) {
         proven = true;
@@ -673,7 +680,7 @@ export function analyzeCoa(input) {
   const summary = { PASS: 0, INFO: 0, WARN: 0, MISSING: 0 };
   for (const check of checks) summary[check.status] = (summary[check.status] ?? 0) + 1;
 
-  const coa = coaVerdicts(text, input.dailyServingG ?? null);
+  const coa = coaVerdicts(text, input.dailyServingG ?? null, input.referenceDate ?? null);
 
   return {
     checks,

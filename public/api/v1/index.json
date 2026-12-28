@@ -1,9 +1,9 @@
 {
   "name": "Acta Probata Static API",
   "api_version": "1.0.0",
-  "platform_version": "2.1.0",
-  "core_version": "2.1.0",
-  "mcp_version": "2.1.0",
+  "platform_version": "2.1.1",
+  "core_version": "2.1.1",
+  "mcp_version": "2.1.1",
   "core_version_url": "https://actaprobata.org/api/v1/core/",
   "verification_report": "https://actaprobata.org/api/v1/verification-report.json",
   "taxonomy_version": "1.0.0",

@@ -131,9 +131,9 @@ test('the MCP payload stays under 2000 chars on the whole H2-DEV split and the c
 });
 
 test('COA rules: MOAH 10.0 mg/kg, by-input three levels, censored LOQ', () => {
-  const honest = coaVerdicts('Certificate of analysis\nMOAH: 0.8 mg/kg (limit 10.0 mg/kg)');
+  const honest = coaVerdicts('Certificate of analysis\nMOAH: 0.8 mg/kg (limit 10.0 mg/kg)', null, '2027-01-01');
   assert.equal(honest.verdictClass, 'COMPLIANT_NO_ANOMALY_DETECTED');
-  const misstated = coaVerdicts('Certificate of analysis\nMOAH: 0.8 mg/kg (EU) 2026/2695 limit 0.5 mg/kg for food supplement');
+  const misstated = coaVerdicts('Certificate of analysis\nMOAH: 0.8 mg/kg (EU) 2026/2695 limit 0.5 mg/kg for food supplement', null, '2027-01-01');
   assert.equal(misstated.verdictClass, 'PROVEN_ARITHMETIC_ANOMALY');
   assert.ok(misstated.checks.some((c) => c.rule === 'moah_limit_misstated'));
 
@@ -151,7 +151,12 @@ test('COA rules: MOAH 10.0 mg/kg, by-input three levels, censored LOQ', () => {
 });
 
 test('COA and serving generalisation classes: full MOAH name, Rohstoff, Mercure, lozenge', () => {
-  assert.equal(coaVerdicts('Certificate of analysis\nMineral oil aromatic hydrocarbons C10-C50: 15,0 mg/kg').verdictClass, 'PROVEN_ARITHMETIC_ANOMALY');
+  assert.equal(coaVerdicts('Certificate of analysis\nMineral oil aromatic hydrocarbons C10-C50: 15,0 mg/kg', null, '2027-01-01').verdictClass, 'PROVEN_ARITHMETIC_ANOMALY');
+  const moahBefore = coaVerdicts('Certificate of analysis\nMineral oil aromatic hydrocarbons C10-C50: 15,0 mg/kg', null, '2026-12-28');
+  assert.equal(moahBefore.verdictClass, 'COMPLIANT_NO_ANOMALY_DETECTED');
+  assert.ok(moahBefore.checks.some((check) => check.rule === 'moah_limit_not_yet_applicable'));
+  assert.equal(coaVerdicts('Certificate of analysis\nMOAH: 7.0 mg/kg', null, '2030-01-01').verdictClass, 'PROVEN_ARITHMETIC_ANOMALY');
+  assert.equal(coaVerdicts('Certificate of analysis\nMOAH: 7.0 mg/kg', null, '2027-01-01').verdictClass, 'COMPLIANT_NO_ANOMALY_DETECTED');
   assert.equal(coaVerdicts('Certificate of analysis\nMOSH C10-C50 30 mg/kg').verdictClass, 'COMPLIANT_NO_ANOMALY_DETECTED');
   assert.equal(coaVerdicts('Certificate of analysis\nMercure (Hg) 0,50 mg/kg').heavyMetalVerdicts.mercury, 'EXCEEDS_THRESHOLD');
   assert.equal(coaVerdicts('Analysenzertifikat — Rohstoff, Charge 1\nBlei (Pb) 0,03 mg/kg').verdictClass, 'INSUFFICIENT_DATA');
@@ -162,6 +167,36 @@ test('COA and serving generalisation classes: full MOAH name, Rohstoff, Mercure,
     const engines = Object.fromEntries(r.engines.map((e) => [e.id, e.status]));
     assert.ok(!('syntax' in engines), text);
   }
+});
+
+test('v2.1.1: dynamic regulatory clock, serving adjectives, silence on unscoreable labels, Serving size priority', () => {
+  const nmnLabel = 'Serving size: 1 capsule\nBeta-nicotinamide mononucleotide 250 mg';
+  const before = analyzeLabel(nmnLabel, { referenceDate: '2026-12-28' });
+  const after = analyzeLabel(nmnLabel, { referenceDate: '2027-01-04' });
+  assert.ok((before.meta.euRegulatoryFlags ?? []).some((flag) => flag.code === 'authorized_novel_food_not_yet_applicable'));
+  assert.ok((after.meta.euRegulatoryFlags ?? []).some((flag) => flag.code === 'authorized_novel_food_within_ceiling'));
+  assert.ok(!(after.meta.euRegulatoryFlags ?? []).some((flag) => flag.code === 'authorized_novel_food_not_yet_applicable'));
+  assert.ok(!(before.meta.euRegulatoryFlags ?? []).some((flag) => flag.code === 'authorized_novel_food_within_ceiling'));
+
+  for (const [text, count] of [
+    ['Serving Size: 1 White Caplets\nZinc 5 mg', 1],
+    ['Serving Size: 2 Enteric-Coated Tablets\nZinc 10 mg', 2],
+    ['Serving Size: 1 Film Coated Caplet\nZinc 5 mg', 1],
+    ['Serving Size: 1 Gastro-Résistante Gélule\nZinc 5 mg', 1],
+  ]) {
+    const result = analyzeLabel(text);
+    assert.equal(result.meta.servingCount, count, text);
+    assert.equal(result.meta.servingUnit, count === 2 ? 'tablet' : result.meta.servingUnit, text);
+  }
+
+  const ranged = analyzeLabel('Serving Size: 6 to 12 Grams\nBlend 1000 mg');
+  assert.deepEqual(ranged.engines.map((engine) => engine.id).filter((id) => id === 'blend' || id === 'stoichiometry'), []);
+  const ocr = analyzeLabel('Serving size: 1 capsule\nL-theanine 150 rn9, magnesium 80 mg');
+  assert.deepEqual(ocr.engines.map((engine) => engine.id).filter((id) => id === 'blend' || id === 'stoichiometry'), []);
+
+  const twoColumns = analyzeLabel('Par gélule | Pour 2 gélules | % AR\nCoenzyme Q10 100 mg | 200 mg | *\nMagnesium 50 mg | 100 mg | 13%\nServing size: 1 capsule');
+  assert.equal(twoColumns.meta.servingCount, 1);
+  assert.equal(twoColumns.meta.servingUnit, 'capsule');
 });
 
 test('Coenzym Q10 100 mg keeps its 100 mg and the existing UI fields are untouched', () => {

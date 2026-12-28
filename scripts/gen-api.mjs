@@ -229,7 +229,7 @@ writeFile('index.json', {
   api_version: API_VERSION,
   platform_version: PLATFORM_VERSION,
   core_version: JSON.parse(readFileSync(join(ROOT, 'src', 'data', 'core', 'sha256sums.json'), 'utf8')).core_version,
-  mcp_version: '2.1.0',
+  mcp_version: '2.1.1',
   core_version_url: `${SITE}/api/v1/core/`,
   verification_report: `${SITE}/api/v1/verification-report.json`,
   taxonomy_version: TAXONOMY_VERSION,

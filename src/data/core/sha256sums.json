@@ -1,5 +1,5 @@
 {
- "core_version": "2.1.0",
+ "core_version": "2.1.1",
  "files": {
   "atomic_weights_v2.json": {
    "bytes": 506,
@@ -30,8 +30,8 @@
    "sha256": "e6b1d53b0863756b03527365478c3cd3380800880da5333706957f1319c070e3"
   },
   "parser_rules_v2.json": {
-   "sha256": "98986c52304e54457b13f73526705cde8184d31cb7629936c48f036217e94187",
-   "bytes": 6140
+   "sha256": "765aea94b26574afc0613003c78d261e41a3cc3f138563b44f30ea603c586727",
+   "bytes": 6791
   }
  }
 }
