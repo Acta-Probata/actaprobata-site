@@ -31,7 +31,7 @@ const pages = walk(DIST).map((file) => {
 });
 
 test('the build ships the expected public pages', () => {
-  assert.ok(pages.length >= 60, `expected at least 60 pages, found ${pages.length}`);
+  assert.equal(pages.length, 68, `expected 68 pages, found ${pages.length}`);
   assert.ok(pages.some((p) => p.path === '/'), 'home page must exist');
 });
 
@@ -134,6 +134,33 @@ test('every page carries the machine-readable head contract', () => {
     }
     assert.ok(page.html.includes('name="twitter:card" content="summary_large_image"'), `${page.path} lacks twitter:card`);
     assert.ok(page.html.includes('https://actaprobata.org/og-card.png'), `${page.path} lacks the local og:image`);
+  }
+});
+
+test('the five master tables ship without any client JavaScript', () => {
+  const tables = pages.filter((p) => p.path.startsWith('/tables/'));
+  assert.equal(tables.length, 5, `expected 5 table pages, found ${tables.length}`);
+  for (const page of tables) {
+    const external = [...page.html.matchAll(/<script[^>]+src=/g)];
+    assert.equal(external.length, 0, `${page.path} loads ${external.length} script with src`);
+    const inline = [...page.html.matchAll(/<script(?![^>]*application\/ld\+json)[^>]*>([\s\S]*?)<\/script>/g)];
+    assert.equal(inline.length, 0, `${page.path} ships ${inline.length} inline script`);
+    assert.ok(!/<link[^>]+rel="modulepreload"/.test(page.html), `${page.path} preloads a module`);
+  }
+});
+
+test('the three flat-text digests exist and stay under 25 000 bytes', () => {
+  for (const name of ['llms-core.txt', 'llms-specs.txt', 'llms-coa.txt']) {
+    const file = join(DIST, name);
+    const size = statSync(file).size;
+    assert.ok(size > 500, `${name} is only ${size} bytes`);
+    assert.ok(size < 25000, `${name} is ${size} bytes, above 25 000`);
+  }
+  const full = readFileSync(join(DIST, 'llms-full.txt'), 'utf8');
+  assert.ok(full.includes('/tables/'), 'llms-full.txt must link the master tables');
+  const index = readFileSync(join(DIST, 'llms.txt'), 'utf8');
+  for (const name of ['llms-core.txt', 'llms-specs.txt', 'llms-coa.txt']) {
+    assert.ok(index.includes(`/${name}`), `llms.txt must list ${name}`);
   }
 });
 

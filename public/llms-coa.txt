@@ -1,0 +1,18 @@
+ACTA PROBATA — CERTIFICATE OF ANALYSIS CONTRACT
+
+OpenCOA v1.0.0: the published schema for a certificate of analysis. Discovery document: https://actaprobata.org/.well-known/opencoa.json. Standard: https://actaprobata.org/standards/opencoa/. Validator: https://actaprobata.org/standards/opencoa/#validator.
+Machine audit surface: MCP tool parse_and_audit_coa_text(coa_text, daily_serving_g) on acta-probata-mcp v2.1.0, and the client-side analyzer at https://actaprobata.org/coa-check/.
+
+WHAT THE AUDIT DOES
+1. Normalises mass units: mg/kg = ppm = ug/g; ug/kg = ppb = ng/g; decimal comma and decimal point; scientific notation counts (1.0E+03).
+2. Detects censored results (<, ND, BRL, <RL, <LOQ, <DL, not detected) and reads the printed LOQ.
+3. Applies the shared thresholds of parser_rules_v2.json: (EU) 2023/915, Prop 65 MADL and USP <2232> PDE.
+4. Classifies each heavy metal as COMPLIANCE_VERIFIABLE, UNVERIFIABLE_LOQ_TOO_HIGH or EXCEEDS_THRESHOLD using LOQ x daily_serving_g.
+5. Checks MOAH against 10.0 mg/kg applicable from 1 January 2027 and 5.0 mg/kg from 1 January 2030 under (EU) 2026/2695, matching the full analytical name and never MOSH alone.
+6. Applies the three-level By Input rule, the raw-material wording rule, arsenic speciation, the scope requirement (ISO/IEC 17025, ILAC-MRA) and Ph. Eur. 5.1.4 microbiology.
+7. Emits one verdict class: COMPLIANT_NO_ANOMALY_DETECTED, PROBABLE_ANOMALY, PROVEN_ARITHMETIC_ANOMALY or INSUFFICIENT_DATA, with a checks array of rules.
+
+BOUNDARY OF THE CLAIM
+Every audit is a documentary verification of the text presented: the arithmetic is proven, the identity of the batch is not. Documentary verification is not laboratory authentication: only the issuing laboratory, through its certificate number and its accreditation scope, can authenticate a result. A certificate of analysis is never proof that the marketed bottle contains that batch.
+
+GUARANTEES: every MCP payload stays under 2 000 characters (measured maximum 1 875); adversarial 20 kB strings finish in 13.8 ms in Python and 6.2 ms in JavaScript. Reference table: https://actaprobata.org/tables/coa-thresholds/.

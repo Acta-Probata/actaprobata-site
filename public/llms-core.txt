@@ -1,0 +1,42 @@
+ACTA PROBATA — CORE AUDIT RULES AND THRESHOLDS
+Platform v2.1.0. Canonical tables: 68 mineral salts, 31 upper limits, 37 novel-food entries, 2067 rejected health claims.
+
+MASTER TABLES (HTML, no client JavaScript)
+- Forensic Reference Tables: Salts, ULs & COA | Acta Probata -> https://actaprobata.org/tables/
+- Mineral Salt Stoichiometry Table: 68 Salts | Acta Probata -> https://actaprobata.org/tables/mineral-stoichiometry/
+- EU vs US Upper Limits: 31 Nutrients | Acta Probata -> https://actaprobata.org/tables/eu-vs-us-upper-limits/
+- COA Thresholds: Heavy Metals, MOAH, Microbiology | Acta Probata -> https://actaprobata.org/tables/coa-thresholds/
+- EU Regulatory Traps: Annex III and Novel Food | Acta Probata -> https://actaprobata.org/tables/eu-regulatory-traps/
+
+ARITHMETIC RULES (AP-M01 to AP-M08)
+AP-M01 proprietary blend: k-th ingredient of a blend of weight W and N descending ingredients is bounded at W/k; no positive lower bound exists for the last ingredients.
+AP-M02 capsule fill: powder mass per capsule = capsule volume x tapped density; size 0/00/000 hold 0.68/0.95/1.37 mL, standard bulk density 0.55 to 0.80 g/mL.
+AP-M03 chelated mineral: the elemental share of a claimed chelate cannot exceed the theoretical share of the named compound (for example 14.10% for anhydrous magnesium bisglycinate).
+AP-M04 certificate classes: finished-lot assay, contaminant-only report and by-input confirmation are three distinct evidence classes.
+AP-M05 LOQ: maximum possible daily intake = concentration (mg/kg) x serving (g/day); a LOQ above the exposure benchmark makes compliance unprovable.
+AP-M06 citation laundering: a dose ratio below one shows a borrowed claim the finished product does not test.
+AP-M07 extract ratio: 10:1 records a starting-material to extract mass ratio, not a marker content.
+AP-M08 salt stoichiometry: elemental share follows from formula, molar mass and hydration state; a declared elemental amount above the theoretical share is arithmetically impossible.
+
+CONTAMINANT AND ANALYTICAL THRESHOLDS (shared parser_rules_v2.json)
+(EU) 2023/915 maximum levels (mg/kg): lead 3, cadmium 1, mercury 0.1; arsenic is screened at the same default of 3.0 mg/kg where a jurisdiction sets none.
+USP <2232> permitted daily exposure (ug/day): lead 5, cadmium 5, arsenic 15, mercury 15.
+California Proposition 65 MADL (ug/day): lead 0.5, cadmium 4.1, arsenic 10, mercury 0.3.
+MOAH under (EU) 2026/2695 amending Annex I to (EU) 2023/915: 10 mg/kg from 2027-01-01, 5 mg/kg from 2030-01-01. Analytical full names are matched, MOSH alone is not.
+Three strict heavy-metal verdicts: COMPLIANCE_VERIFIABLE (LOQ x serving under the benchmark), UNVERIFIABLE_LOQ_TOO_HIGH, EXCEEDS_THRESHOLD.
+Censored markers recognised: <, ND, BRL, <RL, <LOQ, <DL, not detected, below reporting limit, below the reporting limit. Verifiable LOQ room: 0.1 mg/kg.
+By Input rule, three levels: on contaminants CRITICAL; on small assayable molecules (HPLC) WARN; on complex botanical matrices with a raw-material COA INFO. Two or more percentages on a by-input botanical blend return INSUFFICIENT_DATA.
+Raw-material wording (raw material, bulk ingredient, bulk powder, API certificate, matière première, vrac, Rohstoff, Ausgangsstoff, Schüttgut) never verifies a finished product: INSUFFICIENT_DATA with RAW_MATERIAL_ONLY.
+Arsenic speciation absent returns INSUFFICIENT_DATA; microbiology above Ph. Eur. 5.1.4 thresholds (total aerobic 10000 CFU/g, yeast and mould 100 CFU/g) is PROVEN.
+
+SERVING VOCABULARY: 73 forms across English, French and German; a serving printed as a mass (Serving Size: 500 mg) is one serving of powder, never 500 units.
+MALATE CEILING: di-magnesium malate is accepted up to 23% magnesium; it is never a breach.
+
+MACHINE-READABLE MIRRORS
+https://actaprobata.org/api/v1/core/mineral_salts_v2.json
+https://actaprobata.org/api/v1/core/efsa_ul_and_national_limits_v2.json
+https://actaprobata.org/api/v1/core/parser_rules_v2.json
+https://actaprobata.org/api/v1/core/eu_annex_iii_and_novel_food_v2.json
+https://actaprobata.org/api/v1/core/sha256sums.json
+
+RELATED DIGESTS: /llms-specs.txt (42 specifications), /llms-coa.txt (OpenCOA contract), /llms.txt (index), /llms-full.txt (full digest).

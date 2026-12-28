@@ -7,7 +7,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { API_VERSION, OPENCOA_STANDARD, PILLARS, SPECIFICATIONS } from '../src/data/api-source.mjs';
+import { API_VERSION, OPENCOA_STANDARD, PILLARS, SITE, SPECIFICATIONS } from '../src/data/api-source.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const DIST = join(ROOT, 'dist');
@@ -189,6 +189,8 @@ if (missing.length > 0) {
   console.error(`llms-full: missing rendered page(s): ${missing.join(', ')}`);
   process.exit(1);
 }
+
+parts.push(`\n## Master reference tables\n\nFour HTML reference tables summarise the canonical core without client JavaScript: mineral salt stoichiometry (68 salts), upper limits by jurisdiction (31 nutrients), certificate of analysis thresholds, and EU regulatory traps with the aggregate of rejected health claims. Compact flat-text digests: ${SITE}/llms-core.txt, ${SITE}/llms-specs.txt, ${SITE}/llms-coa.txt.\n\n- ${SITE}/tables/\n- ${SITE}/tables/mineral-stoichiometry/\n- ${SITE}/tables/eu-vs-us-upper-limits/\n- ${SITE}/tables/coa-thresholds/\n- ${SITE}/tables/eu-regulatory-traps/\n`);
 
 const document = `${parts.join('\n')}\n`;
 

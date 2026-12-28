@@ -1,0 +1,136 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SEO_TABLES } from '../../data/seo-copy.mjs';
+import { SITE } from '../../data/api-source.mjs';
+import limits from '../../data/core/efsa_ul_and_national_limits_v2.json';
+import snapshot from '../../data/benchmark-snapshot.json';
+const isSet = (value) => { if (value === null || value === undefined) return false; if (typeof value === 'number') return Number.isFinite(value); return true; };
+
+const path = '/tables/eu-vs-us-upper-limits/';
+const copy = SEO_TABLES['eu-vs-us-upper-limits'];
+const title = copy.title;
+const description = copy.description;
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Tables', href: '/tables/' },
+  { name: 'EU vs US upper limits', href: '/tables/eu-vs-us-upper-limits/' },
+];
+
+const rows = limits.nutrients.map((n) => ({
+  id: n.id,
+  label: n.label,
+  unit: n.unit,
+  efsa: isSet(n.efsa_ul_adult) ? `${n.efsa_ul_adult} ${n.unit}/day` : (n.efsa_ul_text || n.efsa_status),
+  efsaStatus: n.efsa_status,
+  us: isSet(n.us_nam_ul_adult) ? `${n.us_nam_ul_adult} ${n.unit}/day` : 'not derived',
+  fr: isSet(n.france_dgccrf_max) ? `${n.france_dgccrf_max} ${n.unit}` : 'not set',
+  de: isSet(n.germany_bfr_reco) ? `${n.germany_bfr_reco} ${n.unit}` : 'not set',
+  source: n.efsa_opinion_url || n.source_url,
+}));
+
+const census = snapshot.dsld_census.cohorts.on_market_only;
+const b6 = census.upper_level.by_nutrient.vitamin_b6;
+const nLabels = census.n_labels;
+
+const techArticle = {
+  '@type': 'TechArticle',
+  '@id': `${SITE}/tables/eu-vs-us-upper-limits/#article`,
+  headline: title,
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-29',
+  dateModified: '2026-12-29',
+  author: { '@id': `${SITE}/#organization` },
+  publisher: { '@id': `${SITE}/#organization` },
+  isPartOf: { '@id': `${SITE}/#website` },
+  about: ['tolerable upper intake level', 'EFSA', 'US NAM', 'ANSES', 'BfR'],
+};
+
+const datasetNode = {
+  '@type': 'Dataset',
+  '@id': `${SITE}/tables/eu-vs-us-upper-limits/#dataset`,
+  name: `Upper limits by jurisdiction (${rows.length} nutrients)`,
+  description: 'EFSA tolerable upper levels and safe levels, US NAM upper limits, French ANSES and German BfR values with primary sources.',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  creator: { '@id': `${SITE}/#organization` },
+  datePublished: '2026-12-29',
+  distribution: [
+    { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: `${SITE}/api/v1/core/efsa_ul_and_national_limits_v2.json` },
+  ],
+};
+
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path={path}
+  breadcrumbs={crumbs}
+  nodes={[techArticle, datasetNode]}
+  altJson={[`${SITE}/api/v1/core/efsa_ul_and_national_limits_v2.json`]}
+>
+  <p class="kicker">Table 2 of 4 · <time datetime="2026-12-29">Verified 2026-12-29</time> · {rows.length} nutrients</p>
+  <h1>EU vs US Upper Limits</h1>
+  <p class="lede">
+    An EFSA tolerable upper intake level is a scientific safety threshold for total daily intake from all sources; it is not a
+    harmonised legal maximum in the European Union. This table lists, for {rows.length} nutrients, the EFSA upper level or its
+    status (safe level, not derived), the US NAM upper limit, the French ANSES and German BfR values, and the primary opinion
+    behind each figure. Where jurisdictions differ, the difference is shown rather than averaged.
+  </p>
+
+  <section>
+    <h2>01 · Three different objects</h2>
+    <p>
+      An upper level is the highest chronic intake unlikely to pose a health risk in the general population. A national maximum
+      is a legal ceiling that a product must respect in that country. A reference intake is a labelling value used to compute a
+      percentage. The three are not interchangeable, and a product that cites one while a regulator applies another is a
+      documentation defect, not a rounding difference.
+    </p>
+  </section>
+
+  <section>
+    <h2>02 · Prevalence of labels above the limit (NIH DSLD census)</h2>
+    <p>
+      Across {nLabels.toLocaleString('en-US')} on-market labels in the public NIH Dietary Supplement Label Database recorded by the
+      {snapshot.generated_at.slice(0, 10)} census, {census.upper_level.efsa_labels.toLocaleString('en-US')} labels
+      ({(census.upper_level.efsa_prevalence * 100).toFixed(2)} %) declare a dose above the EFSA upper level and
+      {census.upper_level.us_labels.toLocaleString('en-US')} ({(census.upper_level.us_prevalence * 100).toFixed(2)} %) above the US
+      upper limit. Vitamin B6 alone accounts for {(b6.efsa.prevalence * 100).toFixed(2)} % of labels above the EFSA level
+      ({b6.efsa.hits.toLocaleString('en-US')} labels, threshold 12 mg) against {(b6.us.prevalence * 100).toFixed(2)} % above the US
+      level ({b6.us.hits.toLocaleString('en-US')} labels, threshold 100 mg), a factor of about {Math.round(b6.efsa.prevalence / b6.us.prevalence)}.
+    </p>
+    <p class="small">
+      <a href="/audit/">Stack auditor</a> · <a href="/benchmark/">Benchmark and census methodology</a> ·
+      <a href="/llms-core.txt">/llms-core.txt</a>
+    </p>
+  </section>
+
+  <section>
+    <h2>03 · All {rows.length} nutrients</h2>
+    <table>
+      <caption>Upper limits and national values by nutrient, with the primary opinion or source</caption>
+      <thead>
+        <tr>
+          <th scope="col">Nutrient</th>
+          <th scope="col">EFSA UL or safe level (v11)</th>
+          <th scope="col">US NAM UL</th>
+          <th scope="col">ANSES (FR)</th>
+          <th scope="col">BfR (DE)</th>
+          <th scope="col">Primary source</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row) => (
+          <tr id={row.id}>
+            <th scope="row">{row.label}</th>
+            <td>{row.efsa}</td>
+            <td>{row.us}</td>
+            <td>{row.fr}</td>
+            <td>{row.de}</td>
+            <td>{row.source ? <a href={row.source} rel="noopener">primary source</a> : 'see JSON'}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+</BaseLayout>

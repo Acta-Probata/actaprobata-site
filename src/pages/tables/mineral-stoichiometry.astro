@@ -1,0 +1,126 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SEO_TABLES } from '../../data/seo-copy.mjs';
+import { SITE } from '../../data/api-source.mjs';
+import salts from '../../data/core/mineral_salts_v2.json';
+
+const path = '/tables/mineral-stoichiometry/';
+const copy = SEO_TABLES['mineral-stoichiometry'];
+const title = copy.title;
+const description = copy.description;
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Tables', href: '/tables/' },
+  { name: 'Mineral stoichiometry', href: '/tables/mineral-stoichiometry/' },
+];
+
+const rows = salts.salts
+  .map((salt) => ({
+    id: salt.id,
+    name: salt.display_name || salt.query_name || salt.canonical_name,
+    formula: salt.formula,
+    cid: salt.pubchem_cid,
+    molar: salt.molar_mass_g_mol,
+    pct: salt.theoretical_elemental_pct,
+    hydration: salt.hydration_state,
+    aliases: (salt.aliases || []).join(', '),
+    element: salt.element,
+  }))
+  .sort((a, b) => a.name.localeCompare(b.name));
+
+const example = salts.salts.find((salt) => salt.id === 'magnesium_bisglycinate') ||
+  salts.salts.find((salt) => salt.id.includes('magnesium_bisglycinate'));
+const exampleName = example ? example.display_name || example.query_name : 'magnesium bisglycinate';
+const examplePct = example ? Number(example.theoretical_elemental_pct) : 0;
+const exampleMax = Math.round((1000 * examplePct) / 100);
+
+const techArticle = {
+  '@type': 'TechArticle',
+  '@id': `${SITE}/tables/mineral-stoichiometry/#article`,
+  headline: title,
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-29',
+  dateModified: '2026-12-29',
+  author: { '@id': `${SITE}/#organization` },
+  publisher: { '@id': `${SITE}/#organization` },
+  isPartOf: { '@id': `${SITE}/#website` },
+  about: ['mineral salt stoichiometry', 'elemental mineral content', 'magnesium bisglycinate'],
+};
+
+const datasetNode = {
+  '@type': 'Dataset',
+  '@id': `${SITE}/tables/mineral-stoichiometry/#dataset`,
+  name: `Mineral salt stoichiometry table (${rows.length} salts)`,
+  description: 'Theoretical elemental percentage, molar mass, hydration state and PubChem identifier for each mineral salt in the canonical core.',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  creator: { '@id': `${SITE}/#organization` },
+  datePublished: '2026-12-29',
+  distribution: [
+    { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: `${SITE}/api/v1/core/mineral_salts_v2.json` },
+  ],
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path={path}
+  breadcrumbs={crumbs}
+  nodes={[techArticle, datasetNode]}
+  altJson={[`${SITE}/api/v1/core/mineral_salts_v2.json`]}
+>
+  <p class="kicker">Table 1 of 4 · <time datetime="2026-12-29">Verified 2026-12-29</time> · {rows.length} salts</p>
+  <h1>Mineral Salt Stoichiometry</h1>
+  <p class="lede">
+    A mineral salt carries only the fraction of its mass that its formula allows. The table gives, for each of the
+    {rows.length} salts, the molar mass and the maximum elemental percentage computed from atomic weights, so a declared
+    elemental amount can be compared with the arithmetic ceiling of the named compound. One thousand milligrams of anhydrous
+    {exampleName} carries at most {exampleMax} mg of elemental {example ? example.element : 'mineral'}, since its ceiling is
+    {examplePct} %. A label declaring more describes a compound it does not name.
+  </p>
+
+  <section>
+    <h2>01 · Counter-example</h2>
+    <p>
+      1,000 mg of {exampleName} yields at most {exampleMax} mg of elemental {example ? example.element : 'mineral'}
+      (1,000 x {examplePct} %). A label declaring 220 mg of elemental magnesium from 1,000 mg of that salt would require
+      about {Math.round((220 / examplePct) * 100)} mg of the salt at its ceiling, not 1,000 mg.
+    </p>
+    <p class="small">
+      Rules: <a href="/specs/ap-m03/">AP-M03 chelate inflation</a> · <a href="/specs/ap-m08/">AP-M08 salt stoichiometry</a> ·
+      <a href="/scan/">label scanner</a> · <a href="/api/v1/core/mineral_salts_v2.json">full JSON</a>
+    </p>
+  </section>
+
+  <section>
+    <h2>02 · All {rows.length} salts</h2>
+    <table>
+      <caption>Mineral salts: formula, PubChem identifier, molar mass, maximum elemental percentage, hydration state and aliases</caption>
+      <thead>
+        <tr>
+          <th scope="col">Salt</th>
+          <th scope="col">Formula</th>
+          <th scope="col">PubChem CID</th>
+          <th scope="col">Molar mass (g/mol)</th>
+          <th scope="col">Elemental % max</th>
+          <th scope="col">Hydration</th>
+          <th scope="col">Aliases</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row) => (
+          <tr id={row.id}>
+            <th scope="row">{row.name}</th>
+            <td>{row.formula}</td>
+            <td>{row.cid ? <a href={`https://pubchem.ncbi.nlm.nih.gov/compound/${row.cid}`} rel="noopener">{row.cid}</a> : 'not set'}</td>
+            <td>{row.molar}</td>
+            <td>{row.pct} %</td>
+            <td>{row.hydration}</td>
+            <td>{row.aliases}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+</BaseLayout>

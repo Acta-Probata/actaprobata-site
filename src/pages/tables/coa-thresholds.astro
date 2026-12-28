@@ -1,0 +1,198 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SEO_TABLES } from '../../data/seo-copy.mjs';
+import { SITE } from '../../data/api-source.mjs';
+import rules from '../../data/core/parser_rules_v2.json';
+const isSet = (value) => { if (value === null || value === undefined) return false; if (typeof value === 'number') return Number.isFinite(value); return true; };
+
+const path = '/tables/coa-thresholds/';
+const copy = SEO_TABLES['coa-thresholds'];
+const title = copy.title;
+const description = copy.description;
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Tables', href: '/tables/' },
+  { name: 'COA thresholds', href: '/tables/coa-thresholds/' },
+];
+
+const markers = rules.coa_markers;
+const euCaps = markers.eu_2023_915_mg_per_kg || {};
+const uspPde = markers.usp_2232_pde_ug_per_day || {};
+const prop65 = markers.prop65_madl_ug_per_day || {};
+const moah = markers.moah_max_mg_per_kg || {};
+const phEur = markers.ph_eur_5_1_4_cfu_per_g || {};
+const loqRoom = markers.loq_verifiable_mg_per_kg;
+const moahDates = Object.keys(moah).sort();
+
+const metals = [
+  { id: 'lead', label: 'Lead (Pb)' },
+  { id: 'cadmium', label: 'Cadmium (Cd)' },
+  { id: 'mercury', label: 'Mercury (Hg)' },
+  { id: 'arsenic', label: 'Arsenic (As)' },
+].map((metal) => ({
+  ...metal,
+  eu: isSet(euCaps[metal.id]) ? `${euCaps[metal.id]} mg/kg` : 'not fixed by this table',
+  usp: isSet(uspPde[metal.id]) ? `${uspPde[metal.id]} µg/day` : 'not set',
+  p65: isSet(prop65[metal.id]) ? `${prop65[metal.id]} µg/day` : 'not set',
+}));
+
+const techArticle = {
+  '@type': 'TechArticle',
+  '@id': `${SITE}/tables/coa-thresholds/#article`,
+  headline: title,
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-29',
+  dateModified: '2026-12-29',
+  author: { '@id': `${SITE}/#organization` },
+  publisher: { '@id': `${SITE}/#organization` },
+  isPartOf: { '@id': `${SITE}/#website` },
+  about: ['certificate of analysis', 'heavy metal limits', 'MOAH', 'limit of quantification', 'Ph. Eur. 5.1.4'],
+};
+
+const datasetNode = {
+  '@type': 'Dataset',
+  '@id': `${SITE}/tables/coa-thresholds/#dataset`,
+  name: 'Certificate of analysis thresholds and analytical methods',
+  description: 'Shared thresholds for heavy metals, MOAH, microbiology and the By Input rule used by the Python and JavaScript COA auditors.',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  creator: { '@id': `${SITE}/#organization` },
+  datePublished: '2026-12-29',
+  distribution: [
+    { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: `${SITE}/api/v1/core/parser_rules_v2.json` },
+  ],
+};
+
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path={path}
+  breadcrumbs={crumbs}
+  nodes={[techArticle, datasetNode]}
+  altJson={[`${SITE}/api/v1/core/parser_rules_v2.json`]}
+>
+  <p class="kicker">Table 3 of 4 · <time datetime="2026-12-29">Verified 2026-12-29</time></p>
+  <h1>COA Thresholds and Methods</h1>
+  <p class="lede">
+    A censored result is audited with one multiplication: the limit of quantification in mg/kg times the daily serving in grams
+    gives the highest daily intake the method cannot exclude. If that product stays under the applicable benchmark the claim is
+    verifiable; if it does not, compliance is unprovable whatever the certificate says. The audit is a documentary verification
+    of the text presented: it is not authentication of the batch by the issuing laboratory.
+  </p>
+
+  <section>
+    <h2>01 · Heavy metals by jurisdiction</h2>
+    <table>
+      <caption>Heavy metal thresholds: (EU) 2023/915 maximum levels in mg/kg, USP 2232 permitted daily exposure and Proposition 65 MADL in µg per day</caption>
+      <thead>
+        <tr>
+          <th scope="col">Metal</th>
+          <th scope="col">(EU) 2023/915 max</th>
+          <th scope="col">USP 2232 PDE</th>
+          <th scope="col">Prop 65 MADL</th>
+          <th scope="col">Verdict logic</th>
+        </tr>
+      </thead>
+      <tbody>
+        {metals.map((metal) => (
+          <tr id={metal.id}>
+            <th scope="row">{metal.label}</th>
+            <td>{metal.eu}</td>
+            <td>{metal.usp}</td>
+            <td>{metal.p65}</td>
+            <td>COMPLIANCE_VERIFIABLE when LOQ x daily_serving_g stays under the benchmark; UNVERIFIABLE_LOQ_TOO_HIGH above it; EXCEEDS_THRESHOLD when a quantified value is over it</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="small">
+      Verifiable room: a LOQ above {loqRoom} mg/kg cannot prove compliance for four metals at once. Rules:
+      <a href="/specs/ap-m05/">AP-M05 LOQ thresholds</a> · <a href="/specs/ap-m04/">AP-M04 certificate classes</a>
+    </p>
+  </section>
+
+  <section>
+    <h2>02 · Contaminants and analytical methods</h2>
+    <table>
+      <caption>Contaminant limits, the three-level By Input rule and method requirements</caption>
+      <thead>
+        <tr>
+          <th scope="col">Object</th>
+          <th scope="col">Threshold or rule</th>
+          <th scope="col">Method consequence</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr id="moah">
+          <th scope="row">MOAH, (EU) 2026/2695</th>
+          <td>
+            {moahDates.map((date) => `${moah[date]} mg/kg from ${date}`).join(' · ')}
+          </td>
+          <td>The full analytical name (mineral oil aromatic hydrocarbons, hydrocarbures aromatiques d'huiles minérales, aromatische Mineralölkohlenwasserstoffe, C10-C50 aromatic) is recognised; MOSH alone never triggers the rule</td>
+        </tr>
+        <tr id="by-input">
+          <th scope="row">By Input, three levels</th>
+          <td>Contaminants CRITICAL · small assayable molecules (HPLC) WARN · complex botanical matrix with a raw-material COA INFO</td>
+          <td>A by-input certificate is an input-lot statement; two or more percentages on a botanical blend return INSUFFICIENT_DATA</td>
+        </tr>
+        <tr id="uv-vis">
+          <th scope="row">UV-Vis versus HPLC on beta-NMN</th>
+          <td>A non-separative reading sums every chromophore in the band</td>
+          <td>UV-Vis alone is flagged AP-M12; HPLC or LC-MS/MS confirmation is required</td>
+        </tr>
+        <tr id="aoac-995-16">
+          <th scope="row">AOAC 995.16 on fungi</th>
+          <td>Beta-glucan method validated for cereal matrices</td>
+          <td>Applied to a fungal material it is flagged AP-M17; the mycelium and grain starch must be separated</td>
+        </tr>
+        <tr id="raw-material">
+          <th scope="row">Raw-material wording</th>
+          <td>raw material, bulk ingredient, bulk powder, API certificate, matière première, vrac, Rohstoff, Ausgangsstoff, Schüttgut</td>
+          <td>Never verifies a finished product: INSUFFICIENT_DATA with the RAW_MATERIAL_ONLY flag</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>03 · Microbiology: pharmacopoeia and food law</h2>
+    <table>
+      <caption>Ph. Eur. 5.1.4 pharmacopoeial counts against the legal microbiological criteria of (EC) 2073/2005</caption>
+      <thead>
+        <tr>
+          <th scope="col">Reference</th>
+          <th scope="col">Parameter</th>
+          <th scope="col">Value</th>
+          <th scope="col">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr id="ph-eur-total-aerobic">
+          <th scope="row">Ph. Eur. 5.1.4</th>
+          <td>Total aerobic microbial count</td>
+          <td>{phEur.total_aerobic} CFU/g</td>
+          <td>Pharmacopoeial reference, not a legal ceiling</td>
+        </tr>
+        <tr id="ph-eur-yeast-mould">
+          <th scope="row">Ph. Eur. 5.1.4</th>
+          <td>Yeast and mould</td>
+          <td>{phEur.yeast_mould} CFU/g</td>
+          <td>Pharmacopoeial reference, not a legal ceiling</td>
+        </tr>
+        <tr id="ec-2073-2005">
+          <th scope="row">(EC) 2073/2005</th>
+          <td>Salmonella</td>
+          <td>Absent in 25 g</td>
+          <td>Legal microbiological criterion</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="small">
+      <a href="/coa-check/">COA PDF checker</a> · <a href="/standards/opencoa/">OpenCOA standard</a> ·
+      <a href="/llms-coa.txt">/llms-coa.txt</a> ·
+      <a href="/api/v1/core/parser_rules_v2.json">full JSON</a>
+    </p>
+  </section>
+</BaseLayout>

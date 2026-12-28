@@ -222,3 +222,26 @@ export const SEO_TOOLS = {
     description: 'Free client-side stability screening calculator: estimates degradation from Arrhenius kinetics and water activity, and compares accelerated and real-time data.',
   },
 };
+
+export const SEO_TABLES = {
+  index: {
+    title: 'Forensic Reference Tables: Salts, ULs & COA | Acta Probata',
+    description: 'Four master forensic tables built from the canonical JSON core: 68 mineral salts, 31 upper limits, certificate thresholds and EU regulatory traps.',
+  },
+  'mineral-stoichiometry': {
+    title: 'Mineral Salt Stoichiometry Table: 68 Salts | Acta Probata',
+    description: 'All 68 mineral salts with formula, molar mass, maximum elemental share, hydration state, PubChem identifier and aliases, computed from atomic weights.',
+  },
+  'eu-vs-us-upper-limits': {
+    title: 'EU vs US Upper Limits: 31 Nutrients | Acta Probata',
+    description: 'EFSA tolerable upper levels and safe levels, US NAM upper limits, ANSES and BfR values for 31 nutrients, with the NIH DSLD share of labels above each limit.',
+  },
+  'coa-thresholds': {
+    title: 'COA Thresholds: Heavy Metals, MOAH, Microbiology | Acta Probata',
+    description: 'Certificate of analysis thresholds: EU 2023/915, USP 2232 and Prop 65 for four heavy metals, MOAH limits, By Input levels and Ph. Eur. 5.1.4 microbiology.',
+  },
+  'eu-regulatory-traps': {
+    title: 'EU Regulatory Traps: Annex III and Novel Food | Acta Probata',
+    description: 'Annex III restrictions, the tri-state novel food screen and an aggregate of 2 067 rejected health claims, with the regulation cited for every entry.',
+  },
+};

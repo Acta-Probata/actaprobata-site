@@ -19,13 +19,15 @@ interface Props {
   path: string;
   breadcrumbs?: Crumb[];
   nodes?: Record<string, unknown>[];
+  altJson?: string | string[];
   /** Extra origins appended to connect-src. Empty by default: every page keeps connect-src 'self'. */
   cspConnectExtra?: string;
   /** Optional Atom/RSS feed advertised through <link rel="alternate">. */
   feed?: string;
 }
 
-const { title, description, path, breadcrumbs = [], nodes = [], cspConnectExtra = '', feed = '' } = Astro.props;
+const { title, description, path, breadcrumbs = [], nodes = [], altJson = [], cspConnectExtra = '', feed = '' } = Astro.props;
+const altJsonList = Array.isArray(altJson) ? altJson : [altJson];
 
 const SITE = 'https://actaprobata.org';
 const canonical = `${SITE}${path}`;
@@ -51,9 +53,11 @@ const organization = {
     'https://huggingface.co/datasets/Acta-Probata/nutra-forensics-bench',
     'https://huggingface.co/spaces/Acta-Probata/forensic-tools',
     'https://glama.ai/mcp/servers/oqdsw7ye6d',
+    'https://registry.modelcontextprotocol.io/v0/servers/io.github.Acta-Probata%2Facta-probata-mcp',
     'https://www.data.gouv.fr/organizations/acta-probata/',
     'https://osf.io/preprints/metaarxiv/h8tbq_v1',
     'https://doi.org/10.5281/zenodo.25690120',
+    'https://doi.org/10.5281/zenodo.25690121',
     'https://doi.org/10.5281/zenodo.25698763',
     'https://doi.org/10.5281/zenodo.25699907',
   ],
@@ -138,6 +142,9 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={`${SITE}/og-card.png`} />
+    {altJsonList.filter(Boolean).map((href) => (
+      <link rel="alternate" type="application/json" href={href} />
+    ))}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {feed ? <link rel="alternate" type="application/atom+xml" title="Acta Probata Signals" href={feed} /> : null}
     <link rel="alternate" type="text/markdown" title="LLMs Index" href="/llms.txt" />
@@ -155,6 +162,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
           <a href="/benchmark/">Benchmark</a>
           <a href="/signals/">Signals</a>
           <a href="/registry/">Registry</a>
+          <a href="/tables/">Tables</a>
         </nav>
       </div>
     </header>
@@ -205,6 +213,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
         </p>
         <p>
           Benchmark: <a href="/benchmark/">Empirical evaluation</a> · <a href="/api/v1/benchmark.json">benchmark.json</a><br />
+          Reference tables: <a href="/tables/">/tables</a> (salt stoichiometry, upper limits, COA thresholds, EU regulatory traps)<br />
           Regulatory signals: <a href="/signals/">/signals</a> · <a href="/signals/feed.xml">Atom feed</a> · Brand registry: <a href="/registry/">/registry</a>
         </p>
         <p>

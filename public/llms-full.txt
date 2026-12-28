@@ -4251,3 +4251,14 @@ The specification does not treat a discount as a defect. It asks for the referen
 
 Pillar: [P6 · Commercial & Authority Patterns](https://actaprobata.org/pillars/commercial-patterns/) · Neighbouring specifications: [AP-M41](https://actaprobata.org/specs/ap-m41/), [AP-M07](https://actaprobata.org/specs/ap-m07/),[AP-M02](https://actaprobata.org/specs/ap-m02/) · Tools: [Label & Stoichiometry Scanner](https://actaprobata.org/scan/),[Multi-Bottle Stack Auditor](https://actaprobata.org/audit/).
 
+
+## Master reference tables
+
+Four HTML reference tables summarise the canonical core without client JavaScript: mineral salt stoichiometry (68 salts), upper limits by jurisdiction (31 nutrients), certificate of analysis thresholds, and EU regulatory traps with the aggregate of rejected health claims. Compact flat-text digests: https://actaprobata.org/llms-core.txt, https://actaprobata.org/llms-specs.txt, https://actaprobata.org/llms-coa.txt.
+
+- https://actaprobata.org/tables/
+- https://actaprobata.org/tables/mineral-stoichiometry/
+- https://actaprobata.org/tables/eu-vs-us-upper-limits/
+- https://actaprobata.org/tables/coa-thresholds/
+- https://actaprobata.org/tables/eu-regulatory-traps/
+

@@ -3,7 +3,7 @@
  * count (pillars, canonical identifiers, published specifications, validation rules) is computed,
  * never typed. Run before build (prebuild) and before the test suite (pretest).
  */
-import { writeFileSync } from 'node:fs';
+import { existsSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -64,12 +64,24 @@ const specLines = SPECIFICATIONS.map(
   (spec) => `- [${spec.id} — ${spec.title}](${spec.canonical_url})`,
 );
 
+const digestFiles = ['llms-core.txt', 'llms-specs.txt', 'llms-coa.txt'];
+const digestLines = digestFiles
+  .map((name) => {
+    const file = join(ROOT, 'public', name);
+    if (!existsSync(file)) return null;
+    return `- [${name}](${SITE}/${name}) (${statSync(file).size} bytes): ${name === 'llms-core.txt' ? 'compact summary of the audit rules, thresholds and master table URLs' : name === 'llms-specs.txt' ? 'one line per specification, AP-M01 to AP-M42, with its central rule and canonical URL' : 'OpenCOA v1.0 contract, discovery document and certificate-of-analysis audit rules'}`;
+  })
+  .filter(Boolean);
+
 const lines = [
   '# Acta Probata',
   '',
   `> Open forensic documentation standards for dietary supplements: the OpenCOA v${OPENCOA_STANDARD.version} certificate-of-analysis specification and JSON schema, the AP-M forensic taxonomy (${PILLARS.length} pillars, ${totalIds} canonical identifiers, ${publishedCount} published specifications), a client-side COA PDF inspector, a label scanner, a multi-bottle stack auditor, a bibliography and citation integrity auditor, a stability screening calculator, a public correction log, and a static JSON API. Initiated and funded by Maison XIX. Zero advertising, zero affiliate links, zero paid seals. Specifications and data are published under CC BY 4.0. Full single-document digest: ${SITE}/llms-full.txt`,
   '',
+  ...(digestLines.length > 0 ? ['## Compact digests (flat text, under 25 000 bytes each)', '', ...digestLines, ''] : []),
   '## Core documents',
+  '',
+  `- [Master reference tables](${SITE}/tables/): four HTML tables built from the canonical JSON core (mineral salt stoichiometry, upper limits by jurisdiction, certificate thresholds, EU regulatory traps), no client JavaScript.`,
   '',
   `- [Charter & Editorial Governance](${SITE}/charter/): mandate, funding disclosure, four methodological guardrails, evidence hierarchy, corrections policy and pre-publication protocol.`,
   `- [Charter — Origin, Governance & Declared Conflict of Interest](${SITE}/charter/#funding): Acta Probata is initiated and funded by Maison XIX (declared commercial alignment, shared founding direction); strict equality of treatment, publication of unfavourable findings, no funder veto.`,

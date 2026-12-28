@@ -1,0 +1,210 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SEO_TABLES } from '../../data/seo-copy.mjs';
+import { SITE } from '../../data/api-source.mjs';
+import annex from '../../data/core/eu_annex_iii_and_novel_food_v2.json';
+import claimTable from '../../data/core/eu_rejected_health_claims_v2.json';
+const isSet = (value) => { if (value === null || value === undefined) return false; if (typeof value === 'number') return Number.isFinite(value); return true; };
+
+const path = '/tables/eu-regulatory-traps/';
+const copy = SEO_TABLES['eu-regulatory-traps'];
+const title = copy.title;
+const description = copy.description;
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Tables', href: '/tables/' },
+  { name: 'EU regulatory traps', href: '/tables/eu-regulatory-traps/' },
+];
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const longDate = (iso) => {
+  const [y, m, d] = String(iso).split('-').map(Number);
+  return `${d} ${MONTHS[m - 1]} ${y}`;
+};
+
+const consolidated = annex.annex_iii_consolidated;
+const annexEntries = [...(consolidated.part_a || []), ...(consolidated.part_b || []), ...(consolidated.part_c || [])];
+const amendments = consolidated.post_consolidation_amendments || [];
+const short = (text, max = 170) => {
+  const clean = String(text || '').replace(/\s+/g, ' ').trim();
+  return clean.length > max ? `${clean.slice(0, max - 1)}…` : clean;
+};
+
+const novel = annex.novel_food_entries_v2 || [];
+const groups = [
+  { key: 'authorized_novel_food', label: 'Authorised novel food', note: 'Union list entry with the authorising regulation.' },
+  { key: 'unauthorized_novel_food', label: 'Unauthorised novel food', note: 'Not authorised for sale in the Union.' },
+  { key: 'not_on_union_list_check_catalogue', label: 'Not on the Union list', note: 'Absence from the Union list is not a prohibition: the substance may be non-novel (pre-1997) or governed by national rules.' },
+].map((group) => ({ ...group, entries: novel.filter((entry) => entry.status === group.key) }));
+
+const claims = claimTable.claims || [];
+const bySubstance = new Map();
+for (const claim of claims) {
+  const key = String(claim.nutrient_substance || 'unspecified').trim();
+  const bucket = bySubstance.get(key) || { count: 0, refs: new Set() };
+  bucket.count += 1;
+  if (claim.regulation_ref) bucket.refs.add(String(claim.regulation_ref));
+  else if (claim.efsa_opinion_ref) bucket.refs.add(String(claim.efsa_opinion_ref));
+  bySubstance.set(key, bucket);
+}
+const topClaims = [...bySubstance.entries()]
+  .sort((a, b) => b[1].count - a[1].count || a[0].localeCompare(b[0]))
+  .slice(0, 15)
+  .map(([substance, bucket]) => ({ substance, count: bucket.count, refs: [...bucket.refs].slice(0, 3).join('; ') }));
+
+const techArticle = {
+  '@type': 'TechArticle',
+  '@id': `${SITE}/tables/eu-regulatory-traps/#article`,
+  headline: title,
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-29',
+  dateModified: '2026-12-29',
+  author: { '@id': `${SITE}/#organization` },
+  publisher: { '@id': `${SITE}/#organization` },
+  isPartOf: { '@id': `${SITE}/#website` },
+  about: ['Regulation (EC) No 1925/2006 Annex III', 'Regulation (EU) 2015/2283 novel food', 'Regulation (EC) No 1924/2006 health claims'],
+};
+
+const datasetNode = {
+  '@type': 'Dataset',
+  '@id': `${SITE}/tables/eu-regulatory-traps/#dataset`,
+  name: `EU Annex III entries and novel food status (${novel.length} entries), rejected health claims (${claims.length})`,
+  description: 'Consolidated Annex III restrictions, the tri-state novel food screen and the aggregate of rejected health claims under Regulation (EC) No 1924/2006.',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  creator: { '@id': `${SITE}/#organization` },
+  datePublished: '2026-12-29',
+  distribution: [
+    { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: `${SITE}/api/v1/core/eu_annex_iii_and_novel_food_v2.json` },
+  ],
+};
+
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path={path}
+  breadcrumbs={crumbs}
+  nodes={[techArticle, datasetNode]}
+  altJson={[`${SITE}/api/v1/core/eu_annex_iii_and_novel_food_v2.json`]}
+>
+  <p class="kicker">Table 4 of 4 · <time datetime="2026-12-29">Verified 2026-12-29</time></p>
+  <h1>EU Regulatory Traps and Rejected Claims</h1>
+  <p class="lede">
+    Three regimes decide whether a substance may appear in a supplement sold in the Union: the Annex III lists of
+    Regulation (EC) No 1925/2006, which may prohibit or restrict a substance; the novel food regime of Regulation (EU) 2015/2283,
+    where absence from the Union list is not itself a prohibition; and the health claim regime of Regulation (EC) No 1924/2006,
+    which authorises a claim only when it appears on the Union list. The tables below show the entries, the cited regulation and
+    the volume of rejected claims.
+  </p>
+
+  <section>
+    <h2>01 · Annex III (EC) 1925/2006: prohibited, restricted, under scrutiny</h2>
+    <table>
+      <caption>Annex III entries by part, with the restriction and the amending regulation</caption>
+      <thead>
+        <tr>
+          <th scope="col">Part</th>
+          <th scope="col">Substance or restriction</th>
+          <th scope="col">Status</th>
+          <th scope="col">Regulation</th>
+        </tr>
+      </thead>
+      <tbody>
+        {annexEntries.map((entry, index) => (
+          <tr id={`annex-${String(entry.part || 'x').toLowerCase()}-${index + 1}`}>
+            <th scope="row">{entry.part}</th>
+            <td>{short(entry.substance_text || entry.restriction || '')}</td>
+            <td>{entry.status}{entry.amended_by ? ` (amended by ${entry.amended_by})` : ''}</td>
+            <td>{entry.regulation || entry.celex || 'consolidated text'}</td>
+          </tr>
+        ))}
+        {amendments.map((amend) => (
+          <tr id={`annex-amendment-${amend.celex}`}>
+            <th scope="row">amendment</th>
+            <td>{short(amend.effect)}</td>
+            <td>published {longDate(amend.published)}</td>
+            <td>{amend.regulation}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="small">
+      A restriction does not expire with a calendar date: the label statement is read against the text in force at the moment of
+      the sale. Rules: <a href="/specs/ap-m36/">AP-M36 Annex III restrictions</a> · <a href="/signals/">regulatory signals</a>
+    </p>
+  </section>
+
+  <section>
+    <h2>02 · Novel food, three states</h2>
+    <table>
+      <caption>Novel food entries by status: authorised, unauthorised, and absent from the Union list</caption>
+      <thead>
+        <tr>
+          <th scope="col">Status</th>
+          <th scope="col">Substance</th>
+          <th scope="col">Maximum per day</th>
+          <th scope="col">Authorising regulation</th>
+        </tr>
+      </thead>
+      <tbody>
+        {groups.map((group) => (
+          <tr id={`novel-${group.key}`}>
+            <th scope="row">{group.label}<br /><span class="small">{group.note}</span></th>
+            <td>{group.entries.map((entry) => entry.label).join(' · ')}</td>
+            <td>
+              {group.entries
+                .filter((entry) => isSet(entry.max_per_day))
+                .map((entry) => `${entry.label}: ${entry.max_per_day} ${entry.unit || ''}`.trim())
+                .join(' · ') || 'none set'}
+            </td>
+            <td>
+              {group.entries
+                .filter((entry) => entry.authorising || entry.effective)
+                .map((entry) => `${entry.label}: ${entry.authorising || ''}${entry.effective ? ` (applicable from ${longDate(entry.effective)})` : ''}`.trim())
+                .join(' · ') || 'see JSON'}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="small">
+      Rules: <a href="/specs/ap-m33/">AP-M33 novel food arbitrage</a> ·
+      <a href="/api/v1/core/eu_annex_iii_and_novel_food_v2.json">full JSON</a>
+    </p>
+  </section>
+
+  <section>
+    <h2>03 · Rejected health claims under Regulation (EC) No 1924/2006</h2>
+    <p>
+      The register holds {claims.length} rejected claims. The fifteen most frequent substance categories are listed below with the
+      number of rejections and example regulation references. A claim that is absent from the authorised Union list may not be
+      used: absence from the rejected register is not an authorisation either.
+    </p>
+    <table>
+      <caption>Fifteen most frequently rejected claim substances, with the number of rejections and example references</caption>
+      <thead>
+        <tr>
+          <th scope="col">Substance or category</th>
+          <th scope="col">Rejected claims</th>
+          <th scope="col">Example references</th>
+        </tr>
+      </thead>
+      <tbody>
+        {topClaims.map((row, index) => (
+          <tr id={`claims-${index + 1}`}>
+            <th scope="row">{row.substance}</th>
+            <td>{row.count}</td>
+            <td>{row.refs || 'see register'}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="small">
+      Tool: MCP <code>check_eu_health_claim(query, max_results)</code> on acta-probata-mcp v2.1.0 ·
+      <a href="/specs/ap-m37/">AP-M37 unauthorised claims</a> ·
+      <a href="/api/v1/core/eu_rejected_health_claims_v2.json">full JSON</a>
+    </p>
+  </section>
+</BaseLayout>
