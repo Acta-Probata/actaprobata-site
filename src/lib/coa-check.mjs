@@ -302,16 +302,17 @@ export function coaVerdicts(rawText, dailyServingG = null, referenceDate = null,
         } else if (serving) {
           const exposure = concentration * serving;
           const madlValue = madl[metal] !== undefined ? madl[metal] : COA_PROP65[metal];
-          if (madlValue !== undefined && exposure > madlValue) {
-            heavyMetalVerdicts[metal] = 'EXCEEDS_THRESHOLD';
-            proven = true;
-            checks.push({ rule: 'prop65_madl_exceeded', status: 'CRITICAL' });
-          }
+          const prop65Hit = madlValue !== undefined && exposure > madlValue;
           const usp = COA_USP[metal] ?? COA_USP_PDE[metal];
-          if (usp !== undefined && exposure > usp) {
+          const uspHit = usp !== undefined && exposure > usp;
+          if (uspHit) {
             heavyMetalVerdicts[metal] = 'EXCEEDS_THRESHOLD';
             proven = true;
             checks.push({ rule: 'usp_2232_exceeded', status: 'CRITICAL' });
+          }
+          if (prop65Hit) {
+            // California Prop 65 MADL is a warning threshold, never an E0 anomaly by itself
+            checks.push({ rule: 'prop65_madl_exceeded', status: 'INFO' });
           }
         }
       }

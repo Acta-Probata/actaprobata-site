@@ -80,8 +80,8 @@ const techArticle = {
   headline: title,
   description,
   inLanguage: 'en',
-  datePublished: '2026-12-29',
-  dateModified: '2026-12-29',
+  datePublished: '2026-12-28',
+  dateModified: '2026-12-28',
   author: { '@id': `${SITE}/#organization` },
   publisher: { '@id': `${SITE}/#organization` },
   isPartOf: { '@id': `${SITE}/#website` },
@@ -111,7 +111,7 @@ const termSet = {
   nodes={[techArticle, termSet]}
   altJson={`${SITE}/.well-known/opencoa.json`}
 >
-  <p class="kicker">Standard · Open Evidence Readiness · <time datetime="2026-12-29">Published 2026-12-29</time></p>
+  <p class="kicker">Standard · Open Evidence Readiness · <time datetime="2026-12-28">Published 2026-12-28</time></p>
   <h1>Open Evidence Readiness Protocol (E0 to E3)</h1>
   <p class="lede">
     The Open Evidence Readiness Protocol places a supplement product in one of four documentary states: E0 anomaly flagged,
@@ -178,7 +178,7 @@ const termSet = {
   <section>
     <h2>03 · Response fields</h2>
     <p>
-      The <code>summary.authority_tiers_triggered</code> list names only the authority tiers actually involved (AP-M35): <code>binding_eu_law</code> ((EU) 2023/915, (EC) 1925/2006 Annex III, (EU) 2015/2283), <code>scientific_efsa_ul</code> (for example vitamin B6 12 mg/day, selenium 255 ug/day, magnesium 250 mg/day), <code>pharmacopoeial_technical</code> (USP &lt;2232&gt;, Ph. Eur. 5.1.4, ISO/IEC 17025, AOAC, stoichiometry), <code>state_or_private_threshold</code> (California Prop 65). A scientific UL exceedance and a legal maximum level are never merged: total arsenic without speciation never becomes a (EU) 2023/915 violation, it becomes <code>speciation_required_inorganic_arsenic</code>; cadmium on a dried seaweed supplement uses the 3.0 mg/kg EU limit. Three factual booleans accompany <code>evidence_level</code>, and <code>summary.certificate_basis</code> names the documentary basis (<code>opencoa_v1_structured_iso17025_coa</code>, <code>text_iso17025_coa</code>, <code>text_and_opencoa</code>, <code>incomplete_certificate</code> or <code>none</code>). A validated OpenCOA v1.0 document counts as a complete structured ISO/IEC 17025 certificate; <code>raw_submission</code> accepts the whole user text in one argument and extracts the label, the certificate, the JSON document, the audit date and the daily serving mass deterministically.
+      The <code>summary.authority_tiers_triggered</code> list names only the authority tiers actually involved (AP-M35): <code>binding_eu_law</code> ((EU) 2023/915, (EC) 1925/2006 Annex III, (EU) 2015/2283), <code>scientific_efsa_ul</code> (for example vitamin B6 12 mg/day, selenium 255 ug/day, magnesium 250 mg/day), <code>pharmacopoeial_technical</code> (USP &lt;2232&gt;, Ph. Eur. 5.1.4, ISO/IEC 17025, AOAC, stoichiometry), <code>state_or_private_threshold</code> (California Prop 65). California Prop 65 MADL is a state warning threshold: exceeding it while the EU and USP thresholds pass adds <code>ca_prop65_warning_threshold_exceeded</code> with <code>state_or_private_threshold</code> and never triggers E0. A scientific UL exceedance and a legal maximum level are never merged: total arsenic without speciation never becomes a (EU) 2023/915 violation, it becomes <code>speciation_required_inorganic_arsenic</code>; cadmium on a dried seaweed supplement uses the 3.0 mg/kg EU limit. Three factual booleans accompany <code>evidence_level</code>, and <code>summary.certificate_basis</code> names the documentary basis (<code>opencoa_v1_structured_iso17025_coa</code>, <code>text_iso17025_coa</code>, <code>text_and_opencoa</code>, <code>incomplete_certificate</code> or <code>none</code>). A validated OpenCOA v1.0 document counts as a complete structured ISO/IEC 17025 certificate; <code>raw_submission</code> accepts the whole user text in one argument and extracts the label, the certificate, the JSON document, the audit date and the daily serving mass deterministically.
       <code>anomaly_detected</code> is true only in E0, <code>blocking_opacity</code> only in E1 and
       <code>all_documentary_checks_passed</code> only in E3.
     </p>

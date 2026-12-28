@@ -391,9 +391,13 @@ export function validateOpenCoa(data) {
     push('sha256', 'SHA-256 format', 'FAIL', 'pdf_sha256 is not a 64-character hexadecimal SHA-256 digest.');
   }
 
-  for (const code of opencoaCasChecks(data)) {
-    push(code, 'CAS RN control', 'FAIL', `CAS RN control triggered: ${code}.`);
-  }
+  const casCodes = opencoaCasChecks(data);
+  push(
+    'cas_rn',
+    'CAS RN controls (check digit, duplicate CAS across analytes)',
+    casCodes.length > 0 ? 'FAIL' : 'PASS',
+    casCodes.length > 0 ? `CAS RN controls triggered: ${casCodes.join(', ')}.` : 'Every CAS RN passes the check digit and is unique per analyte.',
+  );
 
   return summarize(checks);
 }

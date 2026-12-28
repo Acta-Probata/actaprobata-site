@@ -242,14 +242,14 @@ test('coherence: tool count and network statement are identical on /tools, / and
   assert.ok(!/Every Acta Probata tool runs in the browser: the document stays on the device, no request is sent/i.test(tools));
 });
 
-test('coherence: OpenCOA rule count is nine on the page, in the API and in llms.txt', () => {
+test('coherence: OpenCOA rule count is ten on the page, in the API and in llms.txt', () => {
   const standards = readFileSync(join(DIST, 'standards/opencoa/index.html'), 'utf8');
-  assert.ok(standards.includes('Nine deterministic rules are applied by the validator below'));
+  assert.ok(standards.includes('Ten deterministic rules are applied by the validator below'));
   const api = readJson('public/api/v1/standards/opencoa.json');
-  assert.equal(api.validation_rule_count, 9);
-  assert.equal(api.validation_rules.length, 9);
+  assert.equal(api.validation_rule_count, 10);
+  assert.equal(api.validation_rules.length, 10);
   const llms = readFileSync(join(DIST, 'llms.txt'), 'utf8');
-  assert.match(llms, /9 deterministic rules|nine deterministic rules/i);
+  assert.match(llms, /10 deterministic rules|ten deterministic rules/i);
 });
 
 test('coherence: the charter mailto link is not glued to the preceding word', () => {
@@ -276,14 +276,14 @@ test('coherence: the OpenCOA validation-rules list has exactly the number of rul
   const listHtml = html.slice(listStart, listEnd);
   const items = listHtml.split('<li>').slice(1);
   const itemCount = items.length;
-  const ids = items.map((chunk) => (/<code>([a-z0-9]+)<\/code>/.exec(chunk) ?? [])[1]);
+  const ids = items.map((chunk) => (/<code>([a-z0-9_]+)<\/code>/.exec(chunk) ?? [])[1]);
   const example = readJson('public/schemas/opencoa-v1.0.example.json');
   const executed = validateOpenCoaText(JSON.stringify(example)).checks.map((check) => check.id);
   const api = readJson('public/api/v1/standards/opencoa.json');
-  assert.equal(itemCount, 9, 'the page must list nine rules');
-  assert.equal(executed.length, 9, 'the validator must execute nine rules');
-  assert.equal(api.validation_rule_count, 9);
-  assert.equal(api.validation_rules.length, 9);
+  assert.equal(itemCount, 10, 'the page must list ten rules');
+  assert.equal(executed.length, 10, 'the validator must execute ten rules');
+  assert.equal(api.validation_rule_count, 10);
+  assert.equal(api.validation_rules.length, 10);
   assert.deepEqual(ids, executed, 'the page list must name the rules in the order the validator runs them');
   assert.deepEqual(api.validation_rules.map((rule) => rule.id), executed);
 });

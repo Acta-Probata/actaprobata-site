@@ -16,6 +16,9 @@
       "dois_ok": 2,
       "pubmed_checked": 0,
       "blocked_or_broken": 12,
+      "urls_waf_blocked": 12,
+      "urls_broken": 0,
+      "waf_label": "WAF / automated access blocked - verified in browser",
       "retractions": 0
     },
     "core_parity": {

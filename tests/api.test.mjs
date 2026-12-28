@@ -138,10 +138,10 @@ test('api OpenCOA standard metadata: schema links and normative rules', () => {
   assert.equal(standard.schema_url, 'https://actaprobata.org/schemas/opencoa-v1.0.schema.json');
   assert.equal(standard.example_url, 'https://actaprobata.org/schemas/opencoa-v1.0.example.json');
   assert.equal(standard.schema_dialect, 'https://json-schema.org/draft/2020-12/schema');
-  assert.equal(standard.validation_rules.length, 9);
+  assert.equal(standard.validation_rules.length, 10);
   assert.deepEqual(
     standard.validation_rules.map((rule) => rule.id),
-    ['syntax', 'required', 'scope', 'assay', 'loq', 'censored', 'exposure', 'accreditation', 'sha256'],
+    ['syntax', 'required', 'scope', 'assay', 'loq', 'censored', 'exposure', 'accreditation', 'sha256', 'cas_rn'],
   );
 });
 

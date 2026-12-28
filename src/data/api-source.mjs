@@ -1318,9 +1318,9 @@ export const OPENCOA_STANDARD = {
   concept_doi: '10.5281/zenodo.25690120',
   zenodo_url: 'https://zenodo.org/records/25690121',
   repository_url: 'https://github.com/Acta-Probata/opencoa',
-  validation_rule_count: 9,
+  validation_rule_count: 10,
   validation_rule_statement:
-    'Nine deterministic rules: one JSON syntax check (validateOpenCoaText) and eight document checks in validateOpenCoa (required, scope, assay, loq, censored, exposure, accreditation, sha256). The censored and exposure rules were added by the v1.0.1 patch; the v1.0.0 release had six document checks.',
+    'Ten deterministic rules: one JSON syntax check (validateOpenCoaText) and nine document checks in validateOpenCoa (required, scope, assay, loq, censored, exposure, accreditation, sha256, cas_rn). The censored and exposure rules were added by the v1.0.1 patch; the v1.0.0 release had six document checks.',
   validation_rules: [
     {
       id: 'syntax',
@@ -1375,6 +1375,12 @@ export const OPENCOA_STANDARD = {
       label: 'SHA-256 format',
       status_on_failure: 'FAIL',
       description: 'When provided, source_integrity.pdf_sha256 must be 64 hexadecimal characters.',
+    },
+    {
+      id: 'cas_rn',
+      label: 'CAS RN controls (check digit, duplicate CAS across analytes)',
+      status_on_failure: 'FAIL',
+      description: 'Every CAS RN must pass the modulo 10 check digit and must not be shared by two distinct analytes.',
     },
   ],
 };

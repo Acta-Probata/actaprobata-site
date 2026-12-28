@@ -436,6 +436,7 @@ export function evaluateEvidenceReadiness({
     }
     for (const [rule, status] of rules) {
       if (status === 'INFO' && NOTE_RULES.has(rule) && !notes.includes(rule)) notes.push(rule);
+      if (rule === 'prop65_madl_exceeded' && !notes.includes('ca_prop65_warning_threshold_exceeded')) notes.push('ca_prop65_warning_threshold_exceeded');
       if (rule === 'speciation_required_inorganic_arsenic') {
         e1.push('speciation_required_inorganic_arsenic');
         specs.add('AP-M05');
