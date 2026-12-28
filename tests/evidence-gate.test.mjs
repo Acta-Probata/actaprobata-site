@@ -1,0 +1,101 @@
+// Open Evidence Readiness Protocol: 32 canonical vectors, Python parity, ReDoS.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { evaluateEvidenceReadiness } from '../src/lib/evidence-gate.mjs';
+
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
+const VECTORS = JSON.parse(readFileSync(join(ROOT, 'tests/fixtures/evidence_gate_vectors.json'), 'utf8'));
+const MCP_SRC = '/root/acta-probata-mcp/src';
+
+const run = (vector) => evaluateEvidenceReadiness({
+  labelText: vector.label_text,
+  coaText: vector.coa_text,
+  opencoaJson: vector.opencoa_json,
+  dailyServingG: vector.daily_serving_g,
+  referenceDate: vector.reference_date,
+});
+
+test('the fixture holds thirty-two balanced vectors (8 per state)', () => {
+  assert.equal(VECTORS.length, 32);
+  for (const level of ['E0_ANOMALY_FLAGGED', 'E1_INSUFFICIENT_EVIDENCE', 'E2_PARTIALLY_DOCUMENTED', 'E3_DOCUMENTARY_VERIFIED']) {
+    assert.equal(VECTORS.filter((vector) => vector.expected === level).length, 8, level);
+  }
+});
+
+test('all thirty-two vectors reach their expected state in JavaScript', () => {
+  const failures = [];
+  for (const vector of VECTORS) {
+    const result = run(vector);
+    if (result.evidence_level !== vector.expected) {
+      failures.push([vector.id, vector.expected, result.evidence_level, result.triggered_specs, result.missing_artifacts]);
+    }
+  }
+  assert.deepEqual(failures, [], JSON.stringify(failures));
+});
+
+test('invariants: informative signals never degrade, By Input splits E2 and E0, raw material is E1', () => {
+  const byId = Object.fromEntries(VECTORS.map((vector) => [vector.id, vector]));
+  assert.equal(run(byId['E3-01']).evidence_level, 'E3_DOCUMENTARY_VERIFIED');
+  assert.ok(run(byId['E3-01']).advisory_notes.includes('not_on_union_list_check_catalogue'));
+  assert.equal(run(byId['E3-02']).evidence_level, 'E3_DOCUMENTARY_VERIFIED');
+  assert.ok(run(byId['E3-02']).advisory_notes.includes('capsule_fill_informative_band'));
+  assert.equal(run(byId['E2-05']).evidence_level, 'E2_PARTIALLY_DOCUMENTED');
+  assert.ok(run(byId['E2-05']).advisory_notes.includes('botanical_by_input_documented_exception'));
+  assert.equal(run(byId['E0-07']).evidence_level, 'E0_ANOMALY_FLAGGED');
+  assert.ok(run(byId['E0-07']).triggered_specs.includes('AP-M11'));
+  assert.equal(run(byId['E1-04']).evidence_level, 'E1_INSUFFICIENT_EVIDENCE');
+  assert.ok(run(byId['E1-04']).triggered_specs.includes('AP-M04'));
+  assert.equal(run(byId['E2-06']).evidence_level, 'E2_PARTIALLY_DOCUMENTED');
+  assert.ok(run(byId['E2-06']).missing_artifacts.includes('daily_serving_mass_for_ug_day_exposure'));
+  assert.deepEqual(run(byId['E1-08']).missing_artifacts, ['finished_product_iso17025_coa', 'product_label_facts']);
+});
+
+test('payloads stay under 1 900 characters across the thirty-two vectors', () => {
+  const sizes = VECTORS.map((vector) => JSON.stringify(run(vector)).length);
+  assert.ok(Math.max(...sizes) < 1900, `max payload ${Math.max(...sizes)}`);
+});
+
+test('ReDoS: a twenty kilobyte adversarial COA finishes under 30 ms', () => {
+  // warm the modules so the timed pass measures the parse, not the first import
+  evaluateEvidenceReadiness({ labelText: 'Serving size: 1 capsule\nZinc 5 mg' });
+  const noisy = `${'A'.repeat(20000)}\nLead (Pb) 0.02 mg/kg, lot FIN-1, 2026-12-01, ISO/IEC 17025 ${'9'.repeat(2000)}`;
+  const started = process.hrtime.bigint();
+  evaluateEvidenceReadiness({ labelText: 'Serving size: 1 capsule\nCoenzyme Q10 100 mg', coaText: noisy, dailyServingG: 1 });
+  const ms = Number(process.hrtime.bigint() - started) / 1e6;
+  assert.ok(ms < 30, `${ms.toFixed(1)} ms`);
+});
+
+test('Python parity: 32/32 identical states, guidance, specs and missing artifacts', (t) => {
+  if (!existsSync(MCP_SRC)) {
+    t.skip('acta-probata-mcp sibling checkout absent');
+    return;
+  }
+  const script = `
+import json, sys
+sys.path.insert(0, ${JSON.stringify(MCP_SRC)})
+from acta_probata_mcp import tools as T
+vectors = json.load(open(sys.argv[1], encoding="utf-8"))
+out = {}
+for v in vectors:
+    res = T.evaluate_evidence_readiness(label_text=v["label_text"], coa_text=v["coa_text"], opencoa_json=v["opencoa_json"],
+        daily_serving_g=v["daily_serving_g"], reference_date=v["reference_date"])
+    out[v["id"]] = [res["evidence_level"], res["ai_guidance"], res["triggered_specs"], res["missing_artifacts"]]
+print(json.dumps(out))
+`;
+  const proc = spawnSync('python3', ['-c', script, join(ROOT, 'tests/fixtures/evidence_gate_vectors.json')], { encoding: 'utf8' });
+  assert.equal(proc.status, 0, proc.stderr);
+  const python = JSON.parse(proc.stdout);
+  const divergences = [];
+  for (const vector of VECTORS) {
+    const js = run(vector);
+    const jsRow = [js.evidence_level, js.ai_guidance, js.triggered_specs, js.missing_artifacts];
+    if (JSON.stringify(jsRow) !== JSON.stringify(python[vector.id])) {
+      divergences.push([vector.id, jsRow, python[vector.id]]);
+    }
+  }
+  assert.deepEqual(divergences, [], JSON.stringify(divergences));
+});

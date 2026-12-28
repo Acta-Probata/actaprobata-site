@@ -39,4 +39,6 @@ https://actaprobata.org/api/v1/core/parser_rules_v2.json
 https://actaprobata.org/api/v1/core/eu_annex_iii_and_novel_food_v2.json
 https://actaprobata.org/api/v1/core/sha256sums.json
 
+EVIDENCE GATE (E0-E3, documentary level): E0 anomaly provable from the documents, E1 insufficient evidence, E2 partially documented, E3 documentary verified; strict priority E0 > E1 > E2 > E3. https://actaprobata.org/standards/evidence-gate/
+
 RELATED DIGESTS: /llms-specs.txt (42 specifications), /llms-coa.txt (OpenCOA contract), /llms.txt (index), /llms-full.txt (full digest).

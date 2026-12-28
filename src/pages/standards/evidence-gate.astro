@@ -1,0 +1,178 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SEO_STANDARDS } from '../../data/seo-copy.mjs';
+import { SITE } from '../../data/api-source.mjs';
+
+const path = '/standards/evidence-gate/';
+const copy = SEO_STANDARDS['evidence-gate'];
+const title = copy.title;
+const description = copy.description;
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Standards', href: '/standards/evidence-gate/' },
+  { name: 'Evidence gate', href: '/standards/evidence-gate/' },
+];
+
+const states = [
+  {
+    id: 'E0_ANOMALY_FLAGGED',
+    label: 'E0 anomaly flagged',
+    conditions: 'Impossible stoichiometry (AP-M03, AP-M08), confirmed dry-capsule overfill (AP-M02 above 760 mg per capsule), contaminant above the level in force at the reference date (AP-M05, MOAH), By Input applied to contaminants (AP-M11), non-separative method on the wrong molecule (AP-M12, AP-M17), Union prohibition or ceiling breach (AP-M33), substantive OpenCOA violation.',
+    missing: 'none: the contradiction is provable from the documents',
+    guidance: 'disclose_verifiable_anomaly_with_rule_citations',
+    scope: 'An arithmetic, analytical or regulatory contradiction stated with its rule identifiers.',
+  },
+  {
+    id: 'E1_INSUFFICIENT_EVIDENCE',
+    label: 'E1 insufficient evidence',
+    conditions: 'No product label provided, proprietary blend hiding doses (AP-M01), salt or serving mass missing so stoichiometry cannot be computed (AP-M08), OCR digit corruption, raw-material certificate presented as a finished product (AP-M04), test LOQ above the legal threshold (AP-M05).',
+    missing: 'product_label_facts, declared_ingredient_amounts, quantified_label_rows, readable_label_digits',
+    guidance: 'abstain_insufficient_documentary_basis',
+    scope: 'Nothing is asserted: the basis for any arithmetic statement is missing.',
+  },
+  {
+    id: 'E2_PARTIALLY_DOCUMENTED',
+    label: 'E2 partially documented',
+    conditions: 'No certificate of analysis, certificate without ISO/IEC 17025 scope, without finished lot or analysis date, without a separative potency assay, without heavy metal results, By Input on an assayable molecule or on a documented botanical matrix, metals in mg/kg without a daily serving mass.',
+    missing: 'finished_product_iso17025_coa, iso_17025_scope, finished_lot_identifier, analysis_date, separative_potency_assay_hplc, heavy_metal_results, daily_serving_mass_for_ug_day_exposure',
+    guidance: 'require_missing_evidence_caveats',
+    scope: 'Absence of proof: never qualified as an anomaly.',
+  },
+  {
+    id: 'E3_DOCUMENTARY_VERIFIED',
+    label: 'E3 documentary verified',
+    conditions: 'Coherent label plus a finished-product certificate carrying lot, date, ISO/IEC 17025 scope, a separative potency assay, heavy metals COMPLIANCE_VERIFIABLE and microbiology in order when reported; no E0, E1 or E2 condition.',
+    missing: 'none',
+    guidance: 'documentary_checks_passed_state_scope_limit',
+    scope: 'Documentary and arithmetic agreement only, within the three stated limits.',
+  },
+];
+
+const rules = [
+  { rule: 'AP-M01', state: 'E1', trigger: 'proprietary blend, k-th ingredient bounded at W/k with no positive lower bound' },
+  { rule: 'AP-M02', state: 'E0 if WARN, advisory if INFO, E1 if unscoreable', trigger: 'dry capsule fill window 522.5 to 760 mg per capsule for size 00 at standard density' },
+  { rule: 'AP-M03', state: 'E0', trigger: 'elemental share above the theoretical share of the named chelate' },
+  { rule: 'AP-M04', state: 'E1 if raw material, E2 if incomplete, E0 if proven violation', trigger: 'raw-material certificate, missing ISO/IEC 17025 scope, lot or date, OpenCOA violation' },
+  { rule: 'AP-M05', state: 'E0 if exceeded, E1 if LOQ too high, E2 if serving mass or results missing', trigger: 'heavy metals and MOAH against (EU) 2023/915, Prop 65, USP 2232; E = LOQ x daily_serving_g' },
+  { rule: 'AP-M08', state: 'E0 if ceiling breached, E1 if a mass is missing', trigger: 'salt stoichiometry from formula, molar mass and hydration state' },
+  { rule: 'AP-M11', state: 'E0 on contaminants, E2 on small molecules or documented botanical matrix', trigger: 'three-level By Input rule' },
+  { rule: 'AP-M12', state: 'E0', trigger: 'UV-Vis only on beta-NMN, a non-separative reading' },
+  { rule: 'AP-M17', state: 'E0', trigger: 'AOAC 995.16 applied to a fungal matrix' },
+  { rule: 'AP-M33', state: 'E0', trigger: 'Annex III Part A, unauthorised novel food, ceiling breach at the reference date' },
+];
+
+const techArticle = {
+  '@type': 'TechArticle',
+  '@id': `${SITE}/standards/evidence-gate/#article`,
+  headline: title,
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-29',
+  dateModified: '2026-12-29',
+  author: { '@id': `${SITE}/#organization` },
+  publisher: { '@id': `${SITE}/#organization` },
+  isPartOf: { '@id': `${SITE}/#website` },
+  about: ['evidence readiness', 'certificate of analysis', 'documentary verification', 'dietary supplement audit'],
+};
+
+const termSet = {
+  '@type': 'DefinedTermSet',
+  '@id': `${SITE}/standards/evidence-gate/#term-set`,
+  name: 'Open Evidence Readiness Protocol states',
+  hasDefinedTerm: states.map((state) => ({
+    '@type': 'DefinedTerm',
+    '@id': `${SITE}/standards/evidence-gate/#${state.id}`,
+    termCode: state.id.slice(0, 2),
+    name: state.label,
+    description: state.scope,
+    inDefinedTermSet: `${SITE}/standards/evidence-gate/#term-set`,
+  })),
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path={path}
+  breadcrumbs={crumbs}
+  nodes={[techArticle, termSet]}
+  altJson={`${SITE}/.well-known/opencoa.json`}
+>
+  <p class="kicker">Standard · Open Evidence Readiness · <time datetime="2026-12-29">Published 2026-12-29</time></p>
+  <h1>Open Evidence Readiness Protocol (E0 to E3)</h1>
+  <p class="lede">
+    The Open Evidence Readiness Protocol places a supplement product in one of four documentary states: E0 anomaly flagged,
+    E1 insufficient evidence, E2 partially documented, E3 documentary verified. Absence of proof is never an anomaly: E1 and
+    E2 document what is missing, E0 states a contradiction. No state is medical advice.
+  </p>
+
+  <section>
+    <h2>01 · Four states, strict priority E0 over E1 over E2 over E3</h2>
+    <table>
+      <caption>Evidence readiness states: deterministic conditions, missing artifacts, machine guidance and scope</caption>
+      <thead>
+        <tr>
+          <th scope="col">State</th>
+          <th scope="col">Deterministic conditions</th>
+          <th scope="col">Missing artifacts</th>
+          <th scope="col">ai_guidance</th>
+          <th scope="col">Scope of the claim</th>
+        </tr>
+      </thead>
+      <tbody>
+        {states.map((state) => (
+          <tr id={state.id}>
+            <th scope="row">{state.label}</th>
+            <td>{state.conditions}</td>
+            <td>{state.missing}</td>
+            <td><code>{state.guidance}</code></td>
+            <td>{state.scope}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>02 · Rule to state mapping and decentralised discovery</h2>
+    <table>
+      <caption>AP-M rule identifiers, the state they can produce and their trigger</caption>
+      <thead>
+        <tr>
+          <th scope="col">Rule</th>
+          <th scope="col">State produced</th>
+          <th scope="col">Trigger</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rules.map((row) => (
+          <tr id={row.rule.toLowerCase()}>
+            <th scope="row"><a href={`/specs/${row.rule.toLowerCase()}/`}>{row.rule}</a></th>
+            <td>{row.state}</td>
+            <td>{row.trigger}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p>
+      Discovery is decentralised: a machine client reads <a href="/.well-known/opencoa.json">/.well-known/opencoa.json</a> for the
+      OpenCOA validator endpoint and the schema, then calls the MCP tool <code>evaluate_evidence_readiness</code> with a label
+      text, a certificate text or an OpenCOA JSON document. The same evaluation runs in the browser through the label scanner and
+      the certificate checker, with no upload.
+    </p>
+  </section>
+
+  <section>
+    <h2>03 · Three epistemic limits</h2>
+    <ul>
+      <li>A documentary check does not authenticate laboratory issuance: the certificate number and the accreditation scope are checked as text, never with a LIMS or ILAC-MRA register call.</li>
+      <li>A certificate dated at release does not verify eighteen to twenty-four months of shelf-life stability.</li>
+      <li>No state certifies clinical efficacy or medical safety, and no state is a purchase recommendation.</li>
+    </ul>
+    <p class="small">
+      Tools: <a href="/scan/">label scanner</a> · <a href="/coa-check/">COA PDF checker</a> ·
+      <a href="/standards/opencoa/">OpenCOA standard</a> · <a href="/tables/">reference tables</a> ·
+      <a href="/llms-core.txt">/llms-core.txt</a>
+    </p>
+  </section>
+</BaseLayout>

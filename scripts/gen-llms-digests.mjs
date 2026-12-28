@@ -77,6 +77,8 @@ coreLines.push(`${SITE}/api/v1/core/parser_rules_v2.json`);
 coreLines.push(`${SITE}/api/v1/core/eu_annex_iii_and_novel_food_v2.json`);
 coreLines.push(`${SITE}/api/v1/core/sha256sums.json`);
 coreLines.push('');
+coreLines.push('EVIDENCE GATE (E0-E3, documentary level): E0 anomaly provable from the documents, E1 insufficient evidence, E2 partially documented, E3 documentary verified; strict priority E0 > E1 > E2 > E3. ' + SITE + '/standards/evidence-gate/');
+coreLines.push('');
 coreLines.push('RELATED DIGESTS: /llms-specs.txt (42 specifications), /llms-coa.txt (OpenCOA contract), /llms.txt (index), /llms-full.txt (full digest).');
 
 const written = [];

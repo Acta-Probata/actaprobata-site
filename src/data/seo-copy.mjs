@@ -245,3 +245,10 @@ export const SEO_TABLES = {
     description: 'Annex III restrictions, the tri-state novel food screen and an aggregate of 2 067 rejected health claims, with the regulation cited for every entry.',
   },
 };
+
+export const SEO_STANDARDS = {
+  'evidence-gate': {
+    title: 'Open Evidence Readiness Protocol E0-E3 | Acta Probata',
+    description: 'Documentary evidence gate in four states: E0 verifiable anomaly, E1 insufficient evidence, E2 partial documentation, E3 verified label and certificate.',
+  },
+};

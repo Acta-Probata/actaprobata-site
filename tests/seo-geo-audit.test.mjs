@@ -31,7 +31,7 @@ const pages = walk(DIST).map((file) => {
 });
 
 test('the build ships the expected public pages', () => {
-  assert.equal(pages.length, 68, `expected 68 pages, found ${pages.length}`);
+  assert.equal(pages.length, 69, `expected 69 pages, found ${pages.length}`);
   assert.ok(pages.some((p) => p.path === '/'), 'home page must exist');
 });
 

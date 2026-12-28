@@ -273,6 +273,8 @@ Standard · v1.0 · Published 2026-12-27
 # OpenCOA v1.0 Specification
 
 OpenCOA v1.0 is an open JSON schema for a certificate of analysis that covers a dietary supplement lot. It requires the fields that make a measurement checkable: the accredited laboratory and its ISO/IEC 17025 certificate number, the analytical method with its limit of quantification, the declared scope, and a digest of the source PDF.
+
+Related standard: [Open Evidence Readiness Protocol (E0 to E3)](https://actaprobata.org/standards/evidence-gate/) places a product in a documentary state from a label, a certificate of analysis or an OpenCOA document.
 Open the validatorDownload JSON SchemaDownload example
 
 Files: [/schemas/opencoa-v1.0.schema.json](https://actaprobata.org/schemas/opencoa-v1.0.schema.json) (JSON Schema Draft 2020-12) and [/schemas/opencoa-v1.0.example.json](https://actaprobata.org/schemas/opencoa-v1.0.example.json) (generic example, no commercial brand). Both are published under CC BY 4.0.
