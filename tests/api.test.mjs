@@ -9,7 +9,6 @@ const API_FILES = [
   'index.json',
   'taxonomy.json',
   'standards/opencoa.json',
-  'registry.json',
   'openapi.json',
 ];
 
@@ -29,7 +28,7 @@ test('api index manifest: version, license, openapi link and endpoint list', () 
   assert.equal(index.openapi_url, 'https://actaprobata.org/api/v1/openapi.json');
   assert.equal(index.updated_at, '2026-12-28');
   // version labels are dissociated: platform, taxonomy and the OpenCOA schema are three different things
-  assert.equal(index.platform_version, '2.2.0');
+  assert.equal(index.platform_version, '2.2.1');
   assert.equal(index.taxonomy_version, '1.0.0');
   assert.equal(index.opencoa_schema_version, '1.0.0');
   assert.equal(index.validator_errata, '1.0.1');
@@ -52,8 +51,6 @@ test('api index manifest: version, license, openapi link and endpoint list', () 
   for (const entry of index.zenodo_dois) assert.equal(entry.url, `https://doi.org/${entry.doi}`);
   assert.equal(index.pages.benchmark, 'https://actaprobata.org/benchmark/');
   assert.equal(index.pages.signals, 'https://actaprobata.org/signals/');
-  assert.equal(index.pages.registry, 'https://actaprobata.org/registry/');
-  assert.equal(index.pages.registry_status, 'infrastructure live · 0 brand entries published yet');
   const paths = index.endpoints.map((entry) => entry.path).sort();
   assert.deepEqual(paths, [
     '/.well-known/api-catalog.json',
@@ -62,7 +59,6 @@ test('api index manifest: version, license, openapi link and endpoint list', () 
     '/api/v1/error-ledger.json',
     '/api/v1/index.json',
     '/api/v1/openapi.json',
-    '/api/v1/registry.json',
     '/api/v1/signals.json',
     '/api/v1/standards/opencoa.json',
     '/api/v1/taxonomy.json',
@@ -145,36 +141,6 @@ test('api OpenCOA standard metadata: schema links and normative rules', () => {
   );
 });
 
-test('api registry: grid, protocol and empty entries (wave 1 open, no brand published)', () => {
-  const registry = readApi('registry.json');
-  assert.equal(registry.schema_version, '1.2.0');
-  assert.equal(registry.status, 'wave_1_open_no_entries');
-  assert.equal(registry.grid.length, 12);
-  assert.deepEqual(registry.brands, []);
-  assert.deepEqual(registry.families.map((family) => [family.key, family.fields]), [
-    ['analytical_evidence', 4],
-    ['label_regulatory', 6],
-    ['commercial_access', 2],
-  ]);
-  assert.ok(registry.disclosure_statement.includes('does not certify product quality'));
-  assert.equal(registry.methodology_url, 'https://actaprobata.org/charter/');
-  assert.equal(registry.pre_publication_notice_days, 7);
-  assert.deepEqual(registry.entries, []);
-  for (const field of [
-    'brand_slug',
-    'jurisdiction',
-    'opencoa_conformance',
-    'iso_17025_verified',
-    'assay_verified',
-    'loq_adequate',
-    'citations_audited',
-    'last_verified_at',
-    'evidence_urls',
-    'right_of_reply_log',
-  ]) {
-    assert.ok(registry.entry_schema[field], `entry_schema missing ${field}`);
-  }
-});
 
 test('api exposes the OpenCOA Zenodo DOI and repository on the standard and on the index', () => {
   const standard = readApi('standards/opencoa.json');
@@ -199,7 +165,6 @@ test('api openapi: valid OpenAPI 3.1.0 covering every static endpoint', () => {
   const paths = Object.keys(openapi.paths).sort();
   assert.deepEqual(paths, [
     '/api/v1/benchmark.json',
-    '/api/v1/brands/{slug}.json',
     '/api/v1/core/efsa_ul_and_national_limits_v2.json',
     '/api/v1/core/eu_annex_iii_and_novel_food_v2.json',
     '/api/v1/core/eu_rejected_health_claims_v2.json',
@@ -207,7 +172,6 @@ test('api openapi: valid OpenAPI 3.1.0 covering every static endpoint', () => {
     '/api/v1/core/sha256sums.json',
     '/api/v1/error-ledger.json',
     '/api/v1/index.json',
-    '/api/v1/registry.json',
     '/api/v1/signals.json',
     '/api/v1/standards/opencoa.json',
     '/api/v1/taxonomy.json',
@@ -217,7 +181,6 @@ test('api openapi: valid OpenAPI 3.1.0 covering every static endpoint', () => {
     '/corrections-log/',
     '/evidence-check/',
     '/methodology/',
-    '/registry/',
     '/scan/',
     '/signals/',
     '/stability-calc/',
@@ -227,7 +190,7 @@ test('api openapi: valid OpenAPI 3.1.0 covering every static endpoint', () => {
     assert.ok(operation, `missing get on ${path}`);
     assert.ok(operation.operationId, `missing operationId on ${path}`);
     assert.ok(operation.responses?.['200'], `missing 200 response on ${path}`);
-    if (['/scan/', '/audit/', '/evidence-check/', '/stability-calc/', '/corrections-log/', '/benchmark/', '/signals/', '/methodology/', '/registry/'].includes(path)) {
+    if (['/scan/', '/audit/', '/evidence-check/', '/stability-calc/', '/corrections-log/', '/benchmark/', '/signals/', '/methodology/'].includes(path)) {
       assert.ok(operation.responses['200'].content['text/html'], `${path} must declare text/html`);
       continue;
     }

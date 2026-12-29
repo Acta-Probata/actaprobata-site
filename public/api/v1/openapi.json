@@ -39,10 +39,6 @@
       "description": "OpenCOA v1.0 standard metadata."
     },
     {
-      "name": "registry",
-      "description": "Public Evidence Ledger schema."
-    },
-    {
       "name": "tools",
       "description": "Client-side verification tools published as HTML pages."
     }
@@ -290,28 +286,6 @@
         }
       }
     },
-    "/api/v1/registry.json": {
-      "get": {
-        "operationId": "getRegistrySchema",
-        "tags": [
-          "registry"
-        ],
-        "summary": "Documented Brands registry (families, grid, protocol, entries)",
-        "description": "Twelve-field documentary grid, seven-day contradictory protocol, /.well-known/opencoa.json discovery convention and the brands array (empty while no entry is published).",
-        "responses": {
-          "200": {
-            "description": "Registry document.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/RegistrySchema"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/api/v1/signals.json": {
       "get": {
         "operationId": "getSignals",
@@ -334,38 +308,6 @@
         }
       }
     },
-    "/api/v1/brands/{slug}.json": {
-      "get": {
-        "operationId": "getBrandEntry",
-        "tags": [
-          "registry"
-        ],
-        "summary": "Published registry entry for one brand slug",
-        "description": "Twelve-field grid for one published brand entry, with the dated proof of each state. One page per published slug; none exists while the entries array is empty.",
-        "parameters": [
-          {
-            "name": "slug",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Registry entry document.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/BrandEntry"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/signals/": {
       "get": {
         "operationId": "getSignalsPage",
@@ -377,28 +319,6 @@
         "responses": {
           "200": {
             "description": "HTML page of the regulatory signals.",
-            "content": {
-              "text/html": {
-                "schema": {
-                  "type": "string"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/registry/": {
-      "get": {
-        "operationId": "getRegistryPage",
-        "tags": [
-          "registry"
-        ],
-        "summary": "Brand registry (HTML page)",
-        "description": "Twelve-field documentary grid, contradictory protocol J-7, /.well-known/opencoa.json discovery manifest and the list of published entries.",
-        "responses": {
-          "200": {
-            "description": "HTML page of the brand registry.",
             "content": {
               "text/html": {
                 "schema": {
@@ -1288,74 +1208,6 @@
                 }
               }
             }
-          }
-        }
-      },
-      "RegistrySchema": {
-        "type": "object",
-        "required": [
-          "schema_version",
-          "status",
-          "entry_schema",
-          "entries",
-          "families",
-          "grid",
-          "protocol",
-          "brands"
-        ],
-        "properties": {
-          "schema_version": {
-            "type": "string"
-          },
-          "status": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          },
-          "description": {
-            "type": "string"
-          },
-          "methodology_url": {
-            "type": "string",
-            "format": "uri"
-          },
-          "pre_publication_notice_days": {
-            "type": "integer"
-          },
-          "license": {
-            "type": "string",
-            "format": "uri"
-          },
-          "entry_schema": {
-            "type": "object"
-          },
-          "families": {
-            "type": "array",
-            "items": {
-              "type": "object"
-            }
-          },
-          "grid": {
-            "type": "array",
-            "items": {
-              "type": "object"
-            }
-          },
-          "protocol": {
-            "type": "object"
-          },
-          "discovery": {
-            "type": "object"
-          },
-          "brands": {
-            "type": "array",
-            "items": {
-              "type": "object"
-            }
-          },
-          "entries": {
-            "type": "array"
           }
         }
       }

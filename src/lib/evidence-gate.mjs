@@ -12,6 +12,29 @@ export const EVIDENCE_EPISTEMIC_LIMIT =
 const ISO_RE = /17025|ilac/i;
 const LOT_RE = /\b(?:lot|batch|charge|los)\b[^\n]{0,12}?[A-Z0-9]{2,}/i;
 const DATE_RE = /\b20\d{2}-\d{2}-\d{2}\b/;
+const ISO_DATE_G = /(?<!\d)(20\d{2})-(\d{1,2})-(\d{1,2})(?!\d)/g;
+const EU_DATE_G = /(?<!\d)(\d{1,2})[./](\d{1,2})[./](20\d{2})(?!\d)/g;
+const MONTH_DAYS = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+
+function evidDateValid(year, month, day) {
+  if (!(year >= 2000 && year <= 2099 && month >= 1 && month <= 12 && day >= 1 && day <= 31)) return false;
+  const leap = (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+  const limit = month === 2 && !leap ? 28 : MONTH_DAYS[month - 1];
+  return day <= limit;
+}
+
+function coaAnalysisDate(value) {
+  const body = String(value || '');
+  for (const match of body.matchAll(ISO_DATE_G)) {
+    const [year, month, day] = match.slice(1).map(Number);
+    if (evidDateValid(year, month, day)) return `${String(year).padStart(4, '0')}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+  }
+  for (const match of body.matchAll(EU_DATE_G)) {
+    const [day, month, year] = match.slice(1).map(Number);
+    if (evidDateValid(year, month, day)) return `${String(year).padStart(4, '0')}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+  }
+  return null;
+}
 const SEPARATIVE_RE = /hplc|uplc|lc[\s-]?ms|gc[\s-]?ms|chromatograph/i;
 const NON_SEPARATIVE_RE = /uv[\s/-]*vis|spectrophotometr/i;
 const BY_INPUT_RE = /by\s*input|par\s+intrant/i;
@@ -90,7 +113,8 @@ function evidenceSignals(text, coa) {
   const verdicts = (coa && coa.heavyMetalVerdicts) || {};
   const iso = (low.includes('17025') || low.includes('ilac')) && ISO_RE.test(body);
   const lot = (low.includes('lot') || low.includes('batch') || low.includes('charge') || low.includes('los')) && LOT_RE.test(body);
-  const date = low.includes('-') && low.includes('20') && DATE_RE.test(body);
+  const analysisDate = coaAnalysisDate(body);
+  const date = analysisDate !== null;
   const sep = (low.includes('hplc') || low.includes('uplc') || low.includes('chromatograph') || low.includes('lc') || low.includes('gc')) && SEPARATIVE_RE.test(body);
   const nonSep = (low.includes('uv') || low.includes('spectrophotometr')) && NON_SEPARATIVE_RE.test(body);
   const byInputText = ((low.includes('input') && low.includes('by')) || low.includes('intrant')) && BY_INPUT_RE.test(body);
@@ -98,6 +122,7 @@ function evidenceSignals(text, coa) {
     iso17025: iso,
     lot: lot,
     date: date,
+    analysisDate: analysisDate,
     separative: sep,
     nonSeparative: nonSep,
     byInput: byInputText || rules.some(([rule]) => rule.startsWith('by_input')),
@@ -719,6 +744,11 @@ export function evaluateEvidenceReadiness({
   if (level === 'E3_DOCUMENTARY_VERIFIED') missing.clear();
 
   const guidance = level === 'E3_DOCUMENTARY_VERIFIED' && opencoa !== null ? GUIDANCE[level] + OPENCOA_SUFFIX : GUIDANCE[level];
+  const coaAnalysisDateValue = coa !== null ? (evidenceSignals(cleanCoa, coa).analysisDate
+      || (opencoaDoc && opencoaDoc.laboratory && opencoaDoc.laboratory.analysis_date)
+      || (opencoaDoc && opencoaDoc.issued_at ? String(opencoaDoc.issued_at).slice(0, 10) : null))
+    : ((opencoaDoc && opencoaDoc.laboratory && opencoaDoc.laboratory.analysis_date)
+      || (opencoaDoc && opencoaDoc.issued_at ? String(opencoaDoc.issued_at).slice(0, 10) : null));
   const certificateBasis = (coa !== null && opencoa !== null) ? 'text_and_opencoa'
     : opencoa !== null ? 'opencoa_v1_structured_iso17025_coa'
     : (coa !== null && evidenceSignals(cleanCoa, coa).iso17025) ? 'text_iso17025_coa'
@@ -744,6 +774,7 @@ export function evaluateEvidenceReadiness({
       eu_flags_count: euFlagsCount,
       daily_serving_g_used: serving,
       reference_date: reference,
+      analysis_date: coaAnalysisDateValue,
     },
   };
 }

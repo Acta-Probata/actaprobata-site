@@ -112,7 +112,7 @@ const webPageNode = {
   </div>
 
   <h2>Roadmap</h2>
-  <p>Five standalone forensic tools and one embedded OpenCOA v1.0 schema validator are live (six interactive client-side utilities in total). The public correction log is published at <a href="/corrections-log/">/corrections-log</a> and the governance process at <a href="/charter/">/charter</a>. The empirical evaluation of the tools — the Nutra-Forensics-Bench with its Persuasion Flip Rate protocol and the NIH DSLD census — is published on <a href="/benchmark/">/benchmark</a> and mirrored as <a href="/api/v1/benchmark.json">/api/v1/benchmark.json</a>. Two further public surfaces complete the set: <a href="/signals/">/signals</a> (weekly watch of official government recall notices, three separate layers) and <a href="/registry/">/registry</a> (Documented Brands — infrastructure live · 0 brand entries published yet).</p>
+  <p>Five standalone forensic tools and one embedded OpenCOA v1.0 schema validator are live (six interactive client-side utilities in total). The public correction log is published at <a href="/corrections-log/">/corrections-log</a> and the governance process at <a href="/charter/">/charter</a>. The empirical evaluation of the tools — the Nutra-Forensics-Bench with its Persuasion Flip Rate protocol and the NIH DSLD census — is published on <a href="/benchmark/">/benchmark</a> and mirrored as <a href="/api/v1/benchmark.json">/api/v1/benchmark.json</a>. One further public surface completes the set: <a href="/signals/">/signals</a> (weekly watch of official government recall notices, three separate layers).</p>
   <p class="small">
     Same tools, no installation: the two main tools are mirrored as a static Hugging Face Space
     (<a href="https://huggingface.co/spaces/Acta-Probata/forensic-tools">huggingface.co/spaces/Acta-Probata/forensic-tools</a>,
@@ -179,7 +179,7 @@ const webPageNode = {
 
   <h2>Machine-Readable API &amp; AI Integration</h2>
   <p>
-    The taxonomy, the OpenCOA metadata and the registry schema are published as static JSON endpoints under
+    The taxonomy and the OpenCOA metadata are published as static JSON endpoints under
     <code>/api/v1/</code> (CC BY 4.0, no authentication, no rate limit, no tracking). An OpenAPI 3.1.0 description of
     every endpoint is published alongside them for agents, scripts and retrieval pipelines.
   </p>
@@ -207,10 +207,6 @@ const webPageNode = {
         <tr>
           <td class="mono"><a href="/api/v1/standards/opencoa.json">/api/v1/standards/opencoa.json</a></td>
           <td>OpenCOA v1.0 metadata, schema links and normative validation rules.</td>
-        </tr>
-        <tr>
-          <td class="mono"><a href="/api/v1/registry.json">/api/v1/registry.json</a></td>
-          <td>Documented Brands registry: twelve binary fields in three families never merged into a score, the J-7 contradictory protocol and the OpenCOA discovery convention. Infrastructure live · 0 brand entries published yet.</td>
         </tr>
         <tr>
           <td class="mono"><a href="/api/v1/benchmark.json">/api/v1/benchmark.json</a></td>
@@ -247,8 +243,7 @@ const webPageNode = {
   <h3>Example requests</h3>
 <pre><code>curl https://actaprobata.org/api/v1/index.json
 curl https://actaprobata.org/api/v1/openapi.json
-curl https://actaprobata.org/api/v1/taxonomy.json
-curl https://actaprobata.org/api/v1/registry.json</code></pre>
+curl https://actaprobata.org/api/v1/taxonomy.json</code></pre>
 
   <p class="note">No tool on this site computes a health recommendation. Output is a documentary status, not medical advice.</p>
 </BaseLayout>

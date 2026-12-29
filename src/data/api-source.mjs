@@ -1,12 +1,3 @@
-import {
-  DISCLOSURE_STATEMENT,
-  DISCOVERY,
-  FIELD_STATES,
-  GRID_FAMILIES,
-  GRID_FIELDS,
-  PROTOCOL,
-  REGISTRY_VERSION,
-} from './registry-grid.mjs';
 
 /**
  * Single source of truth for the AP-M taxonomy (6 pillars, 42 canonical identifiers,
@@ -16,9 +7,9 @@ import {
 
 export const LICENSE_URL = 'https://creativecommons.org/licenses/by/4.0/';
 export const SITE = 'https://actaprobata.org';
-export const PLATFORM_VERSION = '2.2.0';
-export const CORE_VERSION = '2.2.0';
-export const MCP_VERSION = '2.2.0';
+export const PLATFORM_VERSION = '2.2.1';
+export const CORE_VERSION = '2.2.1';
+export const MCP_VERSION = '2.2.1';
 export const TAXONOMY_VERSION = '1.0.0';
 export const OPENCOA_SCHEMA_VERSION = '1.0.0';
 export const OPENCOA_VALIDATOR_ERRATA = '1.0.1';
@@ -1385,51 +1376,3 @@ export const OPENCOA_STANDARD = {
   ],
 };
 
-export const REGISTRY_SCHEMA = {
-  schema_version: '1.2.0',
-  status: 'wave_1_open_no_entries',
-  name: 'Documented Brands — Documentary Disclosure Profile',
-  description:
-    'Documentary disclosure profile of the Acta Probata registry: twelve binary fields in three families never merged into one score, each state carrying a dated proof. Verifies published documentary disclosures; does not certify product quality, efficacy, or clinical safety.',
-  disclosure_statement: DISCLOSURE_STATEMENT,
-  methodology_url: 'https://actaprobata.org/charter/',
-  registry_url: 'https://actaprobata.org/registry/',
-  pre_publication_notice_days: PROTOCOL.notice_days,
-  license: LICENSE_URL,
-  updated_at: UPDATED_AT,
-  grid_version: REGISTRY_VERSION,
-  families: GRID_FAMILIES,
-  grid: GRID_FIELDS,
-  field_states: FIELD_STATES,
-  protocol: PROTOCOL,
-  discovery: DISCOVERY,
-  entry_schema: {
-    brand_slug: { type: 'string', description: 'Stable lowercase identifier of the commercial actor.' },
-    jurisdiction: { type: 'string', description: 'ISO 3166-1 alpha-2 country code or EU.' },
-    opencoa_conformance: {
-      type: 'string',
-      enum: ['PASS', 'WARN', 'FAIL', 'not_assessed'],
-      description: 'Result of the OpenCOA v1.0 validation on the published certificate.',
-    },
-    iso_17025_verified: { type: 'boolean', description: 'Certificate number and scope checked against the accrediting body.' },
-    assay_verified: { type: 'boolean', description: 'At least one measured assay on the finished lot (AP-M04).' },
-    loq_adequate: { type: 'boolean', description: 'Every metal LOQ supports the exposure limit for the declared serving (AP-M05).' },
-    citations_audited: { type: 'boolean', description: 'Cited studies classified by design, dose and chemical form (AP-M06).' },
-    last_verified_at: { type: 'string', format: 'date-time', description: 'Date of the last verification.' },
-    evidence_urls: { type: 'array', items: { type: 'string', format: 'uri' }, description: 'Primary evidence URLs.' },
-    right_of_reply_log: {
-      type: 'array',
-      items: {
-        type: 'object',
-        properties: {
-          date: { type: 'string', format: 'date' },
-          statement_url: { type: 'string', format: 'uri' },
-          summary: { type: 'string' },
-        },
-      },
-      description: 'Chronological record of notices sent and replies received.',
-    },
-  },
-  entries: [],
-  brands: [],
-};

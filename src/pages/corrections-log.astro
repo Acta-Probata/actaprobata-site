@@ -26,6 +26,18 @@ const webPageNode = {
 
 const ENTRIES = [
   {
+    version: 'v2.2.1',
+    date: '2026-12-29',
+    scope: 'European certificate date formats (DD.MM.YYYY, DD/MM/YYYY) recognised and normalised to ISO; magnesium L-threonate authorising regulation cited as (EU) 2024/2694; the /registry/ placeholder retired.',
+    changes: [
+      'The certificate analysis-date signal recognises European laboratory date formats (Datum, Prüfdatum, Ausstellungsdatum, Report Date, Date d\'analyse) written DD.MM.YYYY or DD/MM/YYYY, validates the calendar and exposes the ISO date in summary.analysis_date, with Python and JavaScript parity across 58 canonical vectors.',
+      'The canonical core table and the EU guide cite Commission Implementing Regulation (EU) 2024/2694 of 17 October 2024 for magnesium L-threonate (maximum 250 mg per day of magnesium).',
+      'The /registry/ placeholder page, its JSON endpoints and every navigation link are withdrawn: no brand entry had been published, so no empty registry document remains in the sitemap, the API manifest or the LLM digests. The twelve-field grid and the contradictory protocol return when a brand entry is actually published.',
+    ],
+    review: 'Blocking suites on both repositories (58/58 vector parity, ReDoS hardening, site coherence, SEO audit on 74 canonical pages, lexical audit at zero finding), static build and headless checks at 1440 and 390 pixels.',
+    sources: ['https://actaprobata.org/corrections-log/', 'https://eur-lex.europa.eu/eli/reg/2024/2694/oj'],
+  },
+  {
     version: 'v2.2.0',
     date: '2026-12-28',
     scope: 'Open Evidence Readiness Protocol E0 to E3: eleventh MCP tool evaluate_evidence_readiness, four-authority hierarchy, label to certificate cross-check with CAS RN controls, Article 12(c) practitioner endorsement detector, worst-case heavy metals, elemental-in-salt capsule deduplication, ReDoS hardening, 56 canonical vectors.',

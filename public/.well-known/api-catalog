@@ -38,10 +38,6 @@
           "type": "text/html"
         },
         {
-          "href": "https://actaprobata.org/registry/",
-          "type": "text/html"
-        },
-        {
           "href": "https://actaprobata.org/corrections-log/",
           "type": "text/html"
         },
@@ -81,10 +77,6 @@
         },
         {
           "href": "https://actaprobata.org/api/v1/signals.json",
-          "type": "application/json"
-        },
-        {
-          "href": "https://actaprobata.org/api/v1/registry.json",
           "type": "application/json"
         },
         {

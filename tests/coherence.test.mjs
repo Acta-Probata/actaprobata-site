@@ -392,67 +392,7 @@ test('coherence: the OpenCOA discovery schema and its synthetic example are cons
   assert.equal(schema['x-acta-probata'].manifest_path, '/.well-known/opencoa.json');
 });
 
-test('coherence: registry.json exposes the twelve-field grid in three families that are never aggregated', () => {
-  const registry = readJson('dist/api/v1/registry.json');
-  const keys = registry.grid.map((field) => field.key);
-  assert.deepEqual(keys, [
-    'finished_product_coa_from_iso17025_lab',
-    'batch_linked_public_access',
-    'heavy_metals_loq_verifiable',
-    'standardized_extract_assay_disclosed',
-    'opencoa_well_known_manifest',
-    'full_quantitative_ingredient_disclosure',
-    'mineral_salt_stoichiometry_disclosed',
-    'capsule_fill_physics_consistent',
-    'eu_novel_food_and_annex_iii_alignment',
-    'packaging_barrier_and_stability_basis',
-    'ingredient_vs_finished_evidence_separated',
-    'transparent_subscription_and_90d_cost',
-  ]);
-  const families = registry.families.map((family) => family.key);
-  assert.deepEqual(families, ['analytical_evidence', 'label_regulatory', 'commercial_access']);
-  const counts = Object.fromEntries(families.map((key) => [key, registry.grid.filter((field) => field.family === key).length]));
-  assert.deepEqual(counts, { analytical_evidence: 4, label_regulatory: 6, commercial_access: 2 });
-  for (const family of registry.families) assert.equal(family.fields, counts[family.key]);
-  for (const field of registry.grid) {
-    assert.ok(field.question.length > 20 && field.ap_codes.length >= 1 && field.ap_codes.every((code) => ALL_IDS.includes(code)));
-  }
-  const json = JSON.stringify(registry);
-  assert.ok(!/green tier|marques vertes|quality score|overall score/i.test(json), 'no approval tier and no global score');
-  assert.ok(registry.disclosure_statement.includes('does not certify product quality, efficacy, or clinical safety'));
-  assert.ok(registry.grid[0].question.includes('never a certification of the product'));
-  assert.ok(registry.grid[5].question.includes('not automatically a non-compliance'));
-  for (const key of ['fields_verified', 'score', 'rating', 'grade']) assert.ok(!(key in registry), `forbidden aggregate key ${key}`);
-  assert.deepEqual(registry.field_states, ['VERIFIED', 'NOT_DISCLOSED', 'NOT_APPLICABLE']);
-  assert.equal(registry.protocol.notice_days, 7);
-  assert.equal(registry.protocol.reply_integration_hours, 48);
-  assert.equal(registry.protocol.no_reply_statement, 'No response received within 7 business days');
-  assert.ok(registry.protocol.steps.some((step) => step.includes('planned contradictory audits')));
-  assert.ok(registry.protocol.steps.some((step) => step.includes('right of reply remains open permanently')));
-  assert.ok(registry.protocol.steps.some((step) => step.includes('health authority')));
-  assert.equal(registry.discovery.version, '1.1-draft');
-  assert.deepEqual(registry.entries, []);
-  assert.deepEqual(registry.brands, []);
-  assert.equal(registry.status, 'wave_1_open_no_entries');
-});
 
-test('coherence: /registry publishes Documented Brands, the three families, the protocol and the honest empty state', () => {
-  const html = readFileSync(join(DIST, 'registry/index.html'), 'utf8');
-  assert.ok(html.includes('Documented Brands'));
-  assert.ok(html.includes('Documentary Disclosure Profile'));
-  assert.ok(html.includes('does not certify product quality, efficacy, or clinical safety'));
-  assert.ok(!/green tier|marques vertes/i.test(html), 'no approval tier wording may remain');
-  for (const label of ['Analytical Evidence (4 fields)', 'Label &amp; Regulatory Documentation (6 fields)', 'Commercial &amp; Access Disclosures (2 fields)']) {
-    assert.ok(html.includes(label), `missing family heading: ${label}`);
-  }
-  for (const key of ['full_quantitative_ingredient_disclosure', 'heavy_metals_loq_verifiable', 'transparent_subscription_and_90d_cost']) {
-    assert.ok(html.includes(key), `grid key ${key} is missing on the page`);
-  }
-  assert.ok(html.includes('No entry has been published yet'));
-  assert.ok(html.includes('Funder · Self-Audit'));
-  assert.ok(html.includes('No response received within 7 business days'));
-  assert.ok(html.includes('opencoa-discovery-v1.1.schema.json'));
-});
 
 test('coherence: vitamin A is preformed retinol and beta-carotene is excluded from the retinol ceilings', () => {
   const retinol = NUTRIENTS.find((entry) => entry.id === 'vitamin-a');
@@ -496,16 +436,16 @@ test('coherence: /benchmark labels the diagnostic rerun and publishes the held-o
 });
 
 test('coherence: no page uses the approval tier vocabulary or a global quality note', () => {
-  const pages = ['registry/index.html', 'signals/index.html', 'benchmark/index.html', 'tools/index.html', 'index.html', 'audit/index.html'];
+  const pages = ['signals/index.html', 'benchmark/index.html', 'tools/index.html', 'index.html', 'audit/index.html'];
   for (const page of pages) {
     const html = readFileSync(join(DIST, page), 'utf8');
     assert.ok(!/green tier|marques vertes/i.test(html), `${page} still carries the tier wording`);
   }
 });
 
-test('coherence: home page and API index carry the three versions, the three Zenodo DOIs and the registry status', () => {
+test('coherence: home page and API index carry the three versions, the three Zenodo DOIs and the platform links', () => {
   const html = readFileSync(join(DIST, 'index.html'), 'utf8');
-  assert.ok(html.includes('Platform v2.2.0'));
+  assert.ok(html.includes('Platform v2.2.1'));
   assert.ok(html.includes('Taxonomy v1.0.0'));
   assert.ok(html.includes('OpenCOA schema v1.0.0'));
   assert.ok(html.includes('validator errata 1.0.1'));
@@ -515,14 +455,12 @@ test('coherence: home page and API index carry the three versions, the three Zen
   for (const concept of ['10.5281/zenodo.25690120', '10.5281/zenodo.25698763', '10.5281/zenodo.25699907']) {
     assert.ok(html.includes(concept), `missing concept DOI ${concept}`);
   }
-  for (const link of ['/benchmark/', '/signals/', '/registry/']) assert.ok(html.includes(`href="${link}"`), `missing link ${link}`);
-  assert.ok(html.includes('0 brand entries published yet'));
+  for (const link of ['/benchmark/', '/signals/']) assert.ok(html.includes(`href="${link}"`), `missing link ${link}`);
   const llms = readFileSync(join(ROOT, 'public', 'llms.txt'), 'utf8');
   for (const doi of ['10.5281/zenodo.25690121', '10.5281/zenodo.25699826', '10.5281/zenodo.25699908']) assert.ok(llms.includes(doi));
-  assert.ok(llms.includes('Platform v2.2.0'));
+  assert.ok(llms.includes('Platform v2.2.1'));
   const tools = readFileSync(join(DIST, 'tools/index.html'), 'utf8');
-  assert.ok(tools.includes('/benchmark/') && tools.includes('/signals/') && tools.includes('/registry/'));
-  assert.ok(tools.includes('0 brand entries published yet'));
+  assert.ok(tools.includes('/benchmark/') && tools.includes('/signals/') && !tools.includes('/registry/'));
 });
 
 test('coherence: /benchmark publishes sensitivity, specificity, balanced accuracy, FPR, McNemar matrices and the disclaimer', () => {
@@ -642,7 +580,7 @@ test('coherence: no microbiological signal carries AP-M05 (source snapshot and b
 });
 
 test('coherence: one version line on every page, llms.txt link in the head and in the footer, epistemic hierarchy on /charter', () => {
-  const expected = 'Platform v2.2.0 · Taxonomy v1.0.0 · OpenCOA v1.0.0 (validator errata 1.0.1)';
+  const expected = 'Platform v2.2.1 · Taxonomy v1.0.0 · OpenCOA v1.0.0 (validator errata 1.0.1)';
   for (const page of ['index.html', 'charter/index.html', 'signals/index.html', 'benchmark/index.html', 'tools/index.html']) {
     const html = readFileSync(join(DIST, page), 'utf8');
     assert.ok(html.includes(expected), `${page}: the version line is missing from the layout`);
@@ -707,13 +645,12 @@ test('coherence: v1.4.1 records the MetaArXiv preprint, the benchmark Zenodo v1.
 });
 
 
-test('coherence: one published version across home, registry, api index, llms.txt and llms-full.txt', () => {
+test('coherence: one published version across home, api index, llms.txt and llms-full.txt', () => {
   const index = JSON.parse(readFileSync(join(ROOT, 'public/api/v1/index.json'), 'utf8'));
   const version = index.platform_version;
   assert.match(version, /^\d+\.\d+\.\d+$/);
   const surfaces = {
     home: readFileSync(join(DIST, 'index.html'), 'utf8'),
-    registry: readFileSync(join(DIST, 'registry/index.html'), 'utf8'),
     llms: readFileSync(join(ROOT, 'public/llms.txt'), 'utf8'),
     llmsFull: readFileSync(join(ROOT, 'public/llms-full.txt'), 'utf8'),
   };
@@ -721,7 +658,7 @@ test('coherence: one published version across home, registry, api index, llms.tx
     assert.ok(text.includes(`Platform v${version}`), `${name} must carry Platform v${version}`);
   }
   assert.equal(index.core_version, JSON.parse(readFileSync(join(ROOT, 'src/data/core/sha256sums.json'), 'utf8')).core_version);
-  for (const name of ['home', 'registry']) {
+  for (const name of ['home']) {
     assert.ok(!/Platform v1\.[0-5]\.\d/.test(surfaces[name]), `${name} carries a stale version label`);
   }
 });

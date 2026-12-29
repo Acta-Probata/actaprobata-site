@@ -110,7 +110,6 @@ const termSet = {
   path={path}
   breadcrumbs={crumbs}
   nodes={[techArticle, termSet]}
-  altJson={`${SITE}/.well-known/opencoa.json`}
 >
   <p class="kicker">Standard · Open Evidence Readiness · <time datetime="2026-12-28">Published 2026-12-28</time></p>
   <h1>Open Evidence Readiness Protocol (E0 to E3)</h1>
@@ -169,8 +168,8 @@ const termSet = {
       </tbody>
     </table>
     <p>
-      Discovery is decentralised: a machine client reads <a href="/.well-known/opencoa.json">/.well-known/opencoa.json</a> for the
-      OpenCOA validator endpoint and the schema, then calls the MCP tool <code>evaluate_evidence_readiness</code> with a label
+      A machine client reads the published standard at <a href="/standards/opencoa/">/standards/opencoa/</a> and its
+      metadata at <a href="/api/v1/standards/opencoa.json">/api/v1/standards/opencoa.json</a>, then calls the MCP tool <code>evaluate_evidence_readiness</code> with a label
       text, a certificate text or an OpenCOA JSON document. The same evaluation runs in the browser through the label scanner and
       the certificate checker, with no upload.
     </p>

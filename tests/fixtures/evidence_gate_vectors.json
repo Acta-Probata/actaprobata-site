@@ -559,5 +559,25 @@
   "daily_serving_g": 1.0,
   "reference_date": null,
   "note": "Standard precaution disclaimer is stripped before detection: zero authority halo note, zero Article 12(c) flag."
+ },
+ {
+  "id": "E3-21",
+  "expected": "E3_DOCUMENTARY_VERIFIED",
+  "label_text": "Serving size: 1 capsule\nMagnesium 100 mg\nOther ingredients: rice flour",
+  "coa_text": "Analysenzertifikat — Fertigprodukt, Charge FIN-777, Prüfbericht, ISO/IEC 17025 ILAC-MRA\nDatum: 12.12.2025\nPrüfdatum 12.12.2025\nAssay: HPLC Magnesium 99 mg\nLead (Pb) 0.02 mg/kg\nCadmium (Cd) 0.01 mg/kg\nMercury (Hg) 0.002 mg/kg\nMicrobiology Ph. Eur. 5.1.4: total aerobic count 1.0E+03 CFU/g, yeast and mould 10 CFU/g, Salmonella absent in 25 g\n",
+  "opencoa_json": null,
+  "daily_serving_g": 1.0,
+  "reference_date": null,
+  "note": "German laboratory date DD.MM.YYYY (Datum: 12.12.2025, Pruefdatum 12.12.2025) recognised and normalised to ISO 2025-12-12."
+ },
+ {
+  "id": "E3-22",
+  "expected": "E3_DOCUMENTARY_VERIFIED",
+  "label_text": "Serving size: 1 capsule\nVitamin C 100 mg\nOther ingredients: rice flour",
+  "coa_text": "Certificat d'analyse — produit fini, lot FIN-778, Date d'analyse : 15/03/2026, ISO/IEC 17025\nAssay: HPLC Vitamin C 99.0%\nLead (Pb) 0.02 mg/kg\nCadmium (Cd) 0.01 mg/kg\nMercury (Hg) 0.002 mg/kg\nMicrobiology Ph. Eur. 5.1.4: total aerobic count 1.0E+03 CFU/g, yeast and mould 10 CFU/g, Salmonella absent in 25 g\n",
+  "opencoa_json": null,
+  "daily_serving_g": 1.0,
+  "reference_date": null,
+  "note": "French laboratory date DD/MM/YYYY (Date d'analyse : 15/03/2026) recognised and normalised to ISO 2026-03-15."
  }
 ]

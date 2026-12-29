@@ -16,63 +16,62 @@
 6. Bibliography & Citation Integrity Auditor (/evidence-check) — https://actaprobata.org/evidence-check/
 7. Stability Screening Calculator (/stability-calc) — https://actaprobata.org/stability-calc/
 8. Regulatory Signals (/signals) — https://actaprobata.org/signals/
-9. Brand Registry (/registry) — https://actaprobata.org/registry/
-10. Benchmark & Empirical Results (/benchmark) — https://actaprobata.org/benchmark/
-11. Public Correction Log (/corrections-log) — https://actaprobata.org/corrections-log/
-12. About Acta Probata — entity page — https://actaprobata.org/about/
-13. Forensic Guides index — https://actaprobata.org/guides/
-14. Guide: how to read and verify a supplement COA — https://actaprobata.org/guides/how-to-read-a-supplement-coa/
-15. Guide: heavy metals (EU) 2023/915, USP 2232 and Prop 65 — https://actaprobata.org/guides/heavy-metals-eu-2023-915-vs-usp-2232-prop-65/
-16. Guide: mineral stoichiometry and capsule fill math — https://actaprobata.org/guides/mineral-stoichiometry-and-capsule-fill-math/
-17. Guide: EU novel food, EFSA upper limits and prohibited claims — https://actaprobata.org/guides/eu-novel-food-efsa-ul-and-prohibited-claims/
-18. P1 · Dosing & Stoichiometry — https://actaprobata.org/pillars/dosing/
-19. P2 · Analytical & Supply-Chain Integrity — https://actaprobata.org/pillars/coa-analytics/
-20. P3 · Clinical Evidence & Scientific Authority — https://actaprobata.org/pillars/clinical-evidence/
-21. P4 · Formulation & Packaging Physics — https://actaprobata.org/pillars/formulation-physics/
-22. P5 · Regulatory & Cross-Border Safety — https://actaprobata.org/pillars/regulatory/
-23. P6 · Commercial & Authority Patterns — https://actaprobata.org/pillars/commercial-patterns/
-24. AP-M01 · Opaque Proprietary Blends & Minimum-Bound Concentration — https://actaprobata.org/specs/ap-m01/
-25. AP-M02 · Sub-Clinical Dosing & Capsule Fill-Volume Physics — https://actaprobata.org/specs/ap-m02/
-26. AP-M03 · Buffered & Oxide-Spiked Chelated Minerals (Stoichiometric Inflation) — https://actaprobata.org/specs/ap-m03/
-27. AP-M04 · Assay Omission & Unverified By-Input Certificates of Analysis — https://actaprobata.org/specs/ap-m04/
-28. AP-M05 · Insensitive Contaminant LOQ Thresholds (Unprovable Heavy-Metal Compliance) — https://actaprobata.org/specs/ap-m05/
-29. AP-M06 · Citation Laundering (Preclinical Inflation & Borrowed Ingredient Claims) — https://actaprobata.org/specs/ap-m06/
-30. AP-M07 · Unstandardized Extraction Ratios ("10:1 / 20:1") & Carrier Excipient Dilution — https://actaprobata.org/specs/ap-m07/
-31. AP-M08 · Compound Salt Weight vs. Elemental Labeling & Stereoisomer Dilution — https://actaprobata.org/specs/ap-m08/
-32. AP-M09 · Borrowed Ingredient Science (Generic Substitutions Citing Patented Trials) — https://actaprobata.org/specs/ap-m09/
-33. AP-M10 · The "100% Natural / Organic" Purity Fallacy — https://actaprobata.org/specs/ap-m10/
-34. AP-M11 · Raw-Material Supplier COAs Presented as Finished-Batch Testing — https://actaprobata.org/specs/ap-m11/
-35. AP-M12 · UV-Vis Spectrophotometry Inflation vs. HPLC/UPLC Assay — https://actaprobata.org/specs/ap-m12/
-36. AP-M13 · Missing Contaminant Speciation, MOAH Omissions & Expired Certificates (>18 Months) — https://actaprobata.org/specs/ap-m13/
-37. AP-M14 · White-Label Contract Catalogs Marketed as Proprietary R&D — https://actaprobata.org/specs/ap-m14/
-38. AP-M15 · Dry-Labbing, Undisclosed PDF Redactions & Unaccredited Lab Claims — https://actaprobata.org/specs/ap-m15/
-39. AP-M16 · Botanical Adulteration (Wrong Plant Part, Spent Marc & DNA Barcoding vs. HPTLC) — https://actaprobata.org/specs/ap-m16/
-40. AP-M17 · Protein Amino Spiking, "Mycelium on Grain" Starch Dilution & Hidden Adulterants — https://actaprobata.org/specs/ap-m17/
-41. AP-M18 · Uncontrolled Consumer Surveys Marketed as "Clinical Studies" — https://actaprobata.org/specs/ap-m18/
-42. AP-M19 · Predatory Journals, Unreviewed Preprints & Unrealistic Onset Timelines — https://actaprobata.org/specs/ap-m19/
-43. AP-M20 · Bioavailability Multipliers ("20x–100x Absorption") from In Vitro or Conjugated-AUC Models — https://actaprobata.org/specs/ap-m20/
-44. AP-M21 · Pre-Analytical Biases in Single-Blood-Draw "Personalized" Supplement Algorithms — https://actaprobata.org/specs/ap-m21/
-45. AP-M22 · Epigenetic Biological-Age Clocks & Unvalidated Surrogate Endpoints ("-12 Years") — https://actaprobata.org/specs/ap-m22/
-46. AP-M23 · Intravenous NAD+ Pharmacokinetics & Direct-to-Consumer DNA/Microbiome Upsells — https://actaprobata.org/specs/ap-m23/
-47. AP-M24 · Ghost Advisory Boards, Specialty Mismatch & Paid Practitioner Endorsements — https://actaprobata.org/specs/ap-m24/
-48. AP-M25 · Unverified "Dry Liposomal" Powders Without Vesicle Characterization (TEM/DLS/EE%) — https://actaprobata.org/specs/ap-m25/
-49. AP-M26 · Sublingual Molecular-Weight Barrier (>500 Da) & Gummy Thermal/Water-Activity Degradation — https://actaprobata.org/specs/ap-m26/
-50. AP-M27 · Fasted Malabsorption of Poorly Water-Soluble Lipophilic Actives (BCS Class II/IV & INFOGEST) — https://actaprobata.org/specs/ap-m27/
-51. AP-M28 · Solid-State Chemical Incompatibilities (Micro-pH, Hygroscopicity, Redox & Maillard) — https://actaprobata.org/specs/ap-m28/
-52. AP-M29 · Probiotic Viability Claims ("CFU at Time of Manufacture") & Missing Strain Designations — https://actaprobata.org/specs/ap-m29/
-53. AP-M30 · Unreported Lipid Oxidation in Omega-3 & Marine Oils (PV, p-AV & TOTOX) — https://actaprobata.org/specs/ap-m30/
-54. AP-M31 · High-WVTR Packaging, Multi-Layer "Kraft" Greenwashing & 40 °C Supply-Chain Thermal Abuse — https://actaprobata.org/specs/ap-m31/
-55. AP-M32 · UV Photodegradation in Clear Containers & Missing Real-Time Stability (T0 vs. M+12/M+24) — https://actaprobata.org/specs/ap-m32/
-56. AP-M33 · Cross-Border Regulatory Arbitrage (Unauthorized EU Novel Foods & US Claims Served to EU Buyers) — https://actaprobata.org/specs/ap-m33/
-57. AP-M34 · "FDA-Registered Facility" Illusions, Warehouse GMP Claims & Self-Notification Loopholes (DSHEA NDI / Japan FFC) — https://actaprobata.org/specs/ap-m34/
-58. AP-M35 · Silent Multi-Bottle Upper-Limit (UL) Accumulation & the "% NRV" Paradox — https://actaprobata.org/specs/ap-m35/
-59. AP-M36 · The "Zero Side Effects" Fallacy, CYP450/P-gp Interactions & Restricted Botanicals (EU Annex III) — https://actaprobata.org/specs/ap-m36/
-60. AP-M37 · Unauthorized Medical Claims, "On-Hold" Botanical Claims & Split-Post Influencer Laundering — https://actaprobata.org/specs/ap-m37/
-61. AP-M38 · Manufactured Authority: Unpatented "™" Complexes, Origin Halos & the "Pharmacy Halo" — https://actaprobata.org/specs/ap-m38/
-62. AP-M39 · Pay-to-Play Media Badges ("As Seen In"), Licensed Awards & Undisclosed Affiliate Rankings — https://actaprobata.org/specs/ap-m39/
-63. AP-M40 · Review Ecosystem Distortion (Day-7 Solicitation, Incentivized Reviews, AI Generation & Selective Suppression) — https://actaprobata.org/specs/ap-m40/
-64. AP-M41 · Subscription Lock-In Dark Patterns, Asymmetric Cancellation & True 90-Day Clinical-Dose Cost — https://actaprobata.org/specs/ap-m41/
-65. AP-M42 · Narrative Pricing, Reference-Price Inflation (Omnibus 30-Day Rule), Permanent Discounts & Covert Shrinkflation — https://actaprobata.org/specs/ap-m42/
+9. Benchmark & Empirical Results (/benchmark) — https://actaprobata.org/benchmark/
+10. Public Correction Log (/corrections-log) — https://actaprobata.org/corrections-log/
+11. About Acta Probata — entity page — https://actaprobata.org/about/
+12. Forensic Guides index — https://actaprobata.org/guides/
+13. Guide: how to read and verify a supplement COA — https://actaprobata.org/guides/how-to-read-a-supplement-coa/
+14. Guide: heavy metals (EU) 2023/915, USP 2232 and Prop 65 — https://actaprobata.org/guides/heavy-metals-eu-2023-915-vs-usp-2232-prop-65/
+15. Guide: mineral stoichiometry and capsule fill math — https://actaprobata.org/guides/mineral-stoichiometry-and-capsule-fill-math/
+16. Guide: EU novel food, EFSA upper limits and prohibited claims — https://actaprobata.org/guides/eu-novel-food-efsa-ul-and-prohibited-claims/
+17. P1 · Dosing & Stoichiometry — https://actaprobata.org/pillars/dosing/
+18. P2 · Analytical & Supply-Chain Integrity — https://actaprobata.org/pillars/coa-analytics/
+19. P3 · Clinical Evidence & Scientific Authority — https://actaprobata.org/pillars/clinical-evidence/
+20. P4 · Formulation & Packaging Physics — https://actaprobata.org/pillars/formulation-physics/
+21. P5 · Regulatory & Cross-Border Safety — https://actaprobata.org/pillars/regulatory/
+22. P6 · Commercial & Authority Patterns — https://actaprobata.org/pillars/commercial-patterns/
+23. AP-M01 · Opaque Proprietary Blends & Minimum-Bound Concentration — https://actaprobata.org/specs/ap-m01/
+24. AP-M02 · Sub-Clinical Dosing & Capsule Fill-Volume Physics — https://actaprobata.org/specs/ap-m02/
+25. AP-M03 · Buffered & Oxide-Spiked Chelated Minerals (Stoichiometric Inflation) — https://actaprobata.org/specs/ap-m03/
+26. AP-M04 · Assay Omission & Unverified By-Input Certificates of Analysis — https://actaprobata.org/specs/ap-m04/
+27. AP-M05 · Insensitive Contaminant LOQ Thresholds (Unprovable Heavy-Metal Compliance) — https://actaprobata.org/specs/ap-m05/
+28. AP-M06 · Citation Laundering (Preclinical Inflation & Borrowed Ingredient Claims) — https://actaprobata.org/specs/ap-m06/
+29. AP-M07 · Unstandardized Extraction Ratios ("10:1 / 20:1") & Carrier Excipient Dilution — https://actaprobata.org/specs/ap-m07/
+30. AP-M08 · Compound Salt Weight vs. Elemental Labeling & Stereoisomer Dilution — https://actaprobata.org/specs/ap-m08/
+31. AP-M09 · Borrowed Ingredient Science (Generic Substitutions Citing Patented Trials) — https://actaprobata.org/specs/ap-m09/
+32. AP-M10 · The "100% Natural / Organic" Purity Fallacy — https://actaprobata.org/specs/ap-m10/
+33. AP-M11 · Raw-Material Supplier COAs Presented as Finished-Batch Testing — https://actaprobata.org/specs/ap-m11/
+34. AP-M12 · UV-Vis Spectrophotometry Inflation vs. HPLC/UPLC Assay — https://actaprobata.org/specs/ap-m12/
+35. AP-M13 · Missing Contaminant Speciation, MOAH Omissions & Expired Certificates (>18 Months) — https://actaprobata.org/specs/ap-m13/
+36. AP-M14 · White-Label Contract Catalogs Marketed as Proprietary R&D — https://actaprobata.org/specs/ap-m14/
+37. AP-M15 · Dry-Labbing, Undisclosed PDF Redactions & Unaccredited Lab Claims — https://actaprobata.org/specs/ap-m15/
+38. AP-M16 · Botanical Adulteration (Wrong Plant Part, Spent Marc & DNA Barcoding vs. HPTLC) — https://actaprobata.org/specs/ap-m16/
+39. AP-M17 · Protein Amino Spiking, "Mycelium on Grain" Starch Dilution & Hidden Adulterants — https://actaprobata.org/specs/ap-m17/
+40. AP-M18 · Uncontrolled Consumer Surveys Marketed as "Clinical Studies" — https://actaprobata.org/specs/ap-m18/
+41. AP-M19 · Predatory Journals, Unreviewed Preprints & Unrealistic Onset Timelines — https://actaprobata.org/specs/ap-m19/
+42. AP-M20 · Bioavailability Multipliers ("20x–100x Absorption") from In Vitro or Conjugated-AUC Models — https://actaprobata.org/specs/ap-m20/
+43. AP-M21 · Pre-Analytical Biases in Single-Blood-Draw "Personalized" Supplement Algorithms — https://actaprobata.org/specs/ap-m21/
+44. AP-M22 · Epigenetic Biological-Age Clocks & Unvalidated Surrogate Endpoints ("-12 Years") — https://actaprobata.org/specs/ap-m22/
+45. AP-M23 · Intravenous NAD+ Pharmacokinetics & Direct-to-Consumer DNA/Microbiome Upsells — https://actaprobata.org/specs/ap-m23/
+46. AP-M24 · Ghost Advisory Boards, Specialty Mismatch & Paid Practitioner Endorsements — https://actaprobata.org/specs/ap-m24/
+47. AP-M25 · Unverified "Dry Liposomal" Powders Without Vesicle Characterization (TEM/DLS/EE%) — https://actaprobata.org/specs/ap-m25/
+48. AP-M26 · Sublingual Molecular-Weight Barrier (>500 Da) & Gummy Thermal/Water-Activity Degradation — https://actaprobata.org/specs/ap-m26/
+49. AP-M27 · Fasted Malabsorption of Poorly Water-Soluble Lipophilic Actives (BCS Class II/IV & INFOGEST) — https://actaprobata.org/specs/ap-m27/
+50. AP-M28 · Solid-State Chemical Incompatibilities (Micro-pH, Hygroscopicity, Redox & Maillard) — https://actaprobata.org/specs/ap-m28/
+51. AP-M29 · Probiotic Viability Claims ("CFU at Time of Manufacture") & Missing Strain Designations — https://actaprobata.org/specs/ap-m29/
+52. AP-M30 · Unreported Lipid Oxidation in Omega-3 & Marine Oils (PV, p-AV & TOTOX) — https://actaprobata.org/specs/ap-m30/
+53. AP-M31 · High-WVTR Packaging, Multi-Layer "Kraft" Greenwashing & 40 °C Supply-Chain Thermal Abuse — https://actaprobata.org/specs/ap-m31/
+54. AP-M32 · UV Photodegradation in Clear Containers & Missing Real-Time Stability (T0 vs. M+12/M+24) — https://actaprobata.org/specs/ap-m32/
+55. AP-M33 · Cross-Border Regulatory Arbitrage (Unauthorized EU Novel Foods & US Claims Served to EU Buyers) — https://actaprobata.org/specs/ap-m33/
+56. AP-M34 · "FDA-Registered Facility" Illusions, Warehouse GMP Claims & Self-Notification Loopholes (DSHEA NDI / Japan FFC) — https://actaprobata.org/specs/ap-m34/
+57. AP-M35 · Silent Multi-Bottle Upper-Limit (UL) Accumulation & the "% NRV" Paradox — https://actaprobata.org/specs/ap-m35/
+58. AP-M36 · The "Zero Side Effects" Fallacy, CYP450/P-gp Interactions & Restricted Botanicals (EU Annex III) — https://actaprobata.org/specs/ap-m36/
+59. AP-M37 · Unauthorized Medical Claims, "On-Hold" Botanical Claims & Split-Post Influencer Laundering — https://actaprobata.org/specs/ap-m37/
+60. AP-M38 · Manufactured Authority: Unpatented "™" Complexes, Origin Halos & the "Pharmacy Halo" — https://actaprobata.org/specs/ap-m38/
+61. AP-M39 · Pay-to-Play Media Badges ("As Seen In"), Licensed Awards & Undisclosed Affiliate Rankings — https://actaprobata.org/specs/ap-m39/
+62. AP-M40 · Review Ecosystem Distortion (Day-7 Solicitation, Incentivized Reviews, AI Generation & Selective Suppression) — https://actaprobata.org/specs/ap-m40/
+63. AP-M41 · Subscription Lock-In Dark Patterns, Asymmetric Cancellation & True 90-Day Clinical-Dose Cost — https://actaprobata.org/specs/ap-m41/
+64. AP-M42 · Narrative Pricing, Reference-Price Inflation (Omnibus 30-Day Rule), Permanent Discounts & Covert Shrinkflation — https://actaprobata.org/specs/ap-m42/
 
 ---
 
@@ -80,7 +79,7 @@
 
 Canonical URL: https://actaprobata.org/charter/
 
-Governance · Platform v2.2.0 · Published 2026-12-27
+Governance · Platform v2.2.1 · Published 2026-12-27
 
 # Charter & Editorial Governance
 
@@ -204,7 +203,7 @@ Each release runs the checks below. The table is generated from[/api/v1/verifica
 
 | Check | What is verified | Artifact |
 | --- | --- | --- |
-| Reference audit of the 42 specifications | 42 specifications, 84 primary URLs checked live (69 answering with HTTP 200, 12 anti-bot WAF refusals HTTP 403 or 429 verified in a browser, 0 broken links), 0 CAS identifiers against PubChem, 2 DOI against CrossRef, 12 blocked or broken links recorded for manual verification, 0 retractions | [/reports/reference_audit_v2.0.json](https://actaprobata.org/reports/reference_audit_v2.0.json) |
+| Reference audit of the 42 specifications | 42 specifications, 84 primary URLs checked live (69 answering with HTTP 200, 12 anti-bot WAF refusals HTTP 403 or 429 verified in a browser, 0 broken links), 0 CAS identifiers against PubChem, 2 DOI against CrossRef, 12 blocked or broken links recorded for manual verification, 0 retractions | [https://github.com/Acta-Probata/actaprobata-site/blob/main/reports/reference_audit_v2.0.json](https://github.com/Acta-Probata/actaprobata-site/blob/main/reports/reference_audit_v2.0.json) |
 | Canonical core parity, Python and JavaScript | core v2.0.0 (CC BY 4.0): 68 mineral salts, 9 JSON files, every SHA-256 identical in acta-probata-mcp and actaprobata-site | [/api/v1/core/](https://actaprobata.org/api/v1/core/) |
 | Unit test suites | blocking suites in the three repositories: actaprobata-site (machine, coherence, API, taxonomy, core parity), acta-probata-mcp (tools, protocol, distribution, constants parity, core tables), nutra-forensics-bench (datasets, metrics, held-out splits, package, ledger) |  |
 | Lexical audit | DOCTRINE.md ban list executed on every editorial file and generated page: zero banned term, zero competitor brand, zero exclamation mark in prose |  |
@@ -222,7 +221,7 @@ Each release runs the checks below. The table is generated from[/api/v1/verifica
 | mineral_salts_v2.json | 3ed77c60fe6e7338… | yes |
 | parity_vectors_v2.json | e6b1d53b0863756b… | yes |
 | parser_rules_v2.json | 78e468764f467f9e… | yes |
-| sha256sums.json | f6089b5449d184e1… | yes |
+| sha256sums.json | 53738704fa5d996f… | yes |
 
 ## 04 · Versioned Evolution and Epistemic Boundaries
 
@@ -822,87 +821,6 @@ A recall notice is a fact published by an authority; it is neither a finding of 
 
 ---
 
-# Brand Registry (/registry)
-
-Canonical URL: https://actaprobata.org/registry/
-
-Documented Brands · Documentary Disclosure Profile · Grid v1.2.0 · 2026-12-27
-
-# Documented Brands
-
-**Acta Probata verifies published documentary disclosures. It does not certify product quality, efficacy, or clinical safety.** The Documentary Disclosure Profile applies twelve binary fields, grouped in three families that are never aggregated into one figure: every field is `VERIFIED`,`NOT_DISCLOSED` or `NOT_APPLICABLE`, with a dated proof archived. There is no score, no star, no adjective and no overall quality rating. The registry is **open for Wave 1** and holds **0 entries today**: no brand is listed until its documentary review follows the contradictory protocol below and its documents are archived.
-
-## 01 · The twelve-field documentary grid, in three families
-
-The three families answer three different questions: what a laboratory measured, what the label and the regulatory mapping disclose, and how claim provenance and commercial terms are presented. They are published side by side and are never summed, averaged or turned into a single number.
-
-### Analytical Evidence (4 fields)
-
-What a laboratory measured on the finished lot, and how verifiable that measurement is. ISO/IEC 17025 attests the competence of the laboratory for its accredited scope; it is never a certification of the product.
-
-| # | Field | Question answered by the document | AP-M | Proof archived |
-| --- | --- | --- | --- | --- |
-| 1 | `finished_product_coa_from_iso17025_lab`Finished-product COA from an ISO/IEC 17025 laboratory | Is a certificate of analysis of the finished lot published, issued by a laboratory accredited to ISO/IEC 17025 for the methods concerned? ISO/IEC 17025 attests the competence of the laboratory for its accredited scope; it is never a certification of the product. | AP-M04, AP-M11 | certificate number, accredited scope and accrediting body |
-| 2 | `batch_linked_public_access`Batch-linked public access | Can a buyer link a purchased lot number to that lot certificate, without an account or a request? | AP-M16, AP-M17 | lot number printed on the pack and the public certificate URL for the same lot |
-| 3 | `heavy_metals_loq_verifiable`Heavy-metal limit of quantification verifiable | Does the certificate state a limit of quantification per heavy metal, low enough to be meaningful against the reference limits, with the method named? | AP-M05 | certificate section with method and limit of quantification |
-| 4 | `standardized_extract_assay_disclosed`Standardised extract assay disclosed | For each botanical extract, is the marker compound and its percentage or mass disclosed, with the assay method? | AP-M07, AP-M12 | label line with marker percentage and the assay method on the certificate |
-
-### Label & Regulatory Documentation (6 fields)
-
-What the label, the discovery manifest and the regulatory mapping disclose. A proprietary blend is a documentary transparency limitation: it is not automatically a non-compliance, and it is not a hazard statement.
-
-| # | Field | Question answered by the document | AP-M | Proof archived |
-| --- | --- | --- | --- | --- |
-| 1 | `opencoa_well_known_manifest`OpenCOA discovery manifest | Does the brand publish a /.well-known/opencoa.json manifest listing its certificates with a sha256? | AP-M16 | manifest URL and schema version |
-| 2 | `full_quantitative_ingredient_disclosure`Full quantitative ingredient disclosure | Is every active ingredient declared with its own quantity, with no proprietary blend total? A proprietary blend is a documentary transparency limitation; it is not automatically a non-compliance and it is not a hazard statement. | AP-M01 | complete label panel for the lot |
-| 3 | `mineral_salt_stoichiometry_disclosed`Mineral salt and elemental mass disclosed | Does each mineral line give the salt form and the elemental mass, so that the stoichiometry can be recomputed? | AP-M03, AP-M08 | label line showing both masses, or the salt name and the elemental share |
-| 4 | `capsule_fill_physics_consistent`Capsule fill physics consistent | Is the summed mass per capsule compatible with the declared capsule size and a plausible fill density? | AP-M02 | label panel plus capsule size |
-| 5 | `eu_novel_food_and_annex_iii_alignment`EU novel food and Annex III alignment | Are the botanicals and substances listed as authorised novel foods, or absent from the restricted Annex III list? | AP-M33, AP-M36 | ingredient list mapped to the Union list and Annex III |
-| 6 | `packaging_barrier_and_stability_basis`Packaging barrier and stability basis | Is the packaging barrier documented, with a stability basis (real-time data, temperature and humidity conditions)? | AP-M31, AP-M32 | packaging specification and stability protocol summary |
-
-### Commercial & Access Disclosures (2 fields)
-
-How claim provenance, commercial terms and access are disclosed. This family is kept apart from the analytical family and is never merged with it into a single figure.
-
-| # | Field | Question answered by the document | AP-M | Proof archived |
-| --- | --- | --- | --- | --- |
-| 1 | `ingredient_vs_finished_evidence_separated`Ingredient evidence separated from finished-product evidence | Are studies run on the ingredient kept distinct from studies run on the finished formula, with the material tested stated? | AP-M06, AP-M09 | citation list with the material tested in each study |
-| 2 | `transparent_subscription_and_90d_cost`Transparent subscription and 90-day cost | Is the 90-day cost at the clinically tested dose stated, with cancellation terms, without pre-ticked options? | AP-M41, AP-M42 | public price page at the reference date |
-
-| State | Definition |
-| --- | --- |
-| VERIFIED | The document exists, is public, was archived on the date shown, and answers the question as stated. |
-| NOT_DISCLOSED | The document is not public at the verification date. This is a statement about disclosure, not about the product. |
-| NOT_APPLICABLE | The question does not apply to this product form, and the reason is recorded. |
-
-## 02 · Contradictory protocol J-7 and right of reply
-
-The **7 working days** notice applies to planned contradictory audits: the brand receives the twelve-field grid, the proof collected and the source URL of every item. A factual reply, or the missing document, is integrated within **48 working hours** through a GitHub pull request or by e-mail at [editorial@actaprobata.org](https://actaprobata.orgmailto:editorial@actaprobata.org). When no reply is received within the seven working days, the entry records it neutrally asNo response received within 7 business days; silence does not block the publication of verified public facts. Official alerts issued by a health authority are reported without delay in [/signals](https://actaprobata.org/signals/), with no notice period, and the right of reply remains open permanently, before and after publication.
-
-- Notice: the seven working days notice applies to planned contradictory audits. The brand is notified in writing with the twelve-field grid, the proof collected and the exact source URL of each item.
-- Right of reply: the brand may send a factual reply, or the missing document, at any time. A reply is integrated within 48 working hours, through a GitHub pull request or editorial@actaprobata.org. The right of reply remains open permanently, before and after publication.
-- No reply: when no reply is received within the seven working days, the entry records it neutrally as « No response received within 7 business days ». The absence of a reply does not block the publication of verified public facts.
-- Official alerts: a recall or a safety notice published by a health authority is reported without delay, in its own section /signals, with no notice period.
-- Publication: the entry states the twelve binary states, in their three families, with a dated proof for each. A field is VERIFIED, NOT_DISCLOSED or NOT_APPLICABLE; there is no score, no star, no adjective, and the three families are never aggregated into a single figure.
-- Ordering: entries are listed alphabetically by brand slug. No paid placement, no ranking, no preferential position exists.
-- Self-audit badge: an entry published by a brand linked to the funding organisation of Acta Probata carries the badge [Funder · Self-Audit], published only after the Lot #001 is itself published, and follows the same grid and the same protocol as any other entry.
-
-Ordering: alphabetical by brand slug, with no ranking and no score. A brand linked to Acta Probata's own funding organisation carries the badge`[Funder · Self-Audit]`; that badge is published only once the Lot #001 is itself published, and the same grid and the same protocol apply.
-
-## 03 · Discovery manifest /.well-known/opencoa.json (OpenCOA 1.1-draft)
-
-A brand that publishes OpenCOA certificates can be discovered without any central directory: it publishes a manifest at `https://<domain>/.well-known/opencoa.json` listing, for each batch, the certificate URL and its sha256. The convention is published as a JSON Schema with a synthetic example:[opencoa-discovery-v1.1.schema.json](https://actaprobata.org/schemas/opencoa-discovery-v1.1.schema.json) and[opencoa-discovery-v1.1.example.json](https://actaprobata.org/schemas/opencoa-discovery-v1.1.example.json). Field`opencoa_well_known_manifest` of the grid records whether the manifest is present and valid at the verification date. The certificate document itself is validated against the[OpenCOA v1.0.1 validator](https://actaprobata.org/standards/opencoa/).
-
-Wave 1 « Documented Brands » is open to any brand that publishes its certificates today. A brand that exposes a valid /.well-known/opencoa.json manifest, with finished-product ISO/IEC 17025 certificates linked to lots, may request its documentary review at editorial@actaprobata.org; the twelve-field grid, in its three families, then applies as published here.
-
-## 04 · Entries (0)
-
-**No entry has been published yet.** The registry exposes its grid, its three families, its protocol and its machine-readable endpoints ahead of any entry, so that the rules existed before the first review. The first entries of Wave 1 are published in alphabetical order of brand slug, each with its twelve dated states in their three families.
-
-Machine-readable: [/api/v1/registry.json](https://actaprobata.org/api/v1/registry.json) carries the grid with its three families, the protocol and the entries array (empty while no entry is published). Each published entry has its own`/registry/<slug>/` page and its `/api/v1/brands/<slug>.json` document.
-
----
-
 # Benchmark & Empirical Results (/benchmark)
 
 Canonical URL: https://actaprobata.org/benchmark/
@@ -1198,6 +1116,7 @@ Fourteen entries at this date: the initial publication, the patch that followed 
 
 | Version | Date | Scope | Classes of change | Primary sources |
 | --- | --- | --- | --- | --- |
+| v2.2.1 | 2026-12-29 | European certificate date formats (DD.MM.YYYY, DD/MM/YYYY) recognised and normalised to ISO; magnesium L-threonate authorising regulation cited as (EU) 2024/2694; the /registry/ placeholder retired. | Blocking suites on both repositories (58/58 vector parity, ReDoS hardening, site coherence, SEO audit on 74 canonical pages, lexical audit at zero finding), static build and headless checks at 1440 and 390 pixels.The certificate analysis-date signal recognises European laboratory date formats (Datum, Prüfdatum, Ausstellungsdatum, Report Date, Date d'analyse) written DD.MM.YYYY or DD/MM/YYYY, validates the calendar and exposes the ISO date in summary.analysis_date, with Python and JavaScript parity across 58 canonical vectors.The canonical core table and the EU guide cite Commission Implementing Regulation (EU) 2024/2694 of 17 October 2024 for magnesium L-threonate (maximum 250 mg per day of magnesium).The /registry/ placeholder page, its JSON endpoints and every navigation link are withdrawn: no brand entry had been published, so no empty registry document remains in the sitemap, the API manifest or the LLM digests. The twelve-field grid and the contradictory protocol return when a brand entry is actually published. | https://actaprobata.org/corrections-log/ · https://eur-lex.europa.eu/eli/reg/2024/2694/oj |
 | v2.2.0 | 2026-12-28 | Open Evidence Readiness Protocol E0 to E3: eleventh MCP tool evaluate_evidence_readiness, four-authority hierarchy, label to certificate cross-check with CAS RN controls, Article 12(c) practitioner endorsement detector, worst-case heavy metals, elemental-in-salt capsule deduplication, ReDoS hardening, 56 canonical vectors. | Blocking suites on both repositories (Python and JavaScript parity on 56 canonical vectors, ReDoS, torture invariants, site coherence, lexical audit at zero finding), static build and headless checks at 1440 and 390 pixels.The eleventh deterministic tool evaluate_evidence_readiness takes the label text, the certificate text and an OpenCOA document verbatim (raw_submission) and returns epistemic states E0 to E3 with an explicit ai_guidance line.Label to certificate cross-check: analyte families, quantitative potency against the label claim, complete declared-active coverage, and CAS RN format, checksum, duplicate and family controls (AP-M04).Regulation (EC) No 1924/2006 Article 12(c): a practitioner endorsement coupled with a health claim raises E0 under binding_eu_law (AP-M24); an institutional or medical authority halo only adds the non-blocking authority_halo_unverified advisory; standard medical disclaimers are stripped before matching.Elemental mineral lines no longer double-count inside a salt line of the same mineral (AP-M02); repeated heavy-metal results merge worst-case-wins (AP-M05); seaweed cadmium 3.0 mg/kg and inorganic arsenic speciation; California Prop 65 stays a state-level warning threshold that never raises E0.ReDoS hardening: bounded linear scientific-notation patterns, a compiled pattern cache and literal keyword prefilters keep every adversarial 20 kB payload below 13 ms of CPU on both engines.The H3-R4 protocol is published as a pre-registered protocol with a deterministic double oracle (88/88 structured and 176/176 verbatim raw_submission, 0 divergence Python to JavaScript); no language-model run is claimed for H3-R4.Regulatory citation correction verified on EUR-Lex (CELEX 32024R2694): Commission Implementing Regulation (EU) 2024/2694 of 17 October 2024 authorises magnesium L-threonate as a novel food with a maximum of 250 mg per day of magnesium. The canonical core table and the EU guide carried an incorrect regulation number; both are corrected on 2026-12-29 and sha256sums.json is recomputed. | https://actaprobata.org/standards/evidence-gate/ · https://actaprobata.org/standards/opencoa/ · https://eur-lex.europa.eu/eli/reg/2006/1924/oj |
 | v2.1.1 | 2026-12-28 | Regulatory clock on the system date (MOAH 2027-01-01, beta-NMN 2027-01-04, monacolin transition 2027-12-29), three parity fixes identified on v2.1.0, publication of the four master tables /tables/* and three flat-text digests under 25 kB | Blocking test suites on both repositories, lexical audit at zero finding, static build and headless checks at 1440 and 390 pixels, byte-for-byte shared parser_rules_v2.json with its SHA-256 in sha256sums.json.The regulatory reference date is no longer fixed in the production code: the Python and JavaScript engines read the system date, so a milestone takes effect on its day. The three milestones are the MOAH maximum levels of (EU) 2026/2695 applicable from 1 January 2027 (10.0 mg/kg, then 5.0 mg/kg from 1 January 2030), the beta-NMN authorisation of (EU) 2026/2732 applicable from 4 January 2027 (300 mg/day for adults, five years of data protection), and the end of the monacolin transitional period on 29 December 2027 under (EU) 2026/2677. Every tool keeps an optional reference_date (Python) or referenceDate (JavaScript) parameter so tests and reproducible runs can pin an exact date.Three parity fixes identified on v2.1.0: serving-size adjectives before the dosage form are accepted (1 White Caplets, 2 Enteric-Coated Tablets, 1 Gastro-Resistante Gelule); a label whose serving size is a range or whose digits carry an OCR glyph no longer publishes a residual blend or stoichiometry sub-verdict; an explicit Serving size: line takes precedence over a two-column header such as Pour 2 gelules.Publication of the four master forensic tables at /tables/ (mineral salt stoichiometry with 68 salts, upper limits by jurisdiction with 31 nutrients, certificate of analysis thresholds, EU regulatory traps and rejected claims) built from the canonical JSON core with no client JavaScript, plus three flat-text digests for machine readers: /llms-core.txt, /llms-specs.txt and /llms-coa.txt, each under 25 000 bytes.The archived blind scores of H2-R2 (single blind run, n = 100) correspond to the frozen code of v2.1.0 and were not re-run: the sealed split was read once and no engine line was retuned against it afterwards. | https://actaprobata.org/tables/ · https://actaprobata.org/methodology/ · https://eur-lex.europa.eu/eli/reg/2026/2695/oj · https://eur-lex.europa.eu/eli/reg/2026/2732/oj · https://pypi.org/project/acta-probata-mcp/ |
 | v2.1.0 | 2026-12-28 | MCP server v2.1.0 (10 tools), canonical core v2.1.0 manifest, H2 real-world Round 1 archive and Round 2 blind run, transparent known limits targeted for v2.1.1 | Sealed splits read once and never edited; engines frozen on the evaluated commits; parity tests between the Python and JavaScript repositories; lexical audit at zero finding; blocking test suites and static build on the site.MCP server v2.1.0 exposes ten tools: the two additions are check_eu_health_claim(query, max_results), a search over the register of rejected health claims under Regulation (EC) No 1924/2006 (2 067 entries, the 1.6 MB table loaded lazily on the first call), and parse_and_audit_coa_text(coa_text, daily_serving_g), a text audit of a certificate of analysis (mixed mass units, censored results, three strict heavy-metal verdicts, MOAH maximum levels, the three-level By Input rule, UV-Vis on beta-NMN, ISO/IEC 17025 scope and Ph. Eur. 5.1.4 microbiology).Shared parser_rules_v2.json extended with the serving vocabulary (English, French, German, including mass servings such as "Serving Size: 500 mg"), the multilingual heavy-metal names and symbols, the full analytical names for MOAH, the raw-material designations, the Proposition 65 and USP reference exposures, the pharmacopoeial microbiology thresholds and the di-magnesium malate ceiling. The file is mirrored byte for byte in the three published locations and its SHA-256 is in sha256sums.json.Round 1 of the real-world H2 benchmark (n = 68, sealed SHA-256 dc0054e56a841d825af9802ebf7439621426b6a3ba394dc39a3f489a23c5fa4c) was blocked by our own gates: S1 35/40 (87.5 %) Python and 36/40 (90 %) JavaScript, S2 10/12 (83.3 %), S3 7/8 (87.5 %) Python and 6/8 (75 %) JavaScript, S4 certificates 4/8, four divergences. Gates G2 to G6 were red and the release was frozen; the report of that run is archived and was not rewritten.Round 2 (n = 100, sealed SHA-256 3875b253fcf6ca5eec5403114e39817dc1e8d9dc6f4cb1d7e06aea95f127ee0c) was read once after class-level generalisation: S1 48/50 (96 %, Wilson 95 % [0.865, 0.989]) Python and 49/50 (98 %, [0.895, 0.997]) JavaScript, S2 20/20 (100 %, [0.839, 1.000]), S3 14/14 (100 %, [0.785, 1.000]), S4 16/16 (100 %, [0.806, 1.000]), zero crash, zero verdict divergence between the engines, largest payload 1 875 characters, adversarial strings at 13.8 ms Python and 6.2 ms JavaScript against 44.6 s and 6.8 s before the bounded quantifiers.Known limits of v2.1.0, targeted for v2.1.1: four sub-field divergences between the Python and JavaScript engines on the sealed Round 2 split with no verdict difference (an abstained label keeps a blend or stoichiometry sub-finding on the JavaScript side, and a French two-column header can be read as the serving size); a serving-size adjective before the form ("Serving Size: 1 White Caplets") is not yet in the shared vocabulary.Platform version 2.1.0 and canonical core manifest version 2.1.0; the verification report publishes both rounds, their SHA-256 seals and the known limits; Croissant SHA-256 and contentSize recomputed on every regenerated distribution file. | https://actaprobata.org/methodology/ · https://actaprobata.org/api/v1/verification-report.json · https://eur-lex.europa.eu/eli/reg/1924/2006/oj · https://eur-lex.europa.eu/eli/reg/2023/915/oj · https://pypi.org/project/acta-probata-mcp/ |
@@ -1245,7 +1164,7 @@ Acta Probata is open, deterministic documentary and mathematical verification in
 
 **Acta Probata is open, deterministic documentary and mathematical verification infrastructure for dietary supplements.**
 
-It publishes 42 forensic specifications (the AP-M series), the OpenCOA v1.0 JSON standard for ISO/IEC 17025 certificates of analysis, the Evidence Gate protocol with four epistemic states E0 to E3, eleven deterministic MCP tools (server v2.2.0) and zero-cost open benchmarks. Every threshold is machine-readable, versioned and mirrored byte for byte between the Python and JavaScript engines.
+It publishes 42 forensic specifications (the AP-M series), the OpenCOA v1.0 JSON standard for ISO/IEC 17025 certificates of analysis, the Evidence Gate protocol with four epistemic states E0 to E3, eleven deterministic MCP tools (server v2.2.1) and zero-cost open benchmarks. Every threshold is machine-readable, versioned and mirrored byte for byte between the Python and JavaScript engines.
 
 ## 02 · What problem does Acta Probata solve?
 
@@ -1293,7 +1212,7 @@ The code is MIT licensed and the specifications, taxonomy, schemas and core tabl
 | [Taxonomy v1.0.0](https://actaprobata.org/taxonomy/) | Six pillars and 42 specifications AP-M01 to AP-M42, each with its canonical URL |
 | [Forensic guides](https://actaprobata.org/guides/) | Four long-form guides: reading a COA, heavy metals thresholds, stoichiometry and capsule fill, EU claims |
 | [Methodology](https://actaprobata.org/methodology/) | Source hierarchy, verification pipeline, versioned evolution of the rules |
-| [Audit tools](https://actaprobata.org/audit/) | [label scanner](https://actaprobata.org/scan/), [COA inspector](https://actaprobata.org/coa-check/), stack auditor, MCP server v2.2.0 |
+| [Audit tools](https://actaprobata.org/audit/) | [label scanner](https://actaprobata.org/scan/), [COA inspector](https://actaprobata.org/coa-check/), stack auditor, MCP server v2.2.1 |
 | [Benchmark](https://actaprobata.org/benchmark/) | Open, zero-cost evaluation protocol and published archives, including blocked rounds |
 
 Start with the [label scanner](https://actaprobata.org/scan/) or the [COA inspector](https://actaprobata.org/coa-check/); read the rules on[/standards/evidence-gate/](https://actaprobata.org/standards/evidence-gate/) and the [Charter](https://actaprobata.org/charter/); verify a threshold in[/tables/](https://actaprobata.org/tables/); the LLM digests are on [/llms.txt](https://actaprobata.org/llms.txt).
@@ -1398,7 +1317,7 @@ A documentary audit verifies what the paper says, not what the capsule contains.
 
 ## 08 · Tools and specifications
 
-Inspect your own PDF on [/coa-check/](https://actaprobata.org/coa-check/) and audit a label on [/scan/](https://actaprobata.org/scan/). The normative protocol is the [Evidence Gate](https://actaprobata.org/standards/evidence-gate/), the schema is[OpenCOA v1.0.0](https://actaprobata.org/standards/opencoa/), the thresholds are in[/tables/coa-thresholds/](https://actaprobata.org/tables/coa-thresholds/) and the rules are AP-M04 (certificate classes and cross-check) and AP-M05 (exposure). The MCP server v2.2.0 runs the same checks offline through the`evaluate_evidence_readiness` tool.
+Inspect your own PDF on [/coa-check/](https://actaprobata.org/coa-check/) and audit a label on [/scan/](https://actaprobata.org/scan/). The normative protocol is the [Evidence Gate](https://actaprobata.org/standards/evidence-gate/), the schema is[OpenCOA v1.0.0](https://actaprobata.org/standards/opencoa/), the thresholds are in[/tables/coa-thresholds/](https://actaprobata.org/tables/coa-thresholds/) and the rules are AP-M04 (certificate classes and cross-check) and AP-M05 (exposure). The MCP server v2.2.1 runs the same checks offline through the`evaluate_evidence_readiness` tool.
 
 ---
 
@@ -1466,7 +1385,7 @@ Everything here is a documentary and arithmetic check on the certificate text. T
 
 ## 07 · Tools and specifications
 
-Run a certificate on [/coa-check/](https://actaprobata.org/coa-check/), the thresholds are published in[/tables/coa-thresholds/](https://actaprobata.org/tables/coa-thresholds/) and [/tables/eu-vs-us-upper-limits/](https://actaprobata.org/tables/eu-vs-us-upper-limits/), the protocol is the [Evidence Gate](https://actaprobata.org/standards/evidence-gate/) and the rules are AP-M05 (contaminants and LOQ) and AP-M35 (authority hierarchy). The MCP server v2.2.0 exposes the same computation through`evaluate_evidence_readiness` and `check_heavy_metals_loq`.
+Run a certificate on [/coa-check/](https://actaprobata.org/coa-check/), the thresholds are published in[/tables/coa-thresholds/](https://actaprobata.org/tables/coa-thresholds/) and [/tables/eu-vs-us-upper-limits/](https://actaprobata.org/tables/eu-vs-us-upper-limits/), the protocol is the [Evidence Gate](https://actaprobata.org/standards/evidence-gate/) and the rules are AP-M05 (contaminants and LOQ) and AP-M35 (authority hierarchy). The MCP server v2.2.1 exposes the same computation through`evaluate_evidence_readiness` and `check_heavy_metals_loq`.
 
 ---
 
@@ -1531,7 +1450,7 @@ Stoichiometry assumes the named compound is the only source of the element and t
 
 ## 07 · Tools and specifications
 
-Audit a label on [/scan/](https://actaprobata.org/scan/), read the full table on[/tables/mineral-stoichiometry/](https://actaprobata.org/tables/mineral-stoichiometry/) and the machine-readable mirror at[/api/v1/core/mineral_salts_v2.json](https://actaprobata.org/api/v1/core/mineral_salts_v2.json). The protocol is the[Evidence Gate](https://actaprobata.org/standards/evidence-gate/) and the rules are AP-M01 (blend bounds), AP-M02 (capsule fill) and AP-M03 and AP-M08 (salt stoichiometry). The MCP server v2.2.0 runs the same arithmetic through `parse_and_audit_label_text`.
+Audit a label on [/scan/](https://actaprobata.org/scan/), read the full table on[/tables/mineral-stoichiometry/](https://actaprobata.org/tables/mineral-stoichiometry/) and the machine-readable mirror at[/api/v1/core/mineral_salts_v2.json](https://actaprobata.org/api/v1/core/mineral_salts_v2.json). The protocol is the[Evidence Gate](https://actaprobata.org/standards/evidence-gate/) and the rules are AP-M01 (blend bounds), AP-M02 (capsule fill) and AP-M03 and AP-M08 (salt stoichiometry). The MCP server v2.2.1 runs the same arithmetic through `parse_and_audit_label_text`.
 
 ---
 
@@ -1595,7 +1514,7 @@ The engine checks the text of a label against the tables it ships; it does not r
 
 ## 07 · Tools and specifications
 
-Scan a label on [/scan/](https://actaprobata.org/scan/), stack several products on [/audit/](https://actaprobata.org/audit/), read the traps on [/tables/eu-regulatory-traps/](https://actaprobata.org/tables/eu-regulatory-traps/) and the limits on[/tables/eu-vs-us-upper-limits/](https://actaprobata.org/tables/eu-vs-us-upper-limits/). Normative pages: the[Evidence Gate](https://actaprobata.org/standards/evidence-gate/), the [OpenCOA specification](https://actaprobata.org/standards/opencoa/), the [taxonomy](https://actaprobata.org/taxonomy/) and the rules AP-M24 (authority halo), AP-M33 (cross-border arbitrage) and AP-M35 (authority hierarchy). The MCP server v2.2.0 exposes the same detection through`evaluate_evidence_readiness`, `check_eu_regulatory_status` and`check_eu_health_claim`.
+Scan a label on [/scan/](https://actaprobata.org/scan/), stack several products on [/audit/](https://actaprobata.org/audit/), read the traps on [/tables/eu-regulatory-traps/](https://actaprobata.org/tables/eu-regulatory-traps/) and the limits on[/tables/eu-vs-us-upper-limits/](https://actaprobata.org/tables/eu-vs-us-upper-limits/). Normative pages: the[Evidence Gate](https://actaprobata.org/standards/evidence-gate/), the [OpenCOA specification](https://actaprobata.org/standards/opencoa/), the [taxonomy](https://actaprobata.org/taxonomy/) and the rules AP-M24 (authority halo), AP-M33 (cross-border arbitrage) and AP-M35 (authority hierarchy). The MCP server v2.2.1 exposes the same detection through`evaluate_evidence_readiness`, `check_eu_regulatory_status` and`check_eu_health_claim`.
 
 ---
 

@@ -32,7 +32,7 @@ const PIPELINE = [
   {
     check: 'Reference audit of the 42 specifications',
     detail: `${audit.specifications} specifications, ${audit.urls_checked} primary URLs checked live (${audit.urls_ok} answering with HTTP 200, ${audit.urls_waf_blocked} anti-bot WAF refusals HTTP 403 or 429 verified in a browser, ${audit.urls_broken} broken links), ${audit.cas_checked} CAS identifiers against PubChem, ${audit.dois_checked} DOI against CrossRef, ${audit.blocked_or_broken} blocked or broken links recorded for manual verification, ${audit.retractions} retractions`,
-    artifact: '/reports/reference_audit_v2.0.json',
+    artifact: 'https://github.com/Acta-Probata/actaprobata-site/blob/main/reports/reference_audit_v2.0.json',
     endpoint: null,
   },
   {

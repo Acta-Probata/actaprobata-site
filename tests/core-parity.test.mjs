@@ -13,7 +13,7 @@ const sha = (path) => createHash('sha256').update(readFileSync(path)).digest('he
 
 test('core v2.0.0: manifest hashes match the shipped files', () => {
   const manifest = read('sha256sums.json');
-  assert.equal(manifest.core_version, '2.2.0');
+  assert.equal(manifest.core_version, '2.2.1');
   for (const [name, expected] of Object.entries(manifest.files)) {
     assert.equal(sha(join(CORE, name)), expected.sha256, name);
   }

@@ -6,7 +6,6 @@ import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, readdirSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { GRID_FIELDS as REGISTRY_GRID } from '../src/data/registry-grid.mjs';
 import {
   API_VERSION,
   LICENSE_URL,
@@ -15,9 +14,9 @@ import {
   OPENCOA_VALIDATOR_ERRATA,
   PILLARS,
   PLATFORM_VERSION,
+  MCP_VERSION,
   PREPRINT_METAARXIV,
   BENCH_ZENODO_V1_2_0,
-  REGISTRY_SCHEMA,
   SITE,
   SPECIFICATIONS,
   TAXONOMY_VERSION,
@@ -95,30 +94,6 @@ writeFile('signals.json', {
   ...signalsSnapshot,
 });
 
-// One JSON file per brand in src/data/brands/<slug>.json is the single source of a registry entry.
-const brandsDir = join(ROOT, 'src', 'data', 'brands');
-const brandFiles = existsSync(brandsDir) ? readdirSync(brandsDir).filter((name) => name.endsWith('.json') && name !== 'index.json') : [];
-const brandEntries = brandFiles.map((name) => {
-  const entry = JSON.parse(readFileSync(join(brandsDir, name), 'utf8'));
-  return {
-    brand_slug: entry.brand_slug,
-    jurisdiction: entry.jurisdiction ?? null,
-    published_at: entry.published_at ?? null,
-    fields_verified_by_family: (() => {
-      const counts = {};
-      for (const field of REGISTRY_GRID) {
-        const family = counts[field.family] ?? { fields: 0, verified: 0 };
-        family.fields += 1;
-        if (entry.fields?.[field.key]?.state === 'VERIFIED') family.verified += 1;
-        counts[field.family] = family;
-      }
-      return counts;
-    })(),
-    entry_page: `${SITE}/registry/${entry.brand_slug}/`,
-    api_url: `${SITE}/api/v1/brands/${entry.brand_slug}.json`,
-  };
-});
-
 const endpoints = [
   {
     path: '/api/v1/index.json',
@@ -136,12 +111,6 @@ const endpoints = [
     path: '/api/v1/standards/opencoa.json',
     url: `${SITE}/api/v1/standards/opencoa.json`,
     description: 'Machine metadata of the OpenCOA v1.0 standard: schema links and normative validation rules.',
-    updated_at: UPDATED_AT,
-  },
-  {
-    path: '/api/v1/registry.json',
-    url: `${SITE}/api/v1/registry.json`,
-    description: 'Public brand registry: twelve-field documentary grid, seven-day contradictory protocol, discovery manifest convention and entries (empty while no brand is published).',
     updated_at: UPDATED_AT,
   },
   {
@@ -229,14 +198,14 @@ writeFile('index.json', {
   api_version: API_VERSION,
   platform_version: PLATFORM_VERSION,
   core_version: JSON.parse(readFileSync(join(ROOT, 'src', 'data', 'core', 'sha256sums.json'), 'utf8')).core_version,
-  mcp_version: '2.1.1',
+  mcp_version: MCP_VERSION,
   core_version_url: `${SITE}/api/v1/core/`,
   verification_report: `${SITE}/api/v1/verification-report.json`,
   taxonomy_version: TAXONOMY_VERSION,
   opencoa_schema_version: OPENCOA_SCHEMA_VERSION,
   validator_errata: OPENCOA_VALIDATOR_ERRATA,
   description:
-    'Read-only static JSON endpoints published by Acta Probata: forensic taxonomy, OpenCOA v1.0 metadata, the Documented Brands registry, regulatory signals, the benchmark mirror and the open Failure-Mode Ledger.',
+    'Read-only static JSON endpoints published by Acta Probata: forensic taxonomy, OpenCOA v1.0 metadata, regulatory signals, the benchmark mirror and the open Failure-Mode Ledger.',
   license: LICENSE_URL,
   charter_url: `${SITE}/charter/`,
   openapi_url: `${SITE}/api/v1/openapi.json`,
@@ -250,8 +219,6 @@ writeFile('index.json', {
   pages: {
     benchmark: `${SITE}/benchmark/`,
     signals: `${SITE}/signals/`,
-    registry: `${SITE}/registry/`,
-    registry_status: 'infrastructure live · 0 brand entries published yet',
   },
   llms_full_url: `${SITE}/llms-full.txt`,
   croissant_url: `${SITE}/data/croissant.json`,
@@ -308,13 +275,6 @@ writeFile('standards/opencoa.json', {
   ...OPENCOA_STANDARD,
 });
 
-writeFile('registry.json', {
-  api_version: API_VERSION,
-  license: LICENSE_URL,
-  ...REGISTRY_SCHEMA,
-  brands: brandEntries,
-});
-
 const jsonResponse = (schemaRef, description) => ({
   description,
   content: {
@@ -351,7 +311,6 @@ const openapi = {
     { name: 'meta', description: 'Manifest and specification of this API.' },
     { name: 'taxonomy', description: 'AP-M forensic taxonomy.' },
     { name: 'standards', description: 'OpenCOA v1.0 standard metadata.' },
-    { name: 'registry', description: 'Public Evidence Ledger schema.' },
     { name: 'tools', description: 'Client-side verification tools published as HTML pages.' },
   ],
   paths: {
@@ -470,18 +429,6 @@ const openapi = {
         },
       },
     },
-    '/api/v1/registry.json': {
-      get: {
-        operationId: 'getRegistrySchema',
-        tags: ['registry'],
-        summary: 'Documented Brands registry (families, grid, protocol, entries)',
-        description:
-          'Twelve-field documentary grid, seven-day contradictory protocol, /.well-known/opencoa.json discovery convention and the brands array (empty while no entry is published).',
-        responses: {
-          200: jsonResponse('#/components/schemas/RegistrySchema', 'Registry document.'),
-        },
-      },
-    },
     '/api/v1/signals.json': {
       get: {
         operationId: 'getSignals',
@@ -494,18 +441,6 @@ const openapi = {
         },
       },
     },
-    '/api/v1/brands/{slug}.json': {
-      get: {
-        operationId: 'getBrandEntry',
-        tags: ['registry'],
-        summary: 'Published registry entry for one brand slug',
-        description: 'Twelve-field grid for one published brand entry, with the dated proof of each state. One page per published slug; none exists while the entries array is empty.',
-        parameters: [{ name: 'slug', in: 'path', required: true, schema: { type: 'string' } }],
-        responses: {
-          200: jsonResponse('#/components/schemas/BrandEntry', 'Registry entry document.'),
-        },
-      },
-    },
     '/signals/': {
       get: {
         operationId: 'getSignalsPage',
@@ -513,15 +448,6 @@ const openapi = {
         summary: 'Regulatory signals (HTML page)',
         description: 'Filterable table of the AP-SIG records, aggregated counts per category, AP-M code, jurisdiction and source, sources status and normalisation method.',
         responses: { 200: { description: 'HTML page of the regulatory signals.', content: { 'text/html': { schema: { type: 'string' } } } } },
-      },
-    },
-    '/registry/': {
-      get: {
-        operationId: 'getRegistryPage',
-        tags: ['registry'],
-        summary: 'Brand registry (HTML page)',
-        description: 'Twelve-field documentary grid, contradictory protocol J-7, /.well-known/opencoa.json discovery manifest and the list of published entries.',
-        responses: { 200: { description: 'HTML page of the brand registry.', content: { 'text/html': { schema: { type: 'string' } } } } },
       },
     },
     '/benchmark/': {
@@ -893,26 +819,6 @@ const openapi = {
           },
         },
       },
-      RegistrySchema: {
-        type: 'object',
-        required: ['schema_version', 'status', 'entry_schema', 'entries', 'families', 'grid', 'protocol', 'brands'],
-        properties: {
-          schema_version: { type: 'string' },
-          status: { type: 'string' },
-          name: { type: 'string' },
-          description: { type: 'string' },
-          methodology_url: { type: 'string', format: 'uri' },
-          pre_publication_notice_days: { type: 'integer' },
-          license: { type: 'string', format: 'uri' },
-          entry_schema: { type: 'object' },
-          families: { type: 'array', items: { type: 'object' } },
-          grid: { type: 'array', items: { type: 'object' } },
-          protocol: { type: 'object' },
-          discovery: { type: 'object' },
-          brands: { type: 'array', items: { type: 'object' } },
-          entries: { type: 'array' },
-        },
-      },
     },
   },
 };
@@ -1025,7 +931,6 @@ const apiCatalog = {
         { href: `${SITE}/stability-calc/`, type: 'text/html' },
         { href: `${SITE}/benchmark/`, type: 'text/html' },
         { href: `${SITE}/signals/`, type: 'text/html' },
-        { href: `${SITE}/registry/`, type: 'text/html' },
         { href: `${SITE}/corrections-log/`, type: 'text/html' },
         { href: `${SITE}/methodology/`, type: 'text/html' },
       ],
@@ -1038,7 +943,6 @@ const apiCatalog = {
         { href: `${SITE}/api/v1/verification-report.json`, type: 'application/json' },
         { href: `${SITE}/api/v1/core/sha256sums.json`, type: 'application/json' },
         { href: `${SITE}/api/v1/signals.json`, type: 'application/json' },
-        { href: `${SITE}/api/v1/registry.json`, type: 'application/json' },
         { href: `${SITE}/signals/feed.xml`, type: 'application/atom+xml' },
       ],
     },
@@ -1050,5 +954,5 @@ writeFile('../../.well-known/api-catalog.json', apiCatalog);
 writeFile('../../.well-known/api-catalog', apiCatalog);
 
 console.log(
-  `API generated in ${OUT}: ${['index.json', 'taxonomy.json', 'standards/opencoa.json', 'registry.json', 'signals.json', 'openapi.json', 'api-catalog.json'].join(', ')} + public/data/croissant.json + public/.well-known/api-catalog(.json)`,
+  `API generated in ${OUT}: ${['index.json', 'taxonomy.json', 'standards/opencoa.json', 'signals.json', 'openapi.json', 'api-catalog.json'].join(', ')} + public/data/croissant.json + public/.well-known/api-catalog(.json)`,
 );

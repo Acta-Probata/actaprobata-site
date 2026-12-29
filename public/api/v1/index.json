@@ -1,15 +1,15 @@
 {
   "name": "Acta Probata Static API",
   "api_version": "1.0.0",
-  "platform_version": "2.2.0",
-  "core_version": "2.2.0",
-  "mcp_version": "2.1.1",
+  "platform_version": "2.2.1",
+  "core_version": "2.2.1",
+  "mcp_version": "2.2.1",
   "core_version_url": "https://actaprobata.org/api/v1/core/",
   "verification_report": "https://actaprobata.org/api/v1/verification-report.json",
   "taxonomy_version": "1.0.0",
   "opencoa_schema_version": "1.0.0",
   "validator_errata": "1.0.1",
-  "description": "Read-only static JSON endpoints published by Acta Probata: forensic taxonomy, OpenCOA v1.0 metadata, the Documented Brands registry, regulatory signals, the benchmark mirror and the open Failure-Mode Ledger.",
+  "description": "Read-only static JSON endpoints published by Acta Probata: forensic taxonomy, OpenCOA v1.0 metadata, regulatory signals, the benchmark mirror and the open Failure-Mode Ledger.",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "charter_url": "https://actaprobata.org/charter/",
   "openapi_url": "https://actaprobata.org/api/v1/openapi.json",
@@ -68,9 +68,7 @@
   },
   "pages": {
     "benchmark": "https://actaprobata.org/benchmark/",
-    "signals": "https://actaprobata.org/signals/",
-    "registry": "https://actaprobata.org/registry/",
-    "registry_status": "infrastructure live · 0 brand entries published yet"
+    "signals": "https://actaprobata.org/signals/"
   },
   "llms_full_url": "https://actaprobata.org/llms-full.txt",
   "croissant_url": "https://actaprobata.org/data/croissant.json",
@@ -93,12 +91,6 @@
       "path": "/api/v1/standards/opencoa.json",
       "url": "https://actaprobata.org/api/v1/standards/opencoa.json",
       "description": "Machine metadata of the OpenCOA v1.0 standard: schema links and normative validation rules.",
-      "updated_at": "2026-12-28"
-    },
-    {
-      "path": "/api/v1/registry.json",
-      "url": "https://actaprobata.org/api/v1/registry.json",
-      "description": "Public brand registry: twelve-field documentary grid, seven-day contradictory protocol, discovery manifest convention and entries (empty while no brand is published).",
       "updated_at": "2026-12-28"
     },
     {

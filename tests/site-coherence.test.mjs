@@ -59,7 +59,7 @@ test('llms-full.txt carries the current version and rule count', () => {
   const digest = readFileSync(join(DIST, 'llms-full.txt'), 'utf8');
   assert.ok(digest.includes('Ten deterministic rules'));
   assert.ok(digest.includes('cas_rn') || digest.includes('CAS RN control'));
-  assert.ok(digest.includes('2.2.0'));
+  assert.ok(digest.includes('2.2.1'));
   assert.ok(/2\.1\.1/.test(digest));
 });
 
