@@ -143,8 +143,9 @@ test('coherence: every AP-Mxx cited by a tool exists as published in taxonomy.js
 
 test('coherence: croissant.json hashes and sizes match the built files byte for byte', () => {
   const croissant = readJson('public/data/croissant.json');
-  assert.equal(croissant.distribution.length, 8, 'croissant distribution must list eight files');
-  for (const entry of croissant.distribution) {
+  assert.equal(croissant.distribution.length, 9, 'croissant distribution must list eight local files and the external post-training dataset');
+  assert.ok(croissant.distribution.some((entry) => entry.contentUrl === 'https://huggingface.co/datasets/Acta-Probata/nutra-forensics-posttrain'));
+  for (const entry of croissant.distribution.filter((item) => item.contentUrl.startsWith('https://actaprobata.org/'))) {
     const url = new URL(entry.contentUrl);
     const relative = url.pathname.replace(/^\//, '');
     const built = join(DIST, relative);

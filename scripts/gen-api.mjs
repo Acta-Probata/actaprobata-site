@@ -908,6 +908,14 @@ const croissant = {
       description: 'Open Failure-Mode Ledger (AP-ERR-*): every observed benchmark failure from MCP v1.1.1 to v1.2.0 with expected and observed answers, root cause class, structural fix applied, re-test result and per-family counts.',
       encodingFormat: 'application/json',
     }),
+    {
+      '@type': 'sc:DataDownload',
+      name: 'nutra-forensics-posttrain',
+      description: 'Nutra-Forensics-PostTrain v1.0.0 on Hugging Face: 5000 verified CoT/tool-use trajectories and 2500 anti-sycophancy DPO pairs, CC BY 4.0, generated with acta-probata-mcp v2.2.1.',
+      encodingFormat: 'application/x-parquet',
+      contentUrl: 'https://huggingface.co/datasets/Acta-Probata/nutra-forensics-posttrain',
+      license: LICENSE_URL,
+    },
   ],
 };
 

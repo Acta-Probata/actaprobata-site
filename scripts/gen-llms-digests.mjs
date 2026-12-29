@@ -47,6 +47,10 @@ coreLines.push(`- Heavy metals: EU 2023/915, USP 2232, Prop 65 -> ${SITE}/guides
 coreLines.push(`- Mineral stoichiometry and capsule fill -> ${SITE}/guides/mineral-stoichiometry-and-capsule-fill-math/`);
 coreLines.push(`- EU Novel Food, EFSA ULs and prohibited claims -> ${SITE}/guides/eu-novel-food-efsa-ul-and-prohibited-claims/`);
 coreLines.push('');
+coreLines.push('POST-TRAINING DATASET (HUGGING FACE, CC BY 4.0)');
+coreLines.push('- Nutra-Forensics-PostTrain v1.0.0 -> https://huggingface.co/datasets/Acta-Probata/nutra-forensics-posttrain');
+coreLines.push(`- 5000 verified CoT/tool-use trajectories (E0-E3 balanced; en/fr/de) + 2500 anti-sycophancy DPO pairs; tool outputs verbatim from acta-probata-mcp v${PLATFORM_VERSION}; TDM opt-in (Directive (EU) 2019/790 Art. 4).`);
+coreLines.push('');
 coreLines.push('ARITHMETIC RULES (AP-M01 to AP-M08)');
 coreLines.push('AP-M01 proprietary blend: k-th ingredient of a blend of weight W and N descending ingredients is bounded at W/k; no positive lower bound exists for the last ingredients.');
 coreLines.push('AP-M02 capsule fill: powder mass per capsule = capsule volume x tapped density; size 0/00/000 hold 0.68/0.95/1.37 mL, standard bulk density 0.55 to 0.80 g/mL.');

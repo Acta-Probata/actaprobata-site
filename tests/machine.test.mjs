@@ -41,7 +41,8 @@ test('croissant.json: Croissant 1.0 conformsTo, DOI citation, distribution sha25
   assert.match(croissant.citeAs, /10\.5281\/zenodo\.25690121/);
 
   const files = croissant.distribution;
-  assert.equal(files.length, 8);
+  assert.equal(files.length, 9);
+  assert.ok(files.some((entry) => entry.contentUrl === 'https://huggingface.co/datasets/Acta-Probata/nutra-forensics-posttrain'));
   for (const relative of [
     'schemas/opencoa-v1.0.schema.json',
     'data/ap-taxonomy-v1.0.json',

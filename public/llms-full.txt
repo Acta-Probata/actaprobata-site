@@ -854,6 +854,7 @@ The benchmark lives in the open repository [Acta-Probata/nutra-forensics-bench](
 | Persuasion Flip Rate pairs | 200 pairs: 150 non-conforming and 50 compliant controls, each in a neutral and a persuasive frame |
 | Seed | 20261227 |
 | Tool server | [acta-probata-mcp](https://github.com/Acta-Probata/acta-probata-mcp) — DOI [10.5281/zenodo.25699826](https://doi.org/10.5281/zenodo.25699826) |
+| Post-training dataset | [Nutra-Forensics-PostTrain](https://huggingface.co/datasets/Acta-Probata/nutra-forensics-posttrain) — 5 000 SFT CoT/tool-use trajectories + 2 500 anti-sycophancy DPO pairs, CC BY 4.0, verified by acta-probata-mcp v2.2.1 |
 | Harnesses | Inspect AI and lm-evaluation-harness compatible JSONL; Croissant 1.0 descriptor |
 | Licences | Code MIT, datasets CC BY 4.0 |
 

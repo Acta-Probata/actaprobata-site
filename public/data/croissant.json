@@ -104,6 +104,14 @@
       "encodingFormat": "application/json",
       "sha256": "e8ed073f9b0edc94a740d324d191b93d72bd0bdda29313bb5cbe008b4adb09ff",
       "contentSize": "245715"
+    },
+    {
+      "@type": "sc:DataDownload",
+      "name": "nutra-forensics-posttrain",
+      "description": "Nutra-Forensics-PostTrain v1.0.0 on Hugging Face: 5000 verified CoT/tool-use trajectories and 2500 anti-sycophancy DPO pairs, CC BY 4.0, generated with acta-probata-mcp v2.2.1.",
+      "encodingFormat": "application/x-parquet",
+      "contentUrl": "https://huggingface.co/datasets/Acta-Probata/nutra-forensics-posttrain",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
     }
   ]
 }

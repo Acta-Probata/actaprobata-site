@@ -32,5 +32,8 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
+User-agent: CCBot
+Allow: /
+
 Sitemap: https://actaprobata.org/sitemap-index.xml
 Sitemap: https://actaprobata.org/sitemap.xml
