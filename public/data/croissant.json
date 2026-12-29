@@ -82,7 +82,7 @@
       "description": "Verification report of the platform 2.0.0: reference audit of the 42 specifications, SHA-256 parity of the canonical core, test suites.",
       "contentUrl": "https://actaprobata.org/api/v1/verification-report.json",
       "encodingFormat": "application/json",
-      "sha256": "988d5954d3f4046238d3cb25710711cb44e7a6f1663f6eb960839fff3858d687",
+      "sha256": "13a859fe43a59d844566357082d617e46c2f030b76c443bcb5633e3df75e01d0",
       "contentSize": "7504"
     },
     {
@@ -92,8 +92,8 @@
       "description": "SHA-256 manifest of the canonical core tables, version 2.0.0, licence CC BY 4.0.",
       "contentUrl": "https://actaprobata.org/api/v1/core/sha256sums.json",
       "encodingFormat": "application/json",
-      "sha256": "2bb23d05feb53358c601e13eff7a23f52fb547620d60804d2eb4c181617893fd",
-      "contentSize": "1159"
+      "sha256": "f6089b5449d184e157bafe91b1c04618d0c15de5eda479781751a037a6f8af87",
+      "contentSize": "1160"
     },
     {
       "@type": "cr:FileObject",

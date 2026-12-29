@@ -1,5 +1,5 @@
 {
- "core_version": "2.1.1",
+ "core_version": "2.2.0",
  "files": {
   "atomic_weights_v2.json": {
    "bytes": 506,
@@ -11,7 +11,7 @@
   },
   "eu_annex_iii_and_novel_food_v2.json": {
    "bytes": 37221,
-   "sha256": "6afdf6bd3352408086c4a7071016d5862a32524832facac63410dfee5db511f0"
+   "sha256": "b186d48475682d3973a00955f98c6fa360a7d5beb30b224f50ecf93dafa8ebbf"
   },
   "eu_rejected_claims_summary_v2.json": {
    "bytes": 3917,
@@ -30,8 +30,8 @@
    "sha256": "e6b1d53b0863756b03527365478c3cd3380800880da5333706957f1319c070e3"
   },
   "parser_rules_v2.json": {
-   "sha256": "765aea94b26574afc0613003c78d261e41a3cc3f138563b44f30ea603c586727",
-   "bytes": 6791
+   "bytes": 14578,
+   "sha256": "78e468764f467f9ee21abb41d30ca38a57c329a9924711515e1a414952fb5a70"
   }
  }
 }

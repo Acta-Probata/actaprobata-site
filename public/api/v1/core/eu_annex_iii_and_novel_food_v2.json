@@ -129,7 +129,7 @@
    "label": "Magnesium L-threonate",
    "max_per_day": 250.0,
    "unit": "mg elemental magnesium",
-   "authorising_regulation": "(EU) 2024/2630",
+   "authorising_regulation": "(EU) 2024/2694",
    "effective": null,
    "data_protection_until": null,
    "pregnancy_max_per_day": null,
@@ -382,8 +382,8 @@
    "source_sha256": "06727aa9850cb4a531a5a148258b213e460191de5c2033ca4c4a2f7cfb59a2cb",
    "max_per_day": 250.0,
    "unit": "mg elemental magnesium",
-   "authorising": "(EU) 2024/2630",
-   "authorising_regulation": "(EU) 2024/2630"
+   "authorising": "(EU) 2024/2694",
+   "authorising_regulation": "(EU) 2024/2694"
   },
   {
    "id": "urolithin_a",

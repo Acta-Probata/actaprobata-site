@@ -59,8 +59,8 @@
         },
         {
           "file": "eu_annex_iii_and_novel_food_v2.json",
-          "sha256": "6afdf6bd3352408086c4a7071016d5862a32524832facac63410dfee5db511f0",
-          "python_sha256": "6afdf6bd3352408086c4a7071016d5862a32524832facac63410dfee5db511f0",
+          "sha256": "b186d48475682d3973a00955f98c6fa360a7d5beb30b224f50ecf93dafa8ebbf",
+          "python_sha256": "b186d48475682d3973a00955f98c6fa360a7d5beb30b224f50ecf93dafa8ebbf",
           "equal": true
         },
         {
@@ -95,8 +95,8 @@
         },
         {
           "file": "sha256sums.json",
-          "sha256": "f7463f0bdda6f92c27f7fd8c80252da808efa792bba763a5e5a1e1f412db2896",
-          "python_sha256": "f7463f0bdda6f92c27f7fd8c80252da808efa792bba763a5e5a1e1f412db2896",
+          "sha256": "f6089b5449d184e157bafe91b1c04618d0c15de5eda479781751a037a6f8af87",
+          "python_sha256": "f6089b5449d184e157bafe91b1c04618d0c15de5eda479781751a037a6f8af87",
           "equal": true
         }
       ],
