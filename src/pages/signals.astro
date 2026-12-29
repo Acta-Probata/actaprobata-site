@@ -63,38 +63,31 @@ const nodes = [collectionNode, datasetNode];
 ---
 
 <BaseLayout title={title} description={description} path={path} breadcrumbs={crumbs} nodes={nodes} feed="/signals/feed.xml">
-  <p class="kicker">Official sources only · Last successful sync <time datetime={lastSync}>{lastSync}</time></p>
+  <p class="kicker">Official sources only · Last automated feed sync <time datetime={lastSync}>{lastSync}</time></p>
   <h1>Regulatory Signals</h1>
   <p class="lede">
-    A weekly watch of <strong>government recall notices</strong> concerning dietary supplements, normalised as immutable
-    <code>AP-SIG</code> records. Each record is kept in <strong>three separate layers</strong>: the
-    <em>official record</em> (verbatim facts, official reference and direct URL), the <em>automated classification</em>
-    (a keyword heuristic, explicitly not an authority classification) and the <em>editorial review</em> state. Nothing on
-    this page is an alert written by Acta Probata. Machine-readable copies:
+    A weekly relay of <strong>government recall notices</strong> concerning dietary supplements, normalised as immutable
+    <code>AP-SIG</code> records. Each row reproduces the raw record of a public authority (agency, official date, reference
+    and official source URL). Nothing on this page is a verdict or alert written by Acta Probata: AP-M codes are displayed
+    only when a dated editorial review exists. Last automated feed sync: <code>{lastSync}</code>. Machine-readable copies:
     <a href="/api/v1/signals.json">/api/v1/signals.json</a> and the Atom feed <a href="/signals/feed.xml">/signals/feed.xml</a>.
   </p>
 
   <section id="counters">
     <h2>Rolling window ({signals.length} signals)</h2>
     <p class="small">
-      Counts below use the automated heuristic layer (category, candidate AP-M codes); they are descriptive of the window
-      and are never an official classification nor a market rate. Last successful sync:
+      Official counts only (jurisdiction and source of the relayed authority records). Last automated feed sync:
       <code>{lastSync}</code>.
     </p>
     <div class="table-wrap">
       <table>
-        <thead>
-          <tr><th>Dimension</th><th>Value</th><th>Count</th></tr>
-        </thead>
+        <thead><tr><th>Dimension</th><th>Value</th><th>Count</th></tr></thead>
         <tbody>
           {Object.entries(counts.by_jurisdiction).map(([key, value]) => (
             <tr><td>Jurisdiction</td><td class="mono">{key}</td><td class="mono">{value}</td></tr>
           ))}
-          {Object.entries(counts.by_category).map(([key, value]) => (
-            <tr><td>Category (heuristic)</td><td>{CATEGORY_LABELS[key] ?? key}</td><td class="mono">{value}</td></tr>
-          ))}
-          {Object.entries(counts.by_ap_code).map(([key, value]) => (
-            <tr><td>Candidate AP-M code (heuristic)</td><td class="mono">{key}</td><td class="mono">{value}</td></tr>
+          {Object.entries(counts.by_source).map(([key, value]) => (
+            <tr><td>Source</td><td class="mono">{key}</td><td class="mono">{value}</td></tr>
           ))}
         </tbody>
       </table>
@@ -114,17 +107,6 @@ const nodes = [collectionNode, datasetNode];
         </select>
       </label>
       <label>
-        Category (heuristic)
-        <select id="filter-category">
-          <option value="">All</option>
-          {categories
-            .filter((key) => counts.by_category[key])
-            .map((key) => (
-              <option value={key}>{CATEGORY_LABELS[key]}</option>
-            ))}
-        </select>
-      </label>
-      <label>
         Source
         <select id="filter-source">
           <option value="">All</option>
@@ -139,47 +121,42 @@ const nodes = [collectionNode, datasetNode];
       </label>
     </div>
     <p class="small" id="signals-count" role="status">Showing {signals.length} of {signals.length} signals.</p>
-    <p class="note small"><strong>{HEURISTIC_LABEL}.</strong> The category and the candidate AP-M codes come from a published keyword rule (method <code>automated_heuristic_v1</code>); they may be corrected and the state of each correction is recorded in the editorial-review layer.</p>
+    <p class="note small">Raw relays of public authorities, not verdicts by Acta Probata. Agency, official date, reference and official source URL are reproduced verbatim from the authority; AP-M codes appear only where a dated editorial review exists.</p>
     <div class="table-wrap">
       <table id="signals-table">
         <thead>
           <tr>
-            <th>Record</th>
-            <th>Official record (authority, reference, jurisdiction)</th>
-            <th>Published date</th>
-            <th>Official motif (verbatim, original language)</th>
-            <th>Automated classification — heuristic only</th>
-            <th>Editorial review</th>
+            <th>Agency</th>
+            <th>Official Date</th>
+            <th>Reference / Product Category</th>
+            <th>Official Source URL</th>
           </tr>
         </thead>
         <tbody>
           {signals.map((signal) => (
             <tr
               data-jurisdiction={signal.official_record.jurisdiction}
-              data-category={signal.automated_classification.category}
               data-source={signal.official_record.source}
             >
-              <td class="mono">{signal.id}</td>
               <td class="small">
-                <span class="mono">{signal.official_record.source}</span> · <span class="mono">{signal.official_record.source_ref}</span>
-                {signal.official_record.official_classification ? <span> · {signal.official_record.official_classification}</span> : null}
+                <span class="mono">{signal.official_record.source}</span>
                 <br /><span class="mono">{signal.official_record.jurisdiction}</span>
               </td>
               <td class="mono">{signal.official_record.published_date}</td>
               <td class="small">
-                <a href={signal.official_record.source_url} rel="nofollow noopener" target="_blank">{signal.official_record.official_motif}</a>
-              </td>
-              <td class="small">
-                {CATEGORY_LABELS[signal.automated_classification.category] ?? signal.automated_classification.category}
-                <br /><span class="mono">{signal.automated_classification.candidate_ap_codes.join(', ') || '—'}</span>
-                <br /><span class="small mono">{signal.automated_classification.method}</span>
-              </td>
-              <td class="small">
+                <span class="mono">{signal.official_record.source_ref}</span>
+                {signal.official_record.official_classification ? <span> · {signal.official_record.official_classification}</span> : null}
+                <br /><span>{signal.official_record.official_motif}</span>
                 {signal.editorial_review.reviewed ? (
-                  <span><span class="mono">{signal.editorial_review.reviewed_at}</span>{signal.editorial_review.note ? ` — ${signal.editorial_review.note}` : ''}</span>
-                ) : (
-                  <span>not reviewed yet</span>
-                )}
+                  <span>
+                    <br /><span class="mono">{signal.editorial_review.reviewed_at}</span>
+                    {signal.automated_classification.candidate_ap_codes.length ? <span class="mono"> · {signal.automated_classification.candidate_ap_codes.join(', ')}</span> : null}
+                    {signal.editorial_review.note ? ` — ${signal.editorial_review.note}` : ''}
+                  </span>
+                ) : null}
+              </td>
+              <td class="small">
+                <a href={signal.official_record.source_url} rel="nofollow noopener" target="_blank">{signal.official_record.source_url}</a>
               </td>
             </tr>
           ))}

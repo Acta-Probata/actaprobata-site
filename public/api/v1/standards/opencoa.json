@@ -21,7 +21,7 @@
       "status": "Retro-compatible validator and rule patch",
       "date": "2026-12-27",
       "doi": null,
-      "note": "Nine validation rules; <LOQ encoded as null with qualifier; E = LOQ x serving against the AP-M05 benchmarks; accreditation scope fields. No field name or type of a conforming document changes."
+      "note": "Ten validation rules; <LOQ encoded as null with qualifier; E = LOQ x serving against the AP-M05 benchmarks; accreditation scope fields. No field name or type of a conforming document changes."
     },
     {
       "version": "1.1.0",

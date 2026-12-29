@@ -345,12 +345,17 @@ test('coherence: /signals renders the filterable table, the counters and the fee
   const html = readFileSync(join(DIST, 'signals/index.html'), 'utf8');
   const data = readJson('src/data/signals.json');
   assert.ok(html.includes('rel="alternate" type="application/atom+xml"'), 'the Atom link must be advertised');
-  assert.ok(html.includes('id="filter-jurisdiction"') && html.includes('id="filter-category"') && html.includes('id="filter-source"'));
+  assert.ok(html.includes('id="filter-jurisdiction"') && html.includes('id="filter-source"') && !html.includes('id="filter-category"'));
   assert.ok(html.includes('id="signals-table"'));
   assert.equal((html.match(/<tr\s+data-jurisdiction=/g) ?? []).length, data.signals.length, 'one row per signal');
-  assert.ok(html.includes('Automated heuristic mapping — not an official authority classification'));
-  assert.ok(html.includes('last_successful_sync_utc') || html.includes(data.last_successful_sync_utc));
-  assert.ok(html.includes('Official record') && html.includes('Editorial review'));
+  assert.ok(!html.includes('not reviewed yet'), 'no heuristic not-reviewed badges');
+  assert.ok(!html.includes('Automated heuristic mapping'), 'no heuristic mapping label');
+  for (const header of ['Agency', 'Official Date', 'Reference / Product Category', 'Official Source URL']) {
+    assert.ok(html.includes(header), `signals table header ${header}`);
+  }
+  assert.ok(html.includes('Last automated feed sync'));
+  assert.ok(html.includes('Raw relays of public authorities, not verdicts by Acta Probata'));
+  assert.ok(html.includes(data.last_successful_sync_utc));
   assert.ok(!/innerHTML/.test(html), 'no innerHTML on the page');
   assert.ok(html.includes('"@type":"CollectionPage"'));
   assert.ok(html.includes('"@type":"Dataset"'));

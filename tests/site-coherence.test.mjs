@@ -191,3 +191,52 @@ test('the six editorial pages keep clean JSON-LD, bounded links and the llms pri
   const fullLink = llms.indexOf('](https://actaprobata.org/llms-full.txt)');
   assert.ok(coreLink > 0 && fullLink > coreLink, 'llms-core.txt link must be advertised before the llms-full.txt link');
 });
+
+test('P1 polish: no stale counters, versions or heuristic badges', () => {
+  const SRC = new URL('../src', import.meta.url).pathname;
+  const PUBLIC = new URL('../public', import.meta.url).pathname;
+  const files = [];
+  const walk = (dir, out) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const target = join(dir, entry.name);
+      if (entry.isDirectory()) walk(target, out);
+      else if (/\.(astro|md|mjs|json)$/.test(entry.name)) out.push(target);
+    }
+    return out;
+  };
+  walk(SRC, files);
+  for (const file of files) {
+    if (file.endsWith('corrections-log.astro')) continue;
+    const text = readFileSync(file, 'utf8');
+    for (const line of text.split('\n')) {
+      assert.ok(!/nine rules|nine validation rules|9 deterministic/i.test(line), `${file} keeps a stale nine-rule counter`);
+      assert.ok(!/(eight tools|\b8 tools\b)/i.test(line) || /v1\.1/.test(line), `${file} keeps an undated eight-tool counter`);
+      assert.ok(!/v2\.1\.1/.test(line), `${file} keeps an orphan v2.1.1 mention`);
+    }
+  }
+  for (const name of ['llms.txt', 'llms-core.txt']) {
+    const text = readFileSync(join(PUBLIC, name), 'utf8');
+    assert.ok(!/nine rules|9 deterministic|eight tools|\b8 tools\b|v2\.1\.1/i.test(text), `${name} keeps a stale counter or version`);
+  }
+  const core = readFileSync(join(PUBLIC, 'llms-core.txt'), 'utf8');
+  assert.ok(Buffer.byteLength(core) < 25000, 'llms-core.txt must stay below 25 KB');
+  assert.ok(core.includes('integrations/inspect_ai/nutra_forensics'), 'llms-core.txt must link the Inspect AI adapter');
+  const bench = readFileSync(join(DIST, 'benchmark/index.html'), 'utf8');
+  for (const needle of ['Evidence status at a glance', '58/58', '12/12', '0/500', '88/88', '176/176',
+    'v1.1, pre-Evidence Gate', '33.3% (5/15)', 'Inspect AI task adapter',
+    'never autonomous legal or clinical compliance verdicts', 'After (8 tools, v1.1)']) {
+    assert.ok(bench.includes(needle), `/benchmark/ missing ${needle}`);
+  }
+  const signals = readFileSync(join(DIST, 'signals/index.html'), 'utf8');
+  assert.ok(!signals.includes('not reviewed yet'), '/signals/ still shows heuristic not-reviewed badges');
+  assert.ok(!signals.includes('Automated heuristic mapping'), '/signals/ still shows the heuristic mapping label');
+  for (const needle of ['Agency', 'Official Date', 'Reference / Product Category', 'Official Source URL',
+    'Last automated feed sync', 'Raw relays of public authorities']) {
+    assert.ok(signals.includes(needle), `/signals/ missing ${needle}`);
+  }
+  const tools = readFileSync(join(DIST, 'tools/index.html'), 'utf8');
+  for (const needle of ['Verification of client-side execution', "default-src 'self'", '0 external network request',
+    'scripts/verify_client_isolation.py', '.github/workflows/deploy.yml']) {
+    assert.ok(tools.includes(needle), `/tools/ missing ${needle}`);
+  }
+});

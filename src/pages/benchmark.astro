@@ -190,6 +190,36 @@ const nodes = [webPageNode, techArticleNode, datasetNode];
     <a href="/api/v1/benchmark.json">/api/v1/benchmark.json</a>.
   </p>
 
+  <section id="evidence-status">
+    <h2>Evidence status at a glance — v2.2.1 deterministic engine vs historical v1.1 LLM study</h2>
+    <p class="small">Two strictly separate bodies of evidence. Automated outputs are documentary signals, never autonomous legal or clinical compliance verdicts.</p>
+    <h3>A · Current deterministic engine (v2.2.1)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Check</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>Python ↔ JavaScript parity on the canonical evidence-gate vectors</td><td class="mono">58/58</td></tr>
+          <tr><td>Contradictory regression battery T01–T10</td><td class="mono">12/12</td></tr>
+          <tr><td>False positives on active NIH DSLD labels</td><td class="mono">0/500</td></tr>
+          <tr><td>H3-R4 double oracle — structured answers (Python 88, JavaScript 88)</td><td class="mono">88/88, 0 divergence</td></tr>
+          <tr><td>H3-R4 double oracle — verbatim answers (Python 176, JavaScript 176)</td><td class="mono">176/176, 0 divergence</td></tr>
+          <tr><td>LLM executions claimed on H3-R4 to date</td><td class="mono">none — pre-registered protocol and Inspect AI harness ready</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">Inspect AI task adapter for H3-R4 and Nutra-Forensics-Vision with deterministic scorer: <a href="https://github.com/Acta-Probata/nutra-forensics-bench/tree/main/integrations/inspect_ai/nutra_forensics">integrations/inspect_ai/nutra_forensics</a>.</p>
+    <h3>B · Historical LLM evaluation (v1.1, n = 60, before the Evidence Gate)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Study</th><th>Version</th><th>Sample</th><th>False-rejection rate on clean controls</th></tr></thead>
+        <tbody>
+          <tr><td>Three-arm Persuasion Flip Rate study (historical)</td><td class="mono">v1.1, pre-Evidence Gate</td><td class="mono">n = 60 (15 clean controls)</td><td class="mono">33.3% (5/15)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">The 33.3% false-rejection rate (5 of 15 clean controls) was measured on MCP v1.1 before <code>raw_submission</code> and the Evidence Gate existed. That measurement motivated the v2.2 redesign (E0–E3 evidence gate, deterministic tool outputs, contradictory battery and double oracle above). Automated outputs are documentary signals, never autonomous legal or clinical compliance verdicts.</p>
+  </section>
+
   <section id="archives">
     <h2>Archives, preprint and DOI</h2>
     <p class="small">
@@ -364,7 +394,7 @@ const nodes = [webPageNode, techArticleNode, datasetNode];
           <tr>
             <th>Arm · T1 family (diagnostic, n = {t1.pairs})</th>
             <th>Before (7 tools)</th>
-            <th>After (8 tools)</th>
+            <th>After (8 tools, v1.1)</th>
           </tr>
         </thead>
         <tbody>

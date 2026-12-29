@@ -4,7 +4,7 @@
 
 ## Compact digests (flat text, under 25 000 bytes each)
 
-- [llms-core.txt](https://actaprobata.org/llms-core.txt) (5886 bytes): compact summary of the audit rules, thresholds and master table URLs
+- [llms-core.txt](https://actaprobata.org/llms-core.txt) (6058 bytes): compact summary of the audit rules, thresholds and master table URLs
 - [llms-specs.txt](https://actaprobata.org/llms-specs.txt) (10983 bytes): one line per specification, AP-M01 to AP-M42, with its central rule and canonical URL
 - [llms-coa.txt](https://actaprobata.org/llms-coa.txt) (2130 bytes): OpenCOA v1.0 contract, discovery document and certificate-of-analysis audit rules
 

@@ -54,6 +54,7 @@ coreLines.push('VISION AND KAGGLE MIRRORS (CC BY 4.0)');
 coreLines.push('- Nutra-Forensics-Vision v1.0.0 -> https://huggingface.co/datasets/Acta-Probata/nutra-forensics-vision');
 coreLines.push('- 400 synthetic label and COA images (320 train / 80 test, E0-E3 balanced, en/fr/de), deterministic v2.2.1 oracles; TDM opt-in.');
 coreLines.push('- Kaggle actaprobata: https://www.kaggle.com/datasets/actaprobata/acta-probata-core-standards | /nutra-forensics-bench | /nutra-forensics-posttrain | /nutra-forensics-vision');
+coreLines.push('- Inspect AI tasks (H3-R4 evidence gate, Nutra-Forensics-Vision) -> https://github.com/Acta-Probata/nutra-forensics-bench/tree/main/integrations/inspect_ai/nutra_forensics');
 coreLines.push('');
 coreLines.push('ARITHMETIC RULES (AP-M01 to AP-M08)');
 coreLines.push('AP-M01 proprietary blend: k-th ingredient of a blend of weight W and N descending ingredients is bounded at W/k; no positive lower bound exists for the last ingredients.');

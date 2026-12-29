@@ -177,6 +177,15 @@ const webPageNode = {
     }
   </ul>
 
+  <section id="client-isolation">
+    <h2>Verification of client-side execution &amp; security</h2>
+    <ul>
+      <li><strong>Content Security Policy:</strong> every page enforces <code>default-src 'self'</code> through a meta CSP tag; <code>connect-src</code> stays <code>'self'</code> except the single opt-in PubMed/OpenAlex lookup on <code>/evidence-check/</code>.</li>
+      <li><strong>Automated Chromium headless verification:</strong> 0 external network request on <code>/coa-check/</code>, <code>/scan/</code>, <code>/audit/</code> and <code>/stability-calc/</code>, and no automatic external request on <code>/evidence-check/</code> before the user starts the opt-in lookup; script <a href="https://github.com/Acta-Probata/actaprobata-site/blob/main/scripts/verify_client_isolation.py">scripts/verify_client_isolation.py</a>, CI workflow <a href="https://github.com/Acta-Probata/actaprobata-site/blob/main/.github/workflows/deploy.yml">deploy.yml</a>.</li>
+      <li><strong>Local bounded file processing:</strong> labels, PDF certificates and stacks are parsed in browser memory only (self-hosted pdf.js worker, ArrayBuffer/FileReader) and never uploaded; a stack audit is bounded to 12 products per run.</li>
+    </ul>
+  </section>
+
   <h2>Machine-Readable API &amp; AI Integration</h2>
   <p>
     The taxonomy and the OpenCOA metadata are published as static JSON endpoints under

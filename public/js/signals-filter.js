@@ -3,7 +3,6 @@
 (function () {
   var selects = {
     jurisdiction: document.getElementById('filter-jurisdiction'),
-    category: document.getElementById('filter-category'),
     source: document.getElementById('filter-source'),
   };
   var textInput = document.getElementById('filter-text');
@@ -18,10 +17,9 @@
     for (var index = 0; index < rows.length; index += 1) {
       var row = rows[index];
       var matchJurisdiction = selects.jurisdiction.value === '' || row.getAttribute('data-jurisdiction') === selects.jurisdiction.value;
-      var matchCategory = selects.category.value === '' || row.getAttribute('data-category') === selects.category.value;
       var matchSource = selects.source.value === '' || row.getAttribute('data-source') === selects.source.value;
       var matchText = needle === '' || row.textContent.toLowerCase().indexOf(needle) !== -1;
-      var visible = matchJurisdiction && matchCategory && matchSource && matchText;
+      var visible = matchJurisdiction && matchSource && matchText;
       row.hidden = visible === false;
       if (visible) shown += 1;
     }
