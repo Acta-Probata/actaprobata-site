@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: signals-sync
@@ -31,6 +32,8 @@ jobs:
         run: node scripts/sync-signals.mjs
       - name: Install dependencies
         run: npm ci
+      - name: Build site
+        run: npm run build
       - name: Run test suite
         run: npm test
       - name: Commit and push only when a signal, a count or a source status changed
@@ -44,3 +47,4 @@ jobs:
           git add src/data/signals.json
           git commit -m "chore(signals): weekly sync of official recall notices"
           git push
+          GH_TOKEN="${{ github.token }}" gh workflow run deploy.yml --ref main
