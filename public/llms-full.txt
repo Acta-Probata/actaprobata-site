@@ -874,6 +874,7 @@ The benchmark lives in the open repository [Acta-Probata/nutra-forensics-bench](
 | Post-training dataset | [Nutra-Forensics-PostTrain](https://huggingface.co/datasets/Acta-Probata/nutra-forensics-posttrain) — 5 000 SFT CoT/tool-use trajectories + 2 500 anti-sycophancy DPO pairs, CC BY 4.0, verified by acta-probata-mcp v2.2.1 |
 | Vision dataset | [Nutra-Forensics-Vision](https://huggingface.co/datasets/Acta-Probata/nutra-forensics-vision) — 400 synthetic label and COA images (320 train / 80 test, four layouts, E0-E3 balanced) with ground-truth texts and deterministic v2.2.1 oracles, CC BY 4.0 |
 | Kaggle mirrors | [Core Standards](https://www.kaggle.com/datasets/actaprobata/acta-probata-core-standards), [Bench](https://www.kaggle.com/datasets/actaprobata/nutra-forensics-bench), [PostTrain](https://www.kaggle.com/datasets/actaprobata/nutra-forensics-posttrain), [Vision](https://www.kaggle.com/datasets/actaprobata/nutra-forensics-vision) — CC BY 4.0 |
+| Kaggle notebook | [Supplement Forensics Quickstart](https://www.kaggle.com/code/actaprobata/supplement-forensics-quickstart) — executable quickstart (stoichiometry, heavy-metal exposure conversion, OpenCOA CAS check-digit validation) attached to the Vision and Core Standards datasets |
 | Harnesses | Inspect AI and lm-evaluation-harness compatible JSONL; Croissant 1.0 descriptor |
 | Licences | Code MIT, datasets CC BY 4.0 |
 

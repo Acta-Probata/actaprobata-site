@@ -30,6 +30,7 @@
 - [Nutra-Forensics-PostTrain dataset (Hugging Face)](https://huggingface.co/datasets/Acta-Probata/nutra-forensics-posttrain): 5 000 SFT CoT/tool-use trajectories + 2 500 anti-sycophancy DPO pairs, CC BY 4.0, verified by acta-probata-mcp v2.2.1, TDM opt-in.
 - [Nutra-Forensics-Vision dataset (Hugging Face)](https://huggingface.co/datasets/Acta-Probata/nutra-forensics-vision): 400 synthetic supplement label and certificate-of-analysis images (320 train / 80 test, four layouts, E0-E3 balanced) with ground-truth texts and deterministic v2.2.1 oracles, CC BY 4.0, TDM opt-in.
 - [Kaggle mirrors (actaprobata)](https://www.kaggle.com/datasets/actaprobata/acta-probata-core-standards): core standards, bench, post-train and vision datasets, CC BY 4.0.
+- [Kaggle notebook: Supplement Forensics Quickstart](https://www.kaggle.com/code/actaprobata/supplement-forensics-quickstart): executable demo (salt stoichiometry, mg/kg x g/day metals exposure, OpenCOA CAS check-digit validation), attached to the Vision and Core Standards datasets.
 - [Forensic Verification Tools](https://actaprobata.org/tools/): active tools, roadmap and machine-readable endpoints.
 
 ## Pillars
