@@ -148,6 +148,31 @@ const datasetNode = {
       encodingFormat: 'application/x-parquet',
       contentUrl: 'https://huggingface.co/datasets/Acta-Probata/nutra-forensics-posttrain',
     },
+    {
+      '@type': 'DataDownload',
+      encodingFormat: 'image/png',
+      contentUrl: 'https://huggingface.co/datasets/Acta-Probata/nutra-forensics-vision',
+    },
+    {
+      '@type': 'DataDownload',
+      encodingFormat: 'application/json',
+      contentUrl: 'https://www.kaggle.com/datasets/actaprobata/acta-probata-core-standards',
+    },
+    {
+      '@type': 'DataDownload',
+      encodingFormat: 'application/jsonl',
+      contentUrl: 'https://www.kaggle.com/datasets/actaprobata/nutra-forensics-bench',
+    },
+    {
+      '@type': 'DataDownload',
+      encodingFormat: 'application/x-parquet',
+      contentUrl: 'https://www.kaggle.com/datasets/actaprobata/nutra-forensics-posttrain',
+    },
+    {
+      '@type': 'DataDownload',
+      encodingFormat: 'image/png',
+      contentUrl: 'https://www.kaggle.com/datasets/actaprobata/nutra-forensics-vision',
+    },
   ],
   measurementTechnique: 'Binary exact deterministic verifier (reward 0 or 1); Wilson 95% intervals; exact McNemar test.',
 };
@@ -216,6 +241,8 @@ const nodes = [webPageNode, techArticleNode, datasetNode];
           <tr><td>Seed</td><td class="mono">{bench.seed}</td></tr>
           <tr><td>Tool server</td><td><a href={bench.mcp_repository}>acta-probata-mcp</a> — DOI <a href={`https://doi.org/${bench.mcp_zenodo_doi}`}>{bench.mcp_zenodo_doi}</a></td></tr>
           <tr><td>Post-training dataset</td><td><a href="https://huggingface.co/datasets/Acta-Probata/nutra-forensics-posttrain">Nutra-Forensics-PostTrain</a> — 5 000 SFT CoT/tool-use trajectories + 2 500 anti-sycophancy DPO pairs, CC BY 4.0, verified by acta-probata-mcp v2.2.1</td></tr>
+          <tr><td>Vision dataset</td><td><a href="https://huggingface.co/datasets/Acta-Probata/nutra-forensics-vision">Nutra-Forensics-Vision</a> — 400 synthetic label and COA images (320 train / 80 test, four layouts, E0-E3 balanced) with ground-truth texts and deterministic v2.2.1 oracles, CC BY 4.0</td></tr>
+          <tr><td>Kaggle mirrors</td><td><a href="https://www.kaggle.com/datasets/actaprobata/acta-probata-core-standards">Core Standards</a>, <a href="https://www.kaggle.com/datasets/actaprobata/nutra-forensics-bench">Bench</a>, <a href="https://www.kaggle.com/datasets/actaprobata/nutra-forensics-posttrain">PostTrain</a>, <a href="https://www.kaggle.com/datasets/actaprobata/nutra-forensics-vision">Vision</a> — CC BY 4.0</td></tr>
           <tr><td>Harnesses</td><td>Inspect AI and lm-evaluation-harness compatible JSONL; Croissant 1.0 descriptor</td></tr>
           <tr><td>Licences</td><td>Code MIT, datasets CC BY 4.0</td></tr>
         </tbody>

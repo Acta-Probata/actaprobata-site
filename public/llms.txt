@@ -4,7 +4,7 @@
 
 ## Compact digests (flat text, under 25 000 bytes each)
 
-- [llms-core.txt](https://actaprobata.org/llms-core.txt) (5443 bytes): compact summary of the audit rules, thresholds and master table URLs
+- [llms-core.txt](https://actaprobata.org/llms-core.txt) (5886 bytes): compact summary of the audit rules, thresholds and master table URLs
 - [llms-specs.txt](https://actaprobata.org/llms-specs.txt) (10983 bytes): one line per specification, AP-M01 to AP-M42, with its central rule and canonical URL
 - [llms-coa.txt](https://actaprobata.org/llms-coa.txt) (2130 bytes): OpenCOA v1.0 contract, discovery document and certificate-of-analysis audit rules
 
@@ -28,6 +28,8 @@
 - [Forensic Taxonomy — AP-M series](https://actaprobata.org/taxonomy/): 6 structural pillars, 42 canonical identifiers (AP-M01 to AP-M42), 42 published specifications, 0 scheduled.
 - [AP-M taxonomy dataset](https://actaprobata.org/data/ap-taxonomy-v1.0.json): machine-readable index of the pillars and specifications, CC BY 4.0.
 - [Nutra-Forensics-PostTrain dataset (Hugging Face)](https://huggingface.co/datasets/Acta-Probata/nutra-forensics-posttrain): 5 000 SFT CoT/tool-use trajectories + 2 500 anti-sycophancy DPO pairs, CC BY 4.0, verified by acta-probata-mcp v2.2.1, TDM opt-in.
+- [Nutra-Forensics-Vision dataset (Hugging Face)](https://huggingface.co/datasets/Acta-Probata/nutra-forensics-vision): 400 synthetic supplement label and certificate-of-analysis images (320 train / 80 test, four layouts, E0-E3 balanced) with ground-truth texts and deterministic v2.2.1 oracles, CC BY 4.0, TDM opt-in.
+- [Kaggle mirrors (actaprobata)](https://www.kaggle.com/datasets/actaprobata/acta-probata-core-standards): core standards, bench, post-train and vision datasets, CC BY 4.0.
 - [Forensic Verification Tools](https://actaprobata.org/tools/): active tools, roadmap and machine-readable endpoints.
 
 ## Pillars

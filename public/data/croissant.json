@@ -112,6 +112,46 @@
       "encodingFormat": "application/x-parquet",
       "contentUrl": "https://huggingface.co/datasets/Acta-Probata/nutra-forensics-posttrain",
       "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "@type": "sc:DataDownload",
+      "name": "nutra-forensics-vision",
+      "description": "Nutra-Forensics-Vision v1.0.0 on Hugging Face: 400 synthetic supplement label and certificate-of-analysis images (320 train / 80 test, four layouts, E0-E3 balanced) with ground-truth texts and deterministic oracle outputs from acta-probata-mcp v2.2.1, CC BY 4.0.",
+      "encodingFormat": "image/png",
+      "contentUrl": "https://huggingface.co/datasets/Acta-Probata/nutra-forensics-vision",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "@type": "sc:DataDownload",
+      "name": "acta-probata-core-standards-kaggle",
+      "description": "Acta Probata Core Standards v2.2.1 on Kaggle: 68 mineral salts, 31 EFSA/NAM limits, 37 EU Novel Food statuses, OpenCOA v1.0 schema and the AP-M01 to AP-M42 taxonomy, CC BY 4.0.",
+      "encodingFormat": "application/json",
+      "contentUrl": "https://www.kaggle.com/datasets/actaprobata/acta-probata-core-standards",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "@type": "sc:DataDownload",
+      "name": "nutra-forensics-bench-kaggle",
+      "description": "Nutra-Forensics-Bench on Kaggle: 600 RLVR tasks, 200 PFR pairs, H2-R2 and H3-R4 splits and the NIH DSLD full-archive census (121 959 on-market active labels), CC BY 4.0.",
+      "encodingFormat": "application/jsonl",
+      "contentUrl": "https://www.kaggle.com/datasets/actaprobata/nutra-forensics-bench",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "@type": "sc:DataDownload",
+      "name": "nutra-forensics-posttrain-kaggle",
+      "description": "Nutra-Forensics-PostTrain on Kaggle: the same 5000 SFT trajectories and 2500 DPO pairs as the Hugging Face release, CC BY 4.0 with TDM opt-in.",
+      "encodingFormat": "application/x-parquet",
+      "contentUrl": "https://www.kaggle.com/datasets/actaprobata/nutra-forensics-posttrain",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "@type": "sc:DataDownload",
+      "name": "nutra-forensics-vision-kaggle",
+      "description": "Nutra-Forensics-Vision on Kaggle: the same 400 synthetic label and COA images as the Hugging Face release, CC BY 4.0 with TDM opt-in.",
+      "encodingFormat": "image/png",
+      "contentUrl": "https://www.kaggle.com/datasets/actaprobata/nutra-forensics-vision",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
     }
   ]
 }

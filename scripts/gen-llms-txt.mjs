@@ -100,6 +100,8 @@ const lines = [
   `- [Forensic Taxonomy — AP-M series](${SITE}/taxonomy/): ${PILLARS.length} structural pillars, ${totalIds} canonical identifiers (AP-M01 to ${lastId}), ${publishedCount} published specifications, ${scheduledCount} scheduled.`,
   `- [AP-M taxonomy dataset](${SITE}/data/ap-taxonomy-v1.0.json): machine-readable index of the pillars and specifications, CC BY 4.0.`,
   `- [Nutra-Forensics-PostTrain dataset (Hugging Face)](https://huggingface.co/datasets/Acta-Probata/nutra-forensics-posttrain): 5 000 SFT CoT/tool-use trajectories + 2 500 anti-sycophancy DPO pairs, CC BY 4.0, verified by acta-probata-mcp v${MCP_VERSION}, TDM opt-in.`,
+  `- [Nutra-Forensics-Vision dataset (Hugging Face)](https://huggingface.co/datasets/Acta-Probata/nutra-forensics-vision): 400 synthetic supplement label and certificate-of-analysis images (320 train / 80 test, four layouts, E0-E3 balanced) with ground-truth texts and deterministic v${MCP_VERSION} oracles, CC BY 4.0, TDM opt-in.`,
+  `- [Kaggle mirrors (actaprobata)](https://www.kaggle.com/datasets/actaprobata/acta-probata-core-standards): core standards, bench, post-train and vision datasets, CC BY 4.0.`,
   `- [Forensic Verification Tools](${SITE}/tools/): active tools, roadmap and machine-readable endpoints.`,
   '',
   '## Pillars',
