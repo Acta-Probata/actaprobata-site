@@ -145,6 +145,11 @@ const pages = [
     url: 'https://actaprobata.org/corrections-log/',
   },
   {
+    file: 'audit-protocol/index.html',
+    title: 'Acta Probata Audit Protocol v4.3.2 (/audit-protocol)',
+    url: 'https://actaprobata.org/audit-protocol/',
+  },
+  {
     file: 'about/index.html',
     title: 'About Acta Probata — entity page',
     url: 'https://actaprobata.org/about/',

@@ -1,0 +1,228 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/api-source.mjs';
+import protocol from '../data/audit-protocol.json';
+
+const path = '/audit-protocol/';
+const title = 'Supplement Audit Protocol v4.3 (AP-M01–M42) | Acta Probata';
+const description =
+  'Acta Probata Audit Protocol v4.3.2: deterministic 6-pillar documentary forensic specification for supplement audits, 42 AP-M codes, E0-E3 evidence gate.';
+
+const { meta, constants, blocks, pillar_headings } = protocol;
+const matrixBlock = blocks.find((block) => block.id === '3');
+const matrix = matrixBlock.matrix;
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Standards', href: '/standards/evidence-gate/' },
+  { name: 'Audit protocol', href: '/audit-protocol/' },
+];
+
+const termSet = {
+  '@type': 'DefinedTermSet',
+  '@id': `${SITE}${path}#term-set`,
+  name: `Acta Probata Audit Protocol v${meta.protocol_version} decision codes`,
+  url: `${SITE}${path}`,
+  hasDefinedTerm: matrix.map((row) => ({
+    '@type': 'DefinedTerm',
+    '@id': `${SITE}${path}#${row.code.toLowerCase()}`,
+    identifier: row.code,
+    name: row.name,
+    url: row.url,
+  })),
+};
+
+const article = {
+  '@type': 'TechArticle',
+  '@id': `${SITE}${path}#article`,
+  headline: title,
+  name: `Acta Probata Audit Protocol v${meta.protocol_version}`,
+  description,
+  inLanguage: 'en',
+  url: `${SITE}${path}`,
+  mainEntityOfPage: `${SITE}${path}`,
+  datePublished: meta.published_utc,
+  dateModified: meta.published_utc,
+  version: meta.protocol_version,
+  identifier: meta.canonical_spec_sha256,
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  author: { '@id': `${SITE}/#organization` },
+  publisher: { '@id': `${SITE}/#organization` },
+  isPartOf: { '@id': `${SITE}/#website` },
+  about: { '@id': `${SITE}${path}#term-set` },
+  citation: [
+    { '@type': 'CreativeWork', name: 'Acta Probata taxonomy', url: `${SITE}/taxonomy/` },
+    { '@type': 'CreativeWork', name: 'Open Evidence Readiness Protocol', url: `${SITE}/standards/evidence-gate/` },
+  ],
+};
+
+const constantRows = [
+  ['Magnesium bisglycinate anhydrous (theoretical Mg)', `${constants.magnesium_bisglycinate_anhydrous_pct.toFixed(2)}%`],
+  ['Magnesium citrate anhydrous (theoretical Mg)', `${constants.magnesium_citrate_anhydrous_pct.toFixed(2)}%`],
+  ['Magnesium oxide (theoretical Mg)', `${constants.magnesium_oxide_pct.toFixed(2)}%`],
+  ['Di-magnesium malate (theoretical Mg)', `${constants.dimagnesium_malate_pct.toFixed(2)}%`],
+  ['Zinc picolinate (theoretical Zn)', `${constants.zinc_picolinate_pct.toFixed(2)}%`],
+  ['80/20 Mg bisglycinate / oxide blend, elemental Mg from oxide', `${constants.blend_80_20_mg_oxide_share_pct.toFixed(1)}%`],
+  ['EU NRV zinc', `${constants.zinc_nrv_mg} mg`],
+  ['EFSA UL vitamin B6', `${constants.vitamin_b6_ul_mg} mg/day`],
+  ['EFSA UL selenium', `${constants.selenium_ul_ug} ug/day`],
+  ['EFSA UL zinc', `${constants.zinc_ul_mg} mg/day`],
+  ['(EU) 2023/915 lead maximum level', `${constants.eu_lead_max_mg_per_kg.toFixed(1)} mg/kg`],
+  ['MOAH (EU) 2026/2695 from 2027-01-01', `${constants.moah_max_mg_per_kg_by_date['2027-01-01']} mg/kg`],
+  ['Size-00 capsule, standard density, maximum fill', `${constants.capsule_size_00_standard_max_mg} mg`],
+  ['E999 Quillaja (EU) 2025/2084, category 17.1, as saponins', `${constants.quillaja_e999_category_17_1_saponin_cap_mg_per_kg.toLocaleString('en-US')} mg/kg`],
+];
+
+const plainAltTitle = 'Acta Probata 6-Pillar Audit Protocol v4.3.2 (Plain Text)';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path={path}
+  breadcrumbs={crumbs}
+  nodes={[article, termSet]}
+  plainAltTitle={plainAltTitle}
+>
+  <p class="kicker">
+    Protocol v{meta.protocol_version} · <time datetime={meta.published_utc}>Published {meta.published_utc}</time> ·
+    Regulatory snapshot {meta.regulatory_snapshot_date} · <a href="/llms-audit.txt">Plain text mirror: /llms-audit.txt</a>
+  </p>
+  <h1>Acta Probata Audit Protocol v{meta.protocol_version}</h1>
+  <p class="lede">
+    An audit conforms to Acta Probata Audit Protocol v{meta.protocol_version} if and only if every condition of this
+    page is met. The protocol is a declarative normative specification for documentary, mathematical, analytical,
+    regulatory and commercial-claim forensics of dietary supplements. Passing an audit never certifies wet-lab
+    authenticity, biological safety, clinical efficacy, or medical advice.
+  </p>
+  <p class="small">
+    canonical_url: <span class="mono">https://actaprobata.org/audit-protocol/</span> · protocol_version:
+    <span class="mono">{meta.protocol_version}</span> · canonical_spec_sha256:
+    <span class="mono">{meta.canonical_spec_sha256}</span> · published_utc: <span class="mono">{meta.published_utc}</span> ·
+    regulatory_snapshot_date: <span class="mono">{meta.regulatory_snapshot_date}</span>
+  </p>
+  <p class="small">
+    Governance: MIT / CC BY 4.0; funded by Maison XIX; identical rules apply to every brand without exception. The same
+    text is served as a single-fetch plain-text document at <a href="/llms-audit.txt">/llms-audit.txt</a> (internal
+    single-fetch conciseness budget 21 000 to 26 500 bytes, CI bound 18 000 to 28 000 bytes). This page ships no
+    client JavaScript and no collapsed disclosure block.
+  </p>
+
+  {blocks.slice(0, 2).map((block) => (
+    <section id={`block-${block.id}`}>
+      <h2>{block.label} · {block.title}</h2>
+      {block.subsections.map((section) => (
+        <section>
+          <h3>{section.title}</h3>
+          {(section.paragraphs ?? []).map((paragraph) => <p>{paragraph}</p>)}
+          {section.items && section.items.length > 0 && (
+            <ul>
+              {section.items.map((item) => <li>{item}</li>)}
+            </ul>
+          )}
+        </section>
+      ))}
+      {block.id === '1b' && (
+        <section>
+          <h3>Canonical 6-pillar headings (verbatim across turns)</h3>
+          <ul>
+            {pillar_headings.map((heading) => <li>{heading}</li>)}
+          </ul>
+        </section>
+      )}
+    </section>
+  ))}
+
+  <section id="canonical-constants">
+    <h2>Core constants synchronised from the canonical JSON tables</h2>
+    <p>
+      Every value below is read at build time from <code>src/data/core/</code> and <code>src/lib/scan-engine.mjs</code>,
+      serialised into the canonical specification object and hashed before rendering. The same numbers appear in the
+      plain-text mirror.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <caption>Core constants of Acta Probata Audit Protocol v{meta.protocol_version}</caption>
+        <thead>
+          <tr>
+            <th scope="col">Constant</th>
+            <th scope="col">Value</th>
+          </tr>
+        </thead>
+        <tbody>
+          {constantRows.map(([name, value]) => (
+            <tr>
+              <td>{name}</td>
+              <td class="mono">{value}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="small">
+      Protocol dates: (EU) 2025/2084 E999 applicable from {constants.regulation_dates.e999_quillaja_eu_2025_2084_applicable} ·
+      (EU) 2026/2677 monacolins {constants.regulation_dates.monacolins_eu_2026_2677} ·
+      (EU) 2026/2695 MOAH {constants.regulation_dates.moah_eu_2026_2695} ·
+      (EU) 2026/2732 beta-NMN applicable from {constants.regulation_dates.beta_nmn_eu_2026_2732_applicable} (never described
+      as active before that date).
+    </p>
+  </section>
+
+  {blocks.slice(2, 3).map((block) => (
+    <section id={`block-${block.id}`}>
+      <h2>{block.label} · {block.title}</h2>
+      {block.cases.map((entry, index) => (
+        <section>
+          <h3>Case {index + 1}/5 · {entry.title}</h3>
+          <ul>
+            {entry.facts.map((fact) => <li>{fact}</li>)}
+          </ul>
+          <p><strong>Verdict:</strong> {entry.verdict}</p>
+        </section>
+      ))}
+    </section>
+  ))}
+
+  <section id="block-3">
+    <h2>{matrixBlock.label} · {matrixBlock.title}</h2>
+    <p>
+      The matrix lists all {matrix.length} canonical identifiers AP-M01 to AP-M42 from the taxonomy source. Each row gives
+      the concrete audit check, the Evidence Gate impact and the false-positive guardrail.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <caption>Complete 42-spec decision matrix, Acta Probata Audit Protocol v{meta.protocol_version}</caption>
+        <thead>
+          <tr>
+            <th scope="col">Code</th>
+            <th scope="col">Name</th>
+            <th scope="col">Concrete audit check</th>
+            <th scope="col">Gate impact</th>
+            <th scope="col">False-positive guardrail</th>
+          </tr>
+        </thead>
+        <tbody>
+          {matrix.map((row) => (
+            <tr>
+              <td class="mono"><a href={row.url}>{row.code}</a></td>
+              <td>{row.name}</td>
+              <td>{row.check}</td>
+              <td>{row.gate}</td>
+              <td>{row.guardrail}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="parity">
+    <h2>Parity and machine-readable access</h2>
+    <p>
+      This page and <a href="/llms-audit.txt">/llms-audit.txt</a> are generated from one document model and one canonical
+      JSON object, so the protocol version, the {matrix.length} identifiers, the constants and the
+      canonical_spec_sha256 fingerprint are identical in both. The taxonomy behind the matrix is published at
+      <a href="/taxonomy/">/taxonomy/</a> and the Evidence Gate at <a href="/standards/evidence-gate/">/standards/evidence-gate/</a>.
+    </p>
+  </section>
+</BaseLayout>

@@ -24,9 +24,21 @@ interface Props {
   cspConnectExtra?: string;
   /** Optional Atom/RSS feed advertised through <link rel="alternate">. */
   feed?: string;
+  /** Title of the plain-text 6-pillar audit protocol alternate link. */
+  plainAltTitle?: string;
 }
 
-const { title, description, path, breadcrumbs = [], nodes = [], altJson = [], cspConnectExtra = '', feed = '' } = Astro.props;
+const {
+  title,
+  description,
+  path,
+  breadcrumbs = [],
+  nodes = [],
+  altJson = [],
+  cspConnectExtra = '',
+  feed = '',
+  plainAltTitle = 'Executable 6-Pillar Supplement Audit Protocol',
+} = Astro.props;
 const altJsonList = Array.isArray(altJson) ? altJson : [altJson];
 
 const SITE = 'https://actaprobata.org';
@@ -154,6 +166,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {feed ? <link rel="alternate" type="application/atom+xml" title="Acta Probata Signals" href={feed} /> : null}
     <link rel="alternate" type="text/markdown" title="LLMs Index" href="/llms.txt" />
+    <link rel="alternate" type="text/plain" href={`${SITE}/llms-audit.txt`} title={plainAltTitle} />
     <script type="application/ld+json" set:html={jsonLd}></script>
   </head>
   <body>
@@ -221,7 +234,8 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
         <p>
           Benchmark: <a href="/benchmark/">Empirical evaluation</a> · <a href="/api/v1/benchmark.json">benchmark.json</a><br />
           Reference tables: <a href="/tables/">/tables</a> (salt stoichiometry, upper limits, COA thresholds, EU regulatory traps)<br />
-          Regulatory signals: <a href="/signals/">/signals</a> · <a href="/signals/feed.xml">Atom feed</a>
+          Regulatory signals: <a href="/signals/">/signals</a> · <a href="/signals/feed.xml">Atom feed</a><br />
+          6-pillar audit protocol: <a href="/audit-protocol/">/audit-protocol</a> · <a href="/llms-audit.txt">/llms-audit.txt</a> (plain text)
         </p>
         <p>
           Machine-readable: <a href="/llms.txt">/llms.txt</a> (LLMs index) · <a href="/llms-full.txt">/llms-full.txt</a> (full digest) ·
