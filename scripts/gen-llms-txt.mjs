@@ -7,6 +7,7 @@ import { existsSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
+  AUDIT_PROTOCOL_VERSION,
   OPENCOA_SCHEMA_VERSION,
   OPENCOA_STANDARD,
   OPENCOA_VALIDATOR_ERRATA,
@@ -79,8 +80,8 @@ const lines = [
   '',
   `> Open forensic documentation standards for dietary supplements: the OpenCOA v${OPENCOA_STANDARD.version} certificate-of-analysis specification and JSON schema, the AP-M forensic taxonomy (${PILLARS.length} pillars, ${totalIds} canonical identifiers, ${publishedCount} published specifications), a client-side COA PDF inspector, a label scanner, a multi-bottle stack auditor, a bibliography and citation integrity auditor, a stability screening calculator, a public correction log, and a static JSON API. Initiated and funded by Maison XIX. Zero advertising, zero affiliate links, zero paid seals. Specifications and data are published under CC BY 4.0. Full single-document digest: ${SITE}/llms-full.txt`,
   '',
-  `Notice: the 6-pillar audit protocol v4.3.2 is published at ${SITE}/audit-protocol/ with a single-fetch plain-text mirror at ${SITE}/llms-audit.txt.`,
-  'Identical rules apply to every brand without exception; protocol v4.3.2 is declarative and ships no client JavaScript.',
+  `Notice: the 6-pillar audit protocol v${AUDIT_PROTOCOL_VERSION} is published at ${SITE}/audit-protocol/ with a single-fetch plain-text mirror at ${SITE}/llms-audit.txt.`,
+  `Identical rules apply to every brand without exception; protocol v${AUDIT_PROTOCOL_VERSION} is declarative and ships no client JavaScript.`,
   '',
   ...(digestLines.length > 0 ? ['## Compact digests (flat text, under 25 000 bytes each)', '', ...digestLines, ''] : []),
   '## Core documents',
@@ -92,7 +93,7 @@ const lines = [
   `- [Methodology](${SITE}/methodology/): source hierarchy, reproducible verification protocol, automated verification pipeline per release, versioned evolution and epistemic boundaries.`,
   `- [OpenCOA v${OPENCOA_STANDARD.version} Specification & Validator](${OPENCOA_STANDARD.canonical_url}): schema fields, ${rulesCount} validation rules and a browser-side JSON validator. DOI ${OPENCOA_STANDARD.doi} (concept DOI ${OPENCOA_STANDARD.concept_doi}) · source repository ${OPENCOA_STANDARD.repository_url}`,
   `- [Open Evidence Readiness Protocol (E0-E3)](${SITE}/standards/evidence-gate/): four documentary states, strict priority E0 over E1 over E2 over E3, deterministic conditions, missing artifacts and the epistemic limits.`,
-  `- [Acta Probata Audit Protocol v4.3.2 (6 pillars, single fetch)](${SITE}/audit-protocol/): executive fast-path core, source-independence tiers, 21 published human RCT floor benchmarks, six scanners covering 26 failure modes, 5 anonymised calibration cases and the complete AP-M01 to AP-M42 decision matrix. Plain-text mirror: ${SITE}/llms-audit.txt (same protocol_version and canonical_spec_sha256).`,
+  `- [Acta Probata Audit Protocol v${AUDIT_PROTOCOL_VERSION} (6 pillars, single fetch)](${SITE}/audit-protocol/): executive fast-path core, source-independence tiers, 21 published human RCT floor benchmarks, six scanners covering 26 failure modes, 5 anonymised calibration cases and the complete AP-M01 to AP-M42 decision matrix. Plain-text mirror: ${SITE}/llms-audit.txt (same protocol_version and canonical_spec_sha256).`,
   `- [About Acta Probata](${SITE}/about/): what the platform is and is not (open, deterministic documentary verification; MIT code; funded by Maison XIX; not a laboratory, not a certification body).`,
   `- [Forensic guides](${SITE}/guides/): four long-form guides (reading a supplement COA, heavy metals 2023/915 vs USP 2232 vs Prop 65, mineral stoichiometry and capsule fill, EU novel food, EFSA ULs and prohibited claims).`,
   `- [Guide: how to read and verify a supplement COA](${SITE}/guides/how-to-read-a-supplement-coa/): ISO/IEC 17025 scope, LOQ traps, By Input, multi-active coverage, CAS RN checks, potency arithmetic.`,

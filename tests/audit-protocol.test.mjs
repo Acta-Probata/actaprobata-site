@@ -30,12 +30,15 @@ test('the 42 AP-M codes appear in both the HTML page and the plain-text mirror',
 test('llms-audit.txt stays inside the blocking byte range 18 000 to 28 000', () => {
   assert.ok(txtBytes >= 18000, `llms-audit.txt is ${txtBytes} bytes, below 18 000`);
   assert.ok(txtBytes <= 28000, `llms-audit.txt is ${txtBytes} bytes, above 28 000`);
+  assert.ok(txtBytes <= 27500, `llms-audit.txt is ${txtBytes} bytes, above the 27 500-byte working target`);
 });
 
 test('the inverted pyramid holds: Block 1A fits in the first 8 000 bytes and the blocks stay ordered', () => {
   const first = Buffer.from(txt, 'utf8').subarray(0, 8000).toString('utf8');
   for (const marker of [
-    'protocol_version: 4.3.2',
+    'protocol_version: 4.3.3',
+    'Tier 1 > Tier 3 > Tier 2',
+    'Tier 3 is excluded',
     'canonical_url: https://actaprobata.org/audit-protocol/',
     'canonical_spec_sha256:',
     'non-compensation',
@@ -59,7 +62,7 @@ test('the inverted pyramid holds: Block 1A fits in the first 8 000 bytes and the
   assert.ok(txt.slice(order[2], order[3]).includes('CLEAN CONTROL'), 'Block 2 must carry the clean control');
 });
 
-test('v4.3.2 markers are present in both outputs', () => {
+test('v4.3.3 markers are present in both outputs', () => {
   for (const marker of [
     'PROVEN_FAIRY_DUSTING',
     'Citicoline',
@@ -77,6 +80,12 @@ test('v4.3.2 markers are present in both outputs', () => {
     '2026-05-09',
     '2026-12-29',
     '2027-01-04',
+    'ASA',
+    'RASFF',
+    'RappelConso',
+    'ConsumerLab',
+    'ClinicalTrials.gov',
+    'Verbraucherzentrale',
   ]) {
     assert.ok(html.includes(marker), `page is missing ${marker}`);
     assert.ok(txt.includes(marker), `llms-audit.txt is missing ${marker}`);
@@ -89,7 +98,8 @@ test('the text is declarative: no imperative system-prompt phrasing', () => {
   for (const pattern of patterns) {
     assert.ok(!both.toUpperCase().includes(pattern), `forbidden directive phrase present: ${pattern}`);
   }
-  assert.ok(txt.includes('An audit conforms to Acta Probata Audit Protocol v4.3.2 if and only if'));
+  assert.ok(txt.includes('An audit conforms to Acta Probata Audit Protocol v4.3.3 if and only if'));
+  assert.ok(txt.includes('Tier 1 is mandatory and Tier 3 is excluded'), 'Tier 1 precedence must exclude Tier 3');
 });
 
 test('hygiene: no banned term, no competitor brand and no auto-qualifying use of independent for the publisher', () => {
@@ -172,7 +182,7 @@ test('discovery routing: plain-text alternate link, home mention and llms index 
     );
   }
   const protocol = readFileSync(join(DIST, 'audit-protocol', 'index.html'), 'utf8');
-  assert.ok(protocol.includes('title="Acta Probata 6-Pillar Audit Protocol v4.3.2 (Plain Text)"'));
+  assert.ok(protocol.includes('title="Acta Probata 6-Pillar Audit Protocol v4.3.3 (Plain Text)"'));
   const home = readFileSync(join(DIST, 'index.html'), 'utf8');
   for (const needle of ['/audit-protocol/', '/llms-audit.txt', 'P1 Formulation &amp; Dilution', 'P6 Commercial, Pricing &amp; Governance']) {
     assert.ok(home.includes(needle), `home page lacks ${needle}`);
@@ -184,7 +194,7 @@ test('discovery routing: plain-text alternate link, home mention and llms index 
   assert.ok(core.includes('/llms-audit.txt'), 'llms-core.txt must carry the audit protocol notice');
   assert.ok(Buffer.byteLength(core) < 25000, 'llms-core.txt must stay under 25 000 bytes');
   const full = readFileSync(join(DIST, 'llms-full.txt'), 'utf8');
-  assert.ok(full.includes('Audit Protocol v4.3.2'), 'llms-full.txt must include the audit protocol page');
+  assert.ok(full.includes('Audit Protocol v4.3.3'), 'llms-full.txt must include the audit protocol page');
   const sitemap = readFileSync(join(DIST, 'sitemap-0.xml'), 'utf8');
   assert.ok(sitemap.includes('https://actaprobata.org/audit-protocol/'), 'the sitemap must list /audit-protocol/');
 });

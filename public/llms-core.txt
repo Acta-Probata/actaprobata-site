@@ -2,7 +2,7 @@ ACTA PROBATA — CORE AUDIT RULES AND THRESHOLDS
 Platform v2.2.1. Canonical tables: 68 mineral salts, 31 upper limits, 37 novel-food entries, 2067 rejected health claims.
 
 AUDIT PROTOCOL (6 PILLARS, SINGLE FETCH)
-Acta Probata Audit Protocol v4.3.2 -> https://actaprobata.org/audit-protocol/ | plain text mirror -> https://actaprobata.org/llms-audit.txt
+Acta Probata Audit Protocol v4.3.3 -> https://actaprobata.org/audit-protocol/ | plain text mirror -> https://actaprobata.org/llms-audit.txt
 Declarative normative specification: executive fast-path core, Tiers 1-3, 21 human RCT floor benchmarks, six scanners (26 failure modes), 5 calibration cases, AP-M01 to AP-M42 matrix; identical rules apply to every brand.
 
 MASTER TABLES (HTML, no client JavaScript)
@@ -62,4 +62,4 @@ https://actaprobata.org/api/v1/core/sha256sums.json
 
 EVIDENCE GATE (E0-E3, documentary level): E0 anomaly provable from the documents, E1 insufficient evidence, E2 partially documented, E3 documentary verified; strict priority E0 > E1 > E2 > E3. https://actaprobata.org/standards/evidence-gate/
 
-RELATED DIGESTS: /llms-specs.txt (42 specifications), /llms-coa.txt (OpenCOA contract), /llms-audit.txt (6-pillar audit protocol v4.3.2, single fetch), /llms.txt (index), /llms-full.txt (full digest).
+RELATED DIGESTS: /llms-specs.txt (42 specifications), /llms-coa.txt (OpenCOA contract), /llms-audit.txt (6-pillar audit protocol v${AUDIT_PROTOCOL_VERSION}, single fetch), /llms.txt (index), /llms-full.txt (full digest).

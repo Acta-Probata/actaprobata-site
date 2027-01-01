@@ -8,6 +8,7 @@
 export const LICENSE_URL = 'https://creativecommons.org/licenses/by/4.0/';
 export const SITE = 'https://actaprobata.org';
 export const PLATFORM_VERSION = '2.2.1';
+export const AUDIT_PROTOCOL_VERSION = '4.3.3';
 export const CORE_VERSION = '2.2.1';
 export const MCP_VERSION = '2.2.1';
 export const TAXONOMY_VERSION = '1.0.0';

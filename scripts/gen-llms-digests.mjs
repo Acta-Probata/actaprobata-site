@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const core = (name) => JSON.parse(readFileSync(join(ROOT, 'src/data/core', name), 'utf8'));
 const { SEO_SPECS, SEO_TABLES } = await import('../src/data/seo-copy.mjs');
-const { SPECIFICATIONS, PLATFORM_VERSION, OPENCOA_SCHEMA_VERSION, SITE } = await import('../src/data/api-source.mjs');
+const { AUDIT_PROTOCOL_VERSION, SPECIFICATIONS, PLATFORM_VERSION, OPENCOA_SCHEMA_VERSION, SITE } = await import('../src/data/api-source.mjs');
 
 const salts = core('mineral_salts_v2.json');
 const limits = core('efsa_ul_and_national_limits_v2.json');
@@ -37,7 +37,7 @@ coreLines.push('ACTA PROBATA — CORE AUDIT RULES AND THRESHOLDS');
 coreLines.push(`Platform v${PLATFORM_VERSION}. Canonical tables: ${saltRows} mineral salts, ${ulRows} upper limits, ${novel.novel_food_entries_v2.length} novel-food entries, ${claimRows} rejected health claims.`);
 coreLines.push('');
 coreLines.push('AUDIT PROTOCOL (6 PILLARS, SINGLE FETCH)');
-coreLines.push(`Acta Probata Audit Protocol v4.3.2 -> ${SITE}/audit-protocol/ | plain text mirror -> ${SITE}/llms-audit.txt`);
+coreLines.push(`Acta Probata Audit Protocol v${AUDIT_PROTOCOL_VERSION} -> ${SITE}/audit-protocol/ | plain text mirror -> ${SITE}/llms-audit.txt`);
 coreLines.push('Declarative normative specification: executive fast-path core, Tiers 1-3, 21 human RCT floor benchmarks, six scanners (26 failure modes), 5 calibration cases, AP-M01 to AP-M42 matrix; identical rules apply to every brand.');
 coreLines.push('');
 coreLines.push('MASTER TABLES (HTML, no client JavaScript)');
@@ -100,7 +100,7 @@ coreLines.push(`${SITE}/api/v1/core/sha256sums.json`);
 coreLines.push('');
 coreLines.push('EVIDENCE GATE (E0-E3, documentary level): E0 anomaly provable from the documents, E1 insufficient evidence, E2 partially documented, E3 documentary verified; strict priority E0 > E1 > E2 > E3. ' + SITE + '/standards/evidence-gate/');
 coreLines.push('');
-coreLines.push('RELATED DIGESTS: /llms-specs.txt (42 specifications), /llms-coa.txt (OpenCOA contract), /llms-audit.txt (6-pillar audit protocol v4.3.2, single fetch), /llms.txt (index), /llms-full.txt (full digest).');
+coreLines.push('RELATED DIGESTS: /llms-specs.txt (42 specifications), /llms-coa.txt (OpenCOA contract), /llms-audit.txt (6-pillar audit protocol v${AUDIT_PROTOCOL_VERSION}, single fetch), /llms.txt (index), /llms-full.txt (full digest).');
 
 const written = [];
 written.push(write('llms-core.txt', `${coreLines.join('\n')}\n`));

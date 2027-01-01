@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { SEO_STANDARDS } from '../../data/seo-copy.mjs';
-import { SITE } from '../../data/api-source.mjs';
+import { AUDIT_PROTOCOL_VERSION, SITE } from '../../data/api-source.mjs';
 
 const path = '/standards/evidence-gate/';
 const copy = SEO_STANDARDS['evidence-gate'];
@@ -113,7 +113,7 @@ const termSet = {
 >
   <p class="kicker">Standard · Open Evidence Readiness · <time datetime="2026-12-28">Published 2026-12-28</time></p>
   <p class="small">
-    Cross-reference: the <a href="/audit-protocol/">Acta Probata Audit Protocol v4.3.2</a> places this E0 to E3 gate inside a
+    Cross-reference: the <a href="/audit-protocol/">Acta Probata Audit Protocol v{AUDIT_PROTOCOL_VERSION}</a> places this E0 to E3 gate inside a
     six-pillar documentary audit; its single-fetch plain-text mirror is <a href="/llms-audit.txt">/llms-audit.txt</a>.
   </p>
   <h1>Open Evidence Readiness Protocol (E0 to E3)</h1>

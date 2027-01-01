@@ -6,7 +6,7 @@ import protocol from '../data/audit-protocol.json';
 const path = '/audit-protocol/';
 const title = 'Supplement Audit Protocol v4.3 (AP-M01–M42) | Acta Probata';
 const description =
-  'Acta Probata Audit Protocol v4.3.2: deterministic 6-pillar documentary forensic specification for supplement audits, 42 AP-M codes, E0-E3 evidence gate.';
+  'Acta Probata Audit Protocol v4.3.3: deterministic 6-pillar documentary forensic specification for supplement audits, 42 AP-M codes, E0-E3 evidence gate.';
 
 const { meta, constants, blocks, pillar_headings } = protocol;
 const matrixBlock = blocks.find((block) => block.id === '3');
@@ -73,7 +73,7 @@ const constantRows = [
   ['E999 Quillaja (EU) 2025/2084, category 17.1, as saponins', `${constants.quillaja_e999_category_17_1_saponin_cap_mg_per_kg.toLocaleString('en-US')} mg/kg`],
 ];
 
-const plainAltTitle = 'Acta Probata 6-Pillar Audit Protocol v4.3.2 (Plain Text)';
+const plainAltTitle = `Acta Probata 6-Pillar Audit Protocol v${meta.protocol_version} (Plain Text)`;
 ---
 
 <BaseLayout

@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { PLATFORM_VERSION, TAXONOMY_VERSION, OPENCOA_SCHEMA_VERSION, SITE } from '../data/api-source.mjs';
+import { AUDIT_PROTOCOL_VERSION, PLATFORM_VERSION, TAXONOMY_VERSION, OPENCOA_SCHEMA_VERSION, SITE } from '../data/api-source.mjs';
 
 const path = '/about/';
 const title = 'What Is Acta Probata? Open Supplement Forensics Standard';
@@ -107,7 +107,7 @@ const aboutNode = {
       </thead>
       <tbody>
         <tr><th scope="row"><a href="/standards/evidence-gate/">Evidence Gate E0 to E3</a></th><td>Four epistemic states, strict priority, authority tiers, sixty determinist conditions</td></tr>
-        <tr><th scope="row"><a href="/audit-protocol/">Audit Protocol v4.3.2</a></th><td>Six forensic pillars, source-independence tiers, 21 human RCT floor benchmarks, 5 calibration cases and the AP-M01 to AP-M42 decision matrix; plain-text mirror <a href="/llms-audit.txt">/llms-audit.txt</a></td></tr>
+        <tr><th scope="row"><a href="/audit-protocol/">Audit Protocol v{AUDIT_PROTOCOL_VERSION}</a></th><td>Six forensic pillars, source-independence tiers, 21 human RCT floor benchmarks, 5 calibration cases and the AP-M01 to AP-M42 decision matrix; plain-text mirror <a href="/llms-audit.txt">/llms-audit.txt</a></td></tr>
         <tr><th scope="row"><a href="/standards/opencoa/">OpenCOA v{OPENCOA_SCHEMA_VERSION}</a></th><td>JSON schema for ISO/IEC 17025 certificates, ten deterministic validation rules, DOI 10.5281/zenodo.25690121</td></tr>
         <tr><th scope="row"><a href="/tables/">Master reference tables</a></th><td>Mineral salt stoichiometry, upper limits by jurisdiction, COA thresholds, EU regulatory traps</td></tr>
         <tr><th scope="row"><a href="/taxonomy/">Taxonomy v{TAXONOMY_VERSION}</a></th><td>Six pillars and {42} specifications AP-M01 to AP-M42, each with its canonical URL</td></tr>

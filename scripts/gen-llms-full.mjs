@@ -7,7 +7,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { API_VERSION, OPENCOA_STANDARD, PILLARS, SITE, SPECIFICATIONS } from '../src/data/api-source.mjs';
+import { API_VERSION, AUDIT_PROTOCOL_VERSION, OPENCOA_STANDARD, PILLARS, SITE, SPECIFICATIONS } from '../src/data/api-source.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const DIST = join(ROOT, 'dist');
@@ -146,7 +146,7 @@ const pages = [
   },
   {
     file: 'audit-protocol/index.html',
-    title: 'Acta Probata Audit Protocol v4.3.2 (/audit-protocol)',
+    title: `Acta Probata Audit Protocol v${AUDIT_PROTOCOL_VERSION} (/audit-protocol)`,
     url: 'https://actaprobata.org/audit-protocol/',
   },
   {
